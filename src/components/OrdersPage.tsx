@@ -40,8 +40,10 @@ const OrdersList: React.FC = () => {
   // The member's server list and this device's snapshots, one row per code, newest first.
   const rows = useMemo(() => {
     const byCode = new Map<string, StoredOrder>();
-    for (const o of local) byCode.set(o.code, o);
-    for (const o of mine.data ?? []) if (!o.hidden_by_buyer) byCode.set(o.order_code, { ...toRow(o), savedAt: byCode.get(o.order_code)?.savedAt ?? o.placed_at ?? '' });
+    // Plastic-card and relative-fee orders have their own screens: this list is for products only.
+    const own = new Set((mine.data ?? []).filter((o) => o.source === 'physical_card' || o.source === 'relative_fee').map((o) => o.order_code));
+    for (const o of local) if (o.source !== 'physical_card' && o.source !== 'relative_fee' && !own.has(o.code)) byCode.set(o.code, o);
+    for (const o of (mine.data ?? []).filter((x) => x.source !== 'physical_card' && x.source !== 'relative_fee')) if (!o.hidden_by_buyer) byCode.set(o.order_code, { ...toRow(o), savedAt: byCode.get(o.order_code)?.savedAt ?? o.placed_at ?? '' });
     return [...byCode.values()].sort((a, b) => (b.placedAt ?? b.savedAt).localeCompare(a.placedAt ?? a.savedAt));
   }, [local, mine.data]);
 
@@ -132,7 +134,7 @@ const OrdersList: React.FC = () => {
 };
 
 /** One order by its code. */
-const OrderDetailView: React.FC<{ code: string }> = ({ code }) => {
+export const OrderDetailView: React.FC<{ code: string; onBack?: () => void; backLabel?: string }> = ({ code, onBack, backLabel }) => {
   const { isAr } = useLanguage();
   const currency = isAr ? 'ج.م' : 'EGP';
   const detail = useApi<OrderDetail | null>(`order:${code}:${isAr}`, () => fetchOrder(code));
@@ -197,7 +199,7 @@ const OrderDetailView: React.FC<{ code: string }> = ({ code }) => {
     try {
       await hideOrder(code);
       forgetOrder(code);
-      navigate(routeHref({ orders: { code: null } }));
+      if (onBack) onBack(); else navigate(routeHref({ orders: { code: null } }));
     } catch (e) {
       // The order moved on (422) or the call failed: say why and refresh what the order is now.
       setHideMsg(e instanceof Error && e.message ? e.message : isAr ? 'مقدرناش نخفي الطلب، جرّب تاني' : 'Could not hide the order, please try again');
@@ -274,7 +276,7 @@ const OrderDetailView: React.FC<{ code: string }> = ({ code }) => {
     }
   };
 
-  const back = () => (history.length > 1 ? history.back() : navigate(routeHref({ orders: { code: null } })));
+  const back = () => onBack ? onBack() : (history.length > 1 ? history.back() : navigate(routeHref({ orders: { code: null } })));
   const savedAmount = order?.total_amount_before_discount != null ? order.total_amount_before_discount - (order.total_amount - order.delivery_price) : 0;
 
   return (
@@ -282,7 +284,7 @@ const OrderDetailView: React.FC<{ code: string }> = ({ code }) => {
       <div className="flex items-center justify-between gap-2 bg-white p-2.5 rounded-2xl border border-slate-200/90 shadow-2xs">
         <button onClick={back} className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-slate-700 hover:text-[#941946] rounded-xl cursor-pointer">
           <ArrowRight className={`w-4 h-4 text-[#941946] ${isAr ? '' : 'rotate-180'}`} />
-          <span>{isAr ? 'طلباتي' : 'My orders'}</span>
+          <span>{backLabel ?? (isAr ? 'طلباتي' : 'My orders')}</span>
         </button>
         <span dir="ltr" className="text-xs font-black font-mono text-slate-700 px-2">{code}</span>
       </div>
@@ -301,7 +303,7 @@ const OrderDetailView: React.FC<{ code: string }> = ({ code }) => {
           <PackageSearch className="w-12 h-12 text-slate-300 mx-auto" />
           <h3 className="text-sm font-bold text-slate-800">{isAr ? 'مفيش طلب بالرقم ده' : 'No order with that code'}</h3>
           <p className="text-xs text-slate-500">{isAr ? 'اتأكد إنك كتبت الرقم صح.' : 'Check the code and try again.'}</p>
-          <button onClick={() => navigate(routeHref({ orders: { code: null } }))} className="text-xs font-bold text-[#941946] cursor-pointer">
+          <button onClick={() => (onBack ? onBack() : navigate(routeHref({ orders: { code: null } })))} className="text-xs font-bold text-[#941946] cursor-pointer">
             {isAr ? 'رجوع للقائمة' : 'Back to the list'}
           </button>
         </div>

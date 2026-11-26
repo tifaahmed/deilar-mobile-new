@@ -359,6 +359,8 @@ export const StoreDetailView: React.FC<StoreDetailViewProps> = ({ slug, preview,
         loading={detail.loading}
         loadPage={(page) => api.storeBranches(slug, { ...point, page, per_page: BRANCH_PAGE })}
         resetKey={slug}
+        loadMapPage={(page) => api.storeBranches(slug, { ...point, page, per_page: 40 })}
+        me={userLocation}
       />
 
       {/* 6. Products of this store */}

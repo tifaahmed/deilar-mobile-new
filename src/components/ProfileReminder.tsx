@@ -29,7 +29,7 @@ const FIELD_LABELS: Record<string, { ar: string; en: string }> = {
  *
  * The percentage and the missing fields come from the backend (`RegistrationProgress`), so the
  * app and the website quote the same figure. For the relatives it repeats the rule: contact
- * customer service, and a card holds up to 15 first-degree relatives. Stops by itself the moment
+ * customer service, and a card takes any number of family members. Stops by itself the moment
  * nothing is left to fill in. Silent for a guest.
  */
 export const ProfileReminder: React.FC = () => {

@@ -5,6 +5,8 @@ import { useIsAr } from '../context/LanguageContext';
 
 /** Seconds each light of the start lights stays lit, like the start of a race. */
 export const LIGHT_SECONDS = 0.85;
+/** The countdown starts from this number: 4, 3, 2, 1, then GO. */
+export const COUNT_FROM = 4;
 /** How long the logo scene lasts before the quiz begins. */
 export const LOGO_SECONDS = 3;
 
@@ -78,7 +80,7 @@ const Stars: React.FC = () => {
 };
 
 /**
- * The scene before a quiz play: three start lights light up one by one with a race-start beep (1, 2, 3), a green GO,
+ * The scene before a quiz play: four start lights count down 4, 3, 2, 1 with a race-start beep each, a green GO,
  * then the Deilar logo and name arrive in a burst of stars. When it ends, `onDone` starts the questions.
  */
 export const QuizLaunch: React.FC<{ sound: boolean; onDone: () => void }> = ({ sound, onDone }) => {
@@ -95,10 +97,12 @@ export const QuizLaunch: React.FC<{ sound: boolean; onDone: () => void }> = ({ s
     const timers: ReturnType<typeof setTimeout>[] = [];
     const at = (ms: number, fn: () => void) => timers.push(setTimeout(fn, ms));
     const step = LIGHT_SECONDS * 1000;
-    [1, 2, 3].forEach((n, i) => at(i * step, () => { setLit(n); sfxRef.current.light(); }));
-    at(3 * step, () => { setPhase('go'); sfxRef.current.go(); });
-    at(3 * step + 700, () => { setPhase('logo'); sfxRef.current.logo(); });
-    at(3 * step + 700 + LOGO_SECONDS * 1000, () => done.current());
+    const total = COUNT_FROM * step;
+    // 4, 3, 2, 1: the number and the red lights still on go down together.
+    Array.from({ length: COUNT_FROM }, (_, i) => COUNT_FROM - i).forEach((n, i) => at(i * step, () => { setLit(n); sfxRef.current.light(); }));
+    at(total, () => { setPhase('go'); sfxRef.current.go(); });
+    at(total + 700, () => { setPhase('logo'); sfxRef.current.logo(); });
+    at(total + 700 + LOGO_SECONDS * 1000, () => done.current());
     return () => timers.forEach(clearTimeout);
   }, []);
 
@@ -118,7 +122,7 @@ export const QuizLaunch: React.FC<{ sound: boolean; onDone: () => void }> = ({ s
         {phase !== 'logo' && (
           <motion.div key="lights" className="relative flex flex-col items-center gap-8" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
             <div className="flex gap-4 rounded-[2rem] bg-black/60 px-7 py-6 border-4 border-slate-700 shadow-2xl">
-              {[1, 2, 3].map((n) => {
+              {Array.from({ length: COUNT_FROM }, (_, i) => i + 1).map((n) => {
                 const on = phase === 'go' ? true : lit >= n;
                 const green = phase === 'go';
                 return (

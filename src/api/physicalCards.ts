@@ -44,6 +44,9 @@ export interface PhysicalCardOrderBody {
   notes?: string;
   email?: string;
   payment: 'cod' | 'transfer-wallet' | 'paymob';
+  /** Spent only when the member presses for it; the backend counts the pounds. */
+  usePoints?: boolean;
+  useWallet?: boolean;
 }
 
 /** Places the order (an ordinary order whose lines are cards). Online payment is then opened with `payOrder`. Throws `ApiError`. */
@@ -62,6 +65,8 @@ export const placePhysicalCardOrder = (token: string, b: PhysicalCardOrderBody) 
       customer_special_mark: b.specialMark?.trim() || null,
       notes: b.notes?.trim() || null,
       payment_type: b.payment,
+      use_points: b.usePoints ? true : undefined,
+      use_wallet: b.useWallet ? true : undefined,
     },
     undefined,
     token,

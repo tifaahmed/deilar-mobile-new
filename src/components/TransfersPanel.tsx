@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { acceptTransfer, cancelTransfer, declineTransfer, listTransfers, lookupRecipient, requestTransfer, transferSplit, type Transfer, type TransferKind } from '../api/transfers';
 import { useIsAr } from '../context/LanguageContext';
-import { refreshLoyalty } from '../utils/quizStore';
+import { refreshLoyalty, useLoyalty } from '../utils/quizStore';
 
 const REASONS_EN: Record<string, string> = {
   disabled: 'Transfers between members are currently closed.',
@@ -60,6 +60,7 @@ export const TransfersPanel: React.FC<{
   const [loaded, setLoaded] = useState(false);
   /** The transfer fee (a share of every transfer), as the backend says it; 0 / unknown = none. */
   const [feePercent, setFeePercent] = useState(0);
+  const loyalty = useLoyalty();
 
   const load = useCallback(async () => {
     const r = await listTransfers();
@@ -71,7 +72,7 @@ export const TransfersPanel: React.FC<{
     setLoaded(true);
   }, [kindOnly]);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => { void load(); void refreshLoyalty(); }, [load]);
 
   const open = enabled && (!kindOnly || kinds[kindOnly]);
   if (!open) {
@@ -82,7 +83,8 @@ export const TransfersPanel: React.FC<{
     ) : null;
   }
 
-  const isCard = /^\d{6,}$/.test(who.trim()) && who.trim().length !== 11;
+  // An 11-digit number is a phone; any other run of digits is a card number (old cards can be as short as «1»).
+  const isCard = /^\d+$/.test(who.trim()) && who.trim().length !== 11;
   const target = isCard ? { card: who.trim() } : { phone: who.trim() };
 
   const check = async () => {
@@ -99,11 +101,12 @@ export const TransfersPanel: React.FC<{
     const res = await requestTransfer({ ...target, kind, amount: Number(amount) });
     setBusy(false);
     if (res.ok) {
-      setNote({ ok: true, text: isAr ? `تم إرسال الطلب إلى ${checked}. التحويل هيتم لما يوافق.${split ? ` هيتخصم منك ${num(typed)} ${unit(kind)} والمستلم هياخد ${num(split.net)} بعد ضريبة ${num(split.fee)}.` : ''}` : `The request was sent to ${checked}. The transfer happens once they accept.${split ? ` ${num(typed)} ${unit(kind)} leave you; they receive ${num(split.net)} after a fee of ${num(split.fee)}.` : ''}` });
+      setNote({ ok: true, text: isAr ? `اتبعت لـ ${checked} على طول. التحويل تم.${split ? ` هيتخصم منك ${num(typed)} ${unit(kind)} والمستلم هياخد ${num(split.net)} بعد ضريبة ${num(split.fee)}.` : ''}` : `Sent to ${checked} right away. The transfer is done.${split ? ` ${num(typed)} ${unit(kind)} leave you; they receive ${num(split.net)} after a fee of ${num(split.fee)}.` : ''}` });
       setAmount('');
       setChecked(null);
       setWho('');
       void load();
+      void refreshLoyalty();
     } else setNote({ ok: false, text: REASONS[res.reason] ?? REASONS.failed });
   };
 
@@ -117,6 +120,14 @@ export const TransfersPanel: React.FC<{
   };
 
   const waiting = list.filter((t) => t.status === 'pending');
+  // The most this member can send of the chosen kind: whole points, or the wallet down to the piastre. The amount box never goes past it.
+  const available = kind === 'points'
+    ? Math.max(0, Math.floor(Number(loyalty.total - loyalty.pending) || 0))
+    : Math.max(0, Math.floor((Number(loyalty.money?.wallet_balance) || 0) * 100) / 100);
+  const clampAmount = (raw: string) => {
+    const clean = raw.replace(/[^0-9.]/g, '');
+    return clean !== '' && Number(clean) > available ? String(available) : clean;
+  };
   const typed = Number(amount);
   const split = feePercent > 0 && typed > 0 ? transferSplit(kind, typed, feePercent) : null;
   const num = (n: number) => n.toLocaleString(isAr ? 'ar-EG' : 'en-GB', { maximumFractionDigits: 2 });
@@ -142,6 +153,14 @@ export const TransfersPanel: React.FC<{
       ))}
 
       <div className="mt-3 space-y-2">
+        {/* What the sender has to give, so the amount can be chosen knowing it (the backend still checks at send time). */}
+        <p data-testid="transfer-balance" className="rounded-2xl bg-sky-50 border border-sky-200 px-3 py-2 text-sm font-black text-sky-900">
+          {kind === 'points'
+            ? (isAr ? `رصيد نقاطك: ` : 'Your points: ')
+            : (isAr ? `رصيد محفظتك: ` : 'Your wallet: ')}
+          <span dir="ltr">{num(available)}</span>
+          {' '}{unit(kind)}
+        </p>
         <div className="flex gap-2">
           {(['points', 'wallet'] as const).filter((k) => kinds[k] && (!kindOnly || k === kindOnly)).map((k) => (
             <button key={k} type="button" onClick={() => setKind(k)} className={`flex-1 rounded-xl py-2 text-sm font-black cursor-pointer ${kind === k ? 'bg-sky-600 text-white' : 'bg-slate-100 text-slate-700'}`}>
@@ -153,7 +172,10 @@ export const TransfersPanel: React.FC<{
         {checked ? (
           <>
             <p className="text-sm font-black text-emerald-700">{isAr ? `✅ هتبعت إلى: ${checked}` : `✅ You will send to: ${checked}`}</p>
-            <input aria-label={isAr ? 'المبلغ' : 'Amount'} dir="ltr" inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value.replace(/[^0-9.]/g, ''))} placeholder={isAr ? `المبلغ بال${unit(kind)}` : `Amount in ${unit(kind)}`} className="w-full rounded-xl border-2 border-slate-200 px-3 py-2 text-base font-black" />
+            <div className="flex gap-2">
+              <input aria-label={isAr ? 'المبلغ' : 'Amount'} dir="ltr" inputMode="decimal" value={amount} onChange={(e) => setAmount(clampAmount(e.target.value))} placeholder={isAr ? `المبلغ بال${unit(kind)}` : `Amount in ${unit(kind)}`} className="min-w-0 flex-1 rounded-xl border-2 border-slate-200 px-3 py-2 text-base font-black" />
+              <button type="button" data-testid="transfer-all" disabled={available <= 0} onClick={() => setAmount(String(available))} className="shrink-0 rounded-xl bg-sky-100 px-3 text-sm font-black text-sky-800 cursor-pointer disabled:opacity-40">{kind === 'points' ? (isAr ? 'كل نقاطي' : 'All my points') : isAr ? 'كل الرصيد' : 'Whole balance'}</button>
+            </div>
             {split && (
               <div data-testid="transfer-fee-preview" className="rounded-xl bg-amber-50 border border-amber-200 p-2 text-xs font-bold text-amber-900 space-y-0.5">
                 <div className="flex justify-between"><span>{isAr ? 'هيتخصم منك' : 'Leaves you'}</span><span dir="ltr">{num(typed)} {unit(kind)}</span></div>
@@ -161,10 +183,10 @@ export const TransfersPanel: React.FC<{
                 <div className="flex justify-between font-black border-t border-amber-200 pt-0.5"><span>{isAr ? 'المستلم هياخد' : 'They receive'}</span><span dir="ltr">{num(split.net)} {unit(kind)}</span></div>
               </div>
             )}
-            <button type="button" disabled={busy || !(typed > 0) || (split != null && split.net <= 0)} onClick={send} className="w-full rounded-2xl bg-sky-600 py-3 text-sm font-black text-white cursor-pointer disabled:opacity-40">{isAr ? 'ابعت طلب التحويل' : 'Send the transfer request'}</button>
+            <button type="button" disabled={busy || !(typed > 0) || (split != null && split.net <= 0)} onClick={send} className="w-full rounded-2xl bg-sky-600 py-3 text-sm font-black text-white cursor-pointer disabled:opacity-40">{isAr ? 'ابعت دلوقتي' : 'Send now'}</button>
           </>
         ) : (
-          <button type="button" disabled={busy || who.trim().length < 6} onClick={check} className="w-full rounded-2xl bg-sky-600 py-3 text-sm font-black text-white cursor-pointer disabled:opacity-40">{isAr ? 'اتأكد من العضو' : 'Check the member'}</button>
+          <button type="button" disabled={busy || who.trim().length < 1} onClick={check} className="w-full rounded-2xl bg-sky-600 py-3 text-sm font-black text-white cursor-pointer disabled:opacity-40">{isAr ? 'اتأكد من العضو' : 'Check the member'}</button>
         )}
       </div>
 

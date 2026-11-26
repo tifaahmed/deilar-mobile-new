@@ -21,8 +21,45 @@ export function installKeyboardGuard(doc: Document = document, win: Window = win
   let current: HTMLElement | null = null;
   let timer: ReturnType<typeof setTimeout> | undefined;
 
+  /* A popup is a full-screen `fixed` layer with its card centred: scrolling cannot move it, so when the keyboard does NOT shrink the page
+     (it only covers the bottom) the layer gets bottom padding the size of the keyboard, which pushes the card up into the visible part,
+     and becomes scrollable if the card is taller than what is left. Undone when the keyboard closes. */
+  let layer: HTMLElement | null = null;
+  let undo: (() => void) | null = null;
+
+  const layerOf = (el: HTMLElement): HTMLElement | null => {
+    for (let n = el.parentElement; n && n !== doc.body; n = n.parentElement) {
+      const cs = win.getComputedStyle(n);
+      if (cs.position === 'fixed' && parseFloat(cs.top) === 0 && parseFloat(cs.bottom) === 0) return n;
+    }
+    return null;
+  };
+
+  const release = () => {
+    undo?.();
+    undo = null;
+    layer = null;
+  };
+
+  const lift = (el: HTMLElement) => {
+    const vv = win.visualViewport;
+    const covered = vv ? Math.max(0, win.innerHeight - vv.height - vv.offsetTop) : 0;
+    const found = layerOf(el);
+    if (found !== layer) release();
+    if (!found) return;
+    if (covered < 80) { release(); return; }
+    if (!undo) {
+      const { paddingBottom, overflowY } = found.style;
+      layer = found;
+      undo = () => { found.style.paddingBottom = paddingBottom; found.style.overflowY = overflowY; };
+    }
+    found.style.paddingBottom = `${Math.round(covered)}px`;
+    found.style.overflowY = 'auto';
+  };
+
   const reveal = (el: HTMLElement) => {
     if (!el.isConnected || doc.activeElement !== el) return;
+    lift(el);
     el.scrollIntoView?.({ block: 'center', inline: 'nearest', behavior: 'smooth' });
   };
 
@@ -40,6 +77,8 @@ export function installKeyboardGuard(doc: Document = document, win: Window = win
   const onFocusOut = () => {
     current = null;
     clearTimeout(timer);
+    // Moving from one field to the next re-lifts at once; a real blur lets go after a beat.
+    setTimeout(() => { if (!current) release(); }, 150);
   };
   const onViewport = () => current && later(100);
 
@@ -49,6 +88,7 @@ export function installKeyboardGuard(doc: Document = document, win: Window = win
 
   return () => {
     clearTimeout(timer);
+    release();
     doc.removeEventListener('focusin', onFocusIn);
     doc.removeEventListener('focusout', onFocusOut);
     win.visualViewport?.removeEventListener('resize', onViewport);

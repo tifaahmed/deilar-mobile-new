@@ -106,6 +106,76 @@ body {
   animation: user-pulse 2s infinite;
 }
 
+/* The map's «القائمة» button while the list is closed: gold, a ring spreading out of it and a shine passing over, so it is seen. */
+.list-attention {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fde047, #f59e0b);
+  color: #4a0d22;
+  font-weight: 900;
+  animation: list-ring 1.6s ease-out infinite;
+}
+.list-attention::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: -60%;
+  width: 40%;
+  transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  animation: list-shine 2.2s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes list-ring {
+  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.85); }
+  70% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}
+@keyframes list-shine {
+  0% { left: -60%; }
+  55%, 100% { left: 130%; }
+}
+
+/* The «ارجع للخريطة» button at the end of the list under a map: it beats, a ring spreads from it and its compass swings. */
+.back-pulse {
+  animation: back-beat 1.4s ease-in-out infinite;
+}
+.back-pulse-icon {
+  animation: back-swing 1.4s ease-in-out infinite;
+}
+@keyframes back-beat {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(148, 25, 70, 0.75); }
+  45% { transform: scale(1.035); }
+  75% { box-shadow: 0 0 0 12px rgba(148, 25, 70, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(148, 25, 70, 0); }
+}
+@keyframes back-swing {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-35deg); }
+  70% { transform: rotate(35deg); }
+}
+
+/* The map's pull handle: a red light passes down its three arrows (each starts 0.3s after the one above), again and again. */
+.handle-arrow {
+  color: #cbd5e1;
+  animation: handle-arrow-light 1.2s linear infinite;
+}
+@keyframes handle-arrow-light {
+  0%, 24% { color: #ef0000; filter: drop-shadow(0 0 3px rgba(239, 0, 0, 0.8)); transform: translateY(1px) scale(1.15); }
+  34%, 100% { color: #cbd5e1; filter: none; transform: none; }
+}
+
+/* The icon of a gold tab (the stores / products tabs while the map is open): it hops and tilts. */
+.tab-gold-icon {
+  animation: tab-hop 1.3s ease-in-out infinite;
+}
+@keyframes tab-hop {
+  0%, 100% { transform: none; }
+  25% { transform: translateY(-3px) rotate(-14deg) scale(1.2); }
+  50% { transform: none; }
+  70% { transform: translateY(-2px) rotate(12deg) scale(1.12); }
+}
+
 @keyframes spin-card {
   0% {
     transform: perspective(1000px) rotateY(0deg);
@@ -309,4 +379,21 @@ html.dark, .dark {
   78% { transform: translateY(7px); }
   86% { transform: translateY(-2px); }
   93% { transform: translateY(3px); }
+}
+
+/* Map circles gathering / spreading on zoom (utils/clusterMotion.ts). The slide time matches GLIDE_MS. */
+.leaflet-marker-icon.cluster-glide {
+  transition: transform 750ms cubic-bezier(0.35, 0.1, 0.25, 1), opacity 750ms ease-in;
+}
+.leaflet-marker-icon.cluster-fade {
+  opacity: 0.25;
+}
+.leaflet-marker-icon.cluster-pop > * {
+  animation: cluster-pop 500ms ease-out both;
+  animation-delay: var(--pop-delay, 0ms);
+}
+@keyframes cluster-pop {
+  from { scale: 0.2; opacity: 0; }
+  60% { scale: 1.2; opacity: 1; }
+  to { scale: 1; opacity: 1; }
 }

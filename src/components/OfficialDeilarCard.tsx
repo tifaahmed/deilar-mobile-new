@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { RotateCw, QrCode, Globe, Phone, Facebook, Sparkles } from 'lucide-react';
+import { RotateCw, QrCode, Globe, MessageCircle, Facebook, Sparkles } from 'lucide-react';
+import { useContact } from '../hooks/useCatalog';
 import { DeilarLogo } from './DeilarLogo';
 import cardFront from '../assets/images/deilar_card_front_official_1791012713788.jpg';
 import cardBack from '../assets/images/deilar_card_back_official_1791012725831.jpg';
@@ -18,6 +19,7 @@ export const OfficialDeilarCard: React.FC<OfficialDeilarCardProps> = ({
   onToggleFlip,
   className = '',
 }) => {
+  const whatsapp = useContact().whatsapp;
   const [internalFlipped, setInternalFlipped] = useState(false);
   const isFlipped = controlledFlipped !== undefined ? controlledFlipped : internalFlipped;
 
@@ -258,19 +260,22 @@ export const OfficialDeilarCard: React.FC<OfficialDeilarCardProps> = ({
                   <span className="font-mono text-[9px] truncate">www.deilar.com</span>
                 </a>
 
-                {/* Phone / WhatsApp */}
-                <a
-                  href="tel:01020709993"
-                  onClick={(e) => e.stopPropagation()}
-                  className="flex items-center gap-1.5 hover:text-emerald-700 transition-colors"
-                >
-                  <div className="w-4 h-4 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
-                    <Phone className="w-2.5 h-2.5" />
-                  </div>
-                  <span className="font-mono text-[10px] font-black tracking-wider text-slate-900">
-                    01020709993
-                  </span>
-                </a>
+                {/* WhatsApp only: the company phone number is never printed */}
+                {whatsapp && (
+                  <a
+                    href={`https://wa.me/${whatsapp}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    aria-label="WhatsApp"
+                    className="flex items-center gap-1.5 hover:text-emerald-700 transition-colors"
+                  >
+                    <div className="w-4 h-4 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0">
+                      <MessageCircle className="w-2.5 h-2.5" />
+                    </div>
+                    <span className="text-[10px] font-black text-slate-900">WhatsApp</span>
+                  </a>
+                )}
               </div>
             </div>
           </div>

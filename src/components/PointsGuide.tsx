@@ -3,6 +3,9 @@ import { useIsAr } from '../context/LanguageContext';
 import { navigate, routeHref } from '../router';
 import { useLoyalty } from '../utils/quizStore';
 import { PointsExpiryNotice } from './PointsExpiryNotice';
+import { useSession } from '../utils/session';
+import { quoteSubscription, type SubscriptionQuote } from '../api/membership';
+import { formatNumber } from '../utils/formatNumber';
 
 /** Where the points page sends the player: the products that take points, the physical card and the membership. */
 export const POINTS_PRODUCTS_HREF = '/products?points=1';
@@ -16,6 +19,15 @@ export const PointsGuide: React.FC = () => {
   const loyalty = useLoyalty();
   const rate = loyalty.money?.points_per_egp && loyalty.money.points_per_egp > 0 ? loyalty.money.points_per_egp : null;
   const examples = rate ? [1, 10, 50, 100] : [];
+  // What the points would take off the membership (the backend counts; shown on the button so the member knows before tapping).
+  const session = useSession();
+  const [quote, setQuote] = React.useState<SubscriptionQuote | null>(null);
+  React.useEffect(() => {
+    if (!session.token) return;
+    let alive = true;
+    quoteSubscription(session.token, { usePoints: true }).then((q) => { if (alive) setQuote(q); }, () => undefined);
+    return () => { alive = false; };
+  }, [session.token]);
 
   const Row: React.FC<{ icon: string; title: string; text: string }> = ({ icon, title, text }) => (
     <div className="flex gap-3 rounded-2xl bg-white p-3 border border-slate-200">
@@ -63,7 +75,13 @@ export const PointsGuide: React.FC = () => {
 
       <Go testId="points-go-products" label={isAr ? '🛍️ المنتجات اللي بتقبل نقاط الولاء' : '🛍️ Products that accept points'} href={POINTS_PRODUCTS_HREF} />
       <Go testId="points-go-physical" label={isAr ? '💳 اطلب كارت فيزيكال' : '💳 Order a physical card'} href={routeHref({ tab: 'mycard', section: 'physical' })} />
-      <Go testId="points-go-membership" label={isAr ? '🎫 اشترك في العضوية' : '🎫 Buy a membership'} href={routeHref({ tab: 'mycard' })} />
+      <Go
+        testId="points-go-membership"
+        label={quote && quote.points_amount > 0
+          ? isAr ? `🎫 اشترك في العضوية — هتخصم ${formatNumber(quote.points_amount, true)} ج.م من نقاطك` : `🎫 Buy a membership — ${quote.points_amount} EGP off with your points`
+          : isAr ? '🎫 اشترك في العضوية' : '🎫 Buy a membership'}
+        href={`${routeHref({ tab: 'mycard', section: 'pay' })}?points=1`}
+      />
     </div>
   );
 };

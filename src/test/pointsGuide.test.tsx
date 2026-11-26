@@ -32,6 +32,6 @@ describe('the loyalty points page', () => {
     fireEvent.click(screen.getByTestId('points-go-physical'));
     expect(nav).toHaveBeenLastCalledWith('/card/physical');
     fireEvent.click(screen.getByTestId('points-go-membership'));
-    expect(nav).toHaveBeenLastCalledWith('/card');
+    expect(nav).toHaveBeenLastCalledWith('/card/pay?points=1');
   });
 });

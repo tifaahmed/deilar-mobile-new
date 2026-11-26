@@ -26,6 +26,8 @@ export interface FacilityType {
   name: string;
   slug: string;
   count: number;
+  /** Branches with a place on the map; absent on a backend older than this field. */
+  branches_count?: number;
 }
 
 export interface Named {
@@ -161,10 +163,23 @@ export interface ProductDetail extends ProductCard {
   gallery: string[];
 }
 
-/** A pin on the map: position and a label, nothing else (the popup is fetched on tap). */
+/** A pin on the map: position, label and the place's picture (the popup's other details are fetched on tap). */
 export interface MapPin {
   id: number;
   lat: number;
   lng: number;
   name: string;
+  /** From the phone's position, km; null when the app sent none. */
+  distance_km?: number | null;
+  governorate?: string | null;
+  city?: string | null;
+  /** The place's picture; absent on a backend older than this field. */
+  logo?: string | null;
+  /** Facility pins: its kind and discount percent. */
+  type_name?: string | null;
+  discount?: number | null;
+  /** Store pins: its categories and offer range. */
+  category_names?: string[];
+  offer_from?: number | null;
+  offer_to?: number | null;
 }

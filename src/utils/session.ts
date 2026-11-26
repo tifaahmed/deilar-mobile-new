@@ -33,10 +33,8 @@ export const MAX_ACCOUNTS = 2;
 export type SavedAccount = Pick<Session, 'token' | 'phone' | 'name' | 'cardNumber' | 'leadPhone'> & { token: string };
 const POPUP_KEY = 'deilar_popup_closed_at';
 
-const DELAY_KEY = 'deilar_popup_delay';
-
-/** A dismissed popup comes back after a random 1-4 minutes, so it feels like a reminder, not a clock. */
-const randomDelay = () => 60_000 + Math.floor(Math.random() * 180_000);
+/** The new-visitor popup comes at most once in this time; closing it (or its banner) starts the wait again (owner, 2026-11-26). */
+export const POPUP_EVERY_MS = 10 * 60_000;
 
 const listeners = new Set<() => void>();
 let cache: { raw: string | null; value: Session } | null = null;
@@ -165,7 +163,6 @@ export function useSession(): Session {
 export const markPopupClosed = () => {
   try {
     localStorage.setItem(POPUP_KEY, String(Date.now()));
-    localStorage.setItem(DELAY_KEY, String(randomDelay()));
   } catch {
     /* ignore */
   }
@@ -174,8 +171,8 @@ export const markPopupClosed = () => {
 /** Milliseconds until the popup is due again (0 = now). Counts across reloads. */
 export function popupDueIn(): number {
   try {
-    const delay = Number(localStorage.getItem(DELAY_KEY)) || randomDelay();
-    return Math.max(0, (Number(localStorage.getItem(POPUP_KEY)) || 0) + delay - Date.now());
+    const last = Number(localStorage.getItem(POPUP_KEY)) || 0;
+    return last ? Math.max(0, last + POPUP_EVERY_MS - Date.now()) : 0;
   } catch {
     return 0;
   }

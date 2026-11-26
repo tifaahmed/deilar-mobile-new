@@ -54,7 +54,7 @@ export interface MemberStatus extends CardStatus {
   membership_number: string | null;
   slug: string | null;
   progress: { overall: { filled: number; total: number; percent: number; missing: string[]; complete: boolean } };
-  relatives: { count: number; pending: number; max: number; degree: string; must_contact_support: boolean; can_add: boolean };
+  relatives: { count: number; pending: number; max: number; unlimited?: boolean; degree: string; must_contact_support: boolean; can_add: boolean };
   open_subscription: { id: number; method: string; amount: number; created_at: string } | null;
 }
 
@@ -75,17 +75,37 @@ export const startTrial = (token: string, body: { name: string; gender?: 'male' 
   apiPost<{ data: MemberStatus }>('/membership/trial', body, undefined, token).then((r) => r.data);
 
 /** Pays for the card. Paymob answers with a `checkout_url`; the other methods reach customer services (receipts are files). */
-export function subscribe(token: string, body: { method: PayMethod; plan?: string; paymobChannel?: OnlineChannel; email?: string; reference?: string; receipt?: File | null }) {
+export function subscribe(token: string, body: { method: PayMethod; plan?: string; paymobChannel?: OnlineChannel; email?: string; reference?: string; receipt?: File | null; usePoints?: boolean; useWallet?: boolean }) {
   const form = new FormData();
   form.append('method', body.method);
   if (body.plan) form.append('plan', body.plan);
   if (body.paymobChannel) form.append('paymob_channel', body.paymobChannel);
   if (body.email) form.append('email', body.email);
   if (body.reference) form.append('reference', body.reference);
+  if (body.usePoints) form.append('use_points', '1');
+  if (body.useWallet) form.append('use_wallet', '1');
   if (body.receipt) form.append('receipts[]', body.receipt);
 
   return apiPost<{ data: { checkout_url: string | null; client_secret: string | null; public_key: string | null; status: MemberStatus } }>('/membership/subscribe', form, undefined, token).then((r) => r.data);
 }
+
+/** What pressing «use my points» / «pay from my wallet» takes off a plan (the backend counts; nothing is written). */
+export interface SubscriptionQuote {
+  plan: string;
+  months: number;
+  price: number;
+  points_used: number;
+  points_amount: number;
+  wallet_amount: number;
+  due: number;
+  points_per_egp: number;
+  /** Pounds the member's points could take off this plan, even when the points toggle is off. */
+  points_available: number;
+  wallet_balance: number;
+}
+
+export const quoteSubscription = (token: string, body: { plan?: string; usePoints?: boolean; useWallet?: boolean }) =>
+  apiPost<{ data: SubscriptionQuote }>('/membership/quote', { plan: body.plan, use_points: !!body.usePoints, use_wallet: !!body.useWallet }, undefined, token).then((r) => r.data);
 
 /** "Please call me to add my relatives" — the trial member's only way to add any. */
 export const requestRelatives = (token: string) => apiPost<{ data: { requested: boolean; already_open: boolean } }>('/membership/relatives-request', {}, undefined, token).then((r) => r.data);

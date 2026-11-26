@@ -170,8 +170,10 @@ export function navigate(to: string, opts: { replace?: boolean } = {}): void {
   if (to !== location.pathname + location.search) {
     // A replace (the map widening its range, a filter changing) keeps the open popup named in the URL (`#new-visit-popup`).
     const popup = opts.replace && !to.includes('#') && location.hash.endsWith('-popup') ? location.hash : '';
+    // The same page with other filters (a replace that keeps the path) leaves the reader where they are, e.g. down in the list under the map.
+    const samePage = opts.replace && to.split(/[?#]/)[0] === location.pathname;
     history[opts.replace ? 'replaceState' : 'pushState'](null, '', to + popup);
-    window.scrollTo({ top: 0 });
+    if (!samePage) window.scrollTo({ top: 0 });
   }
   listeners.forEach((l) => l());
 }

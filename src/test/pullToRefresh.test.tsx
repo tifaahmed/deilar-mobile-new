@@ -105,4 +105,14 @@ describe('pull down to reload', () => {
     Object.defineProperty(window, 'location', { value: real, writable: true, configurable: true });
     sessionStorage.removeItem('deilar_pull_reload');
   });
+
+  it('dragging a floating button down (touch-action: none) is not a page pull', () => {
+    const fab = document.createElement('button');
+    fab.setAttribute('style', 'touch-action: none');
+    document.body.appendChild(fab);
+    pull({ y: 300 }, fab);
+    settle();
+    expect(reload).not.toHaveBeenCalled();
+    fab.remove();
+  });
 });

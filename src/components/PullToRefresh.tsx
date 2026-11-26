@@ -8,7 +8,8 @@ const MAX_PULL = 110;
 /** The finger travels this much further than the page follows it. */
 const RESISTANCE = 0.5;
 /** Anything that starts a touch inside these is not a page pull: the map pans, a dialog or a bar scrolls on its own, fields are typed in. */
-const IGNORED = '.leaflet-container, .fixed, [role="dialog"], input, textarea, select, [data-no-pull]';
+const IGNORED = '.leaflet-container, .fixed, [role="dialog"], input, textarea, select, [data-no-pull], [style*="touch-action: none"], [style*="touch-action:none"]';
+/* The last two are the draggable floating buttons (`useFab` sets `touch-action: none`): dragging one down is moving it, never a page pull. */
 
 /** True while a screen asks not to be pulled away (a quiz play in progress would be lost by a reload). */
 const blocked = () => typeof document !== 'undefined' && document.body.dataset.noPull === '1';

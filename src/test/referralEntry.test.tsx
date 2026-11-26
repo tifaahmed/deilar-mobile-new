@@ -71,7 +71,8 @@ describe('referral code entry in the profile', () => {
     http.apiGetAuth.mockResolvedValue(info({ number: '333333', discount: 100, discounts: { year: 100 }, discount_used: false }));
     render(<ReferralCodeEntry />);
     const el = await screen.findByTestId('referral-brought-by');
-    expect(el.textContent).toContain('333333');
+    expect(el.textContent).not.toContain('333333');
+    expect(latin(screen.getByTestId('referral-brought-plan-year').textContent)).toContain('100');
     expect(screen.queryByTestId('referral-entry-input')).toBeNull();
   });
 });

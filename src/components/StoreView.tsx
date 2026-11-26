@@ -121,7 +121,7 @@ export const StoreView: React.FC<StoreViewProps> = ({
   }
 
   return (
-    <div className={`space-y-4 pb-24 pt-2 animate-in fade-in duration-200 ${isAr ? 'text-right' : 'text-left'}`}>
+    <div className={`${activeSubTab === 'map' ? '-mt-2.5 space-y-1.5' : 'space-y-4 pt-2'} pb-24 animate-in fade-in duration-200 ${isAr ? 'text-right' : 'text-left'}`}>
       {/* 
         TOP SEGMENTED SWITCHER:
         - المتاجر (متاجر بن وعسل وزيت زتون)
@@ -129,13 +129,16 @@ export const StoreView: React.FC<StoreViewProps> = ({
       */}
       <div className="flex items-center gap-2">
         {/* Accordion tabs: the open one shows its name and takes the room; the others shrink to a small icon. Pressing any of them opens it and shrinks the rest. */}
-        <div className={`bg-slate-100 p-1 rounded-2xl flex items-center gap-1 shadow-inner shrink-0`}>
+        <div className={`bg-slate-100 p-1 rounded-2xl flex items-center shadow-inner shrink-0 ${activeSubTab === 'map' ? 'gap-1.5' : 'gap-1'}`}>
           {([
             ['stores', isAr ? 'المتاجر' : 'Stores', StoreIcon],
             ['products', isAr ? 'منتجاتنا' : 'Products', Package],
             ['map', isAr ? 'الخريطة' : 'Map', MapIcon],
           ] as const).map(([id, label, Icon]) => {
             const open = activeSubTab === id;
+            // On the map the roles turn round: the map's tab shrinks to its icon and the two ways out are big, named, gold and moving.
+            const onMap = activeSubTab === 'map';
+            const gold = onMap && !open;
 
             return (
               <button
@@ -145,11 +148,15 @@ export const StoreView: React.FC<StoreViewProps> = ({
                 aria-pressed={open}
                 title={label}
                 className={`py-2 rounded-xl text-xs font-bold transition-all duration-200 flex items-center justify-center gap-1.5 overflow-hidden ${
-                  open ? 'flex-1 min-w-0 px-3 bg-[#941946] text-white shadow-sm' : 'w-9 shrink-0 px-0 text-slate-600 hover:text-slate-900 hover:bg-white/70'
+                  gold
+                    ? 'list-attention shrink-0 px-2 !text-[11px] !gap-1'
+                    : open
+                      ? `${onMap ? 'w-9 shrink-0 px-0' : 'flex-1 min-w-0 px-3'} bg-[#941946] text-white shadow-sm`
+                      : 'w-9 shrink-0 px-0 text-slate-600 hover:text-slate-900 hover:bg-white/70'
                 }`}
               >
-                <Icon className="w-4 h-4 shrink-0" />
-                {open && <span className="truncate">{label}</span>}
+                <Icon className={`w-4 h-4 shrink-0 ${gold ? 'tab-gold-icon' : ''}`} />
+                {(gold || (open && !onMap)) && <span className={gold ? 'whitespace-nowrap' : 'truncate'}>{label}</span>}
               </button>
             );
           })}

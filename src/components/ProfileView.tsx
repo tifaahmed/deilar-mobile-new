@@ -1,11 +1,10 @@
 import { appProgress } from '../utils/profileProgress';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { 
   User, 
   CreditCard, 
   ShieldCheck, 
   ExternalLink, 
-  PhoneCall, 
   MessageCircle, 
   Check, 
   ChevronRight, 
@@ -18,6 +17,7 @@ import {
   Download,
   AlertCircle,
   RotateCw,
+  CalendarX2,
   Share2,
   Copy,
   QrCode,
@@ -272,8 +272,17 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   }, [personalOpen]);
 
   const [showAddMemberModal, setShowAddMemberModal] = useState(false);
+  // Bumped after a relative is added: FamilyCircle and RelativeFeePanel fetch on their own, so they remount and read again.
+  const [familyTick, setFamilyTick] = useState(0);
+  const addFormRef = useRef<HTMLDivElement>(null);
   // What the member is adding: a son / daughter (first name only) or another relative (wife / husband / mother / father).
   const [addKind, setAddKind] = useState<'child' | 'member' | null>(null);
+  // Bring the add form into view whenever it opens or changes step (it may open below the fold).
+  useEffect(() => {
+    if (!showAddMemberModal) return;
+    const id = window.setTimeout(() => addFormRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'center' }), 60);
+    return () => window.clearTimeout(id);
+  }, [showAddMemberModal, addKind]);
 
   // Support ticket form state
   const [ticketTopic, setTopic] = useState('ticketTopicGeneral');
@@ -288,6 +297,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   const memId = currentBeneficiary.cardNumber;
 
   const handleCopyCardId = () => {
+    if (cardEnded) { goRenew('copy'); return; }
     navigator.clipboard.writeText(memId);
     setCopiedId(true);
     setTimeout(() => setCopiedId(false), 2000);
@@ -307,13 +317,21 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
     }
   };
 
+  /** An ended card cannot be downloaded, copied, shared or ordered in plastic: the member goes to the renewal page, which says why. A card shown by number only signs in first. */
+  const goRenew = (why: 'card' | 'physical' | 'copy' | 'share') => {
+    if (token) navigate(`${routeHref({ tab: 'mycard', section: 'pay' })}?renew=${why}`);
+    else onSignIn?.();
+  };
+
   /** The family card is its two sides: front, then back. */
   const handleDownloadBoth = async () => {
+    if (cardEnded) { goRenew('card'); return; }
     await handleDownload('front');
     await handleDownload('back');
   };
 
   const handleShareWhatsApp = () => {
+    if (cardEnded) { goRenew('share'); return; }
     const cardTitle = isAr ? `بطاقة ${brandName} المعتمدة للخصم 🎫` : `${brandName} Certified Medical Discount Card 🎫`;
     const text = encodeURIComponent(
       `${cardTitle}\n${isAr ? 'الاسم' : 'Name'}: ${currentBeneficiary.name}\n${isAr ? 'رقم العضوية' : 'Membership ID'}: ${memId}\n${isAr ? 'الصلاحية' : 'Validity'}: ${account.validTo ?? '-'}\n${isAr ? 'خصومات تصل حتى 70% في المستشفيات والمعامل.' : 'Discounts up to 70% at hospitals & labs.'}\n${SHARE_URL}`
@@ -415,13 +433,32 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   };
 
   const isDark = theme === 'dark';
+  // Whether the card is over / still a trial, from the backend's answer (never worked out here).
+  const cardEnded = (membership.data?.expired ?? status?.expired) === true;
+  const cardTrial = !cardEnded && (membership.data?.is_trial ?? status?.is_trial) === true;
   // Red once the name is empty or too short, and from the first failed save.
   const nameBad = personalInfo.fullName.trim().length < 3 && (nameTried || !personalInfo.fullName.trim());
+
+  const physicalBlocked = activeSection === 'physical' && cardEnded && !!token;
+  useEffect(() => {
+    if (physicalBlocked) navigate(`${routeHref({ tab: 'mycard', section: 'pay' })}?renew=physical`, { replace: true });
+  }, [physicalBlocked]);
+
+  // The way back on the stand-alone screens (wallet, share, invite → account list; physical card, pay → the card).
+  const backRow = (to: ProfileSubSection, label: string) => (
+    <button type="button" onClick={() => setActiveSection(to)} data-testid="section-back" className={`mb-3 flex items-center gap-1.5 text-xs font-bold cursor-pointer ${isDark ? 'text-[#94A3B8]' : 'text-slate-500'} hover:text-[#941946]`}>
+      <ChevronRight className={`w-4 h-4 ${isAr ? '' : 'rotate-180'}`} />
+      <span>{label}</span>
+    </button>
+  );
+  const toAccount = backRow('list', isAr ? 'حسابي' : 'Account');
+  const toCard = backRow('card', isAr ? 'كارتي' : 'My card');
 
   // /account/wallet is the wallet screen and nothing else.
   if (activeSection === 'wallet') {
     return (
       <div className={`pb-24 pt-2 animate-in fade-in duration-200 ${isAr ? 'text-right' : 'text-left'}`}>
+        {toAccount}
         <WalletScreen />
       </div>
     );
@@ -431,6 +468,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   if (activeSection === 'share') {
     return (
       <div className={`pb-24 pt-2 animate-in fade-in duration-200 ${isAr ? 'text-right' : 'text-left'}`}>
+        {toAccount}
         {account.signedIn ? <PointsSharing /> : (
           <p className="p-3 rounded-xl text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">{isAr ? 'سجّل دخول الأول عشان تشارك نقاطك.' : 'Sign in first to share your points.'}</p>
         )}
@@ -442,6 +480,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   if (activeSection === 'invite') {
     return (
       <div className={`pb-24 pt-2 animate-in fade-in duration-200 ${isAr ? 'text-right' : 'text-left'}`}>
+        {toAccount}
         <ReferralScreen />
       </div>
     );
@@ -451,6 +490,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   if (activeSection === 'physical') {
     return (
       <div className={`pb-24 pt-2 animate-in fade-in duration-200 ${isAr ? 'text-right' : 'text-left'}`}>
+        {toCard}
         {token ? <PhysicalCardOrder token={token} /> : (
           <p className="p-3 rounded-xl text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">{isAr ? 'سجّل دخول برقم موبايلك الأول عشان تطلب كارت فيزيكال.' : 'Sign in with your phone first to order a physical card.'}</p>
         )}
@@ -462,6 +502,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   if (activeSection === 'pay') {
     return (
       <div className={`pb-24 pt-2 animate-in fade-in duration-200 ${isAr ? 'text-right' : 'text-left'}`}>
+        {toCard}
         {token && membership.data ? (
           <PayPage token={token} status={membership.data} onDone={membership.reload} />
         ) : (
@@ -508,7 +549,15 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       <section className={`rounded-2xl p-4 border transition-colors shadow-2xs ${
         isDark ? 'bg-[#181B26] border-white/[0.08] text-[#F1F5F9]' : 'bg-white border-slate-200/90 text-slate-900'
       }`}>
-        <div className="flex items-center justify-between gap-3">
+        <div className="relative flex items-center justify-between gap-3">
+          {/* An ended card is stamped, big and slightly tilted, across the whole header; presses go through it. */}
+          {cardEnded && (
+            <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
+              <span data-testid="card-expired-stamp" className="w-full -rotate-[8deg] rounded-2xl border-[5px] border-double border-red-600/85 bg-red-50/55 px-2 py-2 text-center text-[clamp(1.5rem,8.5vw,2.25rem)] font-black leading-tight text-red-700/90 shadow-sm">
+                {isAr ? 'انتهت صلاحية الكارت' : 'Card expired'}
+              </span>
+            </div>
+          )}
           <div className="flex items-center gap-3">
             <div
               className="relative w-[68px] h-[68px] shrink-0"
@@ -541,9 +590,10 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <h2 className={`text-base font-bold ${isDark ? 'text-[#F1F5F9]' : 'text-slate-900'}`}>{personalInfo.fullName}</h2>
-                <span className="text-[10px] font-bold text-emerald-700 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/30 flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                  {t('activeMember')}
+                {/* The word follows the card's real state (the backend's): an ended card is never «active». The big stamp is extra. */}
+                <span data-testid="member-state" className={`text-[10px] font-bold px-2 py-0.5 rounded-full border flex items-center gap-1 ${cardEnded ? 'text-red-700 bg-red-500/10 border-red-500/30' : cardTrial ? 'text-amber-800 bg-amber-500/10 border-amber-500/30' : 'text-emerald-700 bg-emerald-500/10 border-emerald-500/30'}`}>
+                  <span className={`w-1.5 h-1.5 rounded-full ${cardEnded ? 'bg-red-500' : cardTrial ? 'bg-amber-500' : 'bg-emerald-500'}`}></span>
+                  {cardEnded ? (isAr ? 'منتهي' : 'Expired') : cardTrial ? (isAr ? 'تجريبي' : 'Trial') : t('activeMember')}
                 </span>
                 {membership.data?.is_relative ? (
                   <span className="text-[10px] font-bold text-slate-700 bg-slate-200 px-2 py-0.5 rounded-full">{isAr ? 'فرد على كارت العيلة' : 'Relative member'}</span>
@@ -637,7 +687,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             ...(account.signedIn ? [{ key: 'wallet', icon: Wallet, label: isAr ? 'محفظتي' : 'My wallet', go: () => setActiveSection('wallet') }] : []),
             ...(account.signedIn ? [{ key: 'share', icon: Gift, label: isAr ? 'مشاركة نقاط الولاء' : 'Share loyalty points', go: () => setActiveSection('share') }] : []),
             ...(account.signedIn ? [{ key: 'invite', icon: Gift, label: isAr ? 'ادعي صحابك واكسب' : 'Invite friends & earn', go: () => setActiveSection('invite') }] : []),
-            ...(account.signedIn ? [{ key: 'physical', icon: CreditCard, label: isAr ? 'طلب كارت فيزيكال' : 'Order a physical card', go: () => navigate(routeHref({ tab: 'mycard', section: 'physical' })) }] : []),
+            ...(account.signedIn ? [{ key: 'physical', icon: CreditCard, label: isAr ? 'طلب كارت فيزيكال' : 'Order a physical card', go: () => (cardEnded ? goRenew('physical') : navigate(routeHref({ tab: 'mycard', section: 'physical' }))) }] : []),
             { key: 'support', icon: Headphones, label: t('tabSupport'), go: () => setActiveSection('support') },
             { key: 'theme', icon: Palette, label: t('tabTheme'), go: () => setActiveSection('theme') },
             { key: 'privacy', icon: ShieldCheck, label: isAr ? 'سياسة الخصوصية' : 'Privacy Policy', go: () => setLegal('privacy') },
@@ -691,20 +741,36 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
           {/* The 3D Realistic Interactive Deilar Card */}
           <div className="relative">
-            <MembershipCardImage
-              number={account.number}
-              beneficiary={currentBeneficiary}
-              isFlipped={isFlipped}
-              onToggleFlip={() => setIsFlipped(!isFlipped)}
-              className="w-full max-w-sm mx-auto"
-            />
+            {/* An ended card is never drawn, signed in or shown by its number alone. */}
+            {cardEnded ? (
+              <button
+                type="button"
+                data-testid="card-hidden-expired"
+                onClick={() => (token ? navigate(routeHref({ tab: 'mycard', section: 'pay' })) : onSignIn?.())}
+                className="w-full max-w-sm mx-auto flex flex-col items-center justify-center gap-2 aspect-[1.586/1] rounded-2xl border-2 border-red-400 bg-red-50 text-red-800 px-5 text-center cursor-pointer active:scale-[0.99] transition-transform"
+              >
+                <CalendarX2 className="w-9 h-9" />
+                <span className="text-base font-black leading-snug">{isAr ? 'خلصت فترة الاشتراك' : 'Your subscription period has ended'}</span>
+                <span className="text-sm font-bold underline">{isAr ? 'دوس هنا واشتري عضوية' : 'Tap here to buy a membership'}</span>
+              </button>
+            ) : (
+              <>
+              <MembershipCardImage
+                number={account.number}
+                beneficiary={currentBeneficiary}
+                isFlipped={isFlipped}
+                onToggleFlip={() => setIsFlipped(!isFlipped)}
+                className="w-full max-w-sm mx-auto"
+              />
 
-            <p className={`text-center text-[10px] mt-2 flex items-center justify-center gap-1 ${
-              isDark ? 'text-[#94A3B8]' : 'text-slate-400'
-            }`}>
-              <RotateCw className="w-3 h-3 text-[#c89e43]" />
-              <span>{t('tapToFlip')}</span>
-            </p>
+              <p className={`text-center text-[10px] mt-2 flex items-center justify-center gap-1 ${
+                isDark ? 'text-[#94A3B8]' : 'text-slate-400'
+              }`}>
+                <RotateCw className="w-3 h-3 text-[#c89e43]" />
+                <span>{t('tapToFlip')}</span>
+              </p>
+              </>
+            )}
 
             {token && membership.data && <CardExpiry status={membership.data} dark={isDark} />}
           </div>
@@ -764,7 +830,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             {token && membership.data?.has_card && (
               <button
                 type="button"
-                onClick={() => navigate(routeHref({ tab: 'mycard', section: 'physical' }))}
+                onClick={() => (cardEnded ? goRenew('physical') : navigate(routeHref({ tab: 'mycard', section: 'physical' })))}
                 className="w-full py-3 rounded-2xl bg-gradient-to-r from-[#c89e43] to-[#e6c068] text-slate-900 text-xs font-black flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
               >
                 <CreditCard className="w-4 h-4" />
@@ -813,8 +879,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             )}
           </div>
 
-          {token && <FamilyCircle token={token} dark={isDark} />}
-          {token && <RelativeFeePanel token={token} />}
+          {token && <FamilyCircle key={`fc-${familyTick}`} token={token} dark={isDark} />}
+          {token && <RelativeFeePanel key={`rf-${familyTick}`} token={token} />}
 
           {membership.data?.is_relative && (
             <p className="p-3 rounded-2xl border border-amber-300 bg-amber-50 text-amber-900 text-[11px] font-black flex items-center gap-1.5"><Lock className="w-4 h-4" />{isAr ? 'الفرد على كارت العيلة مبيضيفش أقارب' : 'A relative member cannot add relatives'}</p>
@@ -823,7 +889,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           {relatives && !membership.data?.is_relative && (
             <div className={`p-3 rounded-2xl border text-[11px] space-y-2 ${isDark ? 'bg-[#1E2330] border-white/[0.08] text-[#CBD5E1]' : 'bg-slate-50 border-slate-200 text-slate-600'}`}>
               <p className="font-bold">
-                {isAr ? `${relatives.count} من ${relatives.max} مستخدم` : `${relatives.count} of ${relatives.max} used`}
+                {isAr ? `${relatives.count} فرد على الكارت` : `${relatives.count} on the card`}
                 {' · '}
                 {isAr ? 'أقارب الدرجة الأولى (الأب والأم والزوج/الزوجة والأولاد)' : 'first-degree relatives (parents, spouse, children)'}
               </p>
@@ -859,18 +925,18 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   {relativesError && <p className="text-rose-600 font-bold">{isAr ? 'مقدرناش نبعت الطلب. جرّب تاني.' : 'The request could not be sent. Please try again.'}</p>}
                 </>
               ) : !relatives.can_add ? (
-                <p>{relatives.count >= relatives.max ? (isAr ? 'وصلت للحد الأقصى. كلّم خدمة العملاء.' : 'You have reached the limit. Contact customer service.') : isAr ? 'جدّد الكارت عشان تضيف أقارب.' : 'Renew your card to add relatives.'}</p>
+                <p>{isAr ? 'جدّد الكارت عشان تضيف أقارب.' : 'Renew your card to add relatives.'}</p>
               ) : (
-                <p>{isAr ? 'ضيف أولادك بالاسم الأول بس — اسمك بيتضاف لوحده، والفرد بيستنى موافقة الإدارة.' : 'Add your children by first name only — your name is added automatically, and each child waits for our team to approve.'}</p>
+                <p>{isAr ? 'ضيف أولادك بالاسم الأول بس — اسمك بيتضاف لوحده، والفرد بيشتغل أول ما تدفع اشتراكه.' : 'Add your children by first name only — your name is added automatically, and each child starts as soon as you pay for them.'}</p>
               )}
             </div>
           )}
 
           {relatives && !membership.data?.is_relative && !relatives.must_contact_support && (
-            <p role="note" className={`p-2.5 rounded-xl border text-[11px] font-bold ${relatives.count >= relatives.max ? 'bg-rose-50 border-rose-200 text-rose-800' : 'bg-[#c89e43]/10 border-[#c89e43]/40 text-slate-800'}`}>
+            <p role="note" className="p-2.5 rounded-xl border text-[11px] font-bold bg-[#c89e43]/10 border-[#c89e43]/40 text-slate-800">
               {isAr
-                ? `الحد الأقصى ${relatives.max} فرداً من الدرجة الأولى (الوالدان والزوج/الزوجة والأبناء). ${relatives.count >= relatives.max ? 'وصلت للحد الأقصى ولا يمكن إضافة المزيد.' : `المتبقي لك: ${relatives.max - relatives.count}.`}`
-                : `The maximum is ${relatives.max} first-degree relatives (parents, spouse, children). ${relatives.count >= relatives.max ? 'You have reached the limit; no more can be added.' : `You can still add ${relatives.max - relatives.count}.`}`}
+                ? 'تقدر تضيف أي عدد من أفراد أسرتك (الوالدان والزوج/الزوجة والأبناء).'
+                : 'You can add any number of your family members (parents, spouse, children).'}
             </p>
           )}
 
@@ -890,7 +956,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 [isAr ? 'رقم الكارت' : 'Card number', b.cardNumber],
                 [isAr ? 'الرقم القومي' : 'National ID', b.nationalId],
                 [isAr ? 'تاريخ الميلاد' : 'Date of birth', b.dob],
-                [isAr ? 'الحالة' : 'Status', fam ? (fam.is_active ? (isAr ? 'مفعل' : 'Active') : isAr ? 'مش مفعّل' : 'Inactive') : b.status === 'active' ? t('activeStatus') : isAr ? 'مستني الموافقة' : 'Awaiting approval'],
+                [isAr ? 'الحالة' : 'Status', fam ? (fam.is_active ? (isAr ? 'مفعل' : 'Active') : isAr ? 'مش مفعّل' : 'Inactive') : cardEnded ? (isAr ? 'منتهي' : 'Expired') : b.status === 'active' ? t('activeStatus') : isAr ? 'مستني الدفع' : 'Awaiting payment'],
               ];
               return (
                 <div
@@ -923,8 +989,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                     </div>
 
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/30">
-                        {t('activeStatus')}
+                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${cardEnded ? 'text-red-500 bg-red-500/10 border-red-500/30' : 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30'}`}>
+                        {cardEnded ? (isAr ? 'منتهي' : 'Expired') : t('activeStatus')}
                       </span>
                       <ChevronDown className={`w-4 h-4 text-[#941946] transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
                     </div>
@@ -956,9 +1022,14 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           </div>
           )}
 
-          {/* Add member: every field + camera pictures, then waits for admin approval */}
+          {/* Add member: every field + camera pictures, then pay for them */}
           {showAddMemberModal && (
-            token ? (
+            <div
+              ref={addFormRef}
+              data-testid="add-form-open"
+              className="rounded-2xl ring-2 ring-[#941946] shadow-lg shadow-[#941946]/25 animate-in fade-in zoom-in-95 slide-in-from-top-2 duration-300 scroll-mt-20"
+            >
+            {token ? (
               addKind === null ? (
                 <div data-testid="add-kind" className={`p-3 rounded-2xl border space-y-2 ${isDark ? 'bg-[#1E2330] border-white/[0.08]' : 'bg-rose-50/40 border-rose-200'}`}>
                   <p className="text-xs font-bold">{isAr ? 'تضيف مين؟' : 'Who do you want to add?'}</p>
@@ -978,7 +1049,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   isDark={isDark}
                   fatherName={personalInfo.gender === 'female' ? (family.data?.members.find((m) => m.relationship === 'husband' && m.approval_status !== 'rejected')?.name ?? '') : account.name}
                   onCancel={() => setShowAddMemberModal(false)}
-                  onSent={() => { setShowAddMemberModal(false); family.reload(); }}
+                  onSent={() => { setShowAddMemberModal(false); family.reload(); setFamilyTick((n) => n + 1); }}
                 />
               ) : (
                 <AddMemberForm
@@ -987,14 +1058,15 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   isDark={isDark}
                   gender={personalInfo.gender}
                   onCancel={() => setShowAddMemberModal(false)}
-                  onSent={() => { setShowAddMemberModal(false); family.reload(); }}
+                  onSent={() => { setShowAddMemberModal(false); family.reload(); setFamilyTick((n) => n + 1); }}
                 />
               )
             ) : (
               <p className={`p-3 rounded-xl text-[11px] font-bold ${isDark ? 'bg-[#1E2330] text-amber-300' : 'bg-amber-50 text-amber-800 border border-amber-200'}`}>
                 {isAr ? 'سجّل دخول برقم موبايلك الأول عشان تضيف فرد جديد.' : 'Sign in with your phone number first to add a family member.'}
               </p>
-            )
+            )}
+            </div>
           )}
         </section>
       )}
@@ -1019,7 +1091,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           </p>
 
           {/* Quick Direct Buttons */}
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 gap-2">
             <a
               href={contact.whatsapp ? `https://wa.me/${contact.whatsapp}` : undefined}
               target="_blank"
@@ -1029,22 +1101,11 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               <MessageCircle className="w-4 h-4" />
               <span>{t('directWhatsapp')}</span>
             </a>
-
-            <a
-              href={contact.dial ? `tel:${contact.dial}` : undefined}
-              className={`${contact.dial ? '' : 'opacity-40 pointer-events-none '}py-3 px-3 rounded-2xl text-xs font-bold flex items-center justify-center gap-2 transition-colors shadow-2xs ${
-                isDark ? 'bg-[#1E2330] hover:bg-[#252c3d] text-white border border-white/[0.08]' : 'bg-slate-900 hover:bg-slate-800 text-white'
-              }`}
-            >
-              <PhoneCall className="w-4 h-4 text-amber-400" />
-              <span>{t('hotlineCall')}</span>
-            </a>
           </div>
 
           {/* Company contact details */}
           <div className={`rounded-2xl border divide-y ${isDark ? 'bg-[#1E2330] border-white/[0.08] divide-white/[0.08]' : 'bg-slate-50 border-slate-200/80 divide-slate-200/80'}`}>
             {[
-              ...(contact.phone ? [{ href: `tel:${contact.dial ?? contact.phone}`, Icon: Phone, label: isAr ? 'هاتف الشركة' : 'Company phone', value: contact.phone, plain: false }] : []),
               ...(contact.email ? [{ href: `mailto:${contact.email}`, Icon: Mail, label: isAr ? 'البريد الإلكتروني' : 'Email', value: contact.email, plain: false }] : []),
             ].map(({ href, Icon, label, value, plain }) => (
               <a key={href} href={href} {...(plain ? { target: '_blank', rel: 'noreferrer' } : {})} className="flex items-center gap-3 px-3.5 py-3">

@@ -66,6 +66,7 @@ import { AccountsModal, type AccountsMode } from './components/AccountsModal';
 import { canAddAccount, clearSession, getAccounts, markPopupClosed, switchAccount, popupDueIn, popupSilenced, updateSession, useSession } from './utils/session';
 import { ProfileReminder } from './components/ProfileReminder';
 import { MembershipReminder } from './components/MembershipReminder';
+import { TransferReceivedPopup } from './components/TransferReceivedPopup';
 import { AddPhoneReminder } from './components/AddPhoneReminder';
 import { onAccessRequested } from './utils/accessEvents';
 import { QuizReadyNotifier } from './components/QuizReadyNotifier';
@@ -128,6 +129,12 @@ export default function App() {
     trackVisit(route, session.token);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [routeKey, session.token]);
+  // Coming back to the map (the bottom bar, the back button) always opens it at the very top: the browser would otherwise put the
+  // page back where it was left, half way down the list under the map.
+  useEffect(() => {
+    try { window.history.scrollRestoration = 'manual'; } catch { /* not supported */ }
+    if (route.tab === 'map') window.scrollTo({ top: 0 });
+  }, [routeKey]); // eslint-disable-line react-hooks/exhaustive-deps
   // A tapped notification already took the visitor to its page: the start-up location screens and the area pop-up
   // must not cover it or send the visitor on to the map afterwards.
   const deepLinked = useRef(false);
@@ -255,8 +262,8 @@ export default function App() {
   };
 
   // Access popup (sign in by phone / view card by number). For a visitor with no session it opens
-  // a few seconds after load — so it never competes with the first paint — and again every
-  // 10 minutes after being closed. Signing in, adding a card number, or sending a phone through
+  // a few seconds after load — so it never competes with the first paint — and then at most once every
+  // 10 minutes (POPUP_EVERY_MS), counted from the last time it was CLOSED, reloads included. Signing in, adding a card number, or sending a phone through
   // it silences it until sign-out. The Profile tab can also open it on demand.
   const [accessStep, setAccessStep] = useState<AccessStep | null>(null);
   const silenced = popupSilenced(session);
@@ -265,17 +272,13 @@ export default function App() {
 
   useEffect(() => {
     if (silenced) return;
-    if (accessStep || areaAsk || stage !== 'done' || route.quiz) return;
+    // «حسابي» and «كارتي» are never interrupted by the new-visitor popup or its banner (owner, 2026-11-26): they have their own sign-in buttons.
+    if (accessStep || areaAsk || stage !== 'done' || route.quiz || activeTab === 'profile' || activeTab === 'mycard') return;
     if (reminder) return;
     // Randomly either the registration popup itself or a notification banner that opens it.
     const id = setTimeout(() => (Math.random() < 0.5 ? setAccessStep('visitor') : setReminder(true)), Math.max(popupDueIn(), 4000));
     return () => clearTimeout(id);
-  }, [silenced, accessStep, areaAsk, stage, reminder, route.quiz]);
-
-  // A guest opening Profile is asked for a name and number straight away.
-  useEffect(() => {
-    if ((activeTab === 'profile' || activeTab === 'mycard') && stage === 'done' && !silenced && !areaAsk) setAccessStep('visitor');
-  }, [activeTab, stage, silenced, areaAsk]);
+  }, [silenced, accessStep, areaAsk, stage, reminder, route.quiz, activeTab]);
 
   // Reminders elsewhere (add the phone to your card) open the popup at a given step.
   useEffect(() => onAccessRequested(setAccessStep), []);
@@ -420,7 +423,7 @@ export default function App() {
     navigate(routeHref({ tab: 'map' }));
     // Governorate/city are asked once; otherwise go straight to the three-button access popup.
     if (!getArea()) setAreaAsk(true);
-    else if (!silenced) setAccessStep('choose');
+    else if (!silenced && popupDueIn() === 0) setAccessStep('choose');
   };
 
   const handleLocationPresetSelect = (loc: typeof PRESET_LOCATIONS[0]) => {
@@ -594,6 +597,8 @@ export default function App() {
                     onLogout={handleLogout}
                     onDeleted={doLogout}
                     onRetry={card.reload}
+                    theme={theme}
+                    onThemeChange={handleThemeChange}
                   />
                 )
               )}
@@ -615,13 +620,14 @@ export default function App() {
           activeTab={activeTab}
           slim={!!route.storeMap || activeTab === 'map'}
           onTabChange={(tab) => {
-            navigate(routeHref({ tab }));
+            // The stores icon opens the stores MAP (the third page of the stores tab), not the stores list.
+            navigate(tab === 'store' ? routeHref({ tab, storeMap: true }) : routeHref({ tab }));
           }}
         />}
       </div>
 
       {/* Global Quick Search Modal */}
-      {reminder && !silenced && !inGame && (
+      {reminder && !silenced && !inGame && activeTab !== 'profile' && activeTab !== 'mycard' && (
         <div className="fixed top-[calc(0.5rem+env(safe-area-inset-top))] inset-x-2 z-[999] flex justify-center" dir={isAr ? 'rtl' : 'ltr'}>
           <div {...reminderSwipe.handlers} style={reminderSwipe.style} className="w-full max-w-md bg-slate-950 text-white border border-amber-400/50 rounded-2xl shadow-2xl p-3 flex items-center gap-2.5 animate-in slide-in-from-top duration-300">
             <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0" />
@@ -639,7 +645,7 @@ export default function App() {
         </div>
       )}
       {stage === 'gate' && <LocationGate onGranted={handleGateGranted} onSkip={handleFindNearest} />}
-      {stage === 'nearest' && <NearestPrompt onGo={handleFindNearest} />}
+      {stage === 'nearest' && <NearestPrompt onGo={handleFindNearest} onSkip={() => { setStage('done'); if (!getArea()) setAreaAsk(true); }} />}
       <Suspense fallback={null}>
       {isSearchOpen && <SearchModal
         isOpen={isSearchOpen}
@@ -667,6 +673,7 @@ export default function App() {
       {/* Every minute while a signed-in member's profile is unfinished: how far along it is, and what is missing. */}
       {/* Nothing floats over the payment form. */}
       <DiscountInfoPopup />
+      {stage === 'done' && <TransferReceivedPopup />}
       <NoticeStack>
         {!inGame && <QuizReadyNotifier />}
         <PullToRefresh />

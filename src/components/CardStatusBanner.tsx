@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Clock, MessageCircle, Phone, XCircle } from 'lucide-react';
+import { Clock, MessageCircle, XCircle } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { subscribeByNumber, type CardStatus } from '../api/membership';
 import type { OnlineChannel } from '../api/orders';
@@ -31,7 +31,6 @@ export const CardStatusBanner: React.FC<CardStatusBannerProps> = ({ status, numb
   const plans = plansOf(status);
   const plan = plans.find((p) => p.key === planKey) ?? plans[0];
 
-  const phone = status.contact.phone_international ?? status.contact.phone;
   const whatsapp = (status.contact.whatsapp ?? '').replace(/\D/g, '');
 
   const buy = async (channel: OnlineChannel) => {
@@ -63,12 +62,6 @@ export const CardStatusBanner: React.FC<CardStatusBannerProps> = ({ status, numb
               {plan && <span> — {formatNumber(plan.price, isAr)} {isAr ? 'ج.م' : 'EGP'}{plans.length > 1 ? ` · ${planName(plan, isAr)}` : ''}</span>}
             </button>
           ))}
-          {phone && (
-            <a href={`tel:${phone}`} className="w-full py-3 border-2 border-white rounded-2xl text-sm font-bold flex items-center justify-center gap-2">
-              <Phone className="w-4 h-4" />
-              <span>{isAr ? 'كلّم خدمة العملاء' : 'Call customer service'} <span dir="ltr">{status.contact.phone ?? phone}</span></span>
-            </a>
-          )}
           {whatsapp && (
             <a
               href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(`${isAr ? 'مرحباً، أريد تجديد كارت ديلر رقم' : "Hello, I'd like to renew Deilar card number"} ${number}`)}`}
@@ -95,9 +88,10 @@ export const CardStatusBanner: React.FC<CardStatusBannerProps> = ({ status, numb
           {isAr ? `كارت تجريبي — فاضل ${status.days_left} يوم` : `Trial card — ${status.days_left} days left`}
           {status.expires_on && <span dir="ltr"> ({status.expires_on})</span>}
         </span>
-        {phone && (
-          <a href={`tel:${phone}`} className="text-[11px] font-bold underline">
-            {isAr ? 'خدمة العملاء' : 'Customer service'} <span dir="ltr">{status.contact.phone ?? phone}</span>
+        {whatsapp && (
+          <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer" className="text-[11px] font-bold underline inline-flex items-center gap-1">
+            <MessageCircle className="w-3.5 h-3.5" />
+            {isAr ? 'واتساب خدمة العملاء' : 'WhatsApp customer service'}
           </a>
         )}
       </div>

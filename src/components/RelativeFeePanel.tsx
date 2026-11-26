@@ -114,7 +114,7 @@ export const RelativeFeePanel: React.FC<{ token: string }> = ({ token }) => {
   const done = () => { setPlaced(null); setPixel(null); load(); if (placed) navigate(routeHref({ orders: { code: placed.order_code } })); };
 
   return (
-    <section data-testid="relative-fee" dir={isAr ? 'rtl' : 'ltr'} className="p-3 rounded-2xl border border-amber-300 bg-amber-50 text-amber-900 text-[11px] space-y-2">
+    <section id="relative-fee" data-testid="relative-fee" dir={isAr ? 'rtl' : 'ltr'} className="p-3 rounded-2xl border border-amber-300 bg-amber-50 text-amber-900 text-[11px] space-y-2">
       <p className="font-black text-xs">{isAr ? '👪 رسوم الأقارب' : '👪 Relatives fee'}</p>
       <p data-testid="relative-fee-price" className="font-bold">
         {isAr

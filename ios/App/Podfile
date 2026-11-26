@@ -13,13 +13,17 @@ def capacitor_pods
   pod 'CapacitorCordova', :path => '../../node_modules/@capacitor/ios'
   pod 'CapacitorApp', :path => '../../node_modules/@capacitor/app'
   pod 'CapacitorBrowser', :path => '../../node_modules/@capacitor/browser'
-  # Push: FCM token for the backend (AppDelegate.swift hands it to @capacitor/push-notifications).
-  pod 'FirebaseCore'
-  pod 'FirebaseMessaging'
+  pod 'CapacitorFilesystem', :path => '../../node_modules/@capacitor/filesystem'
+  pod 'CapacitorHaptics', :path => '../../node_modules/@capacitor/haptics'
+  pod 'CapacitorPushNotifications', :path => '../../node_modules/@capacitor/push-notifications'
+  pod 'CapacitorShare', :path => '../../node_modules/@capacitor/share'
 end
 
 target 'App' do
   capacitor_pods
+  # Push: FCM token for the backend (AppDelegate.swift hands it to @capacitor/push-notifications).
+  pod 'FirebaseCore'
+  pod 'FirebaseMessaging'
   # Add your Pods here
 end
 

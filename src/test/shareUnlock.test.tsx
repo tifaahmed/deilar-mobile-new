@@ -13,9 +13,9 @@ import { clearSession, updateSession } from '../utils/session';
 describe('share to unlock again', () => {
   beforeEach(() => { vi.clearAllMocks(); localStorage.clear(); clearSession(); });
 
-  it('shows nothing when signed out (a code needs a card)', () => {
-    const { container } = render(<ShareUnlockButton />);
-    expect(container.innerHTML).toBe('');
+  it('shows a guest a button that asks to sign in first (a code needs a card)', () => {
+    render(<ShareUnlockButton />);
+    expect(screen.getByTestId('quiz-share-unlock').textContent).toContain('سجّل');
   });
 
   it('is a visible button that goes straight to the invite screen while a refill is available or unknown', () => {

@@ -56,7 +56,7 @@ export async function listTransfers(): Promise<{ enabled: boolean; kinds: Record
   }
 }
 
-/** Asks to send. Nothing moves until the other member accepts; one `id` per tap so a repeat books once. */
+/** Sends at once (the recipient is told by a push and a pop-up); one `id` per tap so a repeat books once. */
 export async function requestTransfer(input: { phone?: string; card?: string; kind: TransferKind; amount: number; note?: string }): Promise<TransferResult> {
   const t = token();
   if (!t) return { ok: false, reason: 'signed_out' };

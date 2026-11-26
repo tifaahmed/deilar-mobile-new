@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { CheckCircle2, Loader2 } from 'lucide-react';
 import { addFamilyChild } from '../api/family';
 import { ApiError } from '../api/http';
+import { fieldErrorsOf } from '../utils/fieldErrors';
 import { usePopupHash } from '../utils/popupHash';
 
 interface AddChildFormProps {
@@ -14,7 +15,7 @@ interface AddChildFormProps {
   remaining?: number;
   max?: number;
   onCancel: () => void;
-  /** Called after the server accepted the child (it now waits for approval). */
+  /** Called after the server accepted the child (it now waits for its payment). */
   onSent: () => void;
 }
 
@@ -28,6 +29,7 @@ export const AddChildForm: React.FC<AddChildFormProps> = ({ token, isAr, isDark,
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
   const [tried, setTried] = useState(false);
+  const [srv, setSrv] = useState<Record<string, string>>({});
   usePopupHash('add-child-popup');
 
   const bad = firstName.trim().length < 2;
@@ -55,32 +57,39 @@ export const AddChildForm: React.FC<AddChildFormProps> = ({ token, isAr, isDark,
     }
     setBusy(true);
     setError(null);
+    setSrv({});
     try {
       await addFamilyChild(token, { first_name: firstName.trim(), relationship, ...(dob ? { date_of_birth: dob } : {}), ...(phoneDigits ? { phone: phoneDigits } : {}) });
       setSent(true);
       setTimeout(onSent, 2000);
     } catch (err) {
       if (err instanceof ApiError && err.body?.reason === 'limit_reached') {
-        setError(isAr ? `وصلت للحد الأقصى (${max ?? 15} فرد من الدرجة الأولى). كلّم خدمة العملاء.` : `You have reached the limit (${max ?? 15} first-degree relatives). Contact customer service.`);
+        setError(isAr ? 'مقدرناش نضيف فرد جديد دلوقتي. كلّم خدمة العملاء.' : 'We could not add another relative now. Contact customer service.');
         return;
       }
-      const first = err instanceof ApiError && err.status === 422 ? Object.values((err.body?.errors ?? {}) as Record<string, string[]>)[0]?.[0] : undefined;
-      setError(first ?? (isAr ? 'مقدرناش نبعت الطلب، جرّب تاني.' : 'Could not send the request, please try again.'));
+      const fe = fieldErrorsOf(err, isAr);
+      if (fe) {
+        setSrv({ ...fe.fields, ...(fe.fields.name && !fe.fields.first_name ? { first_name: fe.fields.name } : {}) });
+        setError(fe.summary);
+      } else {
+        const msg = err instanceof ApiError && err.status === 422 ? err.message : undefined;
+        setError(msg && msg.toLowerCase() !== 'validation error' ? msg : isAr ? 'مقدرناش نبعت الطلب، راجع الخانات وجرّب تاني.' : 'Could not send the request, check the fields and try again.');
+      }
     } finally {
       setBusy(false);
     }
   };
 
   const field = `w-full px-3 py-2.5 text-sm rounded-xl border focus:outline-none focus:border-[#941946] ${
-    tried && bad ? 'border-red-500 bg-red-50 ring-1 ring-red-400 text-red-900' : isDark ? 'bg-[#181B26] border-white/[0.08] text-[#F1F5F9]' : 'bg-white border-slate-200 text-slate-900'
+    (tried && bad) || srv.first_name ? 'border-red-500 bg-red-50 ring-1 ring-red-400 text-red-900' : isDark ? 'bg-[#181B26] border-white/[0.08] text-[#F1F5F9]' : 'bg-white border-slate-200 text-slate-900'
   }`;
 
   if (sent) {
     return (
       <div className={`p-5 rounded-2xl border text-center space-y-2 mt-3 ${isDark ? 'bg-[#1E2330] border-white/[0.08]' : 'bg-emerald-50 border-emerald-200'}`}>
         <CheckCircle2 className="w-9 h-9 text-emerald-500 mx-auto" />
-        <p className="text-xs font-black">{isAr ? 'الطلب اتبعت' : 'Request sent'}</p>
-        <p className={`text-[11px] ${isDark ? 'text-[#94A3B8]' : 'text-slate-600'}`}>{isAr ? 'الابن هيظهر على كارتك بعد ما الإدارة توافق.' : 'Your child will appear on your card once the admin approves.'}</p>
+        <p className="text-xs font-black">{isAr ? 'اتضاف على كارتك' : 'Added to your card'}</p>
+        <p className={`text-[11px] ${isDark ? 'text-[#94A3B8]' : 'text-slate-600'}`}>{isAr ? 'الابن هيظهر على كارتك وتدفع اشتراكه بعد الإضافة.' : 'Your child will appear on your card, then you pay for them.'}</p>
       </div>
     );
   }
@@ -96,7 +105,7 @@ export const AddChildForm: React.FC<AddChildFormProps> = ({ token, isAr, isDark,
 
       {remaining !== undefined && (
         <p className={`text-[11px] font-bold ${remaining === 0 ? 'text-rose-600' : isDark ? 'text-[#c89e43]' : 'text-[#7a5a14]'}`}>
-          {isAr ? `أقصى حد ${max ?? 15} فرد من الدرجة الأولى — فاضل ${remaining}` : `Maximum ${max ?? 15} first-degree relatives — ${remaining} left`}
+          {isAr ? 'تقدر تضيف أي عدد من أفراد أسرتك' : 'You can add any number of your family members'}
         </p>
       )}
 
@@ -111,31 +120,34 @@ export const AddChildForm: React.FC<AddChildFormProps> = ({ token, isAr, isDark,
 
       <label className="block space-y-1">
         <span className={`text-[11px] font-bold ${isDark ? 'text-[#F1F5F9]' : 'text-slate-700'}`}>{isAr ? 'الاسم الأول فقط' : 'First name only'} <span className="text-red-600 font-black">*</span></span>
-        <input type="text" autoFocus value={firstName} onChange={(e) => { setFirstName(e.target.value); setError(null); }} aria-invalid={tried && bad} className={field} />
+        <input type="text" autoFocus value={firstName} onChange={(e) => { setFirstName(e.target.value); setError(null); setSrv((x) => ({ ...x, first_name: '' })); }} aria-invalid={(tried && bad) || !!srv.first_name} className={field} />
+        {srv.first_name && <span role="alert" className="block text-[10.5px] font-bold text-red-600">{srv.first_name}</span>}
       </label>
 
       <label className="block space-y-1">
         <span className={`text-[11px] font-bold ${isDark ? 'text-[#F1F5F9]' : 'text-slate-700'}`}>{isAr ? 'تاريخ الميلاد' : 'Date of birth'}</span>
-        <input type="date" value={dob} max={new Date().toISOString().slice(0, 10)} onChange={(e) => { setDob(e.target.value); setError(null); }} aria-invalid={tried && dobBad}
-          className={`w-full px-3 py-2.5 text-sm rounded-xl border focus:outline-none focus:border-[#941946] ${tried && dobBad ? 'border-red-500 bg-red-50 ring-1 ring-red-400 text-red-900' : isDark ? 'bg-[#181B26] border-white/[0.08] text-[#F1F5F9]' : 'bg-white border-slate-200 text-slate-900'}`} />
+        <input type="date" value={dob} max={new Date().toISOString().slice(0, 10)} onChange={(e) => { setDob(e.target.value); setError(null); setSrv((x) => ({ ...x, date_of_birth: '' })); }} aria-invalid={tried && dobBad}
+          className={`w-full px-3 py-2.5 text-sm rounded-xl border focus:outline-none focus:border-[#941946] ${(tried && dobBad) || srv.date_of_birth ? 'border-red-500 bg-red-50 ring-1 ring-red-400 text-red-900' : isDark ? 'bg-[#181B26] border-white/[0.08] text-[#F1F5F9]' : 'bg-white border-slate-200 text-slate-900'}`} />
+      {srv.date_of_birth && <span role="alert" className="block text-[10.5px] font-bold text-red-600">{srv.date_of_birth}</span>}
       </label>
 
       <label className="block space-y-1">
         <span className={`text-[11px] font-bold ${isDark ? 'text-[#F1F5F9]' : 'text-slate-700'}`}>{isAr ? 'رقم الموبايل (مش لازم لو كتبت تاريخ الميلاد)' : 'Phone number (optional if you gave the date of birth)'}</span>
-        <input type="tel" inputMode="numeric" dir="ltr" maxLength={11} placeholder="010xxxxxxxx" value={phone} onChange={(e) => { setPhone(e.target.value.replace(/\D/g, '')); setError(null); }} aria-invalid={tried && phoneBad}
-          className={`w-full px-3 py-2.5 text-sm rounded-xl border focus:outline-none focus:border-[#941946] ${tried && phoneBad ? 'border-red-500 bg-red-50 ring-1 ring-red-400 text-red-900' : isDark ? 'bg-[#181B26] border-white/[0.08] text-[#F1F5F9]' : 'bg-white border-slate-200 text-slate-900'}`} />
+        <input type="tel" inputMode="numeric" dir="ltr" maxLength={11} placeholder="010xxxxxxxx" value={phone} onChange={(e) => { setPhone(e.target.value.replace(/\D/g, '')); setError(null); setSrv((x) => ({ ...x, phone: '' })); }} aria-invalid={tried && phoneBad}
+          className={`w-full px-3 py-2.5 text-sm rounded-xl border focus:outline-none focus:border-[#941946] ${(tried && phoneBad) || srv.phone ? 'border-red-500 bg-red-50 ring-1 ring-red-400 text-red-900' : isDark ? 'bg-[#181B26] border-white/[0.08] text-[#F1F5F9]' : 'bg-white border-slate-200 text-slate-900'}`} />
         <span className={`block text-[10px] ${isDark ? 'text-[#94A3B8]' : 'text-slate-500'}`}>{isAr ? 'الرقم بيتحفظ «مش متأكد منه» ومش هنبعتله كود دلوقتي؛ بيتأكد لما صاحبه يدخل بكود التأكيد.' : 'The number is saved as "not verified" and no code is sent now; it becomes verified when its owner signs in with the confirmation code.'}</span>
+      {srv.phone && <span role="alert" className="block text-[10.5px] font-bold text-red-600">{srv.phone}</span>}
       </label>
 
       <p className={`text-[11px] ${isDark ? 'text-[#94A3B8]' : 'text-slate-500'}`}>
         {isAr ? 'الاسم على الكارت:' : 'Name on the card:'} <span className="font-bold">{full}</span>
       </p>
 
-      {error && <p role="alert" className="text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">{error}</p>}
+      {error && <p role="alert" className="text-xs font-bold text-red-700 bg-red-50 border border-red-300 rounded-xl px-3 py-2">{error}</p>}
 
       <button type="submit" disabled={busy || remaining === 0} className="w-full py-3 bg-[#941946] hover:bg-[#7b1439] disabled:opacity-60 text-white rounded-2xl text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer">
         {busy && <Loader2 className="w-4 h-4 animate-spin" />}
-        <span>{isAr ? 'ابعت للموافقة' : 'Send for approval'}</span>
+        <span>{isAr ? 'ضيف' : 'Add'}</span>
       </button>
 
       <p role="note" className={`p-2.5 rounded-xl border text-[11px] font-bold leading-5 ${isDark ? 'bg-amber-500/10 border-amber-400/30 text-amber-200' : 'bg-amber-50 border-amber-200 text-amber-900'}`}>

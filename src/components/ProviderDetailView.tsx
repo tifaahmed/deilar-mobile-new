@@ -209,6 +209,8 @@ export const ProviderDetailView: React.FC<ProviderDetailViewProps> = ({ slug, pr
         loadPage={(page) => api.facilityBranches(slug, { ...point, page, per_page: BRANCH_PAGE })}
         resetKey={`${slug}:${point.lat},${point.lng}`}
         focusId={preview?.focus_branch_id}
+        loadMapPage={(page) => api.facilityBranches(slug, { ...point, page, per_page: 40 })}
+        me={userLocation}
       />
 
       {/* 7. Similar places of the same type near the user */}
@@ -236,10 +238,18 @@ export const ProviderDetailView: React.FC<ProviderDetailViewProps> = ({ slug, pr
 
               <div className="flex-1 min-w-0 space-y-1">
                 <p className="text-xs font-bold text-slate-900 group-hover:text-[#941946] transition-colors truncate">{place.name}</p>
+                {/* City - governorate on their own line (never cut), then how far in kilometres. */}
+                {(place.branch?.city || place.branch?.governorate) && (
+                  <p className="text-[11px] font-semibold text-slate-600 break-words">{[place.branch?.city, place.branch?.governorate].filter(Boolean).join(' - ')}</p>
+                )}
                 <div className="flex items-center justify-between gap-2">
                   <span className="flex items-center gap-1 text-[11px] font-bold text-rose-700 min-w-0">
-                    <MapPin className="w-3.5 h-3.5 shrink-0" />
-                    <span className="truncate">{formatKm(place.distance_km, isAr) ?? place.branch?.city ?? place.branch?.governorate}</span>
+                    {place.distance_km != null && (
+                      <>
+                        <MapPin className="w-3.5 h-3.5 shrink-0" />
+                        <span>{formatKm(place.distance_km, isAr)}</span>
+                      </>
+                    )}
                   </span>
                   {place.discount != null && (
                     <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200 shrink-0">

@@ -1,15 +1,8 @@
 import React, { useRef, useState } from 'react';
-import { ChevronsDown } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-
-/** A short buzz under the finger (Android; silently nothing where the phone has no vibration). */
-const buzz = (ms: number | number[]) => {
-  try {
-    navigator.vibrate?.(ms);
-  } catch {
-    /* no vibration here */
-  }
-};
+// A short buzz under the finger (silently nothing where the phone has no vibration).
+import { vibrate as buzz } from '../utils/quizSfx';
 
 /** How far (px) the grip must be pulled before letting go opens the list. */
 const OPEN_AT = 56;
@@ -83,12 +76,12 @@ export const MapListHandle: React.FC<{ onOpen: () => void; visible: boolean }> =
       className="absolute right-0 top-[38%] z-[460] select-none cursor-grab active:cursor-grabbing"
     >
       <div className={`flex flex-col items-center gap-1 rounded-l-2xl px-1.5 py-3 shadow-lg shadow-rose-900/30 border border-white/30 backdrop-blur-sm ${progress >= 1 ? 'bg-emerald-600' : 'bg-[#941946]/95'} text-white ${dragging ? '' : 'animate-[mapHandleNudge_3.2s_ease-in-out_infinite]'}`}>
-        <span className="flex flex-col gap-[3px]" aria-hidden="true">
-          <span className="block w-4 h-[3px] rounded-full bg-white/80" />
-          <span className="block w-4 h-[3px] rounded-full bg-white/80" />
-          <span className="block w-4 h-[3px] rounded-full bg-white/80" />
+        {/* Three arrows on white; a red light runs down them, first to last, over and over: «pull me down» (index.css). */}
+        <span data-testid="map-handle-arrows" className="flex flex-col items-center rounded-full bg-white px-0.5 py-1" style={{ transform: `translateY(${progress * 4}px)` }} aria-hidden="true">
+          {[0, 1, 2].map((i) => (
+            <ChevronDown key={i} strokeWidth={4} className="handle-arrow w-4 h-4 -my-[3px]" style={{ animationDelay: `${i * 0.3}s` }} />
+          ))}
         </span>
-        <ChevronsDown className="w-4 h-4" style={{ transform: `translateY(${progress * 4}px)` }} aria-hidden="true" />
       </div>
     </div>
   );

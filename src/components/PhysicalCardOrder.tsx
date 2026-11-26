@@ -4,7 +4,11 @@ import { useLanguage } from '../context/LanguageContext';
 import { ApiError } from '../api/http';
 import { fetchProfile, fetchSavedAddress } from '../api/auth';
 import { fetchMyCards, fetchPhysicalCards, placePhysicalCardOrder, type MyCard, type PhysicalCardInfo } from '../api/physicalCards';
-import { fetchOrder, payOrder, uploadReceipt, type OnlineChannel, type PlacedOrder } from '../api/orders';
+import { fetchMyOrdersFrom, fetchOrder, payOrder, uploadReceipt, type OnlineChannel, type OrderDetail, type PlacedOrder } from '../api/orders';
+import { refreshLoyalty, useLoyalty } from '../utils/quizStore';
+import { DiscountTag } from './DiscountInfoPopup';
+import { paymentDiscountInfo } from '../utils/discountInfo';
+import { OrderDetailView } from './OrdersPage';
 import { fetchShopSettings } from '../api/endpoints';
 import { navigate, routeHref } from '../router';
 import { reportClientError } from '../utils/reportError';
@@ -37,6 +41,17 @@ export const PhysicalCardOrder: React.FC<{ token: string }> = ({ token }) => {
   const [walletNumber, setWalletNumber] = useState<string | null>(null);
   const [receiptSent, setReceiptSent] = useState(false);
   const [myCards, setMyCards] = useState<MyCard[]>([]);
+  // Neither points nor the wallet are spent unless the member presses for it (the backend counts the pounds; this is only the preview).
+  const [usePoints, setUsePoints] = useState(false);
+  const [useWallet, setUseWallet] = useState(false);
+  const loyalty = useLoyalty();
+  // The points rate, the cap and the balance come from the backend; a member who opens this page directly has not loaded them yet.
+  useEffect(() => { void refreshLoyalty(); }, []);
+  // The card orders live HERE, never in the products' orders list.
+  const [cardOrders, setCardOrders] = useState<OrderDetail[]>([]);
+  const [openOrder, setOpenOrder] = useState<string | null>(null);
+  const loadOrders = () => { fetchMyOrdersFrom(token, 'physical_card').then(setCardOrders, (e) => reportClientError('fetchMyOrdersFrom failed', e)); };
+  useEffect(() => { loadOrders(); }, [token]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // The cards already held (physical and soft); the list is a nicety, so a failure only hides it.
   useEffect(() => {
@@ -79,6 +94,10 @@ export const PhysicalCardOrder: React.FC<{ token: string }> = ({ token }) => {
   if (failed) return <p role="alert" className="p-3 rounded-xl text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">{isAr ? 'الصفحة مافتحتش. جرّب تاني.' : 'Could not load the page. Please try again.'}</p>;
   if (!info) return <div className="py-10 flex justify-center"><Loader2 className="w-6 h-6 animate-spin text-slate-400" /></div>;
 
+  if (openOrder) {
+    return <OrderDetailView code={openOrder} onBack={() => { setOpenOrder(null); loadOrders(); }} backLabel={isAr ? 'طلبات الكروت' : 'Card orders'} />;
+  }
+
   const header = (
     <button type="button" onClick={toCard} className="flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-[#941946] cursor-pointer">
       <Back className="w-4 h-4" />{isAr ? 'رجوع لكارتي' : 'Back to my card'}
@@ -107,7 +126,18 @@ export const PhysicalCardOrder: React.FC<{ token: string }> = ({ token }) => {
   const count = Object.values(copies).reduce((n, q) => n + q, 0);
   // A preview from the backend's own unit prices; the order answers with the real total.
   const fee = choice === 'cod' ? info.cod_fee : 0;
-  const preview = count * info.price + info.shipping_price + fee;
+  const cardsTotal = count * info.price;
+  const rate = loyalty.money?.points_per_egp ?? 0;
+  const held = Math.max(0, loyalty.total - loyalty.pending);
+  const orderCap = loyalty.money?.points_max_per_order ?? null;
+  const pointsBlocked = loyalty.money?.points_blocked ?? null;
+  const eligible = orderCap != null && orderCap > 0 && rate > 0 ? Math.min(cardsTotal, orderCap / rate) : cardsTotal;
+  const pointsAvailable = rate > 0 && !pointsBlocked ? Math.floor(Math.min(held / rate, eligible)) : 0;
+  const pointsEgp = usePoints ? pointsAvailable : 0;
+  const walletBalance = loyalty.money?.wallet_balance ?? 0;
+  const walletUsable = Math.floor(Math.min(walletBalance, Math.max(0, cardsTotal - pointsEgp)));
+  const walletEgp = useWallet ? walletUsable : 0;
+  const preview = Math.max(0, cardsTotal + info.shipping_price + fee - pointsEgp - walletEgp);
   const money = (v: number) => `${formatNumber(v, isAr)} ${isAr ? 'ج.م' : 'EGP'}`;
 
   const choices: { id: Choice; icon: React.ElementType; ar: string; en: string }[] = [
@@ -141,7 +171,10 @@ export const PhysicalCardOrder: React.FC<{ token: string }> = ({ token }) => {
         name: form.name.trim(), phone: form.phone, governorate: form.governorate.trim(), city: form.city.trim(), street: form.street.trim(),
         specialMark: form.specialMark, notes: form.notes,
         payment: choice.startsWith('paymob') ? 'paymob' : (choice as 'cod' | 'transfer-wallet'),
+        usePoints: usePoints && pointsAvailable > 0,
+        useWallet: useWallet && walletUsable > 0,
       });
+      loadOrders();
       setPlaced(order);
 
       if (choice.startsWith('paymob')) {
@@ -159,7 +192,8 @@ export const PhysicalCardOrder: React.FC<{ token: string }> = ({ token }) => {
     }
   };
 
-  const toOrder = () => placed && navigate(routeHref({ orders: { code: placed.order_code } }));
+  // The order opens inside this page (never in the products' list).
+  const toOrder = () => { if (placed) { setOpenOrder(placed.order_code); setPlaced(null); setPixel(null); } };
 
   if (placed) {
     return (
@@ -170,6 +204,13 @@ export const PhysicalCardOrder: React.FC<{ token: string }> = ({ token }) => {
           <h2 className="text-base font-black">{isAr ? 'طلب الكروت اتسجّل' : 'Your card order is placed'}</h2>
           <p dir="ltr" className="font-mono text-sm font-bold text-[#941946]">{placed.order_code}</p>
           <p className="text-sm font-bold">{isAr ? 'الإجمالي:' : 'Total:'} {money(placed.total_amount)}</p>
+          {((placed.points_amount ?? 0) > 0 || (placed.wallet_amount ?? 0) > 0) && (
+            <div data-testid="placed-breakdown" className="text-[11px] text-start rounded-xl bg-slate-50 border border-slate-200 p-2.5 space-y-0.5">
+              {(placed.points_amount ?? 0) > 0 && <p className="flex justify-between text-amber-800 font-bold"><span>{isAr ? `⭐ خصم نقاط الولاء (${placed.points_used ?? 0} نقطة)` : `⭐ Loyalty points (${placed.points_used ?? 0} points)`}</span><span>-{money(placed.points_amount ?? 0)}</span></p>}
+              {(placed.wallet_amount ?? 0) > 0 && <p className="flex justify-between text-violet-800 font-bold"><span>{isAr ? '👛 اتدفع من محفظتك' : '👛 Paid from your wallet'}</span><span>-{money(placed.wallet_amount ?? 0)}</span></p>}
+              <p className="flex justify-between font-black border-t border-slate-200 pt-1"><span>{isAr ? 'المتبقي تدفعه فلوس' : 'Left to pay in cash'}</span><span>{money(placed.amount_due ?? placed.total_amount)}</span></p>
+            </div>
+          )}
         </div>
 
         {pixel && (
@@ -184,7 +225,7 @@ export const PhysicalCardOrder: React.FC<{ token: string }> = ({ token }) => {
 
         {choice === 'transfer-wallet' && (
           <div className="p-3 rounded-xl border border-amber-200 bg-amber-50 text-amber-900 text-xs space-y-2">
-            <p className="font-bold">{isAr ? `حوّل ${money(placed.total_amount)} على المحفظة:` : `Transfer ${money(placed.total_amount)} to the wallet:`}</p>
+            <p className="font-bold">{isAr ? `حوّل ${money(placed.amount_due ?? placed.total_amount)} على المحفظة:` : `Transfer ${money(placed.amount_due ?? placed.total_amount)} to the wallet:`}</p>
             <p dir="ltr" className="font-mono text-base font-black">{walletNumber}</p>
             <p>{isAr ? 'وبعدها ارفع صورة إيصال التحويل. فريقنا بيأكد الدفع وبعدين بنجهز الكروت.' : 'Then upload the transfer receipt. Our team confirms the payment and prepares your cards.'}</p>
             {receiptSent ? (
@@ -206,7 +247,22 @@ export const PhysicalCardOrder: React.FC<{ token: string }> = ({ token }) => {
     );
   }
 
+  const currency = isAr ? 'ج.م' : 'EGP';
+  const ordersBox = cardOrders.length > 0 && (
+    <div data-testid="card-orders" className="rounded-2xl p-4 border bg-white border-slate-200/90 space-y-2 text-slate-900 mt-3">
+      <h3 className="text-xs font-black">{isAr ? 'طلبات الكروت' : 'Card orders'}</h3>
+      {cardOrders.map((o) => (
+        <button key={o.order_code} type="button" onClick={() => setOpenOrder(o.order_code)} className="w-full flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-xs text-start cursor-pointer hover:border-[#941946]/40">
+          <span dir="ltr" className="font-mono font-black">{o.order_code}</span>
+          <span className="flex-1 min-w-0 truncate text-slate-500">{o.delivery_status.label} · {o.payment_status.label}</span>
+          <span className="font-black text-[#941946]">{o.total_amount} {currency}</span>
+        </button>
+      ))}
+    </div>
+  );
+
   return (
+    <>
     <form noValidate onSubmit={submit} className="rounded-2xl p-4 border bg-white border-slate-200/90 space-y-4 text-slate-900">
       {header}
       {myCards.length > 0 && (
@@ -273,11 +329,54 @@ export const PhysicalCardOrder: React.FC<{ token: string }> = ({ token }) => {
         ))}
       </div>
 
+      {pointsBlocked && held > 0 && <p data-testid="points-blocked" className="rounded-xl border border-red-200 bg-red-50 px-2.5 py-2 text-[11px] font-bold text-red-700">{isAr ? '⭐ كارتك منتهي، فمش هتقدر تستخدم نقاط الولاء. جدّد الكارت الأول.' : '⭐ Your card has expired, so loyalty points cannot be used. Renew the card first.'}</p>}
+      {pointsAvailable > 0 && (
+        <label data-testid="points-toggle" className="flex items-center justify-between gap-2 rounded-xl border border-amber-300 bg-amber-50 px-2.5 py-2 text-[11px] font-bold text-amber-900">
+          <span>{isAr ? `⭐ استخدم نقاط الولاء (${pointsAvailable * rate} نقطة = ${pointsAvailable} ج.م خصم)` : `⭐ Use my loyalty points (${pointsAvailable * rate} points = ${pointsAvailable} EGP off)`}</span>
+          <input type="checkbox" checked={usePoints} onChange={(e) => setUsePoints(e.target.checked)} className="h-4 w-4 accent-amber-600" />
+        </label>
+      )}
+      {pointsAvailable <= 0 && !(pointsBlocked && held > 0) && (
+        <p data-testid="points-hint" className="rounded-xl border border-amber-200 bg-amber-50/60 px-2.5 py-2 text-[11px] font-bold text-amber-900">
+          {rate <= 0
+            ? (isAr ? '⭐ الدفع بنقاط الولاء: بنحمّل رصيدك…' : '⭐ Paying with loyalty points: loading your balance…')
+            : held < rate
+              ? (isAr ? `⭐ الدفع بنقاط الولاء: رصيدك ${held} نقطة (الجنيه = ${rate} نقطة). اكسب نقاط من اللعبة وارجع.` : `⭐ Paying with loyalty points: you have ${held} points (1 EGP = ${rate} points). Earn more in the game.`)
+              : (isAr ? `⭐ الدفع بنقاط الولاء: رصيدك ${held} نقطة (≈ ${Math.floor(held / rate)} ج.م). اختار كارت واحد على الأقل وهتظهر لك خيار الخصم.` : `⭐ Paying with loyalty points: you have ${held} points (≈ ${Math.floor(held / rate)} EGP). Pick at least one card to use them.`)}
+        </p>
+      )}
+      {walletUsable > 0 && (
+        <label data-testid="wallet-toggle" className="flex items-center justify-between gap-2 rounded-xl border border-violet-300 bg-violet-50 px-2.5 py-2 text-[11px] font-bold text-violet-900">
+          <span>{isAr ? `👛 ادفع من محفظتي (${walletUsable} ج.م من رصيد ${walletBalance} ج.م)` : `👛 Pay from my wallet (${walletUsable} EGP of ${walletBalance} EGP)`}</span>
+          <input type="checkbox" checked={useWallet} onChange={(e) => setUseWallet(e.target.checked)} className="h-4 w-4 accent-violet-600" />
+        </label>
+      )}
+      {(pointsAvailable > 0 || walletUsable > 0) && <p className="text-[10px] text-slate-500">{isAr ? 'النقاط والمحفظة بتخصم من تمن الكروت بس، مش من الشحن.' : 'Points and the wallet pay for the cards only, never the shipping.'}</p>}
+
       <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
         <p className="flex justify-between"><span>{isAr ? `${count} كارت × ${money(info.price)}` : `${count} card(s) × ${money(info.price)}`}</span><span className="font-bold">{money(count * info.price)}</span></p>
         <p className="flex justify-between"><span>{isAr ? 'الشحن' : 'Shipping'}</span><span className="font-bold">{money(info.shipping_price)}</span></p>
         {fee > 0 && <p className="flex justify-between"><span>{isAr ? 'رسوم الدفع عند الاستلام' : 'Cash on delivery fee'}</span><span className="font-bold">{money(fee)}</span></p>}
-        <p className="flex justify-between text-sm font-black border-t border-slate-200 pt-1"><span>{isAr ? 'الإجمالي' : 'Total'}</span><span>{money(preview)}</span></p>
+        {pointsEgp > 0 && (
+          <p data-testid="points-line" className="flex justify-between text-amber-800 font-bold">
+            <DiscountTag className="underline decoration-dotted" info={() => paymentDiscountInfo('points', [
+              { label: isAr ? 'النقاط المستخدمة' : 'Points used', value: `${pointsEgp * rate}` },
+              ...(rate > 0 ? [{ label: isAr ? 'سعر النقطة' : 'Rate', value: isAr ? `كل ${rate} نقطة = 1 ج.م` : `${rate} points = 1 EGP` }] : []),
+              { label: isAr ? 'الخصم' : 'Discount', value: money(pointsEgp) },
+            ], isAr)}>{isAr ? `⭐ خصم نقاط الولاء (${pointsEgp * rate} نقطة):` : `⭐ Loyalty points discount (${pointsEgp * rate} points):`} ⓘ</DiscountTag>
+            <span>-{money(pointsEgp)}</span>
+          </p>
+        )}
+        {walletEgp > 0 && (
+          <p data-testid="wallet-line" className="flex justify-between text-violet-800 font-bold">
+            <DiscountTag className="underline decoration-dotted" info={() => paymentDiscountInfo('wallet', [
+              { label: isAr ? 'رصيد المحفظة' : 'Wallet balance', value: money(walletBalance) },
+              { label: isAr ? 'اتدفع منها' : 'Paid from it', value: money(walletEgp) },
+            ], isAr)}>{isAr ? '👛 مدفوع من محفظتك:' : '👛 Paid from your wallet:'} ⓘ</DiscountTag>
+            <span>-{money(walletEgp)}</span>
+          </p>
+        )}
+        <p className="flex justify-between text-sm font-black border-t border-slate-200 pt-1"><span>{isAr ? 'المطلوب دفعه' : 'To pay'}</span><span>{money(preview)}</span></p>
       </div>
 
       {error && <p role="alert" className="text-[11px] font-bold rounded-xl px-3 py-2 border text-rose-600 bg-rose-50 border-rose-200">{error}</p>}
@@ -287,5 +386,7 @@ export const PhysicalCardOrder: React.FC<{ token: string }> = ({ token }) => {
         <span>{isAr ? 'تأكيد الطلب والدفع' : 'Confirm the order and pay'}</span>
       </button>
     </form>
+    {ordersBox}
+    </>
   );
 };

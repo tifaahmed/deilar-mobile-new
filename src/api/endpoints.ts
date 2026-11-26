@@ -32,15 +32,20 @@ export const PATHS = {
   storeMapPins: '/mobile/store-map-pins',
 } as const;
 
+/** Raise when the pins answer gains fields: a new address, so no browser keeps showing an older saved answer without them. 2 = logo, kind, discount. */
+const PIN_SHAPE = 2;
+/** The same for the kinds / categories lists (they are saved on the phone for a day). 2 = branches_count. */
+export const LOOKUP_SHAPE = { v: 2 };
+
 export const api = {
   facilityTypes: (signal?: AbortSignal) =>
-    apiGet<{ data: FacilityType[] }>(PATHS.facilityTypes, {}, { signal, ttl: HOME_TTL, persist: true }).then((r) => r.data),
+    apiGet<{ data: FacilityType[] }>(PATHS.facilityTypes, LOOKUP_SHAPE, { signal, ttl: HOME_TTL, persist: true }).then((r) => r.data),
 
   governorates: (signal?: AbortSignal) =>
     apiGet<{ data: Named[] }>(PATHS.governorates, {}, { signal, ttl: LOOKUP_TTL, persist: true }).then((r) => r.data),
 
   storeCategories: (signal?: AbortSignal) =>
-    apiGet<{ data: (Named & { count: number })[] }>(PATHS.storeCategories, {}, { signal, ttl: HOME_TTL, persist: true }).then((r) => r.data),
+    apiGet<{ data: (Named & { count: number; branches_count?: number })[] }>(PATHS.storeCategories, LOOKUP_SHAPE, { signal, ttl: HOME_TTL, persist: true }).then((r) => r.data),
 
   productTypes: (signal?: AbortSignal) =>
     apiGet<{ data: (Named & { slug: string; count: number })[] }>(PATHS.productTypes, {}, { signal, ttl: LOOKUP_TTL }).then((r) => r.data),
@@ -68,9 +73,9 @@ export const api = {
   product: (slug: string, signal?: AbortSignal) =>
     apiGet<ProductDetail>(`${PATHS.products}/${encodeURIComponent(slug)}`, {}, { signal }),
 
-  mapPins: (params: Params, signal?: AbortSignal) => apiGet<Paged<MapPin>>(PATHS.mapPins, params, { signal }),
+  mapPins: (params: Params, signal?: AbortSignal) => apiGet<Paged<MapPin>>(PATHS.mapPins, { ...params, v: PIN_SHAPE }, { signal }),
   /** The stores map: light pins (one per store branch with a position), and the popup of one pin. */
-  storeMapPins: (params: Params, signal?: AbortSignal) => apiGet<Paged<MapPin>>(PATHS.storeMapPins, params, { signal }),
+  storeMapPins: (params: Params, signal?: AbortSignal) => apiGet<Paged<MapPin>>(PATHS.storeMapPins, { ...params, v: PIN_SHAPE }, { signal }),
   storePinCard: (id: number, signal?: AbortSignal) => apiGet<StorePin>(`${PATHS.storeMapPins}/${id}`, {}, { signal }),
 };
 

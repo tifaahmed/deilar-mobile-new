@@ -17,11 +17,17 @@ import { usePopupHash } from '../utils/popupHash';
 import { useApi } from '../hooks/useApi';
 import { useDebounced } from '../hooks/useDebounced';
 import { useStoreCategories } from '../hooks/useCatalog';
-import { RADIUS_OPTIONS, radiusToTryNext } from '../utils/widenRadius';
+import { radiusToTryNext } from '../utils/widenRadius';
 import { useLanguage } from '../context/LanguageContext';
 import { ErrorState, ListSkeleton, LoadMore } from './ui/Feedback';
 import { Thumb } from './ui/Thumb';
 import { openReferProvider } from './ReferProviderButton';
+import { pinLabelHtml } from '../utils/pinLabel';
+import { createClusterMotion, type DrawnGroup } from '../utils/clusterMotion';
+import { MapPinFacts } from './MapPinFacts';
+import { RadiusPicker } from './RadiusPicker';
+import { MovingPills } from './MovingPills';
+import { backToTop, FloatingBackToMap } from './FloatingBackToMap';
 
 interface StoreMapViewProps {
   userLocation?: { lat: number; lng: number };
@@ -70,6 +76,8 @@ export const StoreMapView: React.FC<StoreMapViewProps> = ({ userLocation, onOpen
   const [radius, setRadius] = useState(1);
   const [widenedFrom, setWidenedFrom] = useState<number | null>(null);
   const [activePin, setActivePin] = useState<Pin | null>(null);
+  // Remembers the last drawing, so a zoom can slide the circles together / apart.
+  const clusterMotion = useRef(createClusterMotion());
   const [inView, setInView] = useState(0);
   // The list of what is on the map sits under it; a button on the map's bottom edge scrolls down to it.
   const listRef = useRef<HTMLDivElement>(null);
@@ -127,7 +135,8 @@ export const StoreMapView: React.FC<StoreMapViewProps> = ({ userLocation, onOpen
 
   // ---- Map mode: light pins ------------------------------------------------------------------
   const point = { lat: roundCoord(here.lat, 2), lng: roundCoord(here.lng, 2) };
-  const params = { ...point, radius_km: radius || null, category_id: categoryId, q: q || undefined, limit: PIN_PAGE };
+  // The typed name is NOT here (nor in the list below): the search box only fills its own list of results (owner, 2026-11-26).
+  const params = { ...point, radius_km: radius || null, category_id: categoryId, limit: PIN_PAGE };
   const pinsQuery = useApi(view === 'map' ? `store-pins:${JSON.stringify(params)}` : null, (signal) => api.storeMapPins(params, signal));
   const pins: Pin[] = useMemo(() => pinsQuery.data?.data ?? [], [pinsQuery.data]);
   const capped = !!pinsQuery.data?.has_more;
@@ -135,13 +144,13 @@ export const StoreMapView: React.FC<StoreMapViewProps> = ({ userLocation, onOpen
   // Nothing in range: grow the range one step at a time until a store shows (a search or a hand-picked range stops it).
   useEffect(() => {
     if (view !== 'map' || pinsQuery.loading || !pinsQuery.data) return;
-    const next = radiusToTryNext({ armed: autoWiden.current, loaded: true, pinCount: pins.length, searching: !!q, current: radius });
+    const next = radiusToTryNext({ armed: autoWiden.current, loaded: true, pinCount: pins.length, searching: false, current: radius });
     if (next === null) { autoWiden.current = false; return; }
     if (categoryId) setWidenedFrom((from) => from ?? radius);
     // A kind of store that is not within 10 km opens «recommend a provider», so the team can add one.
     if (categoryId && radius <= AUTO_WIDEN_PROMPT_KM && (next === 0 || next > AUTO_WIDEN_PROMPT_KM)) openReferProvider();
     setRadius(next);
-  }, [view, pinsQuery.loading, pinsQuery.data, pins, q, radius]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [view, pinsQuery.loading, pinsQuery.data, pins, radius]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const pickRadius = (km: number) => { autoWiden.current = false; setWidenedFrom(null); setRadius(km); };
   const pickCategory = (id: number | null) => { autoWiden.current = true; setWidenedFrom(null); setCategoryId(id); };
@@ -155,13 +164,27 @@ export const StoreMapView: React.FC<StoreMapViewProps> = ({ userLocation, onOpen
 
   // ---- List mode: server-side search / filter / nearest-first or top offer, infinite scroll ---------
   const listPoint = { lat: roundCoord(here.lat), lng: roundCoord(here.lng) };
-  const listParams = { ...listPoint, q, category_id: categoryId, governorate_id: govId, city_id: cityId, sort, per_page: 12 };
+  const listParams = { ...listPoint, category_id: categoryId, governorate_id: govId, city_id: cityId, sort, per_page: 12 };
   const list = usePaged<StoreCard>(PATHS.stores, listParams, (page, signal) => api.stores({ ...listParams, page }, signal), view === 'list');
 
   // ---- Suggestions under the search box: stores, kinds of store, governorates and cities -------------
   const storeHits = useApi<StoreCard[]>(suggestOpen && q.length >= 2 ? `store-suggest:${q}` : null, (signal) => api.stores({ q, per_page: 5 }, signal).then((r) => r.data));
   // «Closest names»: shown under the filters as soon as two letters are typed; no exact name needed (a typo, a city, a topic, a street all find it).
   const closest = useApi<StoreSuggestion[]>(q.length >= 2 ? `store-closest:${q}` : null, (signal) => suggestStores(q, signal));
+  /** Closing the search's list empties the box. A press on the box itself (to go on typing) does not close it. */
+  const resultsBox = useRef<HTMLDivElement>(null);
+  const hasResults = q.length >= 2 && !!closest.data;
+  useEffect(() => {
+    if (!hasResults) return;
+    const outside = (e: Event) => {
+      const target = e.target as Element;
+      if (!resultsBox.current?.contains(target) && !target.closest?.('input')) setSearchQuery('');
+    };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setSearchQuery(''); };
+    document.addEventListener('pointerdown', outside, true);
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('pointerdown', outside, true); document.removeEventListener('keydown', onKey); };
+  }, [hasResults]); // eslint-disable-line react-hooks/exhaustive-deps
   const text = q.toLowerCase();
   const catHits = q.length >= 2 ? (categories.data ?? []).filter((c) => c.name.toLowerCase().includes(text)).slice(0, 4) : [];
   const govHits = q.length >= 2 ? locations.filter((g) => g.name.toLowerCase().includes(text)).slice(0, 4) : [];
@@ -194,7 +217,7 @@ export const StoreMapView: React.FC<StoreMapViewProps> = ({ userLocation, onOpen
 
       if (radius > 0) {
         const circle = L.circle([here.lat, here.lng], { radius: radius * 1000, color: '#941946', weight: 3, opacity: 1, dashArray: '8, 6', fillColor: '#941946', fillOpacity: 0.12, interactive: false });
-        circle.bindTooltip(escapeHtml(`${isAr ? 'نطاق البحث' : 'Search range'}: ${radius} ${isAr ? 'كم' : 'km'}`), { direction: 'top', offset: [0, -10] });
+        circle.bindTooltip(escapeHtml(`${isAr ? 'نطاق البحث' : 'Search range'}: ${radius} ${isAr ? 'كيلو' : 'km'}`), { direction: 'top', offset: [0, -10] });
         layer.addLayer(circle);
       }
 
@@ -209,7 +232,8 @@ export const StoreMapView: React.FC<StoreMapViewProps> = ({ userLocation, onOpen
       const clusters: { lat: number; lng: number; pins: Pin[]; x: number; y: number }[] = [];
       for (const pin of pins) {
         const p = map.latLngToLayerPoint([pin.lat, pin.lng]);
-        const hit = clusters.find((c) => Math.hypot(p.x - c.x, p.y - c.y) <= CLUSTER_DISTANCE_PX);
+        // The chosen store stays on its own (never inside a numbered group), so choosing it really shows it.
+        const hit = pin.id === activePin?.id ? undefined : clusters.find((c) => c.pins[0].id !== activePin?.id && Math.hypot(p.x - c.x, p.y - c.y) <= CLUSTER_DISTANCE_PX);
         if (hit) {
           const n = hit.pins.push(pin);
           hit.lat = (hit.lat * (n - 1) + pin.lat) / n;
@@ -219,6 +243,7 @@ export const StoreMapView: React.FC<StoreMapViewProps> = ({ userLocation, onOpen
         } else clusters.push({ lat: pin.lat, lng: pin.lng, pins: [pin], x: p.x, y: p.y });
       }
 
+      const drawn: DrawnGroup[] = [];
       for (const c of clusters) {
         if (c.pins.length > 1) {
           const m = L.marker([c.lat, c.lng], {
@@ -229,25 +254,38 @@ export const StoreMapView: React.FC<StoreMapViewProps> = ({ userLocation, onOpen
           });
           m.on('click', () => map.setView([c.lat, c.lng], Math.min(map.getZoom() + 2, 18), { animate: true }));
           layer.addLayer(m);
+          drawn.push({ lat: c.lat, lng: c.lng, ids: c.pins.map((x) => x.id), marker: m });
           continue;
         }
         const pin = c.pins[0];
         const selected = activePin?.id === pin.id;
         const m = L.marker([pin.lat, pin.lng], {
-          icon: L.divIcon({
-            html: `<div class="flex flex-col items-center cursor-pointer ${selected ? 'scale-125' : ''}"><div class="px-2.5 py-1 rounded-xl bg-white border-2 ${selected ? 'border-amber-400' : 'border-[#941946]'} shadow-lg"><span class="text-[10px] font-black text-slate-900 leading-none whitespace-nowrap">${escapeHtml(pin.name.substring(0, 14))}</span></div><div class="w-2 h-2 bg-[#941946] rotate-45 -mt-1"></div></div>`,
-            className: 'custom-provider-marker', iconSize: [46, 50], iconAnchor: [23, 48],
-          }),
+          icon: L.divIcon({ html: pinLabelHtml(escapeHtml(pin.name), selected), className: 'custom-provider-marker', iconSize: [0, 0], iconAnchor: [0, 0] }),
+          zIndexOffset: selected ? 900 : 0,
         });
         m.on('click', () => { setActivePin(pin); map.panTo([pin.lat, pin.lng], { animate: true }); });
         layer.addLayer(m);
+        drawn.push({ lat: pin.lat, lng: pin.lng, ids: [pin.id], marker: m });
       }
+      clusterMotion.current(map, layer, drawn);
     };
 
     render();
-    map.on('zoomend moveend', render);
-    return () => { map.off('zoomend moveend', render); };
+    // `moveend` also follows every zoom; listening to `zoomend` as well would redraw twice and cut the movement short.
+    map.on('moveend', render);
+    return () => { map.off('moveend', render); };
   }, [view, pins, activePin, here.lat, here.lng, radius, isAr]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // The chosen one leads the list (red border), so it is seen at once even when it was far down or not drawn yet.
+  const chosen = activePin ? pins.find((p) => p.id === activePin.id) : undefined;
+  const listed = chosen ? [chosen, ...pins.slice(0, shown).filter((p) => p.id !== chosen.id)] : pins.slice(0, shown);
+
+  /** A store chosen from the list: the map comes into view, centred on it, with its card open. */
+  const showOnMap = (pin: Pin) => {
+    setActivePin(pin);
+    mapRef.current?.setView([pin.lat, pin.lng], 15, { animate: true });
+    mapBoxRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
 
   useEffect(() => setActivePin(null), [categoryId, radius, view]);
 
@@ -279,29 +317,30 @@ export const StoreMapView: React.FC<StoreMapViewProps> = ({ userLocation, onOpen
   const [drawerOpen, setDrawerOpen] = useState(false);
   usePopupHash('store-filter-popup', drawerOpen);
   useEffect(() => {
-    if (view !== 'list') { setScrolled(false); setDrawerOpen(false); return; }
-    const onScroll = () => setScrolled(window.scrollY > 320);
+    setScrolled(false);
+    setDrawerOpen(false);
+    // List mode: once scrolled. Map mode: once the list under the map has come up the screen.
+    const onScroll = () => setScrolled(view === 'list' ? window.scrollY > 320 : !!listRef.current && listRef.current.getBoundingClientRect().top < window.innerHeight * 0.6);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, [view]);
-  const activeFilters = (categoryId ? 1 : 0) + (govId ? 1 : 0) + (cityId ? 1 : 0) + (sort !== 'nearest' && sort !== 'none' ? 1 : 0);
+  /** Closes the filters and, under the map, goes back to the start of the list (never up to the map). */
+  const showResults = () => {
+    setDrawerOpen(false);
+    if (view === 'map') window.requestAnimationFrame(() => listRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  };
+  /** A choice closes the popup at once and its places are shown (there is no «show results» button). */
+  const pickInDrawer = (id: number | null) => {
+    pickCategory(id);
+    showResults();
+  };
+  // The list screen's other filters in the popup (governorate, city, order) close it the same way.
+  useEffect(() => setDrawerOpen(false), [govId, cityId, sort]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Under the map only the kind applies; the other filters belong to the list screen.
+  const activeFilters = (categoryId ? 1 : 0) + (view === 'list' ? (govId ? 1 : 0) + (cityId ? 1 : 0) + (sort !== 'nearest' && sort !== 'none' ? 1 : 0) : 0);
 
-  const categoryPills = (
-    <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 text-xs">
-      {[{ id: null as number | null, name: isAr ? 'كل المتاجر' : 'All stores' }, ...(categories.data ?? [])].map((cat) => (
-        <button key={cat.id ?? 'all'} onClick={() => pickCategory(cat.id)} className={`px-3 py-1.5 rounded-full font-bold whitespace-nowrap transition-colors ${categoryId === cat.id ? 'bg-rose-700 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}>
-          {cat.name}
-        </button>
-      ))}
-    </div>
-  );
-
-  const radiusSelect = (
-    <select id="store-radius" value={radius} onChange={(e) => pickRadius(Number(e.target.value))} className="bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-bold rounded-lg px-2 py-0.5 border border-slate-200 focus:outline-none focus:ring-1 focus:ring-rose-500 cursor-pointer">
-      {RADIUS_OPTIONS.map((km) => <option key={km} value={km}>{km === 0 ? (isAr ? 'الكل' : 'All') : `${km} ${isAr ? 'كم' : 'km'}`}</option>)}
-    </select>
-  );
+  const categoryPills = <MovingPills items={[{ id: null, name: isAr ? 'كل المتاجر' : 'All stores' }, ...(categories.data ?? [])]} selected={categoryId} onPick={pickCategory} />;
 
   const listFilters = (
     <>
@@ -355,12 +394,16 @@ export const StoreMapView: React.FC<StoreMapViewProps> = ({ userLocation, onOpen
   );
 
   return (
-    <div className="space-y-2 pb-16">
-      <div className="bg-white rounded-2xl p-1.5 border border-slate-200/80 shadow-xs space-y-1">
-        {q.length >= 2 && (closest.data?.length ?? 0) > 0 && (
-          <div data-testid="closest-stores" className="rounded-xl border border-rose-100 bg-rose-50/50 overflow-hidden">
-            <div className="px-3 pt-2 pb-1 text-[11px] font-black text-rose-800">{isAr ? 'أقرب الأسماء للي كتبته' : 'Closest to what you typed'}</div>
-            {closest.data!.map((st) => (
+    <div className="space-y-1.5 pb-16">
+      {/* No card around the kinds on the map: every pixel above it goes to the map. */}
+      <div className={view === 'map' ? 'space-y-1' : 'bg-white rounded-2xl p-1.5 border border-slate-200/80 shadow-xs space-y-1'}>
+        {searchQuery.trim().length >= 2 && q.length >= 2 && closest.data && (
+          <div ref={resultsBox} data-testid="closest-stores" className="rounded-xl border border-rose-100 bg-rose-50/50 overflow-hidden">
+            <div className="flex items-center justify-between gap-2 px-3 pt-2 pb-1">
+              <span className="text-[11px] font-black text-rose-800">{closest.data.length ? (isAr ? 'أقرب الأسماء للي كتبته' : 'Closest to what you typed') : isAr ? 'مفيش نتايج بالاسم ده' : 'Nothing found by that name'}</span>
+              <button type="button" onClick={() => setSearchQuery('')} aria-label={isAr ? 'إغلاق' : 'Close'} className="w-7 h-7 shrink-0 rounded-full bg-white flex items-center justify-center text-slate-500 cursor-pointer"><X className="w-4 h-4" /></button>
+            </div>
+            {closest.data.map((st) => (
               <button key={st.id} type="button" onClick={() => onOpenStore(st.slug)} className="w-full px-3 py-2 flex items-center gap-2.5 text-start hover:bg-rose-100/60 cursor-pointer">
                 <Thumb src={st.logo} alt={st.title} kind="store" fit="contain" className="w-8 h-8 rounded-lg bg-white shrink-0" />
                 <span className="min-w-0 flex-1">
@@ -374,7 +417,7 @@ export const StoreMapView: React.FC<StoreMapViewProps> = ({ userLocation, onOpen
         {categoryPills}
         {widenedFrom !== null && categoryId && pins.length > 0 && view === 'map' && (
           <p data-testid="widened-note" className="text-[11px] font-bold text-amber-700 bg-amber-50 rounded-lg px-2 py-1">
-            {isAr ? `مفيش منها في ${widenedFrom} كم، وسّعنا البحث لـ ${radius || 'كل'} ${radius ? 'كم' : 'المسافات'} عشان نوصل لأقرب فروع.` : `None within ${widenedFrom} km, so we widened the search to ${radius || 'any distance'}${radius ? ' km' : ''} to find the nearest.`}
+            {isAr ? `مفيش منها في ${widenedFrom} كيلو، وسّعنا البحث لـ ${radius || 'كل'} ${radius ? 'كيلو' : 'المسافات'} عشان نوصل لأقرب فروع.` : `None within ${widenedFrom} km, so we widened the search to ${radius || 'any distance'}${radius ? ' km' : ''} to find the nearest.`}
           </p>
         )}
       </div>
@@ -391,9 +434,9 @@ export const StoreMapView: React.FC<StoreMapViewProps> = ({ userLocation, onOpen
             <div className="flex items-center gap-1 bg-white/95 backdrop-blur-md rounded-lg px-1.5 py-0.5 shadow-sm border border-slate-200/90 text-[10px] font-bold text-slate-800 [&_select]:text-[10px] [&_select]:py-0 [&_select]:px-1 [&_select]:rounded-md">
               <Navigation className="w-3 h-3 text-rose-600 shrink-0" />
               <label htmlFor="store-radius" className="text-[10px] font-bold text-slate-700 whitespace-nowrap">{isAr ? 'النطاق:' : 'Range:'}</label>
-              {radiusSelect}
+              <RadiusPicker id="store-radius" value={radius} onChange={pickRadius} />
               <span title={isAr ? 'في الشاشة / الإجمالي' : 'on screen / total'} className="text-[9px] text-slate-500 font-semibold px-1 border-x border-slate-200 whitespace-nowrap">
-                {pinsQuery.loading ? <Loader2 className="w-3 h-3 animate-spin" /> : `${inView}/${pins.length}${capped && !q ? '+' : ''} ${isAr ? 'فرع' : 'br.'}`}
+                {pinsQuery.loading ? <Loader2 className="w-3 h-3 animate-spin" /> : `${inView}/${pins.length}${capped ? '+' : ''} ${isAr ? 'فرع' : 'br.'}`}
               </span>
             </div>
           </div>
@@ -411,12 +454,13 @@ export const StoreMapView: React.FC<StoreMapViewProps> = ({ userLocation, onOpen
           <button
             type="button"
             data-testid="map-list-button"
-            onClick={() => listRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+            onClick={() => (scrolled ? backToTop() : listRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }))}
             className={`relative z-[450] shrink-0 w-full h-12 bg-[#941946] hover:bg-[#7b1439] text-white text-sm font-black whitespace-nowrap flex items-center justify-center gap-2 active:brightness-90 cursor-pointer ${pins.length > 0 && !activePin ? '' : 'invisible'}`}
           >
-            <List className="w-5 h-5" />
-            <span>{isAr ? `شوف القايمة (${pins.length})` : `See the list (${pins.length})`}</span>
-            <span aria-hidden="true">↓</span>
+            {/* Down in the list the same bar takes the reader back up. */}
+            {scrolled ? <Compass className="w-5 h-5" /> : <List className="w-5 h-5" />}
+            <span>{scrolled ? (isAr ? 'ارجع للخريطة' : 'Back to the map') : isAr ? `شوف القايمة (${pins.length})` : `See the list (${pins.length})`}</span>
+            <span aria-hidden="true">{scrolled ? '↑' : '↓'}</span>
           </button>
 
           {activePin && (
@@ -439,7 +483,7 @@ export const StoreMapView: React.FC<StoreMapViewProps> = ({ userLocation, onOpen
                   <Thumb src={card?.logo} alt={activePin.name} kind="facility" fit="contain" className="w-12 h-12 rounded-xl border border-rose-100 shrink-0" />
                   <div className="min-w-0">
                     <h4 className="text-xs sm:text-sm font-bold text-slate-900 break-words">{card?.title ?? activePin.name}</h4>
-                    {popup.loading ? <p className="text-[11px] text-slate-400 mt-0.5">{isAr ? 'بنحمّل...' : 'Loading...'}</p> : <p className="text-[11px] text-slate-500 mt-0.5 line-clamp-2">{card?.branch.address ?? [card?.branch.city, card?.branch.governorate].filter(Boolean).join(' - ')}</p>}
+                    {popup.loading ? <p className="text-[11px] text-slate-400 mt-0.5">{isAr ? 'بنحمّل...' : 'Loading...'}</p> : <p className="text-[11px] text-slate-500 mt-0.5 line-clamp-2 flex items-center gap-1.5 flex-wrap">{(card?.branch.distance_km ?? activePin.distance_km) != null && <span className="font-bold text-rose-700 flex items-center gap-0.5 shrink-0"><MapPin className="w-3.5 h-3.5" />{formatKm((card?.branch.distance_km ?? activePin.distance_km) as number, isAr)}</span>}{(card?.branch.distance_km ?? activePin.distance_km) != null && (card?.branch.city || card?.branch.governorate || activePin.city || activePin.governorate) && <span>•</span>}<span>{[card?.branch.city ?? activePin.city, card?.branch.governorate ?? activePin.governorate].filter(Boolean).join(' - ')}</span></p>}
                     {card && (card.categories.length > 0 || card.offer_to != null) && (
                       <div className="flex items-center gap-1.5 mt-1 flex-wrap">
                         {card.categories.length > 0 && <span className="text-[10px] font-bold text-slate-600">{card.categories.map((c) => c.name).join(' · ')}</span>}
@@ -460,55 +504,67 @@ export const StoreMapView: React.FC<StoreMapViewProps> = ({ userLocation, onOpen
             </div>
           )}
         </div>
-        <div ref={listRef} data-testid="map-list" className="space-y-2 pt-1">
+        <FloatingBackToMap mapBox={mapBoxRef} list={listRef} />
+        <div ref={listRef} data-testid="map-list" className="space-y-2 pt-1 min-h-[100dvh] scroll-mt-16">
           <h3 className="text-xs font-black text-slate-800 flex items-center gap-1.5"><List className="w-4 h-4 text-[#941946]" />{isAr ? `المنشآت على الخريطة (${pins.length})` : `On the map (${pins.length})`}</h3>
-          {pins.slice(0, shown).map((pin) => (
-            <div key={pin.id} className="p-3 bg-white rounded-xl border border-slate-200/90 shadow-2xs flex items-center justify-between gap-2">
-              <span className="text-xs font-bold text-slate-900 truncate min-w-0">{pin.name}</span>
-              <div className="flex items-center gap-1.5 shrink-0">
-                <button type="button" onClick={() => { setActivePin(pin); mapRef.current?.setView([pin.lat, pin.lng], 15, { animate: true }); mapBoxRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }} className="px-2.5 py-1.5 rounded-lg bg-rose-700 hover:bg-rose-800 text-white text-[11px] font-bold cursor-pointer">{isAr ? 'على الخريطة' : 'On map'}</button>
-                <a href={directionsUrl(pin.lat, pin.lng) ?? undefined} target="_blank" rel="noreferrer" aria-label={isAr ? 'الاتجاهات' : 'Directions'} className="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center"><Navigation className="w-3.5 h-3.5 text-rose-700" /></a>
-              </div>
+          {/* The whole card is the button: a press shows the store on the map. City and governorate are never cut. Same as MapView. */}
+          {listed.map((pin) => (
+            <div
+              key={pin.id}
+              role="button"
+              tabIndex={0}
+              data-testid="map-list-item"
+              aria-pressed={activePin?.id === pin.id}
+              onClick={() => showOnMap(pin)}
+              onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); showOnMap(pin); } }}
+              className={`p-3 bg-white rounded-xl border shadow-2xs flex items-center justify-between gap-2 cursor-pointer active:scale-[0.99] transition-transform ${activePin?.id === pin.id ? 'border-2 border-red-600 ring-2 ring-red-200' : 'border-slate-200/90'}`}
+            >
+              <Thumb src={pin.logo} alt={pin.name} kind="store" fit="contain" className="w-14 h-14 rounded-xl border border-slate-200/80 shrink-0" />
+              <MapPinFacts pin={pin} />
+              <a href={directionsUrl(pin.lat, pin.lng) ?? undefined} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} aria-label={isAr ? 'الاتجاهات' : 'Directions'} className="w-8 h-8 shrink-0 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center"><Navigation className="w-3.5 h-3.5 text-rose-700" /></a>
             </div>
           ))}
           {pins.length > shown && <button type="button" onClick={() => setShown((n) => n + 30)} className="w-full py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">{isAr ? 'عرض المزيد' : 'Show more'}</button>}
-          {/* At the end of the list: one press goes back up to the map. */}
-          <button type="button" data-testid="map-back-button" onClick={() => mapBoxRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })} className="w-full h-12 rounded-2xl bg-[#941946] hover:bg-[#7d1439] text-white text-sm font-black flex items-center justify-center gap-2 active:scale-95 transition-all cursor-pointer">
-            <Compass className="w-5 h-5" />
+          {/* At the end of the list: one press goes back to the very top of the page (the map). It pulses so it is seen. */}
+          <button type="button" data-testid="map-back-button" onClick={backToTop} className="back-pulse w-full h-12 rounded-2xl bg-[#941946] hover:bg-[#7d1439] text-white text-sm font-black flex items-center justify-center gap-2 active:scale-95 cursor-pointer">
+            <Compass className="back-pulse-icon w-5 h-5" />
             <span>{isAr ? 'ارجع للخريطة' : 'Back to the map'}</span>
           </button>
         </div>
         </>
       ) : (
-        <div className="space-y-2.5">
+        <div className="space-y-2.5 min-h-[100dvh]">
           {listFilters}
 
           {list.loading && <ListSkeleton rows={5} />}
           {list.error && <ErrorState onRetry={list.reload} />}
 
           {list.items.map((st) => (
-            <div key={st.id} onClick={() => onOpenStore(st.slug)} className="p-3.5 bg-white rounded-xl border border-slate-200/90 shadow-xs hover:border-rose-300 hover:shadow-md transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div key={st.id} onClick={() => onOpenStore(st.slug)} className="p-3.5 bg-white rounded-xl border border-slate-200/90 shadow-xs hover:border-rose-300 hover:shadow-md transition-all cursor-pointer flex flex-col gap-3">
               <div className="flex items-start gap-3 min-w-0">
                 <Thumb src={st.logo} alt={st.title} kind="facility" fit="contain" className="w-12 h-12 rounded-xl border border-slate-200/80 shrink-0" />
                 <div className="min-w-0">
                   <h4 className="text-xs sm:text-sm font-bold text-slate-900 line-clamp-2 break-words">{st.title}</h4>
+                  {(st.distance_km != null || st.branch?.city || st.branch?.governorate) && (
+                    <div className="flex items-center gap-1.5 mt-0.5 text-[11px] text-slate-500 flex-wrap">
+                      {st.distance_km != null && <span className="font-bold text-rose-700 flex items-center gap-0.5 shrink-0"><MapPin className="w-3.5 h-3.5" />{formatKm(st.distance_km, isAr)}</span>}
+                      {st.distance_km != null && (st.branch?.city || st.branch?.governorate) && <span>•</span>}
+                      <span>{[st.branch?.city, st.branch?.governorate].filter(Boolean).join(' - ')}</span>
+                    </div>
+                  )}
                   {(st.categories.length > 0 || st.offer_to != null) && (
                     <div className="flex items-center gap-1.5 mt-0.5 flex-wrap">
                       {st.categories.length > 0 && <span className="text-[11px] text-slate-500">{st.categories.map((c) => c.name).join(' · ')}</span>}
                       {st.offer_to != null && <span className="text-[10px] font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded border border-rose-100 shrink-0">{isAr ? `خصم ${st.offer_to}%` : `${st.offer_to}% OFF`}</span>}
                     </div>
                   )}
-                  <div className="flex items-center gap-3 mt-1.5 text-[11px] text-slate-500">
-                    {st.distance_km != null && (<><span className="font-bold text-rose-700 flex items-center gap-0.5 shrink-0"><MapPin className="w-3.5 h-3.5" />{formatKm(st.distance_km, isAr)}</span><span>•</span></>)}
-                    <span className="truncate max-w-[12.5rem]">{st.branch?.address ?? st.branch?.city}</span>
-                  </div>
                 </div>
               </div>
-              <div className="flex items-center gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 justify-end">
+              <div className="flex items-stretch gap-2 pt-2 border-t border-slate-100 w-full">
                 {st.branch?.phone && (
-                  <a href={`tel:${st.branch.phone}`} onClick={(e) => e.stopPropagation()} className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs flex items-center gap-1 font-semibold"><Phone className="w-3.5 h-3.5 text-emerald-600" /><span>{st.branch.phone}</span></a>
+                  <a href={`tel:${st.branch.phone}`} onClick={(e) => e.stopPropagation()} className="flex-1 p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs flex items-center justify-center gap-1 font-semibold"><Phone className="w-3.5 h-3.5 text-emerald-600" /><span>{st.branch.phone}</span></a>
                 )}
-                <button onClick={() => onOpenStore(st.slug)} className="px-3.5 py-2 bg-rose-700 hover:bg-rose-800 text-white rounded-lg text-xs font-bold transition-colors shadow-xs cursor-pointer">{isAr ? 'افتح المتجر' : 'Open store'}</button>
+                <button onClick={() => onOpenStore(st.slug)} className="flex-1 px-3.5 py-2 bg-rose-700 hover:bg-rose-800 text-white rounded-lg text-xs font-bold transition-colors shadow-xs cursor-pointer">{isAr ? 'افتح المتجر' : 'Open store'}</button>
               </div>
             </div>
           ))}
@@ -526,7 +582,7 @@ export const StoreMapView: React.FC<StoreMapViewProps> = ({ userLocation, onOpen
         </div>
       )}
 
-      {view === 'list' && scrolled && !drawerOpen && createPortal(
+      {scrolled && !drawerOpen && createPortal(
         <button
           onClick={() => setDrawerOpen(true)}
           className="fixed z-40 bottom-[calc(14.5rem+env(safe-area-inset-bottom))] left-4 w-10 h-10 rounded-full bg-[#941946] hover:bg-[#7b1439] text-white shadow-lg shadow-rose-900/30 flex items-center justify-center active:scale-95 transition-all cursor-pointer animate-in fade-in zoom-in-90 duration-150"
@@ -550,13 +606,10 @@ export const StoreMapView: React.FC<StoreMapViewProps> = ({ userLocation, onOpen
             <div className="p-4 space-y-3 overflow-y-auto text-xs">
               <div className="flex items-center gap-1.5 flex-wrap">
                 {[{ id: null as number | null, name: isAr ? 'الكل' : 'All' }, ...(categories.data ?? [])].map((cat) => (
-                  <button key={cat.id ?? 'all'} onClick={() => pickCategory(cat.id)} className={`px-3 py-1.5 rounded-full font-bold whitespace-nowrap transition-colors ${categoryId === cat.id ? 'bg-rose-700 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}>{cat.name}</button>
+                  <button key={cat.id ?? 'all'} onClick={() => pickInDrawer(cat.id)} className={`px-3 py-1.5 rounded-full font-bold whitespace-nowrap transition-colors ${categoryId === cat.id ? 'bg-rose-700 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}>{cat.name}{'branches_count' in cat && cat.branches_count != null && <span className={`ms-1.5 inline-block min-w-5 rounded-full px-1.5 text-[10px] font-black tabular-nums ${categoryId === cat.id ? 'bg-white/25' : 'bg-white text-slate-500'}`}>{cat.branches_count}</span>}</button>
                 ))}
               </div>
-              {listFilters}
-            </div>
-            <div className="p-4 border-t border-slate-100">
-              <button onClick={() => setDrawerOpen(false)} className="w-full py-3 rounded-2xl bg-[#941946] text-white font-black text-sm cursor-pointer">{isAr ? 'اعرض النتائج' : 'Show results'}</button>
+              {view === 'list' && listFilters}
             </div>
           </div>
         </div>,

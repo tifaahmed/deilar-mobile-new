@@ -193,7 +193,8 @@ export const ProductsView: React.FC<ProductsViewProps> = ({ query, onQueryChange
                 <div>
                   <div className="relative aspect-square overflow-hidden bg-slate-100">
                     <Thumb src={product.image} alt={product.name} kind="product" className="w-full h-full group-hover:scale-108 transition-transform duration-500" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent pointer-events-none"></div>
+
+                    <div className="absolute top-2 left-2"><PointsBadge product={{ pointsPayable: product.points_payable, pointsMax: product.points_max }} iconOnly /></div>
 
                     {member && product.discount != null && (
                       <div className="absolute top-2 right-2">
@@ -202,24 +203,23 @@ export const ProductsView: React.FC<ProductsViewProps> = ({ query, onQueryChange
                         </DiscountTag>
                       </div>
                     )}
-                  </div>
 
-                  <div className="p-2.5 space-y-1.5">
-                    {product.store && (
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setOpenStore({ slug: product.store!.slug, id: product.store!.id });
-                        }}
-                        className="inline-flex items-center gap-1 text-[9.5px] font-bold text-[#941946] hover:text-[#7b1439] bg-rose-50 px-2 py-0.5 rounded-md border border-rose-100/80 transition-colors truncate max-w-full"
-                      >
-                        <StoreIcon className="w-3 h-3 shrink-0" />
-                        <span className="truncate">{product.store.title}</span>
-                      </button>
-                    )}
-
-                    <h3 className="text-xs font-bold text-slate-900 group-hover:text-[#941946] transition-colors line-clamp-2 leading-snug">{product.name}</h3>
-                    <PointsBadge product={{ pointsPayable: product.points_payable, pointsMax: product.points_max }} compact />
+                    {/* Name (and store) over a soft black shade, so the words read on any picture. */}
+                    <div className="absolute inset-x-0 bottom-0 px-2 pt-8 pb-1.5 bg-gradient-to-t from-black/75 via-black/40 to-transparent space-y-1">
+                      {product.store && (
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setOpenStore({ slug: product.store!.slug, id: product.store!.id });
+                          }}
+                          className="inline-flex items-center gap-1 text-[9.5px] font-bold text-[#941946] bg-white/95 px-2 py-0.5 rounded-md shadow-sm max-w-full cursor-pointer"
+                        >
+                          <StoreIcon className="w-3 h-3 shrink-0" />
+                          <span className="truncate">{product.store.title}</span>
+                        </button>
+                      )}
+                      <h3 className="text-xs font-bold text-white line-clamp-2 leading-snug [text-shadow:0_1px_3px_rgb(0_0_0/0.8)]">{product.name}</h3>
+                    </div>
                   </div>
                 </div>
 

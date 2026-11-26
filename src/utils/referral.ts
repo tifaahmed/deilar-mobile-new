@@ -3,6 +3,9 @@ import { App as CapacitorApp } from '@capacitor/app';
 import { ApiError, apiPost } from '../api/http';
 import { claimReferral } from '../api/referral';
 import { reportClientError } from './reportError';
+import { getSession } from './session';
+import { requestAccess } from './accessEvents';
+import { PUSH_OPEN_EVENT } from './push';
 
 /**
  * The referral code is the REFERRER'S CARD NUMBER. It arrives from a shared link (`https://…/r/<number>`, or `?ref=<number>`), is kept on
@@ -17,7 +20,9 @@ export function parseReferralCode(input: string): string | null {
   let value: string | null = null;
   try {
     const url = new URL(input, 'https://deilar.invalid');
-    value = url.searchParams.get('ref') ?? url.pathname.match(/\/r\/([^/?#]+)/)?.[1] ?? null;
+    // `deilar://r/<number>` (the site's «open the app» page) puts the `r` in the host.
+    const custom = url.protocol === 'deilar:' && url.host === 'r' ? url.pathname.replace(/^\/+/, '').split('/')[0] : null;
+    value = url.searchParams.get('ref') ?? custom ?? url.pathname.match(/\/r\/([^/?#]+)/)?.[1] ?? null;
   } catch {
     value = null;
   }
@@ -108,7 +113,7 @@ export async function matchInstallReferral(): Promise<void> {
 
   try {
     const { data } = await apiPost<{ data: { code: string | null } }>('/mobile/referral/match', {});
-    if (data.code && !pendingReferralCode()) rememberReferralCode(data.code);
+    if (data.code && !pendingReferralCode()) { rememberReferralCode(data.code); announceReferral(); }
     try {
       localStorage.setItem(MATCHED_KEY, '1');
     } catch {
@@ -125,6 +130,18 @@ export async function matchInstallReferral(): Promise<void> {
   }
 }
 
+/**
+ * A link (or the install match) brought a code: a visitor who is not signed in is taken straight to the new-member sign-up, with the
+ * code kept for it. A signed-in member only keeps the code (the profile's code entry decides whether it can still count).
+ */
+export function announceReferral(): void {
+  if (getSession().token) return;
+  window.setTimeout(() => {
+    window.dispatchEvent(new Event(PUSH_OPEN_EVENT));
+    requestAccess('visitor');
+  }, 700);
+}
+
 /** At start-up: a link that opened the app (or the web build) leaves its code on the phone. */
 export function captureReferralLinks(): void {
   const fromHere = parseReferralCode(window.location.href);
@@ -134,11 +151,11 @@ export function captureReferralLinks(): void {
 
   void CapacitorApp.getLaunchUrl().then((launch) => {
     const code = launch?.url ? parseReferralCode(launch.url) : null;
-    if (code) rememberReferralCode(code);
+    if (code) { rememberReferralCode(code); announceReferral(); }
   }).catch(() => undefined).then(() => matchInstallReferral());
 
   void CapacitorApp.addListener('appUrlOpen', ({ url }) => {
     const code = parseReferralCode(url);
-    if (code) rememberReferralCode(code);
+    if (code) { rememberReferralCode(code); announceReferral(); }
   });
 }

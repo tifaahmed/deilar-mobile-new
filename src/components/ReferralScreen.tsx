@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Check, ChevronDown, Copy, Gift, MessageCircle, Share2, Users, Wallet } from 'lucide-react';
+import { Check, ChevronDown, Copy, MessageCircle, Share2, Users, Wallet } from 'lucide-react';
 import { Capacitor } from '@capacitor/core';
 import { Share } from '@capacitor/share';
 import { navigate } from '../router';
@@ -17,6 +17,19 @@ const PLAN_AR = { month: 'شهري', half: 'نصف سنوي', year: 'سنوي', 
 const PLAN_EN = { month: 'monthly', half: 'half-year', year: 'yearly', other: 'subscription' } as const;
 
 /** The stage chip of one invited member: where they are right now. */
+const EXPLAIN_AR: Record<string, string> = {
+  registered: 'عدد الناس اللي سجّلوا في التطبيق وكودك مسجّل عليهم (من اللينك أو بكتابة رقم كارتك). كل شخص بيتعد مرة واحدة بس.',
+  paid: 'اللي من دول دفعوا اشتراك فعلاً (أي طريقة دفع اتقبلت). مجرد التسجيل أو التجربة المجانية مش بتتحسب هنا.',
+  'trial-earned': 'اللي خدته من كل شخص سجّل بكودك وبدأ تجربته. بيتحسب مرة واحدة لكل شخص، وبيتحط في محفظتك.',
+  commission: 'نسبة من اللي كل شخص دفعه فعلاً في اشتراكه (بعد أي خصم)، في أول اشتراك وكل تجديد. لو الدفعة اتردت بتتخصم تاني.',
+};
+const EXPLAIN_EN: Record<string, string> = {
+  registered: 'People who signed up with your code (from your link or by typing your card number). Each person is counted once.',
+  paid: 'Of those, the ones who really paid a subscription (any accepted payment). Signing up or a free trial is not counted here.',
+  'trial-earned': 'What you got for each person who signed up with your code and started a trial. Paid once per person, into your wallet.',
+  commission: 'A share of what each person really paid for their subscription (after any discount), on the first one and every renewal. Reversed if the payment is refunded.',
+};
+
 export function stageLabel(r: Pick<ReferralRow, 'stage' | 'plan'>, isAr: boolean): { text: string; tone: string } {
   const plan = r.plan ? (isAr ? PLAN_AR : PLAN_EN)[r.plan] : '';
   const map: Record<ReferralStage, { ar: string; en: string; tone: string }> = {
@@ -56,6 +69,7 @@ export const ReferralScreen: React.FC = () => {
   const [copied, setCopied] = useState(false);
   const [shareNotice, setShareNotice] = useState<ShareOutcome>('none');
   const [open, setOpen] = useState<number | null>(null);
+  const [explain, setExplain] = useState<string | null>(null);
 
   useEffect(() => {
     if (!token) return;
@@ -78,7 +92,6 @@ export const ReferralScreen: React.FC = () => {
   if (!info) return <p className="text-xs font-semibold text-slate-400">{isAr ? 'بنحمّل…' : 'Loading…'}</p>;
   if (!info.enabled) return <p className="p-3 rounded-xl text-xs font-bold bg-slate-50 text-slate-600">{isAr ? 'الدعوات متوقفة حالياً.' : 'Invitations are not available right now.'}</p>;
 
-  const { trial_bonus: trial, plans } = info.amounts;
   const n = (v: number) => formatNumber(v, isAr);
   const cur = isAr ? 'ج.م' : 'EGP';
 
@@ -110,32 +123,6 @@ export const ReferralScreen: React.FC = () => {
 
   return (
     <div className="space-y-3 text-right" data-testid="referral-screen">
-      <div className="rounded-3xl bg-gradient-to-l from-[#941946] to-[#c2305f] text-white p-4 space-y-1">
-        <p className="flex items-center gap-2 text-base font-black"><Gift className="w-5 h-5" /> {isAr ? 'ادعي صحابك واكسب' : 'Invite friends and earn'}</p>
-        <p className="text-xs leading-6 text-white/90">
-          {isAr
-            ? `لما صاحبك ينزّل التطبيق بلينكك ويبدأ التجربة تاخد ${n(trial)} ${cur} في محفظتك، وبعدها عمولة على كل اشتراك يدفعه (وكل تجديد). الخصم والعمولة بيختلفوا حسب الباقة:`
-            : `When your friend installs with your link and starts the trial you get ${trial} ${cur} in your wallet, then a commission on every subscription they pay (renewals too). The discount and the commission depend on the plan:`}
-        </p>
-        {plans && (
-          <ul className="space-y-1 text-[11px] font-bold" data-testid="referral-plans">
-            {(['month', 'half', 'year'] as const).filter((key) => plans[key]).map((key) => {
-              const rule = plans[key]!;
-              const earn = rule.commission_type === 'fixed'
-                ? `${n(rule.commission_fixed)} ${cur}`
-                : `${n(rule.commission_percent)}%`;
-              return (
-                <li key={key} data-testid={`referral-plan-${key}`} className="rounded-xl bg-white/15 px-3 py-1.5">
-                  {isAr
-                    ? `${PLAN_AR[key]}: صاحبك ياخد خصم ${n(rule.discount)} ${cur} · انت تاخد ${earn}`
-                    : `${PLAN_EN[key]}: your friend gets ${n(rule.discount)} ${cur} off · you earn ${earn}`}
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </div>
-
       {info.code && info.link ? (
         <section className="rounded-3xl bg-white border-2 border-slate-200 p-4 space-y-3 text-center">
           <p className="text-xs font-bold text-slate-500">{isAr ? 'كودك (رقم عضويتك)' : 'Your code (card number)'}</p>
@@ -164,19 +151,22 @@ export const ReferralScreen: React.FC = () => {
         <h2 className="text-sm font-black text-slate-900 flex items-center gap-1.5"><Wallet className="w-4 h-4" /> {isAr ? 'لوحة أرباحك' : 'Your earnings'}</h2>
         <div className="grid grid-cols-2 gap-2">
           {[
-            ['registered', isAr ? 'سجّلوا / دفعوا' : 'Signed up / paid', `${n(info.totals.registered)}/${n(info.totals.subscribed)}`],
-            ['trials', isAr ? 'بدأوا التجربة' : 'Started a trial', n(info.totals.trials)],
+            ['registered', isAr ? 'سجّلوا بكودك' : 'Signed up with your code', n(info.totals.registered)],
+            ['paid', isAr ? 'اشتركوا (دفعوا)' : 'Subscribed (paid)', n(info.totals.subscribed)],
             ['trial-earned', isAr ? 'مكافآت التجربة' : 'Trial rewards', `${n(info.totals.trial_earned)} ${cur}`],
             ['commission', isAr ? 'عمولات الاشتراكات' : 'Subscription commissions', `${n(info.totals.commission_earned)} ${cur}`],
-            ['earned', isAr ? 'إجمالي الأرباح' : 'Total earned', `${n(info.totals.earned)} ${cur}`],
-            ['wallet', isAr ? 'رصيد المحفظة' : 'Wallet balance', `${n(info.totals.wallet_balance)} ${cur}`],
           ].map(([key, label, value]) => (
-            <div key={key} className="rounded-xl bg-slate-50 px-3 py-2">
-              <p className="text-[10px] font-bold text-slate-500">{label}</p>
+            <button key={key} type="button" onClick={() => setExplain(explain === key ? null : key)} data-testid={`referral-tile-${key}`} aria-expanded={explain === key} className={`text-start rounded-xl px-3 py-2 cursor-pointer ${explain === key ? 'bg-[#941946]/10 ring-2 ring-[#941946]' : 'bg-slate-50'}`}>
+              <p className="text-[10px] font-bold text-slate-500">{label} <span aria-hidden>ⓘ</span></p>
               <p className="text-base font-black text-slate-900 tabular-nums" dir="ltr" data-testid={`referral-stat-${key}`}>{value}</p>
-            </div>
+            </button>
           ))}
         </div>
+        {explain && (
+          <p role="note" data-testid="referral-explain" className="rounded-xl bg-amber-50 border border-amber-200 p-2 text-xs font-bold text-amber-900 leading-relaxed">
+            {(isAr ? EXPLAIN_AR : EXPLAIN_EN)[explain]}
+          </p>
+        )}
         <p className="text-[10px] font-semibold text-slate-400">
           {isAr
             ? `ضغطوا على لينكك ${n(info.totals.clicks)} مرة، وفتحوا التطبيق ${n(info.totals.app_opens)} مرة (أرقام إجمالية فقط).`

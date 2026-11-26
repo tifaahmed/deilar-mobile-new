@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { LegalConsent } from './LegalPages';
-import { ArrowLeft, CheckCircle2, CreditCard, Loader2, MessageCircle, Phone, PhoneCall, ShieldCheck, Sparkles, UserPlus, UserRound, X } from 'lucide-react';
-import { ApiError, postContactMessage } from '../api/http';
+import { ArrowLeft, Phone, CheckCircle2, CreditCard, Loader2, MessageCircle, ShieldCheck, Sparkles, UserPlus, UserRound, X } from 'lucide-react';
+import { pendingReferralCode } from '../utils/referral';
+import { ApiError } from '../api/http';
 import { previewSignIn } from '../utils/quizStore';
 import { getTrialDays, trialPhrase } from '../utils/trialDays';
 import { cardPhoneHint, fetchCard, phoneHasCard, requestCardOtp, requestCardPhone, requestOtp, verifyCardOtp, verifyCardPhone, verifyOtp } from '../api/auth';
@@ -37,8 +38,8 @@ interface AccessModalProps {
  *
  * Typing a card number first never blocks signing in later: the session keeps
  * the number that was entered, and a later sign-in only fills it in when it is empty.
- * The phone typed here is also sent to the Contact Us inbox (source: card popup),
- * so the team can call people who started but never finished.
+ * The popup does NOT write to the Contact Us inbox (owner decision 2026-11-23): a visitor who types name +
+ * phone goes straight to sign-up / the free card.
  */
 export const AccessModal: React.FC<AccessModalProps> = ({ onClose, initialStep = 'choose', newAccount = false }) => {
   // Shrinks the whole card to the screen when its content is taller than the viewport, so nothing ever scrolls.
@@ -131,22 +132,12 @@ export const AccessModal: React.FC<AccessModalProps> = ({ onClose, initialStep =
     setBusy(true);
     setError(null);
 
-    // Best effort and only once per number: a failure here must never block signing in.
-    if (getSession().leadPhone !== target) {
-      postContactMessage({
-        phone: target,
-        message: isAr ? 'طلب كارت ديلر مجاناً من تطبيق الموبايل' : 'Free Deilar card request from the mobile app',
-        source: 'card_popup',
-      })
-        .then(() => updateSession({ leadPhone: target }))
-        .catch(() => undefined);
-    }
-
     try {
       const sent = await requestOtp(target);
       setFixed(sent.member_fixed ? { until: sent.fixed_until ?? null } : null);
       setCodeLength(sent.code_length);
-      setMaskedPhone(sent.phone_masked);
+      // The visitor typed this number themselves, so it is shown whole; the card-number flow below keeps the masked one.
+      setMaskedPhone(target);
       setResendIn(sent.resend_after);
       setCode('');
       setStep('code');
@@ -248,7 +239,20 @@ export const AccessModal: React.FC<AccessModalProps> = ({ onClose, initialStep =
       }
     } catch (e) {
       setCode('');
-      setError(messageOf(e, 'الكود غلط', 'That code is not right'));
+      // Said in the app's own words (the API's text is English): a stale code asks for a new one, a wrong one counts down.
+      const reason = e instanceof ApiError ? e.reason : undefined;
+      const left = e instanceof ApiError ? Number(e.body?.attempts_left) : NaN;
+      if (reason === 'expired') {
+        setError(isAr ? 'الكود خلص وقته. دوس «ابعت الكود تاني» واكتب الكود الجديد.' : 'That code has expired. Tap “Resend code” and enter the new one.');
+        setResendIn(0);
+      } else if (reason === 'too_many_attempts') {
+        setError(isAr ? 'جرّبت كود غلط كتير. دوس «ابعت الكود تاني» وجرّب بكود جديد.' : 'Too many wrong tries. Tap “Resend code” for a new one.');
+        setResendIn(0);
+      } else if (reason === 'invalid') {
+        setError(isAr ? `الكود غلط${Number.isFinite(left) ? ` — فاضل ${left} محاولات` : ''}` : `That code is not right${Number.isFinite(left) ? ` — ${left} tries left` : ''}`);
+      } else {
+        setError(messageOf(e, 'الكود غلط', 'That code is not right'));
+      }
       codeInput.current?.focus();
     } finally {
       setBusy(false);
@@ -270,12 +274,6 @@ export const AccessModal: React.FC<AccessModalProps> = ({ onClose, initialStep =
     setError(null);
 
     try {
-      await postContactMessage({
-        phone: cleanPhone,
-        name,
-        message: isAr ? `زائر جديد: ${name}` : `New visitor: ${name}`,
-        source: 'card_popup',
-      });
       updateSession({ name, phone: cleanPhone, leadPhone: cleanPhone });
 
       // A number that holds no card yet is offered the free trial. One that already has a card is signed in with
@@ -378,7 +376,14 @@ export const AccessModal: React.FC<AccessModalProps> = ({ onClose, initialStep =
   });
 
   return (
-    <div onClick={(e) => e.stopPropagation()} className="fixed inset-0 z-[999] bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 animate-in fade-in duration-150">
+    <div
+      data-testid="access-backdrop"
+      onClick={(e) => {
+        // A tap on the dark area (not the card) closes the forms that hold nothing secret; the code step keeps what was typed.
+        if (e.target === e.currentTarget && (step === 'visitor' || step === 'choose') && !notice && !busy) onClose();
+        else e.stopPropagation();
+      }}
+      className="fixed inset-0 z-[999] bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 animate-in fade-in duration-150">
       {notice && (
         <div role="alertdialog" aria-modal="true" dir={isAr ? 'rtl' : 'ltr'} className="absolute inset-0 z-10 bg-black/70 flex items-center justify-center p-4">
           <div className="w-full max-w-sm bg-white text-slate-900 rounded-3xl p-5 space-y-3">
@@ -470,6 +475,10 @@ export const AccessModal: React.FC<AccessModalProps> = ({ onClose, initialStep =
                     {busy ? <Loader2 className="w-5 h-5 animate-spin" /> : <ShieldCheck className="w-5 h-5" />}
                     <span>{isAr ? 'ابعت كود التحقق' : 'Send verification code'}</span>
                   </button>
+                  <button type="button" data-testid="phone-to-card" onClick={() => { setCardHint(null); setStep('card'); }} className="w-full flex items-center justify-center gap-2 py-2.5 rounded-2xl border border-white/15 text-sm font-bold text-amber-300 hover:bg-white/5 cursor-pointer">
+                    <CreditCard className="w-5 h-5" />
+                    <span>{isAr ? 'أو ادخل برقم العضوية' : 'Or sign in with your membership number'}</span>
+                  </button>
                   <LegalConsent className="text-slate-400 text-center" />
                 </form>
               )}
@@ -524,6 +533,11 @@ export const AccessModal: React.FC<AccessModalProps> = ({ onClose, initialStep =
                     <span className="text-sm font-bold text-slate-200">{isAr ? 'زائر جديد' : 'New visitor'}</span>
                     {back('choose')}
                   </div>
+                  {pendingReferralCode() && (
+                    <p data-testid="visitor-referral" className="rounded-2xl border border-emerald-400/50 bg-emerald-400/10 px-3 py-2 text-xs font-bold leading-relaxed text-emerald-200">
+                      {isAr ? <>كود الدعوة <bdi dir="ltr" className="font-mono">{pendingReferralCode()}</bdi> جاهز — هيتحط تلقائي لما تكمّل تسجيلك.</> : <>Invitation code <bdi dir="ltr" className="font-mono">{pendingReferralCode()}</bdi> is ready — it is added automatically when you finish signing up.</>}
+                    </p>
+                  )}
                   <div className="relative">
                     <UserRound className={`w-7 h-7 text-amber-400 absolute ${isAr ? 'right-3' : 'left-3'} top-1/2 -translate-y-1/2`} />
                     <input type="text" required autoFocus placeholder={isAr ? 'الاسم' : 'Name'} value={visitorName} onChange={(e) => { setVisitorName(e.target.value); setError(null); }} className={field.replace('font-mono tracking-wider', '')} />
@@ -650,16 +664,10 @@ export const AccessModal: React.FC<AccessModalProps> = ({ onClose, initialStep =
               )}
 
               {/* Whatever went wrong, the member can reach customer service from here (numbers come from the admin settings). */}
-              {error && (contact.phone || contact.whatsapp) && (
+              {error && contact.whatsapp && (
                 <div className="space-y-2 pt-1">
                   <p className="text-sm text-slate-400 font-bold">{isAr ? 'كلّم خدمة العملاء:' : 'Contact customer service:'}</p>
-                  <div className="grid grid-cols-2 gap-2">
-                    {contact.phone && (
-                      <a href={`tel:${contact.dial ?? contact.phone}`} className="py-3 rounded-2xl bg-slate-800 border border-slate-700 text-white text-sm font-bold flex items-center justify-center gap-1.5">
-                        <PhoneCall className="w-4 h-4 text-amber-400" />
-                        <span dir="ltr" className="font-mono">{contact.phone}</span>
-                      </a>
-                    )}
+                  <div className="grid grid-cols-1 gap-2">
                     {contact.whatsapp && (
                       <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer" className="py-3 rounded-2xl bg-[#25D366] text-white text-sm font-bold flex items-center justify-center gap-1.5">
                         <MessageCircle className="w-4 h-4" />

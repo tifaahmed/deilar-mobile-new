@@ -97,7 +97,7 @@ export const AreaModal: React.FC<AreaModalProps> = ({ lat, lng, lockedGovernorat
   };
 
   const distanceLabel = (o: Option) =>
-    o.distance === undefined ? '' : o.distance === 0 ? (isAr ? 'موقعك الحالي' : 'You are here') : isAr ? `${o.distance} كم` : `${o.distance} km`;
+    o.distance === undefined ? '' : o.distance === 0 ? (isAr ? 'موقعك الحالي' : 'You are here') : isAr ? `${o.distance} كيلو` : `${o.distance} km`;
 
   const currentCityId = getArea()?.city?.id;
   const title = gov ? (isAr ? 'اختار مدينتك' : 'Choose your city') : isAr ? 'اختار محافظتك' : 'Choose your governorate';

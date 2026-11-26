@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Award, Camera, ChevronDown, Crown, Loader2, Pencil, Phone, Star, Trash2, Users } from 'lucide-react';
+import { Camera, ChevronDown, Crown, Loader2, Pencil, Phone, Star, Trash2, Users } from 'lucide-react';
 import { cardImageUrl } from '../api/auth';
 import { deleteRelative, fetchFamilyOverview, updateRelative, uploadRelativeAvatar, type FamilyCirclePerson, type FamilyOverview } from '../api/family';
 import { ApiError } from '../api/http';
 import { useLanguage } from '../context/LanguageContext';
 import { reportClientError } from '../utils/reportError';
+import { navigate, routeHref } from '../router';
 import { ImageViewer } from './ImageViewer';
 import { TransfersPanel } from './TransfersPanel';
 
@@ -108,7 +109,7 @@ const RelativeTools: React.FC<{ token: string; p: FamilyCirclePerson; onChanged:
   );
 };
 
-/** One person: only the photo and the name show until the row is opened; the rest (phone, points, badges, card) is inside. */
+/** One person: only the photo and the name show until the row is opened; the rest (phone, points, card) is inside. */
 const Person: React.FC<{ p: FamilyCirclePerson; dark: boolean; token: string; onCard: (number: string) => void; onChanged: () => void }> = ({ p, dark, token, onCard, onChanged }) => {
   const { isAr } = useLanguage();
   const [open, setOpen] = useState(false);
@@ -133,9 +134,14 @@ const Person: React.FC<{ p: FamilyCirclePerson; dark: boolean; token: string; on
             {head && <Crown className="w-3.5 h-3.5 shrink-0" />}
             {head ? (isAr ? 'صاحب الكارت الأساسي' : 'Primary card holder') : p.relationship_label || p.relationship || ''}
           </span>
+          {!head && (p.is_trial || p.state === 'expired') && (
+            <span data-testid={`relative-state-${p.id}`} className={`inline-block me-1 mt-0.5 text-[10px] font-black px-1.5 py-0.5 rounded-full ${p.state === 'expired' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-800'}`}>
+              {p.state === 'expired' ? (isAr ? 'انتهى' : 'Expired') : isAr ? 'تجريبي' : 'Trial'}
+            </span>
+          )}
           {p.approval_status && p.approval_status !== 'approved' && (
             <span className={`inline-block mt-0.5 text-[10px] font-bold px-1.5 py-0.5 rounded-full ${p.approval_status === 'rejected' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}`}>
-              {p.approval_status === 'rejected' ? (isAr ? 'مرفوض' : 'Rejected') : isAr ? 'مستني الموافقة' : 'Awaiting approval'}
+              {p.approval_status === 'rejected' ? (isAr ? 'مرفوض' : 'Rejected') : isAr ? 'مستني الدفع' : 'Awaiting payment'}
             </span>
           )}
         </span>
@@ -155,7 +161,7 @@ const Person: React.FC<{ p: FamilyCirclePerson; dark: boolean; token: string; on
             )}
             {p.phone && p.phone_verified === false && <span className="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 font-bold">{isAr ? 'رقم مش متأكد منه' : 'Phone not verified'}</span>}
             <span dir="ltr" className="font-mono text-slate-500">#{p.membership_number}</span>
-            {p.approval_status === 'pending' && <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">{isAr ? 'مستني الموافقة' : 'Awaiting approval'}</span>}
+            {p.approval_status === 'pending' && <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">{isAr ? 'مستني الدفع' : 'Awaiting payment'}</span>}
             {p.approval_status === 'rejected' && <span className="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold">{isAr ? 'مرفوض' : 'Rejected'}{p.rejection_reason ? ` • ${p.rejection_reason}` : ''}</span>}
           </div>
 
@@ -165,7 +171,7 @@ const Person: React.FC<{ p: FamilyCirclePerson; dark: boolean; token: string; on
               [isAr ? 'رقم الكارت' : 'Card number', p.membership_number, true],
               [isAr ? 'الرقم القومي' : 'National ID', p.national_id, true],
               [isAr ? 'تاريخ الميلاد' : 'Date of birth', p.date_of_birth, true],
-              [isAr ? 'الحالة' : 'Status', p.is_active ? (isAr ? 'مفعل' : 'Active') : isAr ? 'مش مفعّل' : 'Inactive', false],
+              [isAr ? 'الحالة' : 'Status', p.state === 'expired' || p.state === 'trial_expired' ? (isAr ? 'منتهي' : 'Expired') : p.is_trial ? (isAr ? 'تجريبي' : 'Trial') : p.is_active ? (isAr ? 'مفعل' : 'Active') : isAr ? 'مش مفعّل' : 'Inactive', false],
             ] as [string, string | null | undefined, boolean][]).filter(([, v]) => v).map(([k, v, ltr]) => (
               <div key={k} className="min-w-0">
                 <dt className="text-slate-500">{k}</dt>
@@ -174,13 +180,22 @@ const Person: React.FC<{ p: FamilyCirclePerson; dark: boolean; token: string; on
             ))}
           </dl>
 
-          {p.badges.length > 0 && (
-            <div className="flex flex-wrap gap-1">
-              {p.badges.map((b) => (
-                <span key={`${b.quiz}-${b.title}`} className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#941946]/10 text-[#941946]">
-                  <Award className="w-3 h-3" />{b.title}
-                </span>
-              ))}
+          {!head && (p.is_trial || p.state === 'expired') && (
+            <div data-testid={`relative-pay-${p.id}`} className={`rounded-xl border px-3 py-2 space-y-1.5 text-[11px] font-bold ${p.state === 'expired' ? 'bg-red-50 border-red-200 text-red-800' : 'bg-amber-50 border-amber-200 text-amber-900'}`}>
+              <p>
+                {p.state === 'expired'
+                  ? isAr ? 'اشتراك الفرد ده خلص. ادفع عشان يرجع يشتغل.' : 'This person’s card has ended. Pay to bring it back.'
+                  : isAr ? 'الفرد ده على التجربة المجانية. لازم تدفع عشان يتفعّل بشكل كامل.' : 'This person is on the free trial. Pay to activate it fully.'}
+                {p.expires_on && <> <span dir="ltr">{isAr ? 'ينتهي في' : 'Ends on'} {p.expires_on}</span></>}
+              </p>
+              {/* The relative themself pays their own fee (5 a month / 60 a year, drawn just below); the card owner goes to the subscription. */}
+              <button
+                type="button"
+                onClick={() => (p.is_me ? document.getElementById('relative-fee')?.scrollIntoView({ behavior: 'smooth', block: 'center' }) : navigate(routeHref({ tab: 'mycard', section: 'pay' })))}
+                className="w-full rounded-lg bg-[#941946] py-2 text-xs font-black text-white cursor-pointer"
+              >
+                {p.is_me ? (isAr ? '💳 ادفع اشتراكك إنت' : '💳 Pay for yourself') : isAr ? '💳 شوف الدفع' : '💳 See payment'}
+              </button>
             </div>
           )}
 
@@ -195,9 +210,12 @@ const Person: React.FC<{ p: FamilyCirclePerson; dark: boolean; token: string; on
 
           {p.editable && <RelativeTools token={token} p={p} onChanged={onChanged} />}
 
-          <button type="button" onClick={() => onCard(p.membership_number)} className="block w-full cursor-pointer" aria-label={isAr ? 'عرض الكارت' : 'View card'}>
-            <img src={cardImageUrl(p.membership_number, 'front')} loading="lazy" alt="" className="w-full max-w-xs mx-auto rounded-xl shadow-sm" />
-          </button>
+          {/* An ended card is not drawn. */}
+          {p.state !== 'expired' && p.state !== 'trial_expired' && (
+            <button type="button" onClick={() => onCard(p.membership_number)} className="block w-full cursor-pointer" aria-label={isAr ? 'عرض الكارت' : 'View card'}>
+              <img src={cardImageUrl(p.membership_number, 'front')} loading="lazy" alt="" className="w-full max-w-xs mx-auto rounded-xl shadow-sm" />
+            </button>
+          )}
         </div>
       )}
     </div>
@@ -205,7 +223,7 @@ const Person: React.FC<{ p: FamilyCirclePerson; dark: boolean; token: string; on
 };
 
 /**
- * The family of the signed-in member: everyone on the card with phone, card picture, loyalty points and badges.
+ * The family of the signed-in member: everyone on the card with phone, card picture, loyalty points (the game's badges are not shown here).
  * A relative sees the card they belong to (the primary holder first, in gold); after paying and becoming primary
  * they keep seeing the old family in a second list. All of it is the backend's (`GET /family/overview`).
  */

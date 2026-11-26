@@ -52,6 +52,8 @@ export async function startPush(memberToken?: string | null): Promise<void> {
       await PushNotifications.addListener('registrationError', () => {
         /* no Google services / permission refused: nothing to do */
       });
+      // A notification that arrives while the app is open: the transfer pop-up looks for what just landed.
+      await PushNotifications.addListener('pushNotificationReceived', () => window.dispatchEvent(new Event('deilar:push-received')));
       await PushNotifications.addListener('pushNotificationActionPerformed', (a) => open(a.notification.data?.url));
 
       let permission = await PushNotifications.checkPermissions();

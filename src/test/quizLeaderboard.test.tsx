@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('../api/leaderboard', () => ({
@@ -24,5 +24,14 @@ describe('the quiz leaderboard', () => {
     expect(screen.getByText('عمر خ.')).toBeTruthy();
     expect(document.querySelectorAll('li').length).toBe(3);
     expect(document.body.textContent).toContain('🏆');
+  });
+
+  it('has a button that scrolls the list to my own row', async () => {
+    const scroll = vi.fn();
+    Element.prototype.scrollIntoView = scroll;
+    render(<QuizLeaderboard />);
+    fireEvent.click(await screen.findByTestId('leaderboard-jump'));
+    expect(scroll).toHaveBeenCalledTimes(1);
+    expect(scroll.mock.contexts[0]).toBe(document.querySelector('[data-me="true"]'));
   });
 });

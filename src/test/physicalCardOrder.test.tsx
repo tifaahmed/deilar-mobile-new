@@ -25,6 +25,17 @@ vi.mock('../api/auth', () => ({
   fetchProfile: vi.fn().mockResolvedValue({ name: 'Ahmed Ali', phone: '01062587475', email: null }),
   fetchSavedAddress: vi.fn().mockResolvedValue(null),
 }));
+vi.mock('../api/orders', async (orig) => ({
+  ...(await orig<typeof import('../api/orders')>()),
+  fetchMyOrdersFrom: vi.fn().mockResolvedValue([
+    { order_code: 'DL-CARD0001', source: 'physical_card', total_amount: 100, delivery_status: { value: 'pending', label: 'Pending' }, payment_status: { value: 'pending', label: 'Unpaid' }, items: [] },
+  ]),
+}));
+const held = vi.hoisted(() => ({ total: 5000 }));
+vi.mock('../utils/quizStore', () => ({
+  refreshLoyalty: vi.fn().mockResolvedValue(undefined),
+  useLoyalty: () => ({ total: held.total, pending: 0, money: { points_per_egp: 100, wallet_balance: 30, points_max_per_order: null, points_blocked: null } }),
+}));
 vi.mock('../api/endpoints', () => ({ fetchShopSettings: vi.fn().mockResolvedValue({ wallet_number: null }) }));
 
 const wrap = () => render(<LanguageProvider><PhysicalCardOrder token="t" /></LanguageProvider>);
@@ -59,5 +70,34 @@ describe('PhysicalCardOrder', () => {
     wrap();
     await waitFor(() => expect(screen.getByRole('alert')).toBeTruthy());
     expect(screen.queryByText(/تأكيد الطلب والدفع|Confirm the order and pay/)).toBeNull();
+  });
+
+  it('offers points and the wallet on a press and explains the discount lines', async () => {
+    wrap();
+    await waitFor(() => expect(screen.getByTestId('points-toggle')).toBeTruthy());
+    // 1 card × 50 + 50 shipping = 100 before anything is pressed.
+    expect(screen.queryByTestId('points-line')).toBeNull();
+    fireEvent.click(screen.getByTestId('wallet-toggle').querySelector('input')!);
+    expect(screen.getByTestId('wallet-line').textContent).toContain('-30');
+    // Points then cover the whole card price, so the wallet is left alone.
+    fireEvent.click(screen.getByTestId('points-toggle').querySelector('input')!);
+    expect(screen.getByTestId('points-line').textContent).toContain('-50');
+    expect(screen.queryByTestId('wallet-line')).toBeNull();
+  });
+
+  it('keeps card orders in their own list on this page', async () => {
+    wrap();
+    await waitFor(() => expect(screen.getByTestId('card-orders').textContent).toContain('DL-CARD0001'));
+  });
+
+  it('says why points cannot be used yet instead of showing nothing', async () => {
+    held.total = 40; // less than one pound's worth (100 points = 1 EGP)
+    try {
+      wrap();
+      expect((await screen.findByTestId('points-hint')).textContent).toMatch(/رصيدك|your balance|you have/i);
+      expect(screen.queryByTestId('points-toggle')).toBeNull();
+    } finally {
+      held.total = 5000;
+    }
   });
 });

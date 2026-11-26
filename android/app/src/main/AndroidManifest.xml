@@ -34,6 +34,14 @@
                 <data android:scheme="https" android:host="www.deilar.com" android:path="/app" />
             </intent-filter>
 
+            <!-- The site's «open the app» page for an invitation (deilar://r/<card number>) opens the app even before App Links are verified. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="deilar" android:host="r" />
+            </intent-filter>
+
         </activity>
 
         <provider
@@ -50,6 +58,8 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- The short buzz on button presses and the quiz answers (navigator.vibrate). -->
+    <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
     <!-- The app asks for your position at start, to show the facilities nearest to you. -->

@@ -189,6 +189,8 @@ export interface StatusMove {
 /** One order as the tracking screen shows it (the API's own snapshot, never the live catalogue). */
 export interface OrderDetail {
   order_code: string;
+  /** Where it came from: `physical_card` and `relative_fee` orders live in their own screens, never in the products list. */
+  source?: string | null;
   placed_at: string | null;
   customer_full_name: string | null;
   customer_phone: string | null;
@@ -244,6 +246,9 @@ export async function fetchOrder(code: string): Promise<OrderDetail | null> {
 
 /** Every order of the signed-in member, newest first (survives clearing the app's data). */
 export const fetchMyOrders = (token: string) => apiGetAuth<{ data: OrderDetail[] }>('/orders', token, { per_page: 50 }).then((r) => r.data);
+
+/** Only the member's orders of one kind (e.g. `physical_card`), newest first. */
+export const fetchMyOrdersFrom = (token: string, source: string) => apiGetAuth<{ data: OrderDetail[] }>('/orders', token, { per_page: 50, source }).then((r) => r.data);
 
 /** Hands the guest orders this device placed to the member who just signed in. Orders that already belong to someone are left alone. */
 export const claimOrders = (token: string, codes: string[]) => apiPost<{ data: { claimed: string[] } }>('/orders/claim', { codes }, undefined, token);

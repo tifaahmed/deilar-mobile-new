@@ -33,11 +33,11 @@ export function directionsUrl(lat: number | null | undefined, lng: number | null
   return fallback ?? null;
 }
 
-/** "1.2 km" / "350 m". */
+/** "1.2 km" / "350 m" — in Arabic "1.2 كيلو" / "350 متر". */
 export function formatKm(km: number | null | undefined, isAr: boolean): string | null {
   if (km == null) return null;
-  if (km < 1) return `${Math.round(km * 1000)} ${isAr ? 'م' : 'm'}`;
-  return `${km.toFixed(1)} ${isAr ? 'كم' : 'km'}`;
+  if (km < 1) return `${Math.round(km * 1000)} ${isAr ? 'متر' : 'm'}`;
+  return `${km.toFixed(1)} ${isAr ? 'كيلو' : 'km'}`;
 }
 
 /** Rounds a coordinate so nearby positions share one cacheable URL (~110 m at 3 dp, ~1.1 km at 2 dp). */

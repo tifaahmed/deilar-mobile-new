@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Camera, CheckCircle2, Loader2 } from 'lucide-react';
 import { addFamilyMember } from '../api/family';
 import { ApiError } from '../api/http';
+import { fieldErrorsOf, RED_FIELD } from '../utils/fieldErrors';
 
 interface AddMemberFormProps {
   token: string;
@@ -10,7 +11,7 @@ interface AddMemberFormProps {
   /** The member's own gender: a man adds a wife / mother / father, a woman a husband / mother / father (children go through AddChildForm). */
   gender?: 'male' | 'female' | '';
   onCancel: () => void;
-  /** Called after the server accepted the request (the member now waits for approval). */
+  /** Called after the server accepted the request (the member now waits for its payment). */
   onSent: () => void;
 }
 
@@ -32,14 +33,16 @@ const CameraField: React.FC<{
   facing: 'user' | 'environment';
   isAr: boolean;
   isDark: boolean;
-}> = ({ label, file, onChange, facing, isAr, isDark }) => {
+  error?: string;
+}> = ({ label, file, onChange, facing, isAr, isDark, error }) => {
   const preview = useMemo(() => (file ? URL.createObjectURL(file) : null), [file]);
   useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
 
   return (
+    <>
     <label
       className={`relative block rounded-xl border-2 border-dashed overflow-hidden cursor-pointer aspect-[1.6/1] ${
-        file ? 'border-emerald-500/60' : isDark ? 'border-white/20' : 'border-slate-300'
+        error ? 'border-red-500 ring-2 ring-red-400' : file ? 'border-emerald-500/60' : isDark ? 'border-white/20' : 'border-slate-300'
       } ${isDark ? 'bg-[#181B26]' : 'bg-white'}`}
     >
       {/* capture opens the camera directly on phones */}
@@ -65,6 +68,8 @@ const CameraField: React.FC<{
         </span>
       )}
     </label>
+    {error && <p role="alert" className="text-[10.5px] font-bold text-red-600 mt-1">{error}</p>}
+    </>
   );
 };
 
@@ -84,6 +89,7 @@ export const AddMemberForm: React.FC<AddMemberFormProps> = ({ token, isAr, isDar
   const [photo, setPhoto] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [bad, setBad] = useState<Record<string, string>>({});
   const [sent, setSent] = useState(false);
 
   // Every relation but a son/daughter (added by first name in AddChildForm) needs the FULL name.
@@ -96,6 +102,7 @@ export const AddMemberForm: React.FC<AddMemberFormProps> = ({ token, isAr, isDar
     if (!complete || busy) return;
     setBusy(true);
     setError(null);
+    setBad({});
 
     const body = new FormData();
     body.append('name', name.trim());
@@ -111,11 +118,14 @@ export const AddMemberForm: React.FC<AddMemberFormProps> = ({ token, isAr, isDar
       setSent(true);
       setTimeout(onSent, 2200);
     } catch (err) {
-      const first =
-        err instanceof ApiError && err.status === 422
-          ? Object.values((err.body?.errors ?? {}) as Record<string, string[]>)[0]?.[0]
-          : undefined;
-      setError(first ?? (isAr ? 'مقدرناش نبعت الطلب، جرّب تاني.' : 'Could not send the request, please try again.'));
+      const fe = fieldErrorsOf(err, isAr);
+      if (fe) {
+        setBad(fe.fields);
+        setError(fe.summary);
+      } else {
+        const first = err instanceof ApiError && err.status === 422 ? err.message : undefined;
+        setError(first && first.toLowerCase() !== 'validation error' ? first : isAr ? 'مقدرناش نبعت الطلب، راجع الخانات وجرّب تاني.' : 'Could not send the request, check the fields and try again.');
+      }
     } finally {
       setBusy(false);
     }
@@ -124,15 +134,18 @@ export const AddMemberForm: React.FC<AddMemberFormProps> = ({ token, isAr, isDar
   const field = `w-full px-3 py-2 text-xs rounded-xl border focus:outline-none focus:border-[#941946] ${
     isDark ? 'bg-[#181B26] border-white/[0.08] text-[#F1F5F9]' : 'bg-white border-slate-200 text-slate-900'
   }`;
+  const cls = (k: string) => (bad[k] ? `${field} ${RED_FIELD}` : field);
+  const why = (k: string) => (bad[k] ? <p role="alert" className="text-[10.5px] font-bold text-red-600 mt-1">{bad[k]}</p> : null);
+  const clear = (k: string) => setBad((b) => { if (!b[k]) return b; const n = { ...b }; delete n[k]; return n; });
   const label = `text-[11px] font-bold block mb-1 ${isDark ? 'text-[#F1F5F9]' : 'text-slate-700'}`;
 
   if (sent) {
     return (
       <div className={`p-5 rounded-2xl border text-center space-y-2 mt-3 ${isDark ? 'bg-[#1E2330] border-white/[0.08]' : 'bg-emerald-50 border-emerald-200'}`}>
         <CheckCircle2 className="w-9 h-9 text-emerald-500 mx-auto" />
-        <p className="text-xs font-black">{isAr ? 'الطلب اتبعت' : 'Request sent'}</p>
+        <p className="text-xs font-black">{isAr ? 'اتضاف على كارتك' : 'Added to your card'}</p>
         <p className={`text-[11px] ${isDark ? 'text-[#94A3B8]' : 'text-slate-600'}`}>
-          {isAr ? 'الفرد هيظهر على كارتك بعد ما الإدارة توافق.' : 'The member will appear on your card once the admin approves.'}
+          {isAr ? 'الفرد هيظهر على كارتك وتدفع اشتراكه بعد الإضافة.' : 'The member will appear on your card, then you pay for them.'}
         </p>
       </div>
     );
@@ -160,20 +173,22 @@ export const AddMemberForm: React.FC<AddMemberFormProps> = ({ token, isAr, isDar
       <form onSubmit={submit} className="space-y-2.5">
         <div>
           <label className={label}>{isFather ? (isAr ? 'اسم الجد (والد الأب)' : "Grandfather's name") : isAr ? 'الاسم بالكامل' : 'Full name'}</label>
-          <input type="text" required value={name} onChange={(e) => setName(e.target.value)} className={field} />
+          <input type="text" required value={name} onChange={(e) => { setName(e.target.value); clear('name'); }} className={cls('name')} aria-invalid={!!bad.name} />
+          {why('name')}
           {isFather && <p className={`text-[10px] mt-1 ${isDark ? 'text-[#94A3B8]' : 'text-slate-500'}`}>{isAr ? 'اكتب اسم الجد بس: اسم الأب الأول هو اسمك التاني، وبنكمّله لوحدنا.' : "Type only the grandfather's name: your father's first name is your second name, we add it."}</p>}
         </div>
 
         <div className="grid grid-cols-2 gap-2">
           <div>
             <label className={label}>{isAr ? 'صلة القرابة' : 'Relationship'}</label>
-            <select value={relationship} onChange={(e) => setRelationship(e.target.value)} className={field}>
+            <select value={relationship} onChange={(e) => { setRelationship(e.target.value); clear('relationship'); }} className={cls('relationship')}>
               {relations.map((r) => (
                 <option key={r.value} value={r.value}>
                   {isAr ? r.ar : r.en}
                 </option>
               ))}
             </select>
+            {why('relationship')}
           </div>
           <div>
             <label className={label}>{isAr ? 'الرقم القومي' : 'National ID'}</label>
@@ -184,37 +199,40 @@ export const AddMemberForm: React.FC<AddMemberFormProps> = ({ token, isAr, isDar
               maxLength={14}
               placeholder="14"
               value={nationalId}
-              onChange={(e) => setNationalId(e.target.value.replace(/\D/g, ''))}
-              className={`${field} font-mono`}
+              onChange={(e) => { setNationalId(e.target.value.replace(/\D/g, '')); clear('national_id'); }}
+              className={`${cls('national_id')} font-mono`}
+              aria-invalid={!!bad.national_id}
             />
+            {why('national_id')}
           </div>
         </div>
 
         <div>
           <label className={label}>{isAr ? 'رقم الموبايل (لو حابب)' : 'Phone (optional)'}</label>
-          <input type="tel" inputMode="tel" dir="ltr" maxLength={16} value={phone} onChange={(e) => setPhone(e.target.value.replace(/[^\d+]/g, ''))} className={`${field} font-mono`} aria-label={isAr ? 'رقم الهاتف' : 'Phone'} />
+          <input type="tel" inputMode="tel" dir="ltr" maxLength={16} value={phone} onChange={(e) => { setPhone(e.target.value.replace(/[^\d+]/g, '')); clear('phone'); }} className={`${cls('phone')} font-mono`} aria-invalid={!!bad.phone} aria-label={isAr ? 'رقم الهاتف' : 'Phone'} />
+          {why('phone')}
           <p className={`text-[10px] mt-0.5 ${isDark ? 'text-[#94A3B8]' : 'text-slate-500'}`}>{isAr ? 'هيفضل «مش متأكد منه» لحد ما صاحبه يأكده.' : 'Shown as "not verified" until its owner confirms it.'}</p>
         </div>
 
         <div className="grid grid-cols-2 gap-2">
           <div>
             <span className={label}>{isAr ? 'وش البطاقة' : 'ID front'}</span>
-            <CameraField label={isAr ? 'صوّر الوش' : 'Photo of front'} file={front} onChange={setFront} facing="environment" isAr={isAr} isDark={isDark} />
+            <CameraField label={isAr ? 'صوّر الوش' : 'Photo of front'} file={front} onChange={(f) => { setFront(f); clear('id_front'); }} error={bad.id_front} facing="environment" isAr={isAr} isDark={isDark} />
           </div>
           <div>
             <span className={label}>{isAr ? 'ضهر البطاقة' : 'ID back'}</span>
-            <CameraField label={isAr ? 'صوّر الضهر' : 'Photo of back'} file={back} onChange={setBack} facing="environment" isAr={isAr} isDark={isDark} />
+            <CameraField label={isAr ? 'صوّر الضهر' : 'Photo of back'} file={back} onChange={(f) => { setBack(f); clear('id_back'); }} error={bad.id_back} facing="environment" isAr={isAr} isDark={isDark} />
           </div>
         </div>
 
         <div>
           <span className={label}>{isAr ? 'صورة الفرد' : 'Member photo'}</span>
           <div className="w-1/2">
-            <CameraField label={isAr ? 'صوّر الشخص' : 'Photo of the person'} file={photo} onChange={setPhoto} facing="user" isAr={isAr} isDark={isDark} />
+            <CameraField label={isAr ? 'صوّر الشخص' : 'Photo of the person'} file={photo} onChange={(f) => { setPhoto(f); clear('photo'); }} error={bad.photo} facing="user" isAr={isAr} isDark={isDark} />
           </div>
         </div>
 
-        {error && <p className="text-[11px] font-bold text-rose-500">{error}</p>}
+        {error && <p role="alert" className="text-[11.5px] font-bold text-red-700 bg-red-50 border border-red-300 rounded-xl px-3 py-2">{error}</p>}
 
         <button
           type="submit"
@@ -222,7 +240,7 @@ export const AddMemberForm: React.FC<AddMemberFormProps> = ({ token, isAr, isDar
           className="w-full py-2.5 bg-[#941946] hover:bg-[#7b1439] disabled:opacity-50 text-white rounded-xl text-xs font-bold transition-colors shadow-2xs cursor-pointer flex items-center justify-center gap-1.5"
         >
           {busy && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-          <span>{isAr ? 'ابعت للموافقة' : 'Send for approval'}</span>
+          <span>{isAr ? 'ضيف' : 'Add'}</span>
         </button>
       </form>
     </div>

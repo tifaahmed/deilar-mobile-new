@@ -77,12 +77,36 @@ export const ReferralCodeEntry: React.FC = () => {
 
   if (info.brought_by) {
     const b = info.brought_by;
+    const rules = info.amounts.plans ?? {};
+    const keys = (['month', 'half', 'year'] as const).filter((k) => rules[k] || b.discounts?.[k]);
+    const earnOf = (k: 'month' | 'half' | 'year') => {
+      const r = rules[k];
+      if (!r) return null;
+      return r.commission_type === 'fixed' ? `${n(r.commission_fixed)} ${cur}` : `${n(r.commission_percent)}%`;
+    };
     return (
-      <p className="p-3 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200" data-testid="referral-brought-by">
-        {isAr
-          ? `جيت عن طريق العضو ${b.number}. ${b.discount_used ? 'استخدمت خصم الدعوة.' : `الخصم: ${planLine(b.discounts ?? {}, b.discount)} على أول اشتراك.`}`
-          : `You came through member ${b.number}. ${b.discount_used ? 'Your invitation discount was used.' : `Discount on your first subscription: ${planLine(b.discounts ?? {}, b.discount)}.`}`}
-      </p>
+      <section className="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2" data-testid="referral-brought-by">
+        <p className="text-xs font-black leading-6 text-emerald-800">
+          {isAr
+            ? 'لو بعتت عضوية لحد، هيجيلك ربح زي ما حصل معاك، وهو كمان بياخد خصم على أول اشتراك:'
+            : 'When you send a membership to someone you earn too, just like the discount you got, and they get a discount on their first subscription:'}
+        </p>
+        {keys.length > 0 && (
+          <div className="grid grid-cols-3 gap-2" data-testid="referral-brought-plans">
+            {keys.map((k) => (
+              <div key={k} data-testid={`referral-brought-plan-${k}`} className="rounded-xl bg-white border border-emerald-100 p-2 text-center space-y-1">
+                <p className="text-xs font-black text-slate-900">{(isAr ? PLAN_AR : PLAN_EN)[k]}</p>
+                {b.discounts?.[k] != null && (
+                  <p className="text-[10px] font-bold text-slate-500">{isAr ? 'الخصم' : 'Discount'}<br /><span className="text-sm font-black text-emerald-700 tabular-nums">{n(b.discounts[k]!)} {cur}</span></p>
+                )}
+                {earnOf(k) && (
+                  <p className="text-[10px] font-bold text-slate-500">{isAr ? 'ربحك' : 'You earn'}<br /><span className="text-sm font-black text-[#941946] tabular-nums">{earnOf(k)}</span></p>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
     );
   }
 

@@ -33,7 +33,8 @@ import { ServiceSlider } from './ServiceSlider';
 import { HomeShelf } from './HomeShelf';
 import { Thumb } from './ui/Thumb';
 import { useLanguage } from '../context/LanguageContext';
-import { Link } from '../router';
+import { Link, navigate, routeHref } from '../router';
+import { Key3D } from './ui/Key3D';
 
 import type { Area } from '../utils/area';
 
@@ -107,17 +108,16 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </Link>
       </section>
 
-      {/* Kids' quiz game */}
-      <Link
-        to={{ quiz: true }}
-        className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-gradient-to-l from-emerald-500 to-emerald-600 text-white shadow-sm active:scale-95 transition-all cursor-pointer overflow-hidden"
+      {/* Kids' quiz game: a big 3D key that sinks with a click, comes back up, then opens. */}
+      <Key3D
+        face="bg-gradient-to-b from-emerald-400 to-emerald-600"
+        faceClassName="px-5 py-6"
+        onActivate={() => navigate(routeHref({ quiz: true }))}
       >
-        <span className="text-3xl animate-bounce">⚽</span>
-        <div className="flex-1">
-          <span className="block text-sm font-black leading-tight">{isAr ? 'العب واكسب' : 'Play and earn'}</span>
-        </div>
-        <span className="text-2xl">🏆</span>
-      </Link>
+        <span className="text-5xl animate-bounce drop-shadow-md">⚽</span>
+        <span className="flex-1 text-start text-xl font-black leading-tight drop-shadow">{isAr ? 'العب واكسب' : 'Play and earn'}</span>
+        <span className="text-4xl drop-shadow-md">🏆</span>
+      </Key3D>
 
       {/* Two buttons: the nearest medical provider and the nearest store; each opens its map */}
       <section className="grid grid-cols-2 gap-2">

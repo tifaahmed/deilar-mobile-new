@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { MessageCircle, PhoneCall, X } from 'lucide-react';
+import { MessageCircle, X } from 'lucide-react';
 import { useIsAr } from '../context/LanguageContext';
 import { useContact } from '../hooks/useCatalog';
 import { useFab } from '../utils/floatingFabs';
@@ -8,7 +8,6 @@ export const FloatingContactButton: React.FC = () => {
   const isAr = useIsAr();
   const [isOpen, setIsOpen] = useState(false);
   const contact = useContact();
-  const contactNumber = contact.phone ?? '';
   const fab = useFab('contact');
   const boxRef = useRef<HTMLDivElement | null>(null);
 
@@ -23,7 +22,7 @@ export const FloatingContactButton: React.FC = () => {
 
   return (
     <div ref={(el) => { boxRef.current = el; fab.setRoot(el); }} style={fab.style} className="fixed bottom-[calc(10.75rem+env(safe-area-inset-bottom))] left-4 sm:left-6 z-40 flex flex-col items-start gap-2.5 select-none">
-      {/* 2 Quick Action Buttons Popover (اتصال هاتفي + محادثة واتس بس كده) */}
+      {/* WhatsApp only: the company phone number is never shown or dialled */}
       {isOpen && (
         <div className="bg-white/95 backdrop-blur-md rounded-2xl p-2.5 shadow-2xl border border-slate-200/90 text-right space-y-2 animate-in slide-in-from-bottom-2 duration-150 w-48">
           {/* Header with close button */}
@@ -51,21 +50,6 @@ export const FloatingContactButton: React.FC = () => {
             <div className="flex flex-col text-right">
               <span className="text-xs font-bold leading-tight">{isAr ? 'شات واتساب' : 'WhatsApp chat'}</span>
               <span className="text-[10px] text-emerald-100 font-medium">{isAr ? 'شات مباشر 24/7' : 'Live chat 24/7'}</span>
-            </div>
-          </a>
-
-          {/* 2. الاتصال الهاتفي */}
-          <a
-            href={`tel:${contact.dial ?? contactNumber}`}
-            onClick={() => setIsOpen(false)}
-            className={`${contact.phone ? '' : 'hidden '}w-full py-2.5 px-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold flex items-center gap-2.5 transition-colors shadow-xs`}
-          >
-            <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-amber-400 shrink-0">
-              <PhoneCall className="w-3.5 h-3.5" />
-            </div>
-            <div className="flex flex-col text-right">
-              <span className="text-xs font-bold leading-tight">{isAr ? 'مكالمة تليفون' : 'Phone call'}</span>
-              <span className="font-mono text-[10px] text-amber-300 font-semibold">{contactNumber}</span>
             </div>
           </a>
         </div>

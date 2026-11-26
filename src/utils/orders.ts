@@ -21,6 +21,8 @@ export interface StoredOrder {
   paymentValue?: string;
   deliveryStatus?: string;
   deliveryValue?: string;
+  /** `physical_card` / `relative_fee` orders are not product orders. */
+  source?: string | null;
 }
 
 const KEY = 'deilar_orders_v1';
@@ -85,6 +87,7 @@ export const snapshotOf = (order: OrderDetail): Omit<StoredOrder, 'savedAt'> => 
   paymentValue: order.payment_status.value,
   deliveryStatus: order.delivery_status.label,
   deliveryValue: order.delivery_status.value,
+  source: order.source ?? null,
 });
 
 export const useStoredOrders = (): StoredOrder[] =>
@@ -99,3 +102,10 @@ export const useStoredOrders = (): StoredOrder[] =>
     },
     storedOrders,
   );
+
+/** Orders still waiting on delivery: delivery `pending` and not cancelled / refunded. The header badge counts these only. */
+export const isProductOrder = (o: StoredOrder): boolean => o.source !== 'physical_card' && o.source !== 'relative_fee';
+
+/** Only PRODUCT orders count: a physical-card or relative-fee order is not something delivered from a shop. */
+export const isAwaitingDelivery = (o: StoredOrder): boolean =>
+  isProductOrder(o) && o.deliveryValue === 'pending' && o.paymentValue !== 'canceled' && o.paymentValue !== 'refunded';

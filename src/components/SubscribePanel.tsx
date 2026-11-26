@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronLeft, ChevronRight, CreditCard, MessageCircle, PhoneCall } from 'lucide-react';
+import { ChevronLeft, ChevronRight, CreditCard, MessageCircle } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { ApiError } from '../api/http';
 import { subscribe, type MemberStatus, type PayMethod } from '../api/membership';
@@ -100,7 +100,6 @@ export const SubscribePanel: React.FC<SubscribePanelProps> = ({ token, status, o
     else if (formRef.current) formRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
     else setMessage({ ok: false, text: isAr ? 'الدفع الإلكتروني مش متاح دلوقتي. كلّم خدمة العملاء عشان يفعّلوا اشتراكك.' : 'Online payment is not available right now. Contact customer service to activate your subscription.' });
   };
-  const phone = status.contact?.phone_international ?? status.contact?.phone ?? null;
   const whatsapp = (status.contact?.whatsapp ?? '').replace(/\D/g, '');
   const Chevron = isAr ? ChevronLeft : ChevronRight;
 
@@ -126,12 +125,7 @@ export const SubscribePanel: React.FC<SubscribePanelProps> = ({ token, status, o
           <p role="alert" className="text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
             {message?.text ?? (isAr ? 'الدفع الإلكتروني مش متاح دلوقتي. كلّم خدمة العملاء عشان يفعّلوا اشتراكك.' : 'Online payment is not available right now. Contact customer service to activate your subscription.')}
           </p>
-          <div className="grid grid-cols-2 gap-2">
-            {phone && (
-              <a href={`tel:${phone}`} className="py-2.5 rounded-2xl bg-slate-900 text-white text-xs font-bold flex items-center justify-center gap-1.5">
-                <PhoneCall className="w-4 h-4 text-amber-400" />{isAr ? 'كلّمنا' : 'Call us'}
-              </a>
-            )}
+          <div className="grid grid-cols-1 gap-2">
             {whatsapp && (
               <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noreferrer" className="py-2.5 rounded-2xl bg-[#25D366] text-white text-xs font-bold flex items-center justify-center gap-1.5">
                 <MessageCircle className="w-4 h-4" />{isAr ? 'واتساب' : 'WhatsApp'}

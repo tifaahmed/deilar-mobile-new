@@ -1,7 +1,7 @@
 import React, { lazy, Suspense } from 'react';
 import { MapPin, Navigation, PackageSearch, ShoppingCart } from 'lucide-react';
 import { PRESET_LOCATIONS, placeName } from '../utils/geo';
-import { useStoredOrders } from '../utils/orders';
+import { isAwaitingDelivery, useStoredOrders } from '../utils/orders';
 import { Link } from '../router';
 import { useArea } from '../utils/area';
 import { useSession } from '../utils/session';
@@ -44,7 +44,7 @@ export const Header: React.FC<HeaderProps> = ({
     fetchProfile(session.token).then((p) => alive && setPhoto(p.avatarUrl), () => undefined);
     return () => { alive = false; };
   }, [session.token]);
-  const ordersCount = useStoredOrders().length;
+  const ordersCount = useStoredOrders().filter(isAwaitingDelivery).length;
 
   const [showCityPopup, setShowCityPopup] = React.useState(false);
   const openLocation = () => (area ? setShowCityPopup(true) : setShowLocationDropdown(!showLocationDropdown));

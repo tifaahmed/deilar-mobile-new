@@ -4,8 +4,6 @@ import { fetchWallet, walletSourceLabel, type WalletEntry } from '../api/wallet'
 import { listTransfers, type Transfer } from '../api/transfers';
 import { PointsExpiryNotice } from './PointsExpiryNotice';
 import { WalletPanel, formatEgp } from './WalletPanel';
-import { TransfersPanel } from './TransfersPanel';
-import { navigate, routeHref } from '../router';
 import { useLoyalty, refreshLoyalty } from '../utils/quizStore';
 import { useIsAr } from '../context/LanguageContext';
 import { useSession } from '../utils/session';
@@ -51,7 +49,6 @@ export const WalletScreen: React.FC = () => {
 
       <PointsExpiryNotice />
       <WalletPanel signedIn />
-      <TransfersPanel />
 
       <section className="rounded-3xl bg-white border-2 border-slate-200 p-3 space-y-2" data-testid="wallet-entries">
         <h2 className="text-sm font-black text-slate-900 flex items-center gap-1.5"><History className="w-4 h-4" /> {isAr ? 'سجل المحفظة' : 'Wallet history'}</h2>
@@ -81,8 +78,6 @@ export const WalletScreen: React.FC = () => {
           ))}
         </section>
       )}
-
-      <button onClick={() => navigate(routeHref({ quiz: true, quizPath: 'history' }))} className="w-full rounded-2xl border-2 border-slate-200 bg-white py-3 text-sm font-black text-slate-800 cursor-pointer">{isAr ? 'سجل النقاط واللعب' : 'Points and play history'}</button>
     </div>
   );
 };

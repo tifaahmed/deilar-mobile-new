@@ -30,7 +30,8 @@ describe('transfers between members', () => {
   });
 
   it('checks who the recipient is, then asks; nothing is promised until they accept', async () => {
-    http.apiGetAuth.mockResolvedValue({ data: { enabled: true, transfers: [] } });
+    localStorage.setItem('deilar_loyalty_server', JSON.stringify({ points: 1000, token: 'tok' }));
+    http.apiGetAuth.mockImplementation(async (path: string) => (path.includes('loyalty') ? { data: { points: 1000, badges: [] } } : { data: { enabled: true, transfers: [] } }));
     http.apiPost.mockResolvedValueOnce({ data: { name: 'منى ••78' } }).mockResolvedValueOnce({ data: {} });
     render(<TransfersPanel />);
 
@@ -39,8 +40,8 @@ describe('transfers between members', () => {
     expect(await screen.findByText(/منى ••78/)).toBeTruthy();
 
     fireEvent.change(screen.getByLabelText('المبلغ'), { target: { value: '250' } });
-    fireEvent.click(screen.getByRole('button', { name: 'ابعت طلب التحويل' }));
-    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('هيتم لما يوافق'));
+    fireEvent.click(screen.getByRole('button', { name: 'ابعت دلوقتي' }));
+    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('التحويل تم'));
 
     const [path, body] = http.apiPost.mock.calls[1];
     expect(path).toBe('/transfers');
@@ -59,7 +60,8 @@ describe('transfers between members', () => {
   });
 
   it('tells the sender about the transfer fee up front, while typing and what the recipient gets', async () => {
-    http.apiGetAuth.mockResolvedValue({ data: { enabled: true, fee_percent: 50, transfers: [] } });
+    localStorage.setItem('deilar_loyalty_server', JSON.stringify({ points: 1000, token: 'tok' }));
+    http.apiGetAuth.mockImplementation(async (path: string) => (path.includes('loyalty') ? { data: { points: 1000, badges: [] } } : { data: { enabled: true, fee_percent: 50, transfers: [] } }));
     http.apiPost.mockResolvedValueOnce({ data: { name: 'منى ••78' } });
     render(<TransfersPanel />);
 
@@ -71,5 +73,25 @@ describe('transfers between members', () => {
     const preview = screen.getByTestId('transfer-fee-preview').textContent ?? '';
     expect(preview).toMatch(/200|٢٠٠/);
     expect(preview).toMatch(/100|١٠٠/);
+  });
+
+  it('shows the points held, never lets a larger amount be typed, and fills the box with all of them', async () => {
+    localStorage.setItem('deilar_loyalty_server', JSON.stringify({ points: 300, token: 'tok' }));
+    http.apiGetAuth.mockImplementation(async (path: string) => (path.includes('loyalty') ? { data: { points: 300, badges: [] } } : { data: { enabled: true, transfers: [] } }));
+    http.apiPost.mockResolvedValueOnce({ data: { name: 'منى ••78' } });
+    render(<TransfersPanel kindOnly="points" />);
+
+    expect((await screen.findByTestId('transfer-balance')).textContent).toMatch(/300|٣٠٠/);
+    fireEvent.change(screen.getByLabelText(/رقم التليفون/), { target: { value: '01012345678' } });
+    fireEvent.click(screen.getByRole('button', { name: 'اتأكد من العضو' }));
+    await screen.findByText(/منى ••78/);
+
+    const box = screen.getByLabelText('المبلغ') as HTMLInputElement;
+    fireEvent.change(box, { target: { value: '999' } });
+    expect(box.value).toBe('300');
+    fireEvent.change(box, { target: { value: '120' } });
+    expect(box.value).toBe('120');
+    fireEvent.click(screen.getByTestId('transfer-all'));
+    expect(box.value).toBe('300');
   });
 });

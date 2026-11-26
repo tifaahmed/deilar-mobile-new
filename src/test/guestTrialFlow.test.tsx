@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { rememberTrialDays } from '../utils/trialDays';
 
@@ -61,7 +61,7 @@ describe('guest → free trial card', () => {
     await submitVisitor(user);
 
     // The lead is still sent, then the number is checked and the free card is offered.
-    expect(contact.postContactMessage).toHaveBeenCalledWith(expect.objectContaining({ phone: PHONE, name: 'Mona Hassan' }));
+    expect(contact.postContactMessage).not.toHaveBeenCalled();
     expect(auth.phoneHasCard).toHaveBeenCalledWith(PHONE);
     expect(await screen.findByText('Do you want to complete the process?')).toBeInTheDocument();
     // The length is whatever the backend last said (here 7 days) — never a hard-coded month.
@@ -112,6 +112,14 @@ describe('guest → free trial card', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Could not check the number right now');
     expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it('a tap on the dark area closes the visitor popup, a tap on the card does not', () => {
+    const onClose = open();
+    fireEvent.click(screen.getByTestId('access-backdrop').firstElementChild!);
+    expect(onClose).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByTestId('access-backdrop'));
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 
   it('"Not now" ends the offer without sending a code', async () => {

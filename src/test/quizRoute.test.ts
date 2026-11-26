@@ -8,6 +8,7 @@ describe('quiz addresses', () => {
     ['/quiz/', ''],
     ['/quiz/mcq', 'mcq'],
     ['/quiz/mcq/football', 'mcq/football'],
+    ['/quiz/mcq/football/result', 'mcq/football/result'],
     ['/quiz/history', 'history'],
     ['/quiz/moods/-40', 'moods/-40'],
   ])('%s is the quiz page, with the rest of the address kept', (path, quizPath) => {
@@ -42,5 +43,11 @@ describe('quiz addresses', () => {
   it('falls back to the quiz home for a section that does not exist, and to the start for nonsense', () => {
     expect(parseQuizPath('mcq/nope')).toMatchObject({ step: 'types' });
     expect(parseQuizPath('whatever/else')).toMatchObject({ step: 'types' });
+  });
+
+  it('a finished play has its own address, so a refresh stays on the result', () => {
+    expect(parseQuizPath('mcq/football/result').step).toBe('result');
+    expect(parseQuizPath('mcq/football/result').sectionId).toBe('football');
+    expect(parseQuizPath('mcq/football').step).toBe('intro');
   });
 });

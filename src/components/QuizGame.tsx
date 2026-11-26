@@ -10,8 +10,11 @@ import { PointsGallery, PointsMood, sceneFor } from './PointsMood';
 import { PointsGuide } from './PointsGuide';
 import { blockPullToRefresh } from './PullToRefresh';
 import { QuizLaunch } from './QuizLaunch';
+import { Key3D } from './ui/Key3D';
+import { QuizEndHero } from './QuizEndHero';
+import { playClick } from '../utils/clickSound';
+import { playRightChime, playWrongBuzz } from '../utils/quizSfx';
 import { formatEgp } from './WalletPanel';
-import { TransfersPanel } from './TransfersPanel';
 import { QuizLeaderboard } from './QuizLeaderboard';
 import { resultShareText } from '../utils/shareResult';
 import { PLAY_SIZE, pickQuestions, recordProgress, unansweredOf, useProgress } from '../utils/quizProgress';
@@ -105,16 +108,71 @@ const SectionProgressLine: React.FC<{ sec: QuizSection }> = ({ sec }) => {
   );
 };
 
-type QuizStep = 'types' | 'intro' | 'history' | 'badges' | 'moods' | 'points';
+/** One small locked section: greyed, with the time left until it opens again. A press still opens its page (the share-to-unlock is there). */
+const LaterSection: React.FC<{ sec: QuizSection; onOpen: (id: string) => void }> = ({ sec, onOpen }) => {
+  const isAr = useIsAr();
+  const limit = useQuizLimit(sec.key);
+  return (
+    <Key3D size="sm" face="bg-gradient-to-b from-slate-300 to-slate-400" textClassName="text-slate-700" faceClassName="!gap-1.5 px-2 py-2" onActivate={() => onOpen(sec.id)}>
+      <span className="text-2xl grayscale opacity-70">{sec.emoji}</span>
+      <span className="flex-1 min-w-0 text-start leading-tight">
+        <span className="block text-xs font-black break-words">{sec.title}</span>
+        <span className="block text-[10px] font-bold">{isAr ? '🔒 بعد ' : '🔒 in '}<span dir="ltr" className="tabular-nums">{formatCountdown(limit.msLeft)}</span></span>
+      </span>
+    </Key3D>
+  );
+};
+
+/** On a section's start page: the OTHER sections, two to a row and small: the ones playable now, then the ones that open later (greyed, with a countdown); none at all → a way back to the games page. */
+const PlayableSections: React.FC<{ sections: QuizSection[]; currentId: string; onOpen: (id: string) => void; onBack: () => void }> = ({ sections, currentId, onOpen, onBack }) => {
+  const isAr = useIsAr();
+  useUsageRaw();
+  const locked = lockedSections(sections.map((sec) => sec.key));
+  const others = sections.filter((sec) => sec.id !== currentId);
+  const open = others.filter((sec) => !locked.includes(sec.key));
+  const later = others.filter((sec) => locked.includes(sec.key));
+  return (
+    <div data-testid="quiz-playable-sections" className="mb-3">
+      {others.length > 0 && (
+        <div className="grid grid-cols-2 gap-x-2">
+          {open.map((sec) => (
+            <Key3D key={sec.id} size="sm" face={`bg-gradient-to-l ${sec.color}`} faceClassName="!gap-1.5 px-2 py-2" onActivate={() => onOpen(sec.id)}>
+              <span className="text-2xl">{sec.emoji}</span>
+              <span className="flex-1 min-w-0 text-start text-xs font-black leading-tight break-words">{sec.title}</span>
+            </Key3D>
+          ))}
+          {later.map((sec) => <LaterSection key={sec.id} sec={sec} onOpen={onOpen} />)}
+        </div>
+      )}
+      {open.length === 0 && (
+        <Key3D size="sm" face="bg-gradient-to-b from-white to-slate-100" textClassName="text-slate-800" faceClassName="px-4 py-2.5 justify-center" onActivate={onBack}>
+          <span className="text-sm font-black">{isAr ? '🎮 ارجع لصفحة الألعاب' : '🎮 Back to the games'}</span>
+        </Key3D>
+      )}
+    </div>
+  );
+};
+
+type QuizStep = 'types' | 'intro' | 'result' | 'history' | 'badges' | 'moods' | 'points';
+
+/** The last finished play, kept on the phone so the result page survives a refresh (its own address: /quiz/mcq/<section>/result). */
+interface LastResult { section: string; score: number; right: number; total: number; stars: number; stageUp: boolean }
+const LAST_RESULT_KEY = 'deilar_quiz_last_result';
+const readLastResult = (): LastResult | null => {
+  try { return JSON.parse(localStorage.getItem(LAST_RESULT_KEY) ?? 'null') as LastResult | null; } catch { return null; }
+};
+const saveLastResult = (r: LastResult): void => {
+  try { localStorage.setItem(LAST_RESULT_KEY, JSON.stringify(r)); } catch { /* storage unavailable: the result still shows now */ }
+};
 
 /** Reads the part of the address after /quiz/: which screen, which section, which points scene. */
 export function parseQuizPath(path: string): { step: QuizStep; sectionId: string | null; moodScore: number | null } {
-  const [first, second] = path.split('/').filter(Boolean);
+  const [first, second, third] = path.split('/').filter(Boolean);
   const none = { sectionId: null, moodScore: null };
 
   if (first === 'mcq') {
     const found = BASE_SECTIONS.find((s) => s.id === second);
-    return found ? { step: 'intro', sectionId: found.id, moodScore: null } : { step: 'types', ...none };
+    return found ? { step: third === 'result' ? 'result' : 'intro', sectionId: found.id, moodScore: null } : { step: 'types', ...none };
   }
   if (first === 'history') return { step: 'history', ...none };
   if (first === 'badges') return { step: 'badges', ...none };
@@ -245,9 +303,7 @@ function badgeHow(b: { kind?: string | null; threshold: number }, isAr = true): 
     default: return isAr ? 'كمّل اللعب عشان تكسبها.' : 'Keep playing to earn it.';
   }
 }
-
 /** Three pictures of a section for its start screen (whatever its file has). */
-const introImages = (section: QuizSection): string[] => section.questions.flatMap((q) => (q.image && section.imageOf(q.image) ? [section.imageOf(q.image) as string] : [])).slice(0, 3);
 const OPTION_COLORS = ['from-rose-500 to-rose-600', 'from-sky-500 to-sky-600', 'from-amber-500 to-orange-500', 'from-violet-500 to-purple-600'];
 const OPTION_SHAPES = ['🔴', '🔵', '🟡', '🟣'];
 type Design = QuizDesign;
@@ -269,21 +325,21 @@ function optionClass(design: Design, i: number, right: boolean, wrong: boolean):
   const state = right ? 'bg-emerald-500 text-white ring-4 ring-emerald-300' : wrong ? 'bg-slate-500 text-white ring-4 ring-red-300' : '';
   switch (design) {
     case 'grid':
-      return `rounded-3xl shadow-[0_5px_0_rgba(0,0,0,0.18)] text-white ${state || `bg-gradient-to-br ${OPTION_COLORS[i]}`}`;
+      return `rounded-3xl text-white ${state || `bg-gradient-to-br ${OPTION_COLORS[i]}`}`;
     case 'bubbles':
-      return `rounded-full shadow-md ${state || 'bg-white text-purple-800'}`;
+      return `rounded-full ${state || 'bg-white text-purple-800'}`;
     case 'stadium':
       return `rounded-md border-2 border-white/70 uppercase ${state || 'bg-emerald-950 text-white'}`;
     case 'poster':
       return `rounded-2xl backdrop-blur ${state || 'bg-slate-800 text-white border border-white/20'}`;
     case 'polaroid':
-      return `rounded-xl shadow-md border-2 border-white ${state || ['bg-pink-300 text-pink-950', 'bg-sky-300 text-sky-950', 'bg-lime-300 text-lime-950', 'bg-orange-300 text-orange-950'][i]}`;
+      return `rounded-xl border-2 border-white ${state || ['bg-pink-300 text-pink-950', 'bg-sky-300 text-sky-950', 'bg-lime-300 text-lime-950', 'bg-orange-300 text-orange-950'][i]}`;
     case 'neon':
       return `rounded-2xl border-2 ${state || ['border-cyan-400 text-cyan-200 shadow-[0_0_12px_#22d3ee90]', 'border-pink-500 text-pink-200 shadow-[0_0_12px_#ec489990]', 'border-lime-400 text-lime-200 shadow-[0_0_12px_#a3e63590]', 'border-fuchsia-500 text-fuchsia-200 shadow-[0_0_12px_#d946ef90]'][i] + ' bg-slate-950'}`;
     case 'comic':
       return `rounded-xl border-4 border-black shadow-[4px_4px_0_#000] ${state || ['bg-white text-black', 'bg-pink-300 text-black', 'bg-cyan-300 text-black', 'bg-lime-300 text-black'][i]}`;
     default:
-      return `rounded-2xl text-white shadow-[0_4px_0_rgba(0,0,0,0.2)] bg-gradient-to-l ${right ? 'from-emerald-500 to-emerald-600 ring-4 ring-emerald-300' : wrong ? 'from-slate-500 to-slate-600 ring-4 ring-red-300' : OPTION_COLORS[i]}`;
+      return `rounded-2xl text-white bg-gradient-to-l ${right ? 'from-emerald-500 to-emerald-600 ring-4 ring-emerald-300' : wrong ? 'from-slate-500 to-slate-600 ring-4 ring-red-300' : OPTION_COLORS[i]}`;
   }
 }
 
@@ -349,41 +405,6 @@ const Confetti: React.FC = () => {
       ))}
     </div>
   );
-};
-
-/** The picture of a question in the shape its design wants; a question with no image shows its emoji in the same frame. */
-const Art: React.FC<{ design: Design; q: Question; imageOf: (name: string) => string | undefined }> = ({ design, q, imageOf }) => {
-  if (design === 'poster') return null;
-
-  const frame: Record<Exclude<Design, 'poster'>, string> = {
-    cards: 'w-full h-28 rounded-2xl mb-2 bg-emerald-50',
-    grid: 'w-full h-28 rounded-2xl mb-2 border-2 border-sky-200 bg-sky-100',
-    bubbles: 'w-28 h-28 mx-auto rounded-full border-4 border-white/80 shadow-xl mb-2 bg-white/20',
-    stadium: 'w-full h-28 rounded-md border-4 border-white/80 mb-2 bg-emerald-700',
-    polaroid: 'w-full aspect-square bg-amber-50',
-    neon: 'w-full h-28 rounded-2xl border-2 border-cyan-400 shadow-[0_0_18px_#22d3ee90] mb-2 bg-slate-900',
-    comic: 'w-full h-28 rounded-xl border-4 border-black shadow-[4px_4px_0_#000] mb-2 bg-white',
-  };
-  const cls = frame[design];
-  // A missing / misspelled image file falls back to the emoji (or a ❓) instead of a broken picture.
-  const picture = q.image ? imageOf(q.image) : undefined;
-  const content = picture ? <img src={picture} alt="" className="w-full h-full object-cover" /> : <span className="text-6xl">{q.emoji || '❓'}</span>;
-  const box = <div className={`${cls} overflow-hidden flex items-center justify-center`}>{content}</div>;
-
-  if (design === 'polaroid') {
-    return (
-      <motion.div key={q.id} initial={{ rotate: -14, y: -40, opacity: 0 }} animate={{ rotate: -3, y: 0, opacity: 1 }} transition={{ type: 'spring' }} className="bg-white p-1.5 pb-4 w-32 mx-auto shadow-lg mb-2">
-        {box}
-      </motion.div>
-    );
-  }
-  if (design === 'bubbles') return <motion.div key={q.id} initial={{ scale: 0 }} animate={{ scale: 1, y: [0, -8, 0] }} transition={{ scale: { type: 'spring' }, y: { repeat: Infinity, duration: 2.5 } }}>{box}</motion.div>;
-  if (design === 'grid') return <motion.div key={q.id} initial={{ x: 80, opacity: 0 }} animate={{ x: 0, opacity: 1 }}>{box}</motion.div>;
-  if (design === 'stadium') return <motion.div key={q.id} initial={{ opacity: 0, scaleY: 0.2 }} animate={{ opacity: 1, scaleY: 1 }}>{box}</motion.div>;
-  if (design === 'comic') return <motion.div key={q.id} initial={{ rotate: 6, scale: 0.7, opacity: 0 }} animate={{ rotate: -1.5, scale: 1, opacity: 1 }} transition={{ type: 'spring' }}>{box}</motion.div>;
-  if (design === 'neon') return <motion.div key={q.id} initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 0.6, 1] }} transition={{ duration: 0.6 }}>{box}</motion.div>;
-
-  return <motion.div key={q.id} initial={{ scale: 1.15, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>{box}</motion.div>;
 };
 
 /** Asked once per visit when the app is in English: the questions come in Arabic or in English. */
@@ -484,6 +505,7 @@ const QuizGameInner: React.FC = () => {
     setWrongTotal(correct ? wrongTotal : wrongTotal + 1);
   };
   const [finished, setFinished] = useState(false);
+  const [last, setLast] = useState<LastResult | null>(readLastResult);
   const [sound, setSound] = useState(true);
   const [timedOut, setTimedOut] = useState(false);
   /** Points the last answer won or lost, and when the open question's clock started. */
@@ -497,6 +519,7 @@ const QuizGameInner: React.FC = () => {
   const beepRef = useRef(beep);
   beepRef.current = beep;
   // The line's colour follows the time left: calm blue → green → yellow → orange → red.
+  const barWidth = useTransform(spent, [0, 1], ['100%', '0%']);
   const lineColor = useTransform(spent, [0, 0.4, 0.6, 0.75, 1], ['#38bdf8', '#22c55e', '#facc15', '#f97316', '#ef4444']);
   const session = useSession();
   const playId = useRef(newId());
@@ -545,6 +568,12 @@ const QuizGameInner: React.FC = () => {
     if (finished) {
       void flushQuizAnswers();
       logPlay(deck.length, true);
+      // The result gets its own address, so a refresh stays on it.
+      const r = rightCount / deck.length;
+      const result: LastResult = { section: section.id, score, right: rightCount, total: deck.length, stars: r >= 0.9 ? 3 : r >= 0.6 ? 2 : r >= 0.3 ? 1 : 0, stageUp: progress.stage > stageAtStart.current };
+      saveLastResult(result);
+      setLast(result);
+      navigate(`/quiz/mcq/${section.id}/result`, { replace: true });
     }
     if (finished && rightCount >= deck.length / 2) beep([523, 659, 784, 1047]);
   }, [finished]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -568,7 +597,7 @@ const QuizGameInner: React.FC = () => {
       sayAfter(false, true);
       setScore((p) => p + quizPoints(false));
       setStreak(0);
-      beep(JINGLE_WRONG, false, 0.3);
+      playWrongBuzz(sound);
     }, SECONDS_PER_QUESTION * 1000);
 
     return () => {
@@ -582,8 +611,9 @@ const QuizGameInner: React.FC = () => {
   // Background music: a calm tune in the games menu, a livelier one during a play (faster as the clock runs low). Follows the sound button.
   const playing = started && !launching && !finished;
   useEffect(() => {
-    if (!sound || finished) stopMusic();
-    else startMusic(playing ? section.id : 'menu');
+    // No tune in the games menu or the intro any more (owner, 2026-11-24): the music is only the section's own tune while a play runs.
+    if (!sound || finished || !playing) stopMusic();
+    else startMusic(section.id);
   }, [sound, playing, finished, section.id]);
   useEffect(() => { setQuizPlaying(started && !finished); }, [started, finished]);
   useEffect(() => () => { stopMusic(); setQuizPlaying(false); }, []);
@@ -635,11 +665,11 @@ const QuizGameInner: React.FC = () => {
       setScore((p) => p + won);
       setRightCount((c) => c + 1);
       setStreak((s) => s + 1);
-      beep(JINGLE_RIGHT, false, 0.16);
+      playRightChime(sound);
     } else {
       setScore((p) => p + won);
       setStreak(0);
-      beep(JINGLE_WRONG, false, 0.3);
+      playWrongBuzz(sound);
     }
   };
 
@@ -703,7 +733,8 @@ const QuizGameInner: React.FC = () => {
 
   // The address changed away from the play (the browser's back button, a link): the play ends.
   useEffect(() => {
-    if (started && (step !== 'intro' || section.id !== playSection.current)) exitPlay();
+    // A play in progress ends when the address leaves it; a finished one stays on its result page and ends when the address leaves that.
+    if (started && (finished ? step !== 'result' : step !== 'intro' || section.id !== playSection.current)) exitPlay();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [route.quizPath]);
 
@@ -718,16 +749,24 @@ const QuizGameInner: React.FC = () => {
     else navigate('/');
   };
 
+  // The result shows what was just played, or (after a refresh) the one kept on the phone.
+  const savedHere = last && last.section === section.id ? last : null;
+  const view = finished ? { score, right: rightCount, total: deck.length, stars: (() => { const r = rightCount / deck.length; return r >= 0.9 ? 3 : r >= 0.6 ? 2 : r >= 0.3 ? 1 : 0; })(), stageUp: progress.stage > stageAtStart.current } : savedHere;
+  useEffect(() => {
+    // A result address with nothing to show (a shared link, cleared storage): back to the section's start page.
+    if (!started && step === 'result' && !savedHere) navigate(`/quiz/mcq/${section.id}`, { replace: true });
+  }, [started, step, savedHere, section.id]);
+
   const ratio = rightCount / deck.length;
   const stars = ratio >= 0.9 ? 3 : ratio >= 0.6 ? 2 : ratio >= 0.3 ? 1 : 0;
 
   return (
     <div dir={isAr ? 'rtl' : 'ltr'} className={`relative min-h-[80vh] pb-24 pt-1 ${isAr ? 'text-right' : 'text-left'}`}>
       <div className="flex items-center justify-between mb-1.5">
-        <button onClick={goBack} className="flex items-center gap-1 text-sm font-bold text-[#931A47] cursor-pointer">
+        <button onClick={goBack} onPointerDown={playClick} className="flex items-center gap-1 text-sm font-bold text-[#931A47] cursor-pointer">
           <ArrowRight className={`w-4 h-4 ${isAr ? '' : 'rotate-180'}`} /> {isAr ? 'رجوع' : 'Back'}
         </button>
-        <button onClick={() => setSound((s) => !s)} className="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center cursor-pointer" aria-label={isAr ? 'الصوت' : 'Sound'}>
+        <button onClick={() => setSound((s) => !s)} onPointerDown={playClick} className="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center cursor-pointer" aria-label={isAr ? 'الصوت' : 'Sound'}>
           {sound ? <Volume2 className="w-4 h-4 text-slate-700" /> : <VolumeX className="w-4 h-4 text-slate-400" />}
         </button>
       </div>
@@ -736,7 +775,6 @@ const QuizGameInner: React.FC = () => {
         {!started && step === 'types' && (
           <motion.div key="types" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="space-y-3">
             <PointsBalance total={loyalty.total} pending={loyalty.pending} signedIn={!!session.token} egp={loyalty.egp} onOpen={() => go('points')} />
-            {!!session.token && <TransfersPanel />}
             <h1 className="text-xl font-black text-slate-900">{isAr ? '🎮 اختار نوع اللعبة' : '🎮 Choose the game'}</h1>
             <h2 className="text-base font-black text-slate-800">{isAr ? '🎯 اختيار من متعدد' : '🎯 Multiple choice'}</h2>
             {!isAr && <button type="button" onClick={() => setQuizLang(null)} className="text-xs font-bold text-sky-700 underline cursor-pointer">{quizLang === 'en' ? 'Questions: English — change' : 'Questions: Arabic — change'}</button>}
@@ -744,11 +782,11 @@ const QuizGameInner: React.FC = () => {
             <LockedSectionsBanner keys={SECTIONS.map((sec) => sec.key)} />
             {SECTIONS.map((sec) => (
               <React.Fragment key={sec.id}>
-              <motion.button whileTap={{ scale: 0.96 }} onClick={() => go(`mcq/${sec.id}`)} className={`w-full flex items-center gap-3 p-4 rounded-3xl bg-gradient-to-l ${sec.color} text-white shadow-[0_5px_0_rgba(0,0,0,0.2)] cursor-pointer`}>
-                <motion.span animate={{ y: [0, -8, 0] }} transition={{ repeat: Infinity, duration: 1.2 }} className="text-4xl">{sec.emoji}</motion.span>
-                <span className="flex-1 text-right"><span className="block text-lg font-black">{sec.title}</span><SectionProgressLine sec={sec} /></span>
-                <span className="text-xl">◀</span>
-              </motion.button>
+              <Key3D face={`bg-gradient-to-l ${sec.color}`} faceClassName="px-4 py-3" onActivate={() => go(`mcq/${sec.id}`)}>
+                <motion.span animate={{ y: [0, -8, 0] }} transition={{ repeat: Infinity, duration: 1.2 }} className="text-4xl leading-none drop-shadow-md">{sec.emoji}</motion.span>
+                <span className="flex-1 text-right"><span className="block text-xl font-black leading-tight drop-shadow">{sec.title}</span><SectionProgressLine sec={sec} /></span>
+                <span className="text-2xl">◀</span>
+              </Key3D>
               <SectionUnlockRow sec={sec} />
               </React.Fragment>
             ))}
@@ -758,22 +796,22 @@ const QuizGameInner: React.FC = () => {
 
         {!started && step === 'types' && (
           <motion.div key="types-more" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-3 space-y-3">
-            <button onClick={() => { void refreshHistory(); void refreshLoyalty(); go('history'); }} className="w-full flex items-center gap-3 p-4 rounded-3xl bg-white border-2 border-slate-200 text-slate-800 cursor-pointer">
-              <span className="text-3xl">📜</span>
-              <span className="flex-1 text-right"><span className="block text-base font-black">{isAr ? 'سجل اللعب والتقدم' : 'Play history & progress'}</span><span className="block text-xs font-semibold text-slate-500">{isAr ? `${plays.length} مرة لعب · المرحلة ${progress.stage} · حليت ${progress.solved.length}` : `${plays.length} plays · stage ${progress.stage} · ${Object.keys(progress.lifetime).length} answered`}</span></span>
-              <span className="text-xl">◀</span>
-            </button>
-            <button onClick={() => go('moods')} className="w-full flex items-center gap-3 p-4 rounded-3xl bg-white border-2 border-fuchsia-200 text-slate-800 cursor-pointer">
-              <span className="text-3xl">🎭</span>
-              <span className="flex-1 text-right"><span className="block text-base font-black">{isAr ? 'شاشات النقاط' : 'Points screens'}</span><span className="block text-xs font-semibold text-slate-500">{isAr ? '20 شاشة تفاعلية للربح والخسارة' : '20 interactive win and lose screens'}</span></span>
-              <span className="text-xl">◀</span>
-            </button>
-            <button onClick={() => { markBadgesSeen(badges.filter((b) => b.earned)); void refreshLoyalty(); go('badges'); }} className="relative w-full flex items-center gap-3 p-4 rounded-3xl bg-white border-2 border-amber-200 text-slate-800 cursor-pointer">
-              <span className="text-3xl">🏅</span>
-              <span className="flex-1 text-right"><span className="block text-base font-black">{isAr ? 'كل الشارات' : 'All badges'}</span><span className="block text-xs font-semibold text-slate-500">{badges.length === 0 ? (isAr ? 'شوف الشارات اللي تقدر تكسبها وهداياها' : 'See the badges you can earn and their gifts') : isAr ? `حصلت على ${badges.filter((b) => b.earned).length} من ${badges.length} شارة` : `You earned ${badges.filter((b) => b.earned).length} of ${badges.length} badges`}</span></span>
+            <Key3D face="bg-gradient-to-b from-white to-slate-100" textClassName="text-slate-800" faceClassName="px-4 py-3" onActivate={() => { void refreshHistory(); void refreshLoyalty(); go('history'); }}>
+              <span className="text-4xl leading-none">📜</span>
+              <span className="flex-1 text-right"><span className="block text-xl font-black">{isAr ? 'سجل اللعب والتقدم' : 'Play history & progress'}</span><span className="block text-sm font-bold text-slate-600">{isAr ? `${plays.length} مرة لعب · المرحلة ${progress.stage} · حليت ${progress.solved.length}` : `${plays.length} plays · stage ${progress.stage} · ${Object.keys(progress.lifetime).length} answered`}</span></span>
+              <span className="text-2xl">◀</span>
+            </Key3D>
+            <Key3D face="bg-gradient-to-b from-fuchsia-50 to-fuchsia-200" textClassName="text-slate-800" faceClassName="px-4 py-3" onActivate={() => { go('moods'); }}>
+              <span className="text-4xl leading-none">🎭</span>
+              <span className="flex-1 text-right"><span className="block text-xl font-black">{isAr ? 'شاشات النقاط' : 'Points screens'}</span><span className="block text-sm font-bold text-slate-600">{isAr ? '20 شاشة تفاعلية للربح والخسارة' : '20 interactive win and lose screens'}</span></span>
+              <span className="text-2xl">◀</span>
+            </Key3D>
+            <Key3D face="bg-gradient-to-b from-amber-50 to-amber-200" textClassName="text-slate-800" faceClassName="px-4 py-3" onActivate={() => { markBadgesSeen(badges.filter((b) => b.earned)); void refreshLoyalty(); go('badges'); }}>
+              <span className="text-4xl leading-none">🏅</span>
+              <span className="flex-1 text-right"><span className="block text-xl font-black">{isAr ? 'كل الشارات' : 'All badges'}</span><span className="block text-sm font-bold text-slate-600">{badges.length === 0 ? (isAr ? 'شوف الشارات اللي تقدر تكسبها وهداياها' : 'See the badges you can earn and their gifts') : isAr ? `حصلت على ${badges.filter((b) => b.earned).length} من ${badges.length} شارة` : `You earned ${badges.filter((b) => b.earned).length} of ${badges.length} badges`}</span></span>
               {unseen.length > 0 && <span className="rounded-full bg-red-500 px-2 py-0.5 text-xs font-black text-white">{unseen.length} {isAr ? 'جديدة' : 'new'}</span>}
-              <span className="text-xl">◀</span>
-            </button>
+              <span className="text-2xl">◀</span>
+            </Key3D>
           </motion.div>
         )}
 
@@ -939,6 +977,8 @@ const QuizGameInner: React.FC = () => {
         )}
 
         {!started && step === 'intro' && (
+          <motion.div key="intro-wrap" exit={{ opacity: 0 }}>
+          <PlayableSections sections={SECTIONS} currentId={section.id} onOpen={(id) => go(`mcq/${id}`)} onBack={() => go('')} />
           <motion.div key="intro" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} className={`rounded-3xl bg-gradient-to-b ${section.introBg} p-6 text-center text-white shadow-lg overflow-hidden relative`}>
             <motion.div animate={{ y: [0, -22, 0], rotate: [0, 360] }} transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }} className="text-7xl mb-2 inline-block">{section.emoji}</motion.div>
             <h1 className="text-2xl font-black mb-1">{section.introTitle}</h1>
@@ -946,11 +986,6 @@ const QuizGameInner: React.FC = () => {
             <p className="text-xs font-bold text-white/90 mb-4">{isAr ? '⚡ كل ما تجاوب أسرع تكسب أكتر:' : '⚡ The faster you answer, the more you earn:'} {QUIZ_SPEED_TIERS.map((t) => `${t.upTo}${isAr ? 'ث' : 's'} = ${t.points}`).join(' · ')}</p>
             <p className="-mt-3 mb-1 text-xs font-bold text-emerald-100">{isAr ? `المرحلة ${progress.stage} · جاوبت ${Object.keys(progress.lifetime).length} سؤال` : `Stage ${progress.stage} · ${Object.keys(progress.lifetime).length} answered`}</p>
             <p className="mb-4 text-xs font-black text-white">{limit.locked ? (isAr ? '🔒 خلصت محاولات النهارده' : '🔒 No plays left today') : isAr ? '🎮 باقيلك محاولة النهارده' : '🎮 1 play left today'}</p>
-            <div className="grid grid-cols-3 gap-2 mb-5 empty:hidden">
-              {introImages(section).map((src, i) => (
-                <motion.img key={src} src={src} alt="" initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2 + i * 0.15 }} className="rounded-2xl border-4 border-white/70 aspect-square object-cover" />
-              ))}
-            </div>
             {allDone ? (
               <p className="rounded-2xl bg-white/20 p-4 text-sm font-black">{isAr ? '🏆 جاوبت على كل أسئلة القسم ده! هنزوّد أسئلة جديدة قريب.' : '🏆 You answered every question in this section! New ones are coming soon.'}</p>
             ) : limit.locked ? (
@@ -960,6 +995,7 @@ const QuizGameInner: React.FC = () => {
                 {isAr ? 'ابدأ اللعب 🎮' : 'Start playing 🎮'}
               </motion.button>
             )}
+          </motion.div>
           </motion.div>
         )}
 
@@ -983,11 +1019,8 @@ const QuizGameInner: React.FC = () => {
               </span>
             </div>
 
-            <div className={`rounded-3xl p-2.5 overflow-hidden relative ${look.wrap}`}>
-              {/* The clock: a line that runs round the card's border and is used up in SECONDS_PER_QUESTION seconds. */}
-              <svg className="absolute inset-0 w-full h-full z-20 pointer-events-none" aria-hidden>
-                <motion.rect x="0" y="0" width="100%" height="100%" rx="24" fill="none" strokeWidth="8" strokeLinecap="round" pathLength={1} strokeDasharray={1} style={{ strokeDashoffset: spent, stroke: lineColor }} />
-              </svg>
+            {/* The question alone, big and plain (no picture, no box); the time bar runs down right under it. */}
+            <div className="relative">
               <AnimatePresence>
                 {answered && (
                   <motion.div initial={{ opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ type: 'spring', stiffness: 300, damping: 15 }} className="absolute inset-0 z-30 flex items-center justify-center bg-black/35 pointer-events-none">
@@ -998,16 +1031,8 @@ const QuizGameInner: React.FC = () => {
                   </motion.div>
                 )}
               </AnimatePresence>
-              {design === 'poster' && (
-                <>
-                  {q.image && imageOf(q.image) ? <img src={imageOf(q.image)} alt="" className="absolute inset-0 w-full h-full object-cover" /> : <div className="absolute inset-0 bg-gradient-to-br from-rose-600 to-indigo-700" />}
-                  <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/55 to-black/85" />
-                </>
-              )}
-              {design === 'stadium' && <div className="absolute inset-0 opacity-20 [background:repeating-linear-gradient(90deg,transparent_0_28px,#fff_28px_30px)]" />}
-
-              <div className="relative">
-                <div className={`flex items-center gap-2 mb-1.5 ${design === 'bubbles' || design === 'polaroid' ? 'justify-center' : ''}`}>
+              <div>
+                <div className="flex items-center gap-2 mb-1">
                   <span className={`flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-black text-white ${difficultyLook(q.difficulty, isAr).pill}`} title={isAr ? `الصعوبة ${q.difficulty} من 10` : `Difficulty ${q.difficulty} of 10`}>
                     {difficultyLook(q.difficulty, isAr).label}
                     <span className="flex gap-px" dir="ltr" aria-hidden>
@@ -1016,59 +1041,70 @@ const QuizGameInner: React.FC = () => {
                       ))}
                     </span>
                   </span>
-                  {streak >= 2 && <span className="text-[11px] font-black px-2 py-0.5 rounded-full bg-orange-500 text-white">🔥 {streak}</span>}
+                  {streak >= 2 && <span className="text-[11px] font-black px-2 py-0.5 rounded-full bg-orange-500 text-white shrink-0">🔥 {streak}</span>}
+                  {/* The time bar sits beside the level, so the four answers always fit on the screen. */}
+                  <div className="flex-1 h-3.5 rounded-full bg-slate-200 overflow-hidden" role="progressbar" aria-label={isAr ? 'الوقت' : 'Time'}>
+                    <motion.div className="h-full rounded-full" style={{ width: barWidth, backgroundColor: lineColor }} />
+                  </div>
                 </div>
 
-                <Art design={design} q={q} imageOf={imageOf} />
-                {design === 'poster' && <div className="h-24 flex items-center justify-center text-5xl">{!(q.image && imageOf(q.image)) && <motion.span animate={{ scale: [1, 1.2, 1] }} transition={{ repeat: Infinity, duration: 1.6 }}>{q.emoji || '❓'}</motion.span>}</div>}
-
-                <h2 className={`text-base font-black leading-snug ${look.title}`} dir="auto">{q.question}</h2>
+                <h2 className="text-3xl font-black leading-tight text-slate-900" dir="auto">{q.question}</h2>
               </div>
-            </div>
 
-            <div className="mt-2.5 grid grid-cols-2 gap-2">
+            <div className="mt-2 grid grid-cols-1 gap-0">
               {q.options.map((opt, i) => {
                 const isRight = correct && i === q.correctAnswerIndex;
                 const isWrong = answered && i === picked && !correct;
+                // A big 3D key: it stands on a slab (the shadow), sinks when pressed and stays down on the chosen answer.
+                const slab = design !== 'neon' && design !== 'comic';
+                const SLAB_UP = '0px 7px 0px rgba(0,0,0,0.32)';
+                const SLAB_DOWN = '0px 0px 0px rgba(0,0,0,0.32)';
+                const chosen = answered && i === picked;
+                const rest = chosen ? { y: 7, ...(slab ? { boxShadow: SLAB_DOWN } : {}) } : { y: 0, ...(slab ? { boxShadow: SLAB_UP } : {}) };
                 return (
                   <motion.button
                     key={i}
                     disabled={answered}
+                    onPointerDown={() => { if (!answered) playClick(); }}
                     onClick={() => choose(i)}
                     initial={{ opacity: 0, y: 20 }}
-                    animate={isWrong ? { opacity: 1, y: 0, x: [0, -10, 10, -8, 8, 0] } : isRight ? { opacity: 1, y: 0, scale: [1, 1.06, 1] } : { opacity: answered ? 0.45 : 1, y: 0, rotate: look.tilt ? (i % 2 ? 1.5 : -1.5) : 0 }}
-                    transition={{ delay: answered ? 0 : i * 0.07, duration: answered ? 0.5 : undefined }}
-                    whileTap={{ scale: 0.95 }}
-                    className={`flex items-center gap-1.5 px-2 py-2 min-h-14 text-sm leading-tight font-extrabold text-right cursor-pointer ${optionClass(design, i, isRight, isWrong)}`}
+                    animate={isWrong ? { opacity: 1, ...rest, x: [0, -26, 26, -22, 22, -16, 16, -9, 9, 0], rotate: [0, -5, 5, -4, 4, -3, 3, -1.5, 1.5, 0], scale: [1, 1.05, 1.05, 1.05, 1.05, 1.03, 1.03, 1.02, 1.02, 1] } : isRight ? { opacity: 1, ...rest, scale: [1, 1.06, 1] } : { opacity: answered ? 0.45 : 1, ...rest, rotate: look.tilt ? (i % 2 ? 1.5 : -1.5) : 0 }}
+                    transition={{ delay: answered ? 0 : i * 0.07, duration: isWrong ? 0.8 : answered ? 0.5 : undefined }}
+                    whileTap={{ y: 7, ...(slab ? { boxShadow: SLAB_DOWN } : {}), transition: { duration: 0.08 } }}
+                    className={`mb-2 flex items-center gap-3 px-3.5 py-3.5 min-h-16 text-2xl leading-snug font-black text-right cursor-pointer border-t-2 border-white/30 ${optionClass(design, i, isRight, isWrong)}`}
                   >
-                    <span className="text-base shrink-0">{isRight ? '✅' : isWrong ? '❌' : design === 'stadium' ? 'ABCD'[i] : OPTION_SHAPES[i]}</span>
-                    <span className="flex-1" dir="auto">{opt}</span>
+                    <span className="text-3xl shrink-0">{isRight ? '✅' : isWrong ? '❌' : design === 'stadium' ? 'ABCD'[i] : OPTION_SHAPES[i]}</span>
+                    <span className="flex-1 font-black [-webkit-text-stroke:0.9px_currentColor] [paint-order:stroke_fill]" dir="auto">{opt}</span>
                   </motion.button>
                 );
               })}
+            </div>
             </div>
 
           </motion.div>
         )}
 
-        {finished && (
+        {view && (finished || (!started && step === 'result')) && (
           <motion.div key="end" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} className="space-y-3">
-            {score > 0 && <Confetti />}
+            {view.score > 0 && <Confetti />}
+            <QuizEndHero score={view.score} total={loyalty.total} play={finished} />
+            {/* The other sections, right under the points: the ones with a play left first, the rest with their countdown. */}
+            <PlayableSections sections={SECTIONS} currentId={section.id} onOpen={(id) => go(`mcq/${id}`)} onBack={() => go('')} />
             {/* The scene of this result (one of 20), with the button that shares it. */}
-            <PointsMood score={score} shareText={resultShareText(score, rightCount, deck.length, sceneFor(score).emoji, section.topic, isAr)} />
+            <PointsMood score={view.score} shareText={resultShareText(view.score, view.right, view.total, sceneFor(view.score).emoji, section.topic, isAr)} />
 
           <div className="rounded-3xl bg-gradient-to-b from-amber-300 via-amber-400 to-orange-500 p-5 text-center shadow-lg">
             <div className="flex justify-center gap-2 mb-3">
               {[1, 2, 3].map((n) => (
                 <motion.div key={n} initial={{ scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }} transition={{ delay: 0.3 + n * 0.25, type: 'spring' }}>
-                  <Star className={`w-14 h-14 ${n <= stars ? 'fill-white text-white' : 'fill-amber-200/40 text-amber-200'}`} />
+                  <Star className={`w-14 h-14 ${n <= view.stars ? 'fill-white text-white' : 'fill-amber-200/40 text-amber-200'}`} />
                 </motion.div>
               ))}
             </div>
-            <p dir="ltr" className="text-5xl font-black text-white">{score} <span className="text-2xl">{isAr ? 'نقطة ولاء' : 'loyalty points'}</span></p>
-            <p className="text-sm font-bold text-white/90 mb-4">{isAr ? `${rightCount} إجابة صحيحة من ${deck.length}` : `${rightCount} right answers out of ${deck.length}`}</p>
+            <p dir="ltr" className="text-5xl font-black text-white">{view.score} <span className="text-2xl">{isAr ? 'نقطة ولاء' : 'loyalty points'}</span></p>
+            <p className="text-sm font-bold text-white/90 mb-4">{isAr ? `${view.right} إجابة صحيحة من ${view.total}` : `${view.right} right answers out of ${view.total}`}</p>
 
-            {progress.stage > stageAtStart.current && (
+            {view.stageUp && (
               <p className="mb-3 rounded-2xl bg-white/90 px-3 py-2 text-sm font-black text-emerald-700">{isAr ? `🎉 خلصت كل أسئلة القسم! بدأت المرحلة ${progress.stage} بكل الأسئلة من جديد.` : `🎉 You finished every question in this section! Stage ${progress.stage} starts with all the questions again.`}</p>
             )}
             {unseen.length > 0 && (
@@ -1100,7 +1136,7 @@ const QuizGameInner: React.FC = () => {
             ) : limit.locked ? (
               <LockedPanel title={section.title} msLeft={limit.msLeft} />
             ) : (
-              <motion.button whileTap={{ scale: 0.93 }} onClick={() => void restart()} className="w-full py-4 rounded-2xl bg-white text-orange-600 text-lg font-black shadow-[0_5px_0_#c2410c] flex items-center justify-center gap-2 cursor-pointer">
+              <motion.button whileTap={{ scale: 0.93 }} onClick={() => { navigate(`/quiz/mcq/${section.id}`, { replace: true }); void restart(); }} className="w-full py-4 rounded-2xl bg-white text-orange-600 text-lg font-black shadow-[0_5px_0_#c2410c] flex items-center justify-center gap-2 cursor-pointer">
                 <RotateCcw className="w-5 h-5" /> {isAr ? 'العب تاني' : 'Play again'} <span className="text-xs font-bold text-orange-400">({isAr ? 'باقي' : 'left:'} {limit.left})</span>
               </motion.button>
             )}

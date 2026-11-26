@@ -15,10 +15,14 @@ import '@fontsource/cairo/latin-800.css';
 import './index.css';
 import { LanguageProvider } from './context/LanguageContext';
 import { installKeyboardGuard } from './utils/keyboardGuard';
+import { installAudioGuard, setAppActive } from './utils/audioGuard';
 import { captureReferralLinks } from './utils/referral';
 
 // Any field being typed in is scrolled clear of the on-screen keyboard (one rule for every form).
 installKeyboardGuard();
+// No sound at all while the app is in the background or another app is on top.
+installAudioGuard();
+void CapacitorApp.addListener('appStateChange', ({ isActive }) => setAppActive(isActive));
 // A shared invitation link (/r/<card number>) leaves its code on the phone until the member signs in.
 captureReferralLinks();
 

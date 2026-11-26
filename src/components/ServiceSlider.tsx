@@ -5,7 +5,7 @@ import { serviceTileStyle, type ServiceKind } from '../utils/serviceTileStyle';
 
 export interface ServiceChip { kind: ServiceKind; id: number; name: string }
 
-const SPEED = 3.5; // px per frame while it drifts by itself
+const SPEED = 1.2; // px per frame while it drifts by itself (was 3.5: too fast)
 const RESUME_MS = 2500; // how long after the last touch it starts drifting again
 
 /**

@@ -57,6 +57,11 @@ export interface FamilyCirclePerson {
   is_active: boolean;
   approval_status: ApprovalStatus | null;
   rejection_reason?: string | null;
+  /** The card's state as the backend decides it (`trial`, `active`, `expired`, …); a relative on a trial card is `trial` until the trial ends. */
+  state?: string;
+  is_trial?: boolean;
+  /** The day this card ends (a trial relative carries the primary's date). */
+  expires_on?: string | null;
   /** The card owner may complete / photograph / remove this person (never themselves). */
   editable?: boolean;
   /** Only on the card owner's own family; null for anyone else's view. */

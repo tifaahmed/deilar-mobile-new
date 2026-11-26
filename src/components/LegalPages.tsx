@@ -81,7 +81,7 @@ const TERMS: Record<'ar' | 'en', { title: string; sections: Section[] }> = {
         'الدخول برقم الهاتف وكود التحقق. أنت مسؤول عن صحة بياناتك وسرية الكود، والكارت شخصي ولا يُعار.',
         'التجربة المجانية مرة واحدة لكل رقم هاتف وللمالك فقط. الكارت المنتهي لا يعطي خصماً حتى يُجدَّد.',
       ] },
-      { h: 'الأقارب', p: ['يضم الكارت حتى 15 قريباً من الدرجة الأولى (زوج/زوجة، ابن/ابنة، أب، أم) بعد الاشتراك المدفوع، ويراجعهم فريقنا قبل التفعيل. إساءة استخدام الكارت قد تؤدي إلى إيقافه.'] },
+      { h: 'الأقارب', p: ['يضم الكارت أي عدد من أفراد الأسرة من الدرجة الأولى (زوج/زوجة، ابن/ابنة، أب، أم) بعد الاشتراك المدفوع، ويراجعهم فريقنا قبل التفعيل. إساءة استخدام الكارت قد تؤدي إلى إيقافه.'] },
       { h: 'الاشتراك والدفع', p: [
         'الاشتراك سنوي أو نصف سنوي بالسعر المعروض داخل التطبيق، ويُدفع إلكترونياً أو عبر خدمة العملاء. الاشتراك خدمة تُستهلك خارج التطبيق لدى المنشآت الشريكة.',
         'يتم التفعيل بعد تأكيد الدفع. سياسة الاسترداد والإلغاء متاحة عبر خدمة العملاء.',
@@ -103,7 +103,7 @@ const TERMS: Record<'ar' | 'en', { title: string; sections: Section[] }> = {
         'You sign in with your phone number and a verification code. You are responsible for the accuracy of your details and for keeping your code private; the card is personal and must not be lent.',
         'The free trial is once per phone number and for the owner only. An expired card gives no discount until renewed.',
       ] },
-      { h: 'Relatives', p: ['A card holds up to 15 first-degree relatives (spouse, son/daughter, father, mother) once the subscription is paid; our team reviews them before activation. Misuse of the card may lead to its suspension.'] },
+      { h: 'Relatives', p: ['A card can hold any number of first-degree relatives (spouse, son/daughter, father, mother) once the subscription is paid; our team reviews them before activation. Misuse of the card may lead to its suspension.'] },
       { h: 'Subscription and payment', p: [
         'The subscription is yearly or half-yearly at the price shown in the app, paid online or through customer service. It is a service used outside the app, at partner facilities.',
         'The card is activated once payment is confirmed. Refund and cancellation terms are available from customer service.',

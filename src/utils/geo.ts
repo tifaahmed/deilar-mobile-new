@@ -21,9 +21,9 @@ function deg2rad(deg: number): number {
 export function formatDistance(distanceKm: number, isAr = true): string {
   if (distanceKm < 1) {
     const meters = Math.round(distanceKm * 1000);
-    return `${meters} ${isAr ? 'م' : 'm'}`;
+    return `${meters} ${isAr ? 'متر' : 'm'}`;
   }
-  return `${distanceKm.toFixed(1)} ${isAr ? 'كم' : 'km'}`;
+  return `${distanceKm.toFixed(1)} ${isAr ? 'كيلو' : 'km'}`;
 }
 
 /** The English names of the places the app itself names (the presets below and the GPS / default labels). */

@@ -49,4 +49,23 @@ describe('keyboard guard', () => {
     vi.advanceTimersByTime(KEYBOARD_DELAY_MS * 2);
     expect(scroll).not.toHaveBeenCalled();
   });
+
+  it('pushes a full-screen popup layer up by the keyboard height, and lets go when the keyboard closes', () => {
+    const vv = { height: 400, offsetTop: 0, addEventListener: vi.fn(), removeEventListener: vi.fn() };
+    Object.defineProperty(window, 'visualViewport', { value: vv, configurable: true });
+    Object.defineProperty(window, 'innerHeight', { value: 800, configurable: true });
+    document.body.innerHTML = '<div id="layer" style="position:fixed;top:0;bottom:0;left:0;right:0"><div><input type="text" /></div></div>';
+    const layer = document.getElementById('layer') as HTMLElement;
+    const input = layer.querySelector('input') as HTMLInputElement;
+
+    input.focus();
+    vi.advanceTimersByTime(KEYBOARD_DELAY_MS);
+    expect(layer.style.paddingBottom).toBe('400px');
+    expect(layer.style.overflowY).toBe('auto');
+
+    input.blur();
+    vi.advanceTimersByTime(200);
+    expect(layer.style.paddingBottom).toBe('');
+    Object.defineProperty(window, 'visualViewport', { value: undefined, configurable: true });
+  });
 });
