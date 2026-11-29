@@ -9,8 +9,8 @@ import { usePopupHash } from '../utils/popupHash';
 interface AreaModalProps {
   lat: number;
   lng: number;
-  /** Change the city only: the governorate is already chosen and cannot be switched. */
-  lockedGovernorateId?: number;
+  /** Opened by the member to CHANGE their area (the header marker): every governorate is listed, closest first, and a failed load says so instead of closing. */
+  allGovernorates?: boolean;
   onClose: () => void;
 }
 
@@ -26,18 +26,20 @@ const SUGGESTED = 4;
  * Two popups in a row once the GPS fix is in: the governorates closest to the visitor,
  * then the cities of the chosen governorate, closest first. The answer is remembered.
  */
-export const AreaModal: React.FC<AreaModalProps> = ({ lat, lng, lockedGovernorateId, onClose }) => {
+export const AreaModal: React.FC<AreaModalProps> = ({ lat, lng, allGovernorates = false, onClose }) => {
   usePopupHash('area-popup');
   const { isAr } = useLanguage();
   const [locations, setLocations] = useState<Locations['governorates'] | null>(null);
   const [nearGov, setNearGov] = useState<{ id: number; distance_km: number }[]>([]);
   const [nearCity, setNearCity] = useState<{ id: number; distance_km: number }[]>([]);
-  const [govId, setGovId] = useState<number | null>(lockedGovernorateId ?? null);
+  const [govId, setGovId] = useState<number | null>(null);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const c = new AbortController();
-    Promise.all([fetchLocations(c.signal), fetchNearestAreas('governorate', lat, lng, SUGGESTED, c.signal)]).then(
+    const near = fetchNearestAreas('governorate', lat, lng, allGovernorates ? 60 : SUGGESTED, c.signal);
+    // Changing the area: the full list still works when only the distances could not be read.
+    Promise.all([fetchLocations(c.signal), allGovernorates ? near.catch(() => []) : near]).then(
       ([all, gov]) => {
         setLocations(all);
         setNearGov(gov);
@@ -47,19 +49,21 @@ export const AreaModal: React.FC<AreaModalProps> = ({ lat, lng, lockedGovernorat
       },
     );
     return () => c.abort();
-  }, [lat, lng]);
+  }, [lat, lng, allGovernorates]);
 
   // Without a usable answer the visitor should never be stuck behind this popup.
   useEffect(() => {
-    if (failed) onClose();
-  }, [failed, onClose]);
+    if (failed && !allGovernorates) onClose();
+  }, [failed, allGovernorates, onClose]);
 
   const govOptions = useMemo<Option[]>(() => {
     if (!locations) return [];
     const byId = new Map(locations.map((g) => [g.id, g]));
     const near = nearGov.flatMap((n) => (byId.has(n.id) ? [{ id: n.id, name: byId.get(n.id)!.name, distance: n.distance_km }] : []));
-    return near.length ? near : locations.map((g) => ({ id: g.id, name: g.name }));
-  }, [locations, nearGov]);
+    const rest = locations.filter((g) => !near.some((n) => n.id === g.id)).map((g) => ({ id: g.id, name: g.name }));
+    if (allGovernorates) return [...near, ...rest];
+    return near.length ? near : rest;
+  }, [locations, nearGov, allGovernorates]);
 
   const gov = locations?.find((g) => g.id === govId) ?? null;
 
@@ -99,9 +103,13 @@ export const AreaModal: React.FC<AreaModalProps> = ({ lat, lng, lockedGovernorat
   const distanceLabel = (o: Option) =>
     o.distance === undefined ? '' : o.distance === 0 ? (isAr ? 'موقعك الحالي' : 'You are here') : isAr ? `${o.distance} كيلو` : `${o.distance} km`;
 
-  const currentCityId = getArea()?.city?.id;
+  const saved = getArea();
+  const currentGovId = saved?.governorate.id;
+  // The saved city is ticked only inside its own governorate.
+  const currentCityId = saved && saved.governorate.id === govId ? saved.city?.id : undefined;
+  const wholeGovSaved = !!saved && saved.governorate.id === govId && saved.city === undefined;
   const title = gov ? (isAr ? 'اختار مدينتك' : 'Choose your city') : isAr ? 'اختار محافظتك' : 'Choose your governorate';
-  const subtitle = gov ? (lockedGovernorateId ? (isAr ? `المدن داخل ${gov.name} - الأقرب أولاً` : `Cities in ${gov.name} - closest first`) : gov.name) : isAr ? 'الأقرب لموقعك دلوقتي' : 'Closest to your current location';
+  const subtitle = gov ? gov.name : isAr ? 'الأقرب لموقعك دلوقتي' : 'Closest to your current location';
 
   const row = (active: boolean) =>
     `w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl border text-xs font-bold cursor-pointer transition-all active:scale-[0.99] ${
@@ -141,17 +149,17 @@ export const AreaModal: React.FC<AreaModalProps> = ({ lat, lng, lockedGovernorat
         </div>
 
         <div className="p-3 space-y-2 overflow-y-auto">
-          {!locations ? (
+          {failed ? (
+            <p role="alert" className="py-8 text-center text-xs font-bold text-rose-600">{isAr ? 'مقدرناش نحمّل المحافظات. اتأكد من النت وجرّب تاني.' : 'Could not load the governorates. Check your connection and try again.'}</p>
+          ) : !locations ? (
             <div className="py-10 flex justify-center text-slate-400">
               <Loader2 className="w-5 h-5 animate-spin" />
             </div>
           ) : gov ? (
             <>
-              {!lockedGovernorateId && (
-                <button onClick={() => setGovId(null)} className="text-[10px] font-bold text-slate-500 hover:text-slate-800 cursor-pointer px-1">
-                  {isAr ? '← رجوع' : '← Back'}
-                </button>
-              )}
+              <button onClick={() => setGovId(null)} className="text-[10px] font-bold text-slate-500 hover:text-slate-800 cursor-pointer px-1">
+                {isAr ? '← رجوع' : '← Back'}
+              </button>
               {cityOptions.map((o, i) => (
                 <button key={o.id} onClick={() => chooseCity(o)} className={row(o.id === currentCityId)}>
                   {badge(i, o.id === currentCityId)}
@@ -159,17 +167,17 @@ export const AreaModal: React.FC<AreaModalProps> = ({ lat, lng, lockedGovernorat
                   {distance(o)}
                 </button>
               ))}
-              <button onClick={() => chooseCity()} className={row(currentCityId === undefined && !!lockedGovernorateId)}>
+              <button onClick={() => chooseCity()} className={row(wholeGovSaved)}>
                 <span className="w-7 h-7 rounded-full shrink-0 flex items-center justify-center bg-slate-100 text-slate-500">
-                  {currentCityId === undefined && lockedGovernorateId ? <Check className="w-3.5 h-3.5" /> : <MapPin className="w-3.5 h-3.5" />}
+                  {wholeGovSaved ? <Check className="w-3.5 h-3.5" /> : <MapPin className="w-3.5 h-3.5" />}
                 </span>
                 <span className="flex-1 text-start">{isAr ? `كل مدن ${gov.name}` : `All cities in ${gov.name}`}</span>
               </button>
             </>
           ) : (
             govOptions.map((o, i) => (
-              <button key={o.id} onClick={() => chooseGovernorate(o)} className={row(false)}>
-                {badge(i, false)}
+              <button key={o.id} onClick={() => chooseGovernorate(o)} className={row(o.id === currentGovId)}>
+                {badge(i, o.id === currentGovId)}
                 <span className="flex-1 text-start truncate">{o.name}</span>
                 {distance(o)}
               </button>

@@ -17,15 +17,15 @@ vi.mock('../api/family', async (orig) => ({
 }));
 
 describe('FamilyCircle accordion', () => {
-  it('offers photo, edit and remove only on people the owner may change', async () => {
+  it('offers edit and remove (no photo upload) only on people the owner may change', async () => {
     render(<LanguageProvider><FamilyCircle token="t" dark={false} /></LanguageProvider>);
     await waitFor(() => expect(screen.getByText('Omar Ahmed')).toBeTruthy());
 
     fireEvent.click(screen.getByText('Ahmed Ali'));
-    expect(screen.queryByText(/رفع \/ تغيير الصورة|Upload \/ change photo/)).toBeNull();
+    expect(screen.queryByText(/^حذف$|^Remove$/)).toBeNull();
 
     fireEvent.click(screen.getByText('Omar Ahmed'));
-    expect(screen.getByText(/رفع \/ تغيير الصورة|Upload \/ change photo/)).toBeTruthy();
+    expect(screen.queryByText(/رفع \/ تغيير الصورة|Upload \/ change photo/)).toBeNull();
     expect(screen.getByText(/تعديل \/ استكمال البيانات|Edit \/ complete data/)).toBeTruthy();
     expect(screen.getByText(/^حذف$|^Remove$/)).toBeTruthy();
   });

@@ -1,6 +1,6 @@
 {
   "quizTitle": "تحدي المعلومات العامة الكبير",
-  "totalQuestions": 1002,
+  "totalQuestions": 984,
   "questions": [
     {
       "id": 1,
@@ -4585,22 +4585,6 @@
       "design": "grid"
     },
     {
-      "id": 306,
-      "question": "في أي دولة يقع معلم الأهرامات؟",
-      "options": [
-        "السعودية",
-        "الولايات المتحدة",
-        "إسبانيا",
-        "مصر"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "الإجابة الصحيحة: مصر.",
-      "category": "جغرافيا",
-      "difficulty": 5,
-      "emoji": "🌍",
-      "design": "bubbles"
-    },
-    {
       "id": 307,
       "question": "في أي دولة يقع معلم معبد أنغكور وات؟",
       "options": [
@@ -5817,22 +5801,6 @@
       "design": "neon"
     },
     {
-      "id": 383,
-      "question": "ما هو أكبر محيط على سطح الأرض؟",
-      "options": [
-        "المحيط الهادئ",
-        "المحيط الأطلسي",
-        "المحيط الهندي",
-        "المتجمد الشمالي"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "الإجابة الصحيحة: المحيط الهادئ.",
-      "category": "جغرافيا",
-      "difficulty": 1,
-      "emoji": "🌍",
-      "design": "comic"
-    },
-    {
       "id": 384,
       "question": "ما هو أكبر بحر مغلق في العالم؟",
       "options": [
@@ -6425,22 +6393,6 @@
       "design": "poster"
     },
     {
-      "id": 421,
-      "question": "من مخترع المصباح الكهربائي العملي؟",
-      "options": [
-        "ألكسندر بيل",
-        "ميخائيل فاراداي",
-        "توماس إديسون",
-        "ألبرت أينشتاين"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "الإجابة الصحيحة: توماس إديسون.",
-      "category": "اختراعات",
-      "difficulty": 1,
-      "emoji": "💡",
-      "design": "polaroid"
-    },
-    {
       "id": 422,
       "question": "من مخترع الطائرة الأولى مع شقيقه؟",
       "options": [
@@ -6487,22 +6439,6 @@
       "difficulty": 8,
       "emoji": "💡",
       "design": "cards"
-    },
-    {
-      "id": 425,
-      "question": "من مكتشف الجاذبية بعد سقوط التفاحة حسب القصة الشائعة؟",
-      "options": [
-        "غاليليو",
-        "إسحاق نيوتن",
-        "أينشتاين",
-        "كوبرنيكوس"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "الإجابة الصحيحة: إسحاق نيوتن.",
-      "category": "اختراعات",
-      "difficulty": 1,
-      "emoji": "💡",
-      "design": "grid"
     },
     {
       "id": 426,
@@ -6889,22 +6825,6 @@
       "design": "grid"
     },
     {
-      "id": 450,
-      "question": "ما اسم الكوكب الأحمر؟",
-      "options": [
-        "الزهرة",
-        "المشتري",
-        "زحل",
-        "المريخ"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "الإجابة الصحيحة: المريخ.",
-      "category": "فضاء",
-      "difficulty": 1,
-      "emoji": "🚀",
-      "design": "bubbles"
-    },
-    {
       "id": 451,
       "question": "ما اسم الكوكب المعروف بحلقاته؟",
       "options": [
@@ -6919,22 +6839,6 @@
       "difficulty": 1,
       "emoji": "🚀",
       "design": "stadium"
-    },
-    {
-      "id": 452,
-      "question": "ما اسم أكبر كوكب في المجموعة الشمسية؟",
-      "options": [
-        "زحل",
-        "الأرض",
-        "المشتري",
-        "نبتون"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "الإجابة الصحيحة: المشتري.",
-      "category": "فضاء",
-      "difficulty": 1,
-      "emoji": "🚀",
-      "design": "poster"
     },
     {
       "id": 453,
@@ -7047,22 +6951,6 @@
       "difficulty": 10,
       "emoji": "🚀",
       "design": "stadium"
-    },
-    {
-      "id": 460,
-      "question": "ما اسم أول إنسان وصل إلى الفضاء؟",
-      "options": [
-        "يوري غاغارين",
-        "نيل أرمسترونغ",
-        "جون غلين",
-        "باز ألدرين"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "الإجابة الصحيحة: يوري غاغارين.",
-      "category": "فضاء",
-      "difficulty": 2,
-      "emoji": "🚀",
-      "design": "poster"
     },
     {
       "id": 461,
@@ -7945,22 +7833,6 @@
       "design": "stadium"
     },
     {
-      "id": 516,
-      "question": "من مؤلف رواية الأرض عن الفلاحين في الريف؟",
-      "options": [
-        "نجيب محفوظ",
-        "عبد الرحمن الشرقاوي",
-        "يوسف السباعي",
-        "إحسان عبد القدوس"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "الإجابة الصحيحة: عبد الرحمن الشرقاوي.",
-      "category": "فن وأدب",
-      "difficulty": 10,
-      "emoji": "🎨",
-      "design": "poster"
-    },
-    {
       "id": 517,
       "question": "من مؤلف رواية موسم الهجرة إلى الشمال؟",
       "options": [
@@ -8199,22 +8071,6 @@
       "difficulty": 1,
       "emoji": "🎨",
       "design": "stadium"
-    },
-    {
-      "id": 532,
-      "question": "من هو الموسيقار الملقب بـ موسيقار الأجيال؟",
-      "options": [
-        "عبد الحليم حافظ",
-        "فريد الأطرش",
-        "محمد عبد الوهاب",
-        "سيد درويش"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "الإجابة الصحيحة: محمد عبد الوهاب.",
-      "category": "فن وأدب",
-      "difficulty": 3,
-      "emoji": "🎨",
-      "design": "poster"
     },
     {
       "id": 533,
@@ -10249,22 +10105,6 @@
       "design": "stadium"
     },
     {
-      "id": 660,
-      "question": "ما هو العضو الذي يضخ الدم إلى جميع أنحاء الجسم؟",
-      "options": [
-        "الرئتان",
-        "الكبد",
-        "القلب",
-        "الدماغ"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "الإجابة الصحيحة: القلب.",
-      "category": "جسم الإنسان",
-      "difficulty": 1,
-      "emoji": "🫀",
-      "design": "poster"
-    },
-    {
       "id": 661,
       "question": "كم عدد الحواس الخمس الأساسية؟",
       "options": [
@@ -10953,22 +10793,6 @@
       "design": "comic"
     },
     {
-      "id": 704,
-      "question": "ما وحدة قياس القوة في النظام الدولي؟",
-      "options": [
-        "الجول",
-        "الباسكال",
-        "الواط",
-        "النيوتن"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "الإجابة الصحيحة: النيوتن.",
-      "category": "علوم",
-      "difficulty": 6,
-      "emoji": "🔬",
-      "design": "cards"
-    },
-    {
       "id": 705,
       "question": "ما وحدة قياس الضغط؟",
       "options": [
@@ -10983,22 +10807,6 @@
       "difficulty": 9,
       "emoji": "🔬",
       "design": "grid"
-    },
-    {
-      "id": 706,
-      "question": "ما وحدة قياس الشغل والطاقة؟",
-      "options": [
-        "الواط",
-        "الجول",
-        "النيوتن",
-        "الأمبير"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "الإجابة الصحيحة: الجول.",
-      "category": "علوم",
-      "difficulty": 7,
-      "emoji": "🔬",
-      "design": "bubbles"
     },
     {
       "id": 707,
@@ -12137,54 +11945,6 @@
       "design": "grid"
     },
     {
-      "id": 792,
-      "question": "ما هي عاصمة الإكوادور؟",
-      "options": [
-        "كيتو",
-        "هراري",
-        "وارسو",
-        "بوينس آيرس"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "الإجابة الصحيحة: كيتو.",
-      "category": "جغرافيا",
-      "difficulty": 4,
-      "emoji": "🌍",
-      "design": "cards"
-    },
-    {
-      "id": 793,
-      "question": "ما هي عاصمة إثيوبيا؟",
-      "options": [
-        "بروكسل",
-        "فيينا",
-        "بانكوك",
-        "أديس أبابا"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "الإجابة الصحيحة: أديس أبابا.",
-      "category": "جغرافيا",
-      "difficulty": 4,
-      "emoji": "🌍",
-      "design": "grid"
-    },
-    {
-      "id": 799,
-      "question": "ما هي عاصمة إندونيسيا؟",
-      "options": [
-        "جاكرتا",
-        "بودابست",
-        "كوالالمبور",
-        "أديس أبابا"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "الإجابة الصحيحة: جاكرتا.",
-      "category": "جغرافيا",
-      "difficulty": 4,
-      "emoji": "🌍",
-      "design": "comic"
-    },
-    {
       "id": 800,
       "question": "ما هي عاصمة إيران؟",
       "options": [
@@ -12407,22 +12167,6 @@
       "difficulty": 9,
       "emoji": "🔬",
       "design": "poster"
-    },
-    {
-      "id": 829,
-      "question": "ما هو العنصر الكيميائي الذي يرمز له بالرمز (K)؟",
-      "options": [
-        "الصوديوم",
-        "البوتاسيوم",
-        "الليثيوم",
-        "السيليكون"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "الإجابة الصحيحة: البوتاسيوم.",
-      "category": "علوم",
-      "difficulty": 8,
-      "emoji": "🔬",
-      "design": "polaroid"
     },
     {
       "id": 830,
@@ -13479,22 +13223,6 @@
       "difficulty": 8,
       "emoji": "🌍",
       "design": "comic"
-    },
-    {
-      "id": 896,
-      "question": "في أي دولة أو دول يقع جبل فوجي؟",
-      "options": [
-        "النيبال والصين (التبت)",
-        "اليابان",
-        "فرنسا وإيطاليا",
-        "سوريا ولبنان"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "الإجابة الصحيحة: اليابان.",
-      "category": "جغرافيا",
-      "difficulty": 8,
-      "emoji": "🌍",
-      "design": "cards"
     },
     {
       "id": 897,
@@ -15783,22 +15511,6 @@
       "difficulty": 4,
       "emoji": "🌍",
       "design": "grid"
-    },
-    {
-      "id": 1042,
-      "question": "ما أكبر جزيرة في العالم؟",
-      "options": [
-        "مدغشقر",
-        "بورنيو",
-        "غرينلاند",
-        "أستراليا"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "الإجابة الصحيحة: غرينلاند.",
-      "category": "جغرافيا",
-      "difficulty": 4,
-      "emoji": "🌍",
-      "design": "bubbles"
     },
     {
       "id": 1043,

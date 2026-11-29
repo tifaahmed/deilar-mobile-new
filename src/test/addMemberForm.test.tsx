@@ -3,30 +3,27 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const fam = vi.hoisted(() => ({ addFamilyMember: vi.fn() }));
 vi.mock('../api/family', async (orig) => ({ ...(await orig<typeof import('../api/family')>()), addFamilyMember: fam.addFamilyMember }));
-vi.stubGlobal('URL', Object.assign(URL, { createObjectURL: () => 'blob:x', revokeObjectURL: () => {} }));
 
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { AddMemberForm } from '../components/AddMemberForm';
 
-const png = (n: string) => new File(['x'], n, { type: 'image/png' });
 const setup = (onSent = vi.fn()) => {
   const { container } = render(<AddMemberForm token="t" isAr isDark={false} onCancel={() => {}} onSent={onSent} />);
   const text = container.querySelectorAll('input[type="text"]');
-  const files = container.querySelectorAll('input[type="file"]');
-  return { container, name: text[0], nid: text[1], files };
+  return { container, name: text[0], nid: text[1] };
 };
 const fill = (c: ReturnType<typeof setup>, phone?: string) => {
   fireEvent.change(c.name, { target: { value: 'Mona Hassan' } });
   fireEvent.change(c.nid, { target: { value: '29001011234567' } });
-  c.files.forEach((f, i) => fireEvent.change(f, { target: { files: [png(`p${i}.png`)] } }));
   if (phone !== undefined) fireEvent.change(screen.getByLabelText('رقم الهاتف'), { target: { value: phone } });
 };
 
 describe('adding a relative other than a child', () => {
   beforeEach(() => { vi.clearAllMocks(); fam.addFamilyMember.mockResolvedValue(undefined); });
 
-  it('stays disabled until the name, ID and the three pictures are given', () => {
+  it('stays disabled until the name and ID are given, and asks for no picture', () => {
     const c = setup();
+    expect(c.container.querySelectorAll('input[type="file"]').length).toBe(0);
     const send = screen.getByRole('button', { name: /^ضيف$/ }) as HTMLButtonElement;
     expect(send.disabled).toBe(true);
     fireEvent.change(c.name, { target: { value: 'Mona' } });
@@ -45,7 +42,7 @@ describe('adding a relative other than a child', () => {
     expect(send.disabled).toBe(false);
   });
 
-  it('posts the phone with the picture fields', async () => {
+  it('posts the phone and no picture fields', async () => {
     const c = setup();
     fill(c, '01012345678');
     fireEvent.click(screen.getByRole('button', { name: /^ضيف$/ }));
@@ -53,8 +50,7 @@ describe('adding a relative other than a child', () => {
     const body = fam.addFamilyMember.mock.calls[0][1] as FormData;
     expect(body.get('phone')).toBe('01012345678');
     expect(body.get('national_id')).toBe('29001011234567');
-    expect(body.get('id_front')).toBeInstanceOf(File);
-    expect(body.get('photo')).toBeInstanceOf(File);
+    expect(['id_front', 'id_back', 'photo'].some((k) => body.has(k))).toBe(false);
   });
 
   it('leaves the phone out when it is empty', async () => {

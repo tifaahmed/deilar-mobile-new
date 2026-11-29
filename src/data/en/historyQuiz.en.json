@@ -35,22 +35,6 @@
       "design": "grid"
     },
     {
-      "id": 9003,
-      "question": "Who was the first man to walk on the Moon?",
-      "options": [
-        "Neil Armstrong",
-        "Buzz Aldrin",
-        "Yuri Gagarin",
-        "John Glenn"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Neil Armstrong stepped on the Moon in July 1969.",
-      "category": "Modern history",
-      "difficulty": 2,
-      "emoji": "🏛️",
-      "design": "bubbles"
-    },
-    {
       "id": 9004,
       "question": "Which people built Machu Picchu?",
       "options": [
@@ -483,22 +467,6 @@
       "design": "polaroid"
     },
     {
-      "id": 1,
-      "question": "Which pharaoh built the Great Pyramid of Giza?",
-      "options": [
-        "Menkaure",
-        "Sneferu",
-        "Khafre",
-        "Khufu"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "The Great Pyramid is the only surviving wonder of the ancient world.",
-      "category": "Ancient civilizations",
-      "difficulty": 1,
-      "emoji": "🏛️",
-      "design": "cards"
-    },
-    {
       "id": 2,
       "question": "Which pharaoh built the second pyramid at Giza, near the Sphinx?",
       "options": [
@@ -737,22 +705,6 @@
       "difficulty": 2,
       "emoji": "🏰",
       "design": "comic"
-    },
-    {
-      "id": 17,
-      "question": "Which English archaeologist found the tomb of Tutankhamun in 1922?",
-      "options": [
-        "Auguste Mariette",
-        "Champollion",
-        "Flinders Petrie",
-        "Howard Carter"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Carter found the almost intact tomb in the Valley of the Kings.",
-      "category": "Ancient civilizations",
-      "difficulty": 4,
-      "emoji": "🏆",
-      "design": "cards"
     },
     {
       "id": 18,
@@ -1027,38 +979,6 @@
       "design": "grid"
     },
     {
-      "id": 35,
-      "question": "Which Greek philosopher was the teacher of Alexander the Great?",
-      "options": [
-        "Archimedes",
-        "Socrates",
-        "Aristotle",
-        "Plato"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "Aristotle tutored the young Alexander.",
-      "category": "Ancient civilizations",
-      "difficulty": 4,
-      "emoji": "🛡️",
-      "design": "bubbles"
-    },
-    {
-      "id": 36,
-      "question": "Which Greek mathematician and physicist is famous for shouting \"Eureka!\" and for the law of buoyancy?",
-      "options": [
-        "Archimedes",
-        "Ptolemy",
-        "Euclid",
-        "Pythagoras"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "He worked out displacement while taking a bath.",
-      "category": "Ancient civilizations",
-      "difficulty": 2,
-      "emoji": "📜",
-      "design": "stadium"
-    },
-    {
       "id": 37,
       "question": "Which Greek scholar is called the \"father of geometry\" and wrote the Elements?",
       "options": [
@@ -1121,38 +1041,6 @@
       "difficulty": 1,
       "emoji": "📜",
       "design": "comic"
-    },
-    {
-      "id": 41,
-      "question": "Which country built the Great Wall to protect its northern border?",
-      "options": [
-        "China",
-        "India",
-        "Japan",
-        "Mongolia"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "The wall guarded against raids from northern tribes.",
-      "category": "Ancient civilizations",
-      "difficulty": 1,
-      "emoji": "🦅",
-      "design": "cards"
-    },
-    {
-      "id": 42,
-      "question": "Which first emperor of a united China was buried with the Terracotta Army?",
-      "options": [
-        "Sun Yat-sen",
-        "Emperor Wu of Han",
-        "Qin Shi Huang",
-        "Kublai Khan"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "Qin Shi Huang unified China in 221 BC.",
-      "category": "Ancient civilizations",
-      "difficulty": 8,
-      "emoji": "🦅",
-      "design": "grid"
     },
     {
       "id": 43,
@@ -2131,22 +2019,6 @@
       "design": "neon"
     },
     {
-      "id": 104,
-      "question": "Who was the first president of the Republic of Egypt after the monarchy was abolished in 1953?",
-      "options": [
-        "Muhammad Naguib",
-        "Anwar Sadat",
-        "Hosni Mubarak",
-        "Gamal Abdel Nasser"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Naguib was the first president.",
-      "category": "Egyptian history",
-      "difficulty": 2,
-      "emoji": "🗡️",
-      "design": "comic"
-    },
-    {
       "id": 105,
       "question": "What is the 1956 attack on Egypt by Britain, France and Israel called?",
       "options": [
@@ -2225,22 +2097,6 @@
       "difficulty": 4,
       "emoji": "📜",
       "design": "poster"
-    },
-    {
-      "id": 110,
-      "question": "Which Egyptian president is called the \"Hero of War and Peace\" and took the decision for the October 1973 victory?",
-      "options": [
-        "Muhammad Naguib",
-        "Hosni Mubarak",
-        "Gamal Abdel Nasser",
-        "Anwar Sadat"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Sadat launched the 1973 war and later signed the peace treaty.",
-      "category": "Egyptian history",
-      "difficulty": 1,
-      "emoji": "🚢",
-      "design": "polaroid"
     },
     {
       "id": 111,
@@ -2339,22 +2195,6 @@
       "design": "stadium"
     },
     {
-      "id": 117,
-      "question": "Who built the practical steam engine that opened the Industrial Revolution?",
-      "options": [
-        "Thomas Edison",
-        "Michael Faraday",
-        "George Stephenson",
-        "James Watt"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Watt improved the steam engine in 1769.",
-      "category": "World history",
-      "difficulty": 2,
-      "emoji": "🏆",
-      "design": "poster"
-    },
-    {
       "id": 118,
       "question": "Which great revolution broke out in 1789 and stormed the Bastille?",
       "options": [
@@ -2385,22 +2225,6 @@
       "difficulty": 2,
       "emoji": "🗿",
       "design": "neon"
-    },
-    {
-      "id": 120,
-      "question": "In which decisive battle was Napoleon finally beaten in 1815 by a European coalition?",
-      "options": [
-        "Waterloo",
-        "Austerlitz",
-        "Leipzig",
-        "Trafalgar"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Wellington and Blücher defeated Napoleon.",
-      "category": "World history",
-      "difficulty": 4,
-      "emoji": "🛡️",
-      "design": "comic"
     },
     {
       "id": 121,
@@ -2883,22 +2707,6 @@
       "design": "polaroid"
     },
     {
-      "id": 151,
-      "question": "Which great English scientist discovered gravity and the three laws of motion?",
-      "options": [
-        "Robert Boyle",
-        "Albert Einstein",
-        "Michael Faraday",
-        "Isaac Newton"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Newton published his laws in 1687.",
-      "category": "Historical figures",
-      "difficulty": 1,
-      "emoji": "🏆",
-      "design": "neon"
-    },
-    {
       "id": 152,
       "question": "Which German-born physicist developed relativity and the famous equation E=mc²?",
       "options": [
@@ -3201,22 +3009,6 @@
       "difficulty": 4,
       "emoji": "🧭",
       "design": "stadium"
-    },
-    {
-      "id": 173,
-      "question": "Which French scholar deciphered the Rosetta Stone and read hieroglyphs in 1822?",
-      "options": [
-        "Flinders Petrie",
-        "Dominique Vivant Denon",
-        "Jean-François Champollion",
-        "Bernard Germain"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "Champollion announced his discovery in 1822.",
-      "category": "Historical figures",
-      "difficulty": 7,
-      "emoji": "🏰",
-      "design": "poster"
     },
     {
       "id": 174,
@@ -3571,38 +3363,6 @@
       "design": "poster"
     },
     {
-      "id": 197,
-      "question": "In which year did the Mongols take Baghdad?",
-      "options": [
-        "1268",
-        "1261",
-        "1260",
-        "1258"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Baghdad fell in 1258.",
-      "category": "Islamic history",
-      "difficulty": 5,
-      "emoji": "🕌",
-      "design": "polaroid"
-    },
-    {
-      "id": 198,
-      "question": "In which year did Mehmed the Conqueror take Constantinople?",
-      "options": [
-        "1453",
-        "1433",
-        "1458",
-        "1454"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "The city fell on 29 May 1453.",
-      "category": "Islamic history",
-      "difficulty": 3,
-      "emoji": "🕌",
-      "design": "neon"
-    },
-    {
       "id": 199,
       "question": "In which year did Granada, the last Muslim stronghold in Andalusia, fall?",
       "options": [
@@ -3635,22 +3395,6 @@
       "design": "cards"
     },
     {
-      "id": 201,
-      "question": "In which year did Napoleon's French expedition enter Egypt?",
-      "options": [
-        "1800",
-        "1798",
-        "1818",
-        "1803"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "The French landed at Alexandria in July 1798.",
-      "category": "Egyptian history",
-      "difficulty": 3,
-      "emoji": "🏛️",
-      "design": "grid"
-    },
-    {
       "id": 202,
       "question": "In which year did Muhammad Ali become ruler of Egypt?",
       "options": [
@@ -3665,22 +3409,6 @@
       "difficulty": 5,
       "emoji": "🏛️",
       "design": "bubbles"
-    },
-    {
-      "id": 203,
-      "question": "In which year was the Suez Canal opened for navigation?",
-      "options": [
-        "1864",
-        "1869",
-        "1867",
-        "1859"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "The canal opened in November 1869.",
-      "category": "Egyptian history",
-      "difficulty": 3,
-      "emoji": "🏛️",
-      "design": "stadium"
     },
     {
       "id": 204,
@@ -3713,22 +3441,6 @@
       "difficulty": 3,
       "emoji": "🏛️",
       "design": "polaroid"
-    },
-    {
-      "id": 206,
-      "question": "In which year did the 23 July revolution take place in Egypt?",
-      "options": [
-        "1953",
-        "1954",
-        "1952",
-        "1951"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "The Free Officers took power on 23 July 1952.",
-      "category": "Egyptian history",
-      "difficulty": 1,
-      "emoji": "🏛️",
-      "design": "neon"
     },
     {
       "id": 207,
@@ -3955,22 +3667,6 @@
       "design": "neon"
     },
     {
-      "id": 223,
-      "question": "In which year did the Soviet Union break up?",
-      "options": [
-        "1971",
-        "1991",
-        "2021",
-        "2011"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "The USSR dissolved in December 1991.",
-      "category": "World history",
-      "difficulty": 3,
-      "emoji": "🌐",
-      "design": "comic"
-    },
-    {
       "id": 224,
       "question": "In which year did the 11 September attacks happen?",
       "options": [
@@ -3985,22 +3681,6 @@
       "difficulty": 1,
       "emoji": "🌐",
       "design": "cards"
-    },
-    {
-      "id": 225,
-      "question": "In which year did the French Revolution break out?",
-      "options": [
-        "1789",
-        "1779",
-        "1790",
-        "1759"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "It began in 1789.",
-      "category": "World history",
-      "difficulty": 3,
-      "emoji": "🌐",
-      "design": "grid"
     },
     {
       "id": 226,
@@ -4033,22 +3713,6 @@
       "difficulty": 5,
       "emoji": "🌐",
       "design": "stadium"
-    },
-    {
-      "id": 228,
-      "question": "In which year did the Titanic sink?",
-      "options": [
-        "1914",
-        "1912",
-        "1882",
-        "1927"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "It sank on 15 April 1912.",
-      "category": "World history",
-      "difficulty": 1,
-      "emoji": "🌐",
-      "design": "poster"
     },
     {
       "id": 229,
@@ -4787,22 +4451,6 @@
       "design": "stadium"
     },
     {
-      "id": 276,
-      "question": "Who founded the Ayyubid state?",
-      "options": [
-        "Nur al-Din Zengi",
-        "Saladin",
-        "Al-Kamil",
-        "Al-Adil"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Saladin founded it in 1171.",
-      "category": "Islamic history",
-      "difficulty": 1,
-      "emoji": "🕌",
-      "design": "poster"
-    },
-    {
       "id": 277,
       "question": "Which Ottoman sultan conquered Constantinople?",
       "options": [
@@ -4881,38 +4529,6 @@
       "difficulty": 4,
       "emoji": "🏺",
       "design": "grid"
-    },
-    {
-      "id": 282,
-      "question": "Which pharaoh built the Great Pyramid?",
-      "options": [
-        "Khafre",
-        "Menkaure",
-        "Djoser",
-        "Khufu"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Khufu built it around 2560 BC.",
-      "category": "Ancient history",
-      "difficulty": 1,
-      "emoji": "🏺",
-      "design": "bubbles"
-    },
-    {
-      "id": 283,
-      "question": "Which pharaoh had the Step Pyramid of Saqqara built?",
-      "options": [
-        "Djoser",
-        "Khufu",
-        "Khafre",
-        "Sneferu"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Djoser's pyramid was the first big stone building.",
-      "category": "Ancient history",
-      "difficulty": 6,
-      "emoji": "🏺",
-      "design": "stadium"
     },
     {
       "id": 284,
@@ -5091,22 +4707,6 @@
       "design": "neon"
     },
     {
-      "id": 295,
-      "question": "On which stele is the Code of Babylon written?",
-      "options": [
-        "The Stele of Hammurabi",
-        "The Rosetta Stone",
-        "The Obelisk of Karnak",
-        "The Safa Stone"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Hammurabi's code is carved on a basalt stele.",
-      "category": "Ancient history",
-      "difficulty": 6,
-      "emoji": "🏺",
-      "design": "comic"
-    },
-    {
       "id": 296,
       "question": "Which was the first civilization to invent cuneiform writing?",
       "options": [
@@ -5121,22 +4721,6 @@
       "difficulty": 3,
       "emoji": "🏺",
       "design": "cards"
-    },
-    {
-      "id": 297,
-      "question": "What is the alphabet created by the Phoenicians, adopted by the Greeks, called?",
-      "options": [
-        "The Phoenician alphabet",
-        "Hieroglyphs",
-        "Cuneiform",
-        "The Latin alphabet"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "It is the ancestor of the Greek and Latin alphabets.",
-      "category": "Ancient history",
-      "difficulty": 7,
-      "emoji": "🏺",
-      "design": "grid"
     },
     {
       "id": 298,
@@ -5203,22 +4787,6 @@
       "design": "polaroid"
     },
     {
-      "id": 302,
-      "question": "Which Carthaginian general crossed the Alps with elephants?",
-      "options": [
-        "Hamilcar",
-        "Masinissa",
-        "Jugurtha",
-        "Hannibal"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "He crossed in 218 BC.",
-      "category": "Ancient history",
-      "difficulty": 3,
-      "emoji": "🏺",
-      "design": "neon"
-    },
-    {
       "id": 303,
       "question": "Which Roman commander defeated Hannibal at the Battle of Zama?",
       "options": [
@@ -5265,38 +4833,6 @@
       "difficulty": 6,
       "emoji": "🌐",
       "design": "grid"
-    },
-    {
-      "id": 306,
-      "question": "Who was the commander at the Battle of Ain Jalut?",
-      "options": [
-        "Baibars",
-        "Saladin",
-        "Qalawun",
-        "Saif al-Din Qutuz"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Qutuz led the Mamluk army in 1260.",
-      "category": "Egyptian history",
-      "difficulty": 3,
-      "emoji": "🏛️",
-      "design": "bubbles"
-    },
-    {
-      "id": 307,
-      "question": "Which sultan defeated the Crusaders at the Battle of Hattin?",
-      "options": [
-        "Baibars",
-        "Qutuz",
-        "Nur al-Din Zengi",
-        "Saladin"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Saladin won in 1187.",
-      "category": "Islamic history",
-      "difficulty": 2,
-      "emoji": "🕌",
-      "design": "stadium"
     },
     {
       "id": 308,
@@ -5425,22 +4961,6 @@
       "difficulty": 10,
       "emoji": "🌐",
       "design": "stadium"
-    },
-    {
-      "id": 316,
-      "question": "Who was the first President of the United States?",
-      "options": [
-        "George Washington",
-        "Abraham Lincoln",
-        "Thomas Jefferson",
-        "Benjamin Franklin"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Washington was president from 1789 to 1797.",
-      "category": "World history",
-      "difficulty": 1,
-      "emoji": "🌐",
-      "design": "poster"
     },
     {
       "id": 317,
@@ -5875,38 +5395,6 @@
       "design": "comic"
     },
     {
-      "id": 345,
-      "question": "Which pharaoh defeated the Hyksos and drove them out of Egypt?",
-      "options": [
-        "Ahmose I",
-        "Thutmose III",
-        "Ramses II",
-        "Khufu"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Ahmose founded the New Kingdom.",
-      "category": "Ancient history",
-      "difficulty": 6,
-      "emoji": "🏺",
-      "design": "grid"
-    },
-    {
-      "id": 347,
-      "question": "Which pharaoh called for the worship of the single god Aten?",
-      "options": [
-        "Tutankhamun",
-        "Ramses II",
-        "Thutmose I",
-        "Akhenaten"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Akhenaten built a new capital at Amarna.",
-      "category": "Ancient history",
-      "difficulty": 3,
-      "emoji": "🏺",
-      "design": "stadium"
-    },
-    {
       "id": 348,
       "question": "Which pharaoh, called the \"Napoleon of Egypt\", conquered the Levant and fought at Megiddo?",
       "options": [
@@ -5921,54 +5409,6 @@
       "difficulty": 8,
       "emoji": "🏺",
       "design": "poster"
-    },
-    {
-      "id": 349,
-      "question": "Which ancient Egyptian queen built the temple of Deir el-Bahari?",
-      "options": [
-        "Hatshepsut",
-        "Nefertiti",
-        "Cleopatra",
-        "Nefertari"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Hatshepsut ruled in the 15th century BC.",
-      "category": "Ancient history",
-      "difficulty": 3,
-      "emoji": "🏺",
-      "design": "polaroid"
-    },
-    {
-      "id": 350,
-      "question": "What is the name of the stone that helped decipher hieroglyphs?",
-      "options": [
-        "The Safa stone",
-        "The foundation stone",
-        "The Rosetta Stone",
-        "The Black Stone"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "The Rosetta Stone has the same text in three scripts.",
-      "category": "Ancient history",
-      "difficulty": 2,
-      "emoji": "🏺",
-      "design": "neon"
-    },
-    {
-      "id": 351,
-      "question": "Which French scholar deciphered the Rosetta Stone?",
-      "options": [
-        "Napoleon",
-        "Carter",
-        "Champollion",
-        "Mariette"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "Champollion announced it in 1822.",
-      "category": "Ancient history",
-      "difficulty": 3,
-      "emoji": "🏺",
-      "design": "comic"
     },
     {
       "id": 353,
@@ -6227,22 +5667,6 @@
       "design": "cards"
     },
     {
-      "id": 369,
-      "question": "Who was the first emperor of unified China?",
-      "options": [
-        "Confucius",
-        "Mao",
-        "Sun Tzu",
-        "Qin Shi Huang"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Qin Shi Huang unified China in 221 BC.",
-      "category": "Ancient history",
-      "difficulty": 3,
-      "emoji": "🏺",
-      "design": "grid"
-    },
-    {
       "id": 370,
       "question": "Which Chinese philosopher wrote \"The Art of War\"?",
       "options": [
@@ -6275,22 +5699,6 @@
       "design": "stadium"
     },
     {
-      "id": 372,
-      "question": "Which Greek philosopher taught Alexander the Great?",
-      "options": [
-        "Socrates",
-        "Aristotle",
-        "Plato",
-        "Heraclitus"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Aristotle tutored Alexander.",
-      "category": "Ancient history",
-      "difficulty": 3,
-      "emoji": "🏺",
-      "design": "poster"
-    },
-    {
       "id": 373,
       "question": "Which Greek philosopher was a pupil of Plato?",
       "options": [
@@ -6321,22 +5729,6 @@
       "difficulty": 7,
       "emoji": "🏺",
       "design": "neon"
-    },
-    {
-      "id": 375,
-      "question": "Which Greek physician is called the father of medicine?",
-      "options": [
-        "Galen",
-        "Avicenna",
-        "Al-Razi",
-        "Hippocrates"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Hippocrates lived about 460–370 BC.",
-      "category": "Ancient history",
-      "difficulty": 3,
-      "emoji": "🏺",
-      "design": "comic"
     },
     {
       "id": 376,
@@ -6611,54 +6003,6 @@
       "design": "cards"
     },
     {
-      "id": 393,
-      "question": "Which Muslim commander was called \"the Drawn Sword of God\"?",
-      "options": [
-        "Sa'd ibn Abi Waqqas",
-        "Amr ibn al-As",
-        "Hamza ibn Abd al-Muttalib",
-        "Khalid ibn al-Walid"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Khalid never lost a battle.",
-      "category": "Islamic history",
-      "difficulty": 1,
-      "emoji": "🕌",
-      "design": "grid"
-    },
-    {
-      "id": 394,
-      "question": "Which Muslim commander conquered the Levant and was called \"the Trustworthy of the Nation\"?",
-      "options": [
-        "Khalid ibn al-Walid",
-        "Amr ibn al-As",
-        "Shurahbil",
-        "Abu Ubaidah ibn al-Jarrah"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Abu Ubaidah led the conquest of the Levant.",
-      "category": "Islamic history",
-      "difficulty": 6,
-      "emoji": "🕌",
-      "design": "bubbles"
-    },
-    {
-      "id": 395,
-      "question": "Which Muslim commander conquered Egypt?",
-      "options": [
-        "Amr ibn al-As",
-        "Khalid ibn al-Walid",
-        "Sa'd ibn Abi Waqqas",
-        "Abu Ubaidah"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Amr entered Egypt in 639.",
-      "category": "Islamic history",
-      "difficulty": 1,
-      "emoji": "🕌",
-      "design": "stadium"
-    },
-    {
       "id": 396,
       "question": "What was the first capital founded by the Muslims in Egypt?",
       "options": [
@@ -6851,22 +6195,6 @@
       "design": "comic"
     },
     {
-      "id": 408,
-      "question": "Which historian wrote the Muqaddimah and is considered the founder of sociology?",
-      "options": [
-        "Al-Tabari",
-        "Al-Mas'udi",
-        "Ibn Khaldun",
-        "Ibn Kathir"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "Ibn Khaldun was born in Tunis in 1332.",
-      "category": "Islamic history",
-      "difficulty": 4,
-      "emoji": "🕌",
-      "design": "cards"
-    },
-    {
       "id": 409,
       "question": "Which historian wrote \"The History of the Prophets and Kings\"?",
       "options": [
@@ -7027,22 +6355,6 @@
       "design": "bubbles"
     },
     {
-      "id": 419,
-      "question": "Which military operation did Britain, France and Israel launch on Egypt in 1956?",
-      "options": [
-        "The War of Attrition",
-        "The Six-Day War",
-        "Desert Storm",
-        "The Tripartite Aggression"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "It came after the nationalisation of the Suez Canal.",
-      "category": "Egyptian history",
-      "difficulty": 4,
-      "emoji": "🏛️",
-      "design": "stadium"
-    },
-    {
       "id": 420,
       "question": "Which Egyptian president began building the High Dam?",
       "options": [
@@ -7123,22 +6435,6 @@
       "design": "cards"
     },
     {
-      "id": 425,
-      "question": "Who was the leader of the 1919 revolution and head of the Wafd?",
-      "options": [
-        "Ahmed Urabi",
-        "Mustafa Kamil",
-        "Saad Zaghloul",
-        "Muhammad Farid"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "Saad Zaghloul was exiled to Malta.",
-      "category": "Egyptian history",
-      "difficulty": 1,
-      "emoji": "🏛️",
-      "design": "grid"
-    },
-    {
       "id": 426,
       "question": "Which Arab country became independent from France in 1943?",
       "options": [
@@ -7201,22 +6497,6 @@
       "difficulty": 8,
       "emoji": "📜",
       "design": "polaroid"
-    },
-    {
-      "id": 430,
-      "question": "In which year was Libya's al-Fateh revolution led by Gaddafi?",
-      "options": [
-        "1951",
-        "1980",
-        "1969",
-        "1956"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "The revolution took place on 1 September 1969.",
-      "category": "Modern history",
-      "difficulty": 10,
-      "emoji": "📜",
-      "design": "neon"
     },
     {
       "id": 431,
@@ -8163,22 +7443,6 @@
       "design": "grid"
     },
     {
-      "id": 490,
-      "question": "What was the capital of the Abbasid state?",
-      "options": [
-        "Cusco",
-        "Constantinople",
-        "Tenochtitlan",
-        "Baghdad"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "The Abbasids ruled from Baghdad.",
-      "category": "World history",
-      "difficulty": 5,
-      "emoji": "🌐",
-      "design": "bubbles"
-    },
-    {
       "id": 491,
       "question": "What was the capital of the Fatimid state?",
       "options": [
@@ -8563,22 +7827,6 @@
       "design": "stadium"
     },
     {
-      "id": 516,
-      "question": "Who was the first president of Egypt after the declaration of the Republic?",
-      "options": [
-        "Gamal Abdel Nasser",
-        "Muhammad Naguib",
-        "Abdel Fattah el-Sisi",
-        "Ahmed Shafik"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Naguib became president in 1953.",
-      "category": "Egyptian history",
-      "difficulty": 3,
-      "emoji": "🏛️",
-      "design": "poster"
-    },
-    {
       "id": 517,
       "question": "Who was the second president of Egypt?",
       "options": [
@@ -8593,70 +7841,6 @@
       "difficulty": 1,
       "emoji": "🏛️",
       "design": "polaroid"
-    },
-    {
-      "id": 518,
-      "question": "Who was the third president of Egypt?",
-      "options": [
-        "Hosni Mubarak",
-        "Mohamed Morsi",
-        "Gamal Abdel Nasser",
-        "Anwar Sadat"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Sadat became president in 1970.",
-      "category": "Egyptian history",
-      "difficulty": 1,
-      "emoji": "🏛️",
-      "design": "neon"
-    },
-    {
-      "id": 519,
-      "question": "Who was the fourth president of Egypt?",
-      "options": [
-        "Hosni Mubarak",
-        "Anwar Sadat",
-        "Mohamed Morsi",
-        "Ahmed Shafik"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Mubarak became president in 1981.",
-      "category": "Egyptian history",
-      "difficulty": 1,
-      "emoji": "🏛️",
-      "design": "comic"
-    },
-    {
-      "id": 520,
-      "question": "Who was the fifth president of Egypt?",
-      "options": [
-        "Abdel Fattah el-Sisi",
-        "Mohamed Morsi",
-        "Muhammad Naguib",
-        "Ahmed Shafik"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Morsi was elected in 2012.",
-      "category": "Egyptian history",
-      "difficulty": 3,
-      "emoji": "🏛️",
-      "design": "cards"
-    },
-    {
-      "id": 521,
-      "question": "Who was the sixth president of Egypt?",
-      "options": [
-        "Hosni Mubarak",
-        "Abdel Fattah el-Sisi",
-        "Adly Mansour",
-        "Anwar Sadat"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Sisi took office in 2014.",
-      "category": "Egyptian history",
-      "difficulty": 3,
-      "emoji": "🏛️",
-      "design": "grid"
     },
     {
       "id": 522,
@@ -8803,22 +7987,6 @@
       "design": "bubbles"
     },
     {
-      "id": 531,
-      "question": "Who built the Taj Mahal?",
-      "options": [
-        "Al-Walid ibn Abd al-Malik",
-        "Emperor Shah Jahan",
-        "The Nasrids",
-        "Vespasian and Titus"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Shah Jahan built it for Mumtaz Mahal.",
-      "category": "World history",
-      "difficulty": 7,
-      "emoji": "🌐",
-      "design": "stadium"
-    },
-    {
       "id": 532,
       "question": "Who founded the Mosque of Amr ibn al-As?",
       "options": [
@@ -8931,22 +8099,6 @@
       "design": "bubbles"
     },
     {
-      "id": 539,
-      "question": "Who built the Dome of the Rock?",
-      "options": [
-        "Ahmad ibn Tulun",
-        "Emperor Shah Jahan",
-        "Abd al-Malik ibn Marwan",
-        "Al-Walid ibn Abd al-Malik"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "It was completed in 691.",
-      "category": "World history",
-      "difficulty": 7,
-      "emoji": "🌐",
-      "design": "stadium"
-    },
-    {
       "id": 540,
       "question": "Who built the Great Mosque of Córdoba?",
       "options": [
@@ -9009,38 +8161,6 @@
       "difficulty": 8,
       "emoji": "🌐",
       "design": "comic"
-    },
-    {
-      "id": 544,
-      "question": "Who founded Kairouan?",
-      "options": [
-        "Abd al-Malik ibn Marwan",
-        "Amr ibn al-As",
-        "Uqba ibn Nafi",
-        "Abd al-Rahman I"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "Uqba founded Kairouan in 670.",
-      "category": "World history",
-      "difficulty": 7,
-      "emoji": "🌐",
-      "design": "cards"
-    },
-    {
-      "id": 545,
-      "question": "Who founded Fustat?",
-      "options": [
-        "Gustave Eiffel",
-        "Al-Mansur",
-        "Ahmad ibn Tulun",
-        "Amr ibn al-As"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Amr founded Fustat in 641.",
-      "category": "World history",
-      "difficulty": 7,
-      "emoji": "🌐",
-      "design": "grid"
     },
     {
       "id": 546,
@@ -9283,22 +8403,6 @@
       "design": "cards"
     },
     {
-      "id": 561,
-      "question": "What is the oldest mosque in Egypt and Africa?",
-      "options": [
-        "The Mosque of Amr ibn al-As",
-        "Al-Azhar Mosque",
-        "The Mosque of Ibn Tulun",
-        "The Mosque of Sultan Hassan"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "It was built in 642.",
-      "category": "Egyptian history",
-      "difficulty": 3,
-      "emoji": "🏛️",
-      "design": "grid"
-    },
-    {
       "id": 562,
       "question": "What is the giant Mamluk mosque that faces the Citadel called?",
       "options": [
@@ -9411,22 +8515,6 @@
       "design": "cards"
     },
     {
-      "id": 569,
-      "question": "In which Egyptian city are the Citadel of Qaitbay and the Bibliotheca Alexandrina?",
-      "options": [
-        "Rosetta",
-        "Mansoura",
-        "Faiyum",
-        "Alexandria"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Both stand in Alexandria.",
-      "category": "Egyptian history",
-      "difficulty": 1,
-      "emoji": "🏛️",
-      "design": "grid"
-    },
-    {
       "id": 570,
       "question": "In which Egyptian city is the famous Abdeen Palace?",
       "options": [
@@ -9441,22 +8529,6 @@
       "difficulty": 2,
       "emoji": "🏛️",
       "design": "bubbles"
-    },
-    {
-      "id": 571,
-      "question": "What is the canal that links the Mediterranean to the Red Sea, opened under Khedive Ismail, called?",
-      "options": [
-        "The Panama Canal",
-        "The Riga Canal",
-        "The Suez Canal",
-        "The Corinth Canal"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "It opened in 1869.",
-      "category": "Egyptian history",
-      "difficulty": 1,
-      "emoji": "🏛️",
-      "design": "stadium"
     },
     {
       "id": 572,
@@ -9907,22 +8979,6 @@
       "design": "comic"
     },
     {
-      "id": 600,
-      "question": "In which year was the Battle of al-Raydaniyya?",
-      "options": [
-        "1537",
-        "1525",
-        "1542",
-        "1517"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "It took place in January 1517.",
-      "category": "Battles",
-      "difficulty": 9,
-      "emoji": "⚔️",
-      "design": "cards"
-    },
-    {
       "id": 601,
       "question": "In which year was the First Battle of Panipat?",
       "options": [
@@ -10339,22 +9395,6 @@
       "design": "bubbles"
     },
     {
-      "id": 627,
-      "question": "About when was the first iPhone launched?",
-      "options": [
-        "2007",
-        "2017",
-        "2004",
-        "2022"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Apple launched it in 2007.",
-      "category": "Inventions",
-      "difficulty": 10,
-      "emoji": "💡",
-      "design": "stadium"
-    },
-    {
       "id": 628,
       "question": "About when did Watt invent his steam engine?",
       "options": [
@@ -10483,22 +9523,6 @@
       "design": "stadium"
     },
     {
-      "id": 636,
-      "question": "Which companion was called the scribe of revelation and collector of the Quran?",
-      "options": [
-        "Khalid ibn al-Walid",
-        "Mus'ab ibn Umayr",
-        "Abu Dharr al-Ghifari",
-        "Zayd ibn Thabit"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Zayd wrote down the revelation.",
-      "category": "Islamic history",
-      "difficulty": 6,
-      "emoji": "🕌",
-      "design": "poster"
-    },
-    {
       "id": 637,
       "question": "Which companion was nicknamed \"the Prophet's poet\"?",
       "options": [
@@ -10529,22 +9553,6 @@
       "difficulty": 6,
       "emoji": "🕌",
       "design": "neon"
-    },
-    {
-      "id": 639,
-      "question": "Which companion was called \"the Scholar of the Nation\"?",
-      "options": [
-        "Salman al-Farisi",
-        "Abdullah ibn Abbas",
-        "Mu'adh ibn Jabal",
-        "Abu Bakr"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Ibn Abbas was a great scholar of the Quran.",
-      "category": "Islamic history",
-      "difficulty": 5,
-      "emoji": "🕌",
-      "design": "comic"
     },
     {
       "id": 640,
@@ -10691,22 +9699,6 @@
       "design": "cards"
     },
     {
-      "id": 649,
-      "question": "Which was the Prophet's first wife and mother of his children?",
-      "options": [
-        "Aisha",
-        "Sawda",
-        "Umm Salama",
-        "Khadija bint Khuwaylid"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Khadija was the mother of Fatima.",
-      "category": "Islamic history",
-      "difficulty": 3,
-      "emoji": "🕌",
-      "design": "grid"
-    },
-    {
       "id": 650,
       "question": "Which Mother of the Believers did the Prophet marry after Khadija's death?",
       "options": [
@@ -10803,54 +9795,6 @@
       "design": "comic"
     },
     {
-      "id": 656,
-      "question": "Who founded the Ottoman state?",
-      "options": [
-        "Mao Zedong",
-        "Sheikh Zayed",
-        "Osman I",
-        "Yusuf ibn Tashfin"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "Osman I founded it around 1299.",
-      "category": "Personalities",
-      "difficulty": 5,
-      "emoji": "👤",
-      "design": "cards"
-    },
-    {
-      "id": 657,
-      "question": "Who founded the Fatimid state?",
-      "options": [
-        "Henri Dunant",
-        "Ubayd Allah al-Mahdi",
-        "Osman I",
-        "Mu'awiya ibn Abi Sufyan"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Al-Mahdi founded it in 909.",
-      "category": "Personalities",
-      "difficulty": 5,
-      "emoji": "👤",
-      "design": "grid"
-    },
-    {
-      "id": 658,
-      "question": "Who founded the Umayyad state?",
-      "options": [
-        "Ubayd Allah al-Mahdi",
-        "Cyrus the Great",
-        "Mu'awiya ibn Abi Sufyan",
-        "Jeff Bezos"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "Mu'awiya founded it in 661.",
-      "category": "Personalities",
-      "difficulty": 5,
-      "emoji": "👤",
-      "design": "bubbles"
-    },
-    {
       "id": 659,
       "question": "Who founded the Safavid state?",
       "options": [
@@ -10867,22 +9811,6 @@
       "design": "stadium"
     },
     {
-      "id": 660,
-      "question": "Who founded the Mughal Empire in India?",
-      "options": [
-        "Babur",
-        "Jeff Bezos",
-        "Abu al-Abbas al-Saffah",
-        "Henry Ford"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Babur founded it in 1526.",
-      "category": "Personalities",
-      "difficulty": 6,
-      "emoji": "👤",
-      "design": "poster"
-    },
-    {
       "id": 661,
       "question": "Who founded the Almoravid state?",
       "options": [
@@ -10897,70 +9825,6 @@
       "difficulty": 5,
       "emoji": "👤",
       "design": "polaroid"
-    },
-    {
-      "id": 662,
-      "question": "Who founded the Soviet Union?",
-      "options": [
-        "Lenin",
-        "Lee Kuan Yew",
-        "Jeff Bezos",
-        "Guru Nanak"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Lenin led the Bolshevik Revolution.",
-      "category": "Personalities",
-      "difficulty": 5,
-      "emoji": "👤",
-      "design": "neon"
-    },
-    {
-      "id": 663,
-      "question": "Who founded the People's Republic of China?",
-      "options": [
-        "Mao Zedong",
-        "Ubayd Allah al-Mahdi",
-        "Mu'awiya ibn Abi Sufyan",
-        "Muhammad Ali Pasha"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Mao proclaimed it in 1949.",
-      "category": "Personalities",
-      "difficulty": 6,
-      "emoji": "👤",
-      "design": "comic"
-    },
-    {
-      "id": 664,
-      "question": "Who founded the Republic of Turkey?",
-      "options": [
-        "Cyrus the Great",
-        "Genghis Khan",
-        "Ubayd Allah al-Mahdi",
-        "Mustafa Kemal Atatürk"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Atatürk proclaimed the republic in 1923.",
-      "category": "Personalities",
-      "difficulty": 5,
-      "emoji": "👤",
-      "design": "cards"
-    },
-    {
-      "id": 665,
-      "question": "Who founded modern Egypt (the family of Muhammad Ali)?",
-      "options": [
-        "Muhammad Ali Pasha",
-        "Augustus",
-        "Yusuf ibn Tashfin",
-        "Genghis Khan"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Muhammad Ali ruled from 1805 to 1848.",
-      "category": "Personalities",
-      "difficulty": 6,
-      "emoji": "👤",
-      "design": "grid"
     },
     {
       "id": 666,
@@ -11043,22 +9907,6 @@
       "design": "neon"
     },
     {
-      "id": 671,
-      "question": "Who founded the Mongol Empire?",
-      "options": [
-        "Genghis Khan",
-        "Guru Nanak",
-        "Augustus",
-        "Muhammad Ali Pasha"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Genghis Khan united the Mongol tribes.",
-      "category": "Personalities",
-      "difficulty": 5,
-      "emoji": "👤",
-      "design": "comic"
-    },
-    {
       "id": 672,
       "question": "Who founded Sikhism?",
       "options": [
@@ -11121,38 +9969,6 @@
       "difficulty": 5,
       "emoji": "👤",
       "design": "stadium"
-    },
-    {
-      "id": 676,
-      "question": "Who founded Facebook?",
-      "options": [
-        "Mark Zuckerberg",
-        "Babur",
-        "Guru Nanak",
-        "Genghis Khan"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Zuckerberg founded it in 2004.",
-      "category": "Personalities",
-      "difficulty": 4,
-      "emoji": "👤",
-      "design": "poster"
-    },
-    {
-      "id": 677,
-      "question": "Who founded Amazon?",
-      "options": [
-        "Muhammad Ali Jinnah",
-        "Zoroaster",
-        "Jeff Bezos",
-        "Henry Ford"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "Bezos founded it in 1994.",
-      "category": "Personalities",
-      "difficulty": 4,
-      "emoji": "👤",
-      "design": "polaroid"
     },
     {
       "id": 678,
@@ -11233,22 +10049,6 @@
       "difficulty": 6,
       "emoji": "🕌",
       "design": "bubbles"
-    },
-    {
-      "id": 683,
-      "question": "Which commander is linked to the conquest of Egypt?",
-      "options": [
-        "Sa'd ibn Abi Waqqas",
-        "Tariq ibn Ziyad and Musa ibn Nusayr",
-        "Mu'awiya ibn Abi Sufyan",
-        "Amr ibn al-As"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Amr conquered Egypt in 639–641.",
-      "category": "Islamic history",
-      "difficulty": 6,
-      "emoji": "🕌",
-      "design": "stadium"
     },
     {
       "id": 684,
@@ -11939,38 +10739,6 @@
       "design": "neon"
     },
     {
-      "id": 727,
-      "question": "Which companion did the Prophet ask to sleep in his bed on the night of the Hijra?",
-      "options": [
-        "Umar ibn al-Khattab",
-        "Uthman ibn Affan",
-        "Al-Zubayr ibn al-Awwam",
-        "Ali ibn Abi Talib"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Ali took his place.",
-      "category": "Islamic history",
-      "difficulty": 3,
-      "emoji": "🕌",
-      "design": "comic"
-    },
-    {
-      "id": 728,
-      "question": "Which cave did the Prophet and Abu Bakr enter during the Hijra, mentioned in the Quran?",
-      "options": [
-        "The Cave of Hira",
-        "The Cave of Uhud",
-        "The Cave of Thawr",
-        "The Cave of the Mountain"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "They hid in the Cave of Thawr.",
-      "category": "Islamic history",
-      "difficulty": 4,
-      "emoji": "🕌",
-      "design": "cards"
-    },
-    {
       "id": 729,
       "question": "Which companion hosted the Prophet when he arrived in Medina?",
       "options": [
@@ -12003,22 +10771,6 @@
       "design": "bubbles"
     },
     {
-      "id": 731,
-      "question": "Which companion suggested digging the trench?",
-      "options": [
-        "Bilal",
-        "Salman al-Farisi",
-        "Abu Dharr",
-        "Ammar"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Salman suggested it from Persian practice.",
-      "category": "Islamic history",
-      "difficulty": 1,
-      "emoji": "🕌",
-      "design": "stadium"
-    },
-    {
       "id": 732,
       "question": "Which companion was an excellent archer and called the knight of Islam?",
       "options": [
@@ -12033,22 +10785,6 @@
       "difficulty": 8,
       "emoji": "🕌",
       "design": "poster"
-    },
-    {
-      "id": 733,
-      "question": "What was the peace agreement between the Muslims and Quraysh in the sixth year called?",
-      "options": [
-        "The Truce of Badr",
-        "The Treaty of Hudaybiyyah",
-        "The Truce of Khaybar",
-        "The Truce of Mecca"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "It was signed in 628 AD.",
-      "category": "Islamic history",
-      "difficulty": 4,
-      "emoji": "🕌",
-      "design": "polaroid"
     },
     {
       "id": 734,
@@ -12097,22 +10833,6 @@
       "difficulty": 8,
       "emoji": "🕌",
       "design": "cards"
-    },
-    {
-      "id": 737,
-      "question": "Which companion was called the \"Scholar of the Nation and Interpreter of the Quran\"?",
-      "options": [
-        "Abdullah ibn Umar",
-        "Abdullah ibn Abbas",
-        "Abu Hurairah",
-        "Aisha"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Ibn Abbas was the Prophet's cousin.",
-      "category": "Islamic history",
-      "difficulty": 4,
-      "emoji": "🕌",
-      "design": "grid"
     },
     {
       "id": 738,
@@ -12787,102 +11507,6 @@
       "design": "stadium"
     },
     {
-      "id": 780,
-      "question": "Who was President of Egypt in 1954?",
-      "options": [
-        "Gamal Abdel Nasser",
-        "Salman bin Abdulaziz",
-        "Anwar Sadat",
-        "Hosni Mubarak"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Nasser became prime minister and then president.",
-      "category": "Personalities",
-      "difficulty": 5,
-      "emoji": "👤",
-      "design": "poster"
-    },
-    {
-      "id": 781,
-      "question": "Who was President of Egypt in 1970?",
-      "options": [
-        "Anwar Sadat",
-        "Hosni Mubarak",
-        "Golda Meir",
-        "Xi Jinping"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Sadat took over after Nasser's death.",
-      "category": "Personalities",
-      "difficulty": 5,
-      "emoji": "👤",
-      "design": "polaroid"
-    },
-    {
-      "id": 782,
-      "question": "Who was President of Egypt in 1981?",
-      "options": [
-        "Mohamed Morsi",
-        "Hosni Mubarak",
-        "Gamal Abdel Nasser",
-        "Anwar Sadat"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Mubarak took over after Sadat's death.",
-      "category": "Personalities",
-      "difficulty": 5,
-      "emoji": "👤",
-      "design": "neon"
-    },
-    {
-      "id": 783,
-      "question": "Who was President of Egypt in 2012?",
-      "options": [
-        "Gamal Abdel Nasser",
-        "Mohamed Morsi",
-        "David Cameron",
-        "Anwar Sadat"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Morsi was elected in 2012.",
-      "category": "Personalities",
-      "difficulty": 5,
-      "emoji": "👤",
-      "design": "comic"
-    },
-    {
-      "id": 784,
-      "question": "Who was President of Egypt in 2015?",
-      "options": [
-        "Mao Zedong",
-        "Abdel Fattah el-Sisi",
-        "Hosni Mubarak",
-        "Gamal Abdel Nasser"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Sisi has been president since 2014.",
-      "category": "Personalities",
-      "difficulty": 5,
-      "emoji": "👤",
-      "design": "cards"
-    },
-    {
-      "id": 785,
-      "question": "Who led China in 1949?",
-      "options": [
-        "François Hollande",
-        "Abdullah II",
-        "Mao Zedong",
-        "Deng Xiaoping"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "Mao proclaimed the People's Republic.",
-      "category": "Personalities",
-      "difficulty": 9,
-      "emoji": "👤",
-      "design": "grid"
-    },
-    {
       "id": 786,
       "question": "Who led China in 1978?",
       "options": [
@@ -13043,22 +11667,6 @@
       "design": "stadium"
     },
     {
-      "id": 796,
-      "question": "Who was President of Syria in 1971?",
-      "options": [
-        "Hosni Mubarak",
-        "Indira Gandhi",
-        "David Cameron",
-        "Hafez al-Assad"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Hafez al-Assad took power in 1970.",
-      "category": "Personalities",
-      "difficulty": 9,
-      "emoji": "👤",
-      "design": "poster"
-    },
-    {
       "id": 797,
       "question": "Who was President of Syria in 2000?",
       "options": [
@@ -13137,22 +11745,6 @@
       "difficulty": 9,
       "emoji": "👤",
       "design": "grid"
-    },
-    {
-      "id": 802,
-      "question": "Who was King of Morocco in 1999?",
-      "options": [
-        "Willy Brandt",
-        "Boris Yeltsin",
-        "Mohammed VI",
-        "Abdullah II"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "Mohammed VI took the throne in 1999.",
-      "category": "Personalities",
-      "difficulty": 9,
-      "emoji": "👤",
-      "design": "bubbles"
     },
     {
       "id": 803,
@@ -13923,38 +12515,6 @@
       "design": "stadium"
     },
     {
-      "id": 852,
-      "question": "Who directly followed Gamal Abdel Nasser among the presidents of Egypt?",
-      "options": [
-        "Sultan Hussein Kamel",
-        "Khedive Ismail",
-        "King Farouk",
-        "Anwar Sadat"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Sadat took over in 1970.",
-      "category": "Egyptian history",
-      "difficulty": 6,
-      "emoji": "🏛️",
-      "design": "poster"
-    },
-    {
-      "id": 853,
-      "question": "Who directly followed Anwar Sadat among the presidents of Egypt?",
-      "options": [
-        "Muhammad Naguib",
-        "Mehmed I",
-        "Menkaure",
-        "Hosni Mubarak"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Mubarak took over in 1981.",
-      "category": "Egyptian history",
-      "difficulty": 6,
-      "emoji": "🏛️",
-      "design": "polaroid"
-    },
-    {
       "id": 854,
       "question": "What is Archimedes famous for?",
       "options": [
@@ -14467,38 +13027,6 @@
       "design": "polaroid"
     },
     {
-      "id": 886,
-      "question": "Who is a famous ruler of the Mongol Empire?",
-      "options": [
-        "Suleiman the Magnificent",
-        "Abd al-Rahman al-Nasir",
-        "Augustus",
-        "Genghis Khan"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Genghis Khan founded the empire.",
-      "category": "World history",
-      "difficulty": 6,
-      "emoji": "🌐",
-      "design": "neon"
-    },
-    {
-      "id": 887,
-      "question": "Who is a famous ruler of the Persian Empire?",
-      "options": [
-        "Cyrus the Great",
-        "Alexander the Great",
-        "Napoleon",
-        "Queen Victoria"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Cyrus founded the Achaemenid Empire.",
-      "category": "World history",
-      "difficulty": 6,
-      "emoji": "🌐",
-      "design": "comic"
-    },
-    {
       "id": 888,
       "question": "Who is a famous ruler of the British Empire?",
       "options": [
@@ -14593,22 +13121,6 @@
       "difficulty": 10,
       "emoji": "📜",
       "design": "polaroid"
-    },
-    {
-      "id": 894,
-      "question": "In which year did India become independent or declare its state?",
-      "options": [
-        "1935",
-        "1947",
-        "1957",
-        "1943"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "India became independent in August 1947.",
-      "category": "Modern history",
-      "difficulty": 10,
-      "emoji": "📜",
-      "design": "neon"
     },
     {
       "id": 895,
@@ -15731,22 +14243,6 @@
       "design": "polaroid"
     },
     {
-      "id": 966,
-      "question": "Which crisis in 1962 between America and the USSR was about missiles in Cuba?",
-      "options": [
-        "The Cuban Missile Crisis",
-        "The Berlin Crisis",
-        "The Suez Crisis",
-        "The Korean War"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "It nearly led to nuclear war.",
-      "category": "World history",
-      "difficulty": 7,
-      "emoji": "🌐",
-      "design": "neon"
-    },
-    {
       "id": 967,
       "question": "Which war took place from 1955 to 1975 between North and South Vietnam with American support?",
       "options": [
@@ -15761,22 +14257,6 @@
       "difficulty": 7,
       "emoji": "🌐",
       "design": "comic"
-    },
-    {
-      "id": 968,
-      "question": "Who was the first person in space?",
-      "options": [
-        "Yuri Gagarin",
-        "Neil Armstrong",
-        "John Glenn",
-        "Valentina Tereshkova"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Gagarin flew in 1961.",
-      "category": "World history",
-      "difficulty": 1,
-      "emoji": "🌐",
-      "design": "cards"
     },
     {
       "id": 969,
@@ -15969,22 +14449,6 @@
       "difficulty": 7,
       "emoji": "🕌",
       "design": "poster"
-    },
-    {
-      "id": 981,
-      "question": "What was the first congregational mosque built in Egypt?",
-      "options": [
-        "Al-Azhar",
-        "The Mosque of Amr ibn al-As",
-        "Ibn Tulun",
-        "Al-Hakim"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "It was built in 642.",
-      "category": "Egyptian history",
-      "difficulty": 3,
-      "emoji": "🏛️",
-      "design": "polaroid"
     },
     {
       "id": 982,
@@ -16227,22 +14691,6 @@
       "design": "poster"
     },
     {
-      "id": 997,
-      "question": "Which dynasty ruled Granada and built the Alhambra?",
-      "options": [
-        "The Umayyads",
-        "The Abbadids",
-        "The Aghlabids",
-        "The Nasrids (Banu al-Ahmar)"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "The Nasrids ruled until 1492.",
-      "category": "Islamic history",
-      "difficulty": 10,
-      "emoji": "🕌",
-      "design": "polaroid"
-    },
-    {
       "id": 998,
       "question": "In which Andalusian city did Abd al-Rahman III build Madinat al-Zahra?",
       "options": [
@@ -16337,6 +14785,1558 @@
       "difficulty": 1,
       "emoji": "📜",
       "design": "stadium"
+    },
+    {
+      "id": 9032,
+      "question": "In which year did the full-scale Russo-Ukrainian war begin?",
+      "options": [
+        "2026",
+        "2018",
+        "2022",
+        "2013"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The full-scale Russo-Ukrainian war began in 2022.",
+      "category": "Wars and battles",
+      "difficulty": 1,
+      "emoji": "⚔️",
+      "design": "neon"
+    },
+    {
+      "id": 9033,
+      "question": "In which year was Elizabeth II born?",
+      "options": [
+        "1925",
+        "1935",
+        "1931",
+        "1926"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Elizabeth II was born in 1926.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "neon"
+    },
+    {
+      "id": 9034,
+      "question": "In which year did Elizabeth II die?",
+      "options": [
+        "2024",
+        "2026",
+        "2022",
+        "2025"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Elizabeth II died in 2022.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "comic"
+    },
+    {
+      "id": 9035,
+      "question": "In which year was the Battle of Hastings fought?",
+      "options": [
+        "1066",
+        "1067",
+        "1064",
+        "1069"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The Battle of Hastings was fought in 1066.",
+      "category": "Wars and battles",
+      "difficulty": 1,
+      "emoji": "⚔️",
+      "design": "bubbles"
+    },
+    {
+      "id": 9036,
+      "question": "In which year did the Korean War begin?",
+      "options": [
+        "1943",
+        "1950",
+        "1948",
+        "1949"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The Korean War began in 1950.",
+      "category": "Wars and battles",
+      "difficulty": 1,
+      "emoji": "⚔️",
+      "design": "neon"
+    },
+    {
+      "id": 9037,
+      "question": "In which year was Genghis Khan born?",
+      "options": [
+        "1162",
+        "1160",
+        "1153",
+        "1169"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Genghis Khan was born in 1162.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "bubbles"
+    },
+    {
+      "id": 9038,
+      "question": "In which year did Genghis Khan die?",
+      "options": [
+        "1222",
+        "1218",
+        "1226",
+        "1227"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Genghis Khan died in 1227.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "poster"
+    },
+    {
+      "id": 9039,
+      "question": "In which year was the Battle of Kursk fought?",
+      "options": [
+        "1943",
+        "1946",
+        "1947",
+        "1945"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The Battle of Kursk was fought in 1943.",
+      "category": "Wars and battles",
+      "difficulty": 1,
+      "emoji": "⚔️",
+      "design": "stadium"
+    },
+    {
+      "id": 9040,
+      "question": "In which year did the Hundred Years' War begin?",
+      "options": [
+        "1328",
+        "1340",
+        "1339",
+        "1337"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The Hundred Years' War began in 1337.",
+      "category": "Wars and battles",
+      "difficulty": 1,
+      "emoji": "⚔️",
+      "design": "neon"
+    },
+    {
+      "id": 9041,
+      "question": "In which year was Naruhito born?",
+      "options": [
+        "1960",
+        "1953",
+        "1951",
+        "1963"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Naruhito was born in 1960.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "stadium"
+    },
+    {
+      "id": 9042,
+      "question": "In which year did Louis XIV of France die?",
+      "options": [
+        "1717",
+        "1715",
+        "1713",
+        "1710"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Louis XIV of France died in 1715.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "grid"
+    },
+    {
+      "id": 9043,
+      "question": "In which year was the Battle of Grunwald fought?",
+      "options": [
+        "1410",
+        "1413",
+        "1411",
+        "1414"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The Battle of Grunwald was fought in 1410.",
+      "category": "Wars and battles",
+      "difficulty": 1,
+      "emoji": "⚔️",
+      "design": "cards"
+    },
+    {
+      "id": 9044,
+      "question": "In which year did the Russo-Ukrainian war begin?",
+      "options": [
+        "2013",
+        "2016",
+        "2014",
+        "2005"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The Russo-Ukrainian war began in 2014.",
+      "category": "Wars and battles",
+      "difficulty": 1,
+      "emoji": "⚔️",
+      "design": "neon"
+    },
+    {
+      "id": 9045,
+      "question": "In which year was Louis XIV of France born?",
+      "options": [
+        "1647",
+        "1631",
+        "1637",
+        "1638"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Louis XIV of France was born in 1638.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "bubbles"
+    },
+    {
+      "id": 9046,
+      "question": "In which year did Marcus Aurelius die?",
+      "options": [
+        "182",
+        "179",
+        "180",
+        "183"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Marcus Aurelius died in 180.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "polaroid"
+    },
+    {
+      "id": 9047,
+      "question": "In which year was the Battle of Manzikert fought?",
+      "options": [
+        "1067",
+        "1073",
+        "1071",
+        "1070"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The Battle of Manzikert was fought in 1071.",
+      "category": "Wars and battles",
+      "difficulty": 1,
+      "emoji": "⚔️",
+      "design": "bubbles"
+    },
+    {
+      "id": 9048,
+      "question": "In which year did the Gulf War begin?",
+      "options": [
+        "1990",
+        "1991",
+        "1988",
+        "1999"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The Gulf War began in 1990.",
+      "category": "Wars and battles",
+      "difficulty": 1,
+      "emoji": "⚔️",
+      "design": "poster"
+    },
+    {
+      "id": 9049,
+      "question": "In which year was Marcus Aurelius born?",
+      "options": [
+        "121",
+        "124",
+        "125",
+        "120"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Marcus Aurelius was born in 121.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "grid"
+    },
+    {
+      "id": 9050,
+      "question": "In which year did Victoria die?",
+      "options": [
+        "1901",
+        "1892",
+        "1898",
+        "1908"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Victoria died in 1901.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "comic"
+    },
+    {
+      "id": 9051,
+      "question": "In which year was the Battle of Vienna fought?",
+      "options": [
+        "1682",
+        "1683",
+        "1685",
+        "1687"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The Battle of Vienna was fought in 1683.",
+      "category": "Wars and battles",
+      "difficulty": 1,
+      "emoji": "⚔️",
+      "design": "grid"
+    },
+    {
+      "id": 9052,
+      "question": "In which year did the Iraq War begin?",
+      "options": [
+        "2001",
+        "2002",
+        "1996",
+        "2003"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The Iraq War began in 2003.",
+      "category": "Wars and battles",
+      "difficulty": 1,
+      "emoji": "⚔️",
+      "design": "poster"
+    },
+    {
+      "id": 9053,
+      "question": "In which year was Victoria born?",
+      "options": [
+        "1819",
+        "1822",
+        "1815",
+        "1826"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Victoria was born in 1819.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "stadium"
+    },
+    {
+      "id": 9054,
+      "question": "In which year did Akbar die?",
+      "options": [
+        "1608",
+        "1598",
+        "1609",
+        "1605"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Akbar died in 1605.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "bubbles"
+    },
+    {
+      "id": 9055,
+      "question": "In which year was the Battle of Moscow fought?",
+      "options": [
+        "1945",
+        "1942",
+        "1941",
+        "1938"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The Battle of Moscow was fought in 1941.",
+      "category": "Wars and battles",
+      "difficulty": 1,
+      "emoji": "⚔️",
+      "design": "grid"
+    },
+    {
+      "id": 9056,
+      "question": "In which year did the Six-Day War begin?",
+      "options": [
+        "1969",
+        "1967",
+        "1968",
+        "1963"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The Six-Day War began in 1967.",
+      "category": "Wars and battles",
+      "difficulty": 1,
+      "emoji": "⚔️",
+      "design": "neon"
+    },
+    {
+      "id": 9057,
+      "question": "In which year was Akbar born?",
+      "options": [
+        "1543",
+        "1540",
+        "1535",
+        "1542"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Akbar was born in 1542.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "grid"
+    },
+    {
+      "id": 9058,
+      "question": "In which year did Hirohito die?",
+      "options": [
+        "1985",
+        "1996",
+        "1987",
+        "1989"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Hirohito died in 1989.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "cards"
+    },
+    {
+      "id": 9059,
+      "question": "In which year was the Battle of the Teutoburg Forest fought?",
+      "options": [
+        "14",
+        "16",
+        "11",
+        "9"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The Battle of the Teutoburg Forest was fought in 9.",
+      "category": "Wars and battles",
+      "difficulty": 1,
+      "emoji": "⚔️",
+      "design": "stadium"
+    },
+    {
+      "id": 9060,
+      "question": "In which year did the Soviet-Afghan War begin?",
+      "options": [
+        "1970",
+        "1979",
+        "1977",
+        "1972"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The Soviet-Afghan War began in 1979.",
+      "category": "Wars and battles",
+      "difficulty": 1,
+      "emoji": "⚔️",
+      "design": "neon"
+    },
+    {
+      "id": 9061,
+      "question": "In which year was Hirohito born?",
+      "options": [
+        "1897",
+        "1905",
+        "1902",
+        "1901"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Hirohito was born in 1901.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "cards"
+    },
+    {
+      "id": 9062,
+      "question": "In which year did Catherine II of Russia die?",
+      "options": [
+        "1795",
+        "1796",
+        "1800",
+        "1791"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Catherine II of Russia died in 1796.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "poster"
+    },
+    {
+      "id": 9063,
+      "question": "In which year was the Battle of Borodino fought?",
+      "options": [
+        "1816",
+        "1819",
+        "1812",
+        "1808"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The Battle of Borodino was fought in 1812.",
+      "category": "Wars and battles",
+      "difficulty": 1,
+      "emoji": "⚔️",
+      "design": "neon"
+    },
+    {
+      "id": 9064,
+      "question": "In which year did the Crimean War begin?",
+      "options": [
+        "1853",
+        "1851",
+        "1856",
+        "1860"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The Crimean War began in 1853.",
+      "category": "Wars and battles",
+      "difficulty": 1,
+      "emoji": "⚔️",
+      "design": "polaroid"
+    },
+    {
+      "id": 9065,
+      "question": "In which year was Catherine II of Russia born?",
+      "options": [
+        "1736",
+        "1726",
+        "1731",
+        "1729"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Catherine II of Russia was born in 1729.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "comic"
+    },
+    {
+      "id": 9066,
+      "question": "In which year did Bhumibol Adulyadej die?",
+      "options": [
+        "2019",
+        "2018",
+        "2016",
+        "2014"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Bhumibol Adulyadej died in 2016.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "polaroid"
+    },
+    {
+      "id": 9067,
+      "question": "In which year was the Battle of Karbala fought?",
+      "options": [
+        "682",
+        "689",
+        "680",
+        "677"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The Battle of Karbala was fought in 680.",
+      "category": "Wars and battles",
+      "difficulty": 1,
+      "emoji": "⚔️",
+      "design": "cards"
+    },
+    {
+      "id": 9068,
+      "question": "In which year did the English Civil War begin?",
+      "options": [
+        "1642",
+        "1643",
+        "1647",
+        "1638"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The English Civil War began in 1642.",
+      "category": "Wars and battles",
+      "difficulty": 1,
+      "emoji": "⚔️",
+      "design": "stadium"
+    },
+    {
+      "id": 9069,
+      "question": "In which year was Bhumibol Adulyadej born?",
+      "options": [
+        "1932",
+        "1927",
+        "1930",
+        "1922"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Bhumibol Adulyadej was born in 1927.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "neon"
+    },
+    {
+      "id": 9070,
+      "question": "In which year did Nicholas II of Russia die?",
+      "options": [
+        "1918",
+        "1919",
+        "1917",
+        "1911"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Nicholas II of Russia died in 1918.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "stadium"
+    },
+    {
+      "id": 9071,
+      "question": "In which year was the Battle of Poltava fought?",
+      "options": [
+        "1700",
+        "1709",
+        "1714",
+        "1704"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The Battle of Poltava was fought in 1709.",
+      "category": "Wars and battles",
+      "difficulty": 1,
+      "emoji": "⚔️",
+      "design": "neon"
+    },
+    {
+      "id": 9072,
+      "question": "In which year did the Seven Years' War begin?",
+      "options": [
+        "1758",
+        "1755",
+        "1756",
+        "1753"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The Seven Years' War began in 1756.",
+      "category": "Wars and battles",
+      "difficulty": 1,
+      "emoji": "⚔️",
+      "design": "bubbles"
+    },
+    {
+      "id": 9073,
+      "question": "In which year was Nicholas II of Russia born?",
+      "options": [
+        "1861",
+        "1859",
+        "1869",
+        "1868"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Nicholas II of Russia was born in 1868.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "poster"
+    },
+    {
+      "id": 9074,
+      "question": "In which year did Wilhelm II die?",
+      "options": [
+        "1941",
+        "1939",
+        "1948",
+        "1942"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Wilhelm II died in 1941.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "cards"
+    },
+    {
+      "id": 9075,
+      "question": "In which year was the Battle of Kosovo fought?",
+      "options": [
+        "1382",
+        "1392",
+        "1385",
+        "1389"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The Battle of Kosovo was fought in 1389.",
+      "category": "Wars and battles",
+      "difficulty": 1,
+      "emoji": "⚔️",
+      "design": "neon"
+    },
+    {
+      "id": 9076,
+      "question": "In which year did the Franco-Prussian War begin?",
+      "options": [
+        "1870",
+        "1869",
+        "1865",
+        "1871"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The Franco-Prussian War began in 1870.",
+      "category": "Wars and battles",
+      "difficulty": 1,
+      "emoji": "⚔️",
+      "design": "polaroid"
+    },
+    {
+      "id": 9077,
+      "question": "In which year was Akihito born?",
+      "options": [
+        "1940",
+        "1931",
+        "1929",
+        "1933"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Akihito was born in 1933.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "polaroid"
+    },
+    {
+      "id": 9078,
+      "question": "In which year did Charles V, Holy Roman Emperor die?",
+      "options": [
+        "1558",
+        "1556",
+        "1549",
+        "1551"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Charles V, Holy Roman Emperor died in 1558.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "comic"
+    },
+    {
+      "id": 9079,
+      "question": "In which year was the Battle of the Maureaco Fields fought?",
+      "options": [
+        "446",
+        "451",
+        "454",
+        "444"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The Battle of the Maureaco Fields was fought in 451.",
+      "category": "Wars and battles",
+      "difficulty": 1,
+      "emoji": "⚔️",
+      "design": "grid"
+    },
+    {
+      "id": 9080,
+      "question": "In which year did the Yom Kippur War begin?",
+      "options": [
+        "1977",
+        "1973",
+        "1964",
+        "1969"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The Yom Kippur War began in 1973.",
+      "category": "Wars and battles",
+      "difficulty": 2,
+      "emoji": "⚔️",
+      "design": "grid"
+    },
+    {
+      "id": 9081,
+      "question": "In which year was Wilhelm II born?",
+      "options": [
+        "1856",
+        "1858",
+        "1857",
+        "1859"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Wilhelm II was born in 1859.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "grid"
+    },
+    {
+      "id": 9082,
+      "question": "In which year did Louis XVI of France die?",
+      "options": [
+        "1793",
+        "1790",
+        "1796",
+        "1800"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Louis XVI of France died in 1793.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "comic"
+    },
+    {
+      "id": 9083,
+      "question": "In which year was the Battle of Okinawa fought?",
+      "options": [
+        "1948",
+        "1941",
+        "1936",
+        "1945"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The Battle of Okinawa was fought in 1945.",
+      "category": "Wars and battles",
+      "difficulty": 1,
+      "emoji": "⚔️",
+      "design": "stadium"
+    },
+    {
+      "id": 9084,
+      "question": "In which year did the Russo-Japanese War begin?",
+      "options": [
+        "1904",
+        "1906",
+        "1902",
+        "1901"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The Russo-Japanese War began in 1904.",
+      "category": "Wars and battles",
+      "difficulty": 2,
+      "emoji": "⚔️",
+      "design": "neon"
+    },
+    {
+      "id": 9085,
+      "question": "In which year was Charles V, Holy Roman Emperor born?",
+      "options": [
+        "1509",
+        "1500",
+        "1495",
+        "1491"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Charles V, Holy Roman Emperor was born in 1500.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "grid"
+    },
+    {
+      "id": 9086,
+      "question": "In which year did Frederick II of Prussia die?",
+      "options": [
+        "1791",
+        "1786",
+        "1783",
+        "1789"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Frederick II of Prussia died in 1786.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "comic"
+    },
+    {
+      "id": 9087,
+      "question": "In which year was the Battle of Plassey fought?",
+      "options": [
+        "1761",
+        "1757",
+        "1752",
+        "1750"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The Battle of Plassey was fought in 1757.",
+      "category": "Wars and battles",
+      "difficulty": 1,
+      "emoji": "⚔️",
+      "design": "polaroid"
+    },
+    {
+      "id": 9088,
+      "question": "In which year did the Winter War begin?",
+      "options": [
+        "1939",
+        "1942",
+        "1946",
+        "1930"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The Winter War began in 1939.",
+      "category": "Wars and battles",
+      "difficulty": 2,
+      "emoji": "⚔️",
+      "design": "grid"
+    },
+    {
+      "id": 9089,
+      "question": "In which year was Juan Carlos I of Spain born?",
+      "options": [
+        "1937",
+        "1941",
+        "1938",
+        "1945"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Juan Carlos I of Spain was born in 1938.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "bubbles"
+    },
+    {
+      "id": 9090,
+      "question": "In which year did Mehmed II die?",
+      "options": [
+        "1485",
+        "1481",
+        "1478",
+        "1474"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Mehmed II died in 1481.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "cards"
+    },
+    {
+      "id": 9091,
+      "question": "In which year was the Battle of Ankara fought?",
+      "options": [
+        "1402",
+        "1395",
+        "1405",
+        "1407"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The Battle of Ankara was fought in 1402.",
+      "category": "Wars and battles",
+      "difficulty": 1,
+      "emoji": "⚔️",
+      "design": "poster"
+    },
+    {
+      "id": 9093,
+      "question": "In which year was Louis XVI of France born?",
+      "options": [
+        "1763",
+        "1761",
+        "1754",
+        "1756"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Louis XVI of France was born in 1754.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "neon"
+    },
+    {
+      "id": 9094,
+      "question": "In which year did George VI die?",
+      "options": [
+        "1952",
+        "1955",
+        "1943",
+        "1956"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "George VI died in 1952.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "comic"
+    },
+    {
+      "id": 9095,
+      "question": "In which year was the Battle of Stamford Bridge fought?",
+      "options": [
+        "1065",
+        "1067",
+        "1063",
+        "1066"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The Battle of Stamford Bridge was fought in 1066.",
+      "category": "Wars and battles",
+      "difficulty": 1,
+      "emoji": "⚔️",
+      "design": "polaroid"
+    },
+    {
+      "id": 9096,
+      "question": "In which year did the Second Sino-Japanese War begin?",
+      "options": [
+        "1942",
+        "1930",
+        "1928",
+        "1937"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The Second Sino-Japanese War began in 1937.",
+      "category": "Wars and battles",
+      "difficulty": 2,
+      "emoji": "⚔️",
+      "design": "neon"
+    },
+    {
+      "id": 9097,
+      "question": "In which year was Frederick II of Prussia born?",
+      "options": [
+        "1705",
+        "1710",
+        "1708",
+        "1712"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Frederick II of Prussia was born in 1712.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "stadium"
+    },
+    {
+      "id": 9098,
+      "question": "In which year did Henry VIII of England die?",
+      "options": [
+        "1551",
+        "1546",
+        "1552",
+        "1547"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Henry VIII of England died in 1547.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "neon"
+    },
+    {
+      "id": 9099,
+      "question": "In which year was the Battle of Kulikovo fought?",
+      "options": [
+        "1371",
+        "1383",
+        "1373",
+        "1380"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The Battle of Kulikovo was fought in 1380.",
+      "category": "Wars and battles",
+      "difficulty": 1,
+      "emoji": "⚔️",
+      "design": "cards"
+    },
+    {
+      "id": 9100,
+      "question": "In which year did the War of 1812 begin?",
+      "options": [
+        "1812",
+        "1813",
+        "1811",
+        "1816"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The War of 1812 began in 1812.",
+      "category": "Wars and battles",
+      "difficulty": 2,
+      "emoji": "⚔️",
+      "design": "polaroid"
+    },
+    {
+      "id": 9101,
+      "question": "In which year was Mehmed II born?",
+      "options": [
+        "1429",
+        "1427",
+        "1432",
+        "1431"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Mehmed II was born in 1432.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "poster"
+    },
+    {
+      "id": 9102,
+      "question": "In which year did Haile Selassie I die?",
+      "options": [
+        "1975",
+        "1971",
+        "1978",
+        "1970"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Haile Selassie I died in 1975.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "stadium"
+    },
+    {
+      "id": 9103,
+      "question": "In which year was the Battle of Poitiers fought?",
+      "options": [
+        "1356",
+        "1353",
+        "1361",
+        "1352"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The Battle of Poitiers was fought in 1356.",
+      "category": "Wars and battles",
+      "difficulty": 1,
+      "emoji": "⚔️",
+      "design": "cards"
+    },
+    {
+      "id": 9104,
+      "question": "In which year did the Spanish–American War begin?",
+      "options": [
+        "1894",
+        "1902",
+        "1895",
+        "1898"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The Spanish–American War began in 1898.",
+      "category": "Wars and battles",
+      "difficulty": 2,
+      "emoji": "⚔️",
+      "design": "comic"
+    },
+    {
+      "id": 9105,
+      "question": "In which year was George VI born?",
+      "options": [
+        "1888",
+        "1892",
+        "1895",
+        "1891"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "George VI was born in 1895.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "bubbles"
+    },
+    {
+      "id": 9106,
+      "question": "In which year did Mohammad Reza I of Iran die?",
+      "options": [
+        "1987",
+        "1978",
+        "1982",
+        "1980"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Mohammad Reza I of Iran died in 1980.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "stadium"
+    },
+    {
+      "id": 9108,
+      "question": "In which year did the Russo-Georgian War begin?",
+      "options": [
+        "2010",
+        "2008",
+        "2017",
+        "2003"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The Russo-Georgian War began in 2008.",
+      "category": "Wars and battles",
+      "difficulty": 2,
+      "emoji": "⚔️",
+      "design": "comic"
+    },
+    {
+      "id": 9109,
+      "question": "In which year was Henry VIII of England born?",
+      "options": [
+        "1496",
+        "1482",
+        "1490",
+        "1491"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Henry VIII of England was born in 1491.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "bubbles"
+    },
+    {
+      "id": 9110,
+      "question": "In which year did William the Conqueror die?",
+      "options": [
+        "1091",
+        "1096",
+        "1087",
+        "1092"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "William the Conqueror died in 1087.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "neon"
+    },
+    {
+      "id": 9111,
+      "question": "In which year was the Battle of White Mountain fought?",
+      "options": [
+        "1627",
+        "1615",
+        "1620",
+        "1625"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The Battle of White Mountain was fought in 1620.",
+      "category": "Wars and battles",
+      "difficulty": 2,
+      "emoji": "⚔️",
+      "design": "bubbles"
+    },
+    {
+      "id": 9112,
+      "question": "In which year did the Wars of the Roses begin?",
+      "options": [
+        "1448",
+        "1456",
+        "1452",
+        "1455"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The Wars of the Roses began in 1455.",
+      "category": "Wars and battles",
+      "difficulty": 2,
+      "emoji": "⚔️",
+      "design": "cards"
+    },
+    {
+      "id": 9113,
+      "question": "In which year was Haile Selassie I born?",
+      "options": [
+        "1892",
+        "1897",
+        "1889",
+        "1899"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Haile Selassie I was born in 1892.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "stadium"
+    },
+    {
+      "id": 9114,
+      "question": "In which year did Richard I of England die?",
+      "options": [
+        "1202",
+        "1199",
+        "1195",
+        "1194"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Richard I of England died in 1199.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "stadium"
+    },
+    {
+      "id": 9115,
+      "question": "In which year was the Battle of Crécy fought?",
+      "options": [
+        "1346",
+        "1351",
+        "1341",
+        "1347"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The Battle of Crécy was fought in 1346.",
+      "category": "Wars and battles",
+      "difficulty": 2,
+      "emoji": "⚔️",
+      "design": "bubbles"
+    },
+    {
+      "id": 9116,
+      "question": "In which year did the First Chechen War begin?",
+      "options": [
+        "2003",
+        "1994",
+        "1987",
+        "1991"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The First Chechen War began in 1994.",
+      "category": "Wars and battles",
+      "difficulty": 2,
+      "emoji": "⚔️",
+      "design": "neon"
+    },
+    {
+      "id": 9117,
+      "question": "In which year was Richard I of England born?",
+      "options": [
+        "1156",
+        "1154",
+        "1152",
+        "1157"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Richard I of England was born in 1157.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "poster"
+    },
+    {
+      "id": 9118,
+      "question": "In which year did Charles I of England die?",
+      "options": [
+        "1650",
+        "1652",
+        "1649",
+        "1640"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Charles I of England died in 1649.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "poster"
+    },
+    {
+      "id": 9120,
+      "question": "In which year did the Great Northern War begin?",
+      "options": [
+        "1701",
+        "1700",
+        "1703",
+        "1693"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The Great Northern War began in 1700.",
+      "category": "Wars and battles",
+      "difficulty": 3,
+      "emoji": "⚔️",
+      "design": "poster"
+    },
+    {
+      "id": 9121,
+      "question": "In which year was William the Conqueror born?",
+      "options": [
+        "1019",
+        "1033",
+        "1023",
+        "1028"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "William the Conqueror was born in 1028.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "comic"
+    },
+    {
+      "id": 9122,
+      "question": "In which year did Alexander I of Russia die?",
+      "options": [
+        "1829",
+        "1824",
+        "1825",
+        "1828"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Alexander I of Russia died in 1825.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "cards"
+    },
+    {
+      "id": 9123,
+      "question": "In which year was the Battle of the Kalka River fought?",
+      "options": [
+        "1223",
+        "1230",
+        "1218",
+        "1227"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The Battle of the Kalka River was fought in 1223.",
+      "category": "Wars and battles",
+      "difficulty": 2,
+      "emoji": "⚔️",
+      "design": "comic"
+    },
+    {
+      "id": 9124,
+      "question": "In which year did the French invasion of Russia begin?",
+      "options": [
+        "1805",
+        "1811",
+        "1812",
+        "1807"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The French invasion of Russia began in 1812.",
+      "category": "Wars and battles",
+      "difficulty": 3,
+      "emoji": "⚔️",
+      "design": "grid"
+    },
+    {
+      "id": 9125,
+      "question": "In which year was Mohammad Reza I of Iran born?",
+      "options": [
+        "1919",
+        "1917",
+        "1928",
+        "1921"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Mohammad Reza I of Iran was born in 1919.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "stadium"
+    },
+    {
+      "id": 9126,
+      "question": "In which year was the Battle of the Little Bighorn fought?",
+      "options": [
+        "1876",
+        "1879",
+        "1867",
+        "1880"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The Battle of the Little Bighorn was fought in 1876.",
+      "category": "Wars and battles",
+      "difficulty": 2,
+      "emoji": "⚔️",
+      "design": "polaroid"
+    },
+    {
+      "id": 9127,
+      "question": "In which year did the First Balkan War begin?",
+      "options": [
+        "1903",
+        "1912",
+        "1909",
+        "1915"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The First Balkan War began in 1912.",
+      "category": "Wars and battles",
+      "difficulty": 3,
+      "emoji": "⚔️",
+      "design": "stadium"
+    },
+    {
+      "id": 9128,
+      "question": "In which year was the Battle of Jena–Auerstedt fought?",
+      "options": [
+        "1797",
+        "1806",
+        "1811",
+        "1803"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The Battle of Jena–Auerstedt was fought in 1806.",
+      "category": "Wars and battles",
+      "difficulty": 2,
+      "emoji": "⚔️",
+      "design": "cards"
+    },
+    {
+      "id": 9129,
+      "question": "In which year did the First Sino-Japanese War begin?",
+      "options": [
+        "1901",
+        "1897",
+        "1887",
+        "1894"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The First Sino-Japanese War began in 1894.",
+      "category": "Wars and battles",
+      "difficulty": 3,
+      "emoji": "⚔️",
+      "design": "grid"
+    },
+    {
+      "id": 9130,
+      "question": "In which year was Charles I of England born?",
+      "options": [
+        "1593",
+        "1603",
+        "1609",
+        "1600"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Charles I of England was born in 1600.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "neon"
+    },
+    {
+      "id": 9131,
+      "question": "In which year did Edward VIII die?",
+      "options": [
+        "1971",
+        "1972",
+        "1976",
+        "1975"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Edward VIII died in 1972.",
+      "category": "Historical figures",
+      "difficulty": 1,
+      "emoji": "👑",
+      "design": "polaroid"
     }
   ]
 }

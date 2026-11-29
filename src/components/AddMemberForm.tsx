@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { Camera, CheckCircle2, Loader2 } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { CheckCircle2, Loader2 } from 'lucide-react';
 import { addFamilyMember } from '../api/family';
 import { ApiError } from '../api/http';
 import { fieldErrorsOf, RED_FIELD } from '../utils/fieldErrors';
@@ -25,54 +25,6 @@ const RELATIONS: { value: string; ar: string; en: string }[] = [
   // First degree only (parents, spouse, children). Siblings are second degree: customer service adds those.
 ];
 
-/** One required picture, taken with the device camera (never the gallery). */
-const CameraField: React.FC<{
-  label: string;
-  file: File | null;
-  onChange: (f: File | null) => void;
-  facing: 'user' | 'environment';
-  isAr: boolean;
-  isDark: boolean;
-  error?: string;
-}> = ({ label, file, onChange, facing, isAr, isDark, error }) => {
-  const preview = useMemo(() => (file ? URL.createObjectURL(file) : null), [file]);
-  useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
-
-  return (
-    <>
-    <label
-      className={`relative block rounded-xl border-2 border-dashed overflow-hidden cursor-pointer aspect-[1.6/1] ${
-        error ? 'border-red-500 ring-2 ring-red-400' : file ? 'border-emerald-500/60' : isDark ? 'border-white/20' : 'border-slate-300'
-      } ${isDark ? 'bg-[#181B26]' : 'bg-white'}`}
-    >
-      {/* capture opens the camera directly on phones */}
-      <input
-        type="file"
-        accept="image/*"
-        capture={facing}
-        className="sr-only"
-        onChange={(e) => onChange(e.target.files?.[0] ?? null)}
-      />
-      {preview ? (
-        <>
-          <img src={preview} alt={label} className="w-full h-full object-cover" />
-          <span className="absolute bottom-1 inset-x-1 text-center text-[10px] font-bold bg-black/60 text-white rounded-md py-0.5">
-            {isAr ? 'دوس عشان تصوّر تاني' : 'Tap to retake'}
-          </span>
-        </>
-      ) : (
-        <span className={`absolute inset-0 flex flex-col items-center justify-center gap-1 text-[11px] font-bold ${isDark ? 'text-[#94A3B8]' : 'text-slate-500'}`}>
-          <Camera className="w-6 h-6 text-[#941946]" />
-          <span>{label}</span>
-          <span className="text-[9px] text-rose-500">{isAr ? 'مطلوب' : 'Required'}</span>
-        </span>
-      )}
-    </label>
-    {error && <p role="alert" className="text-[10.5px] font-bold text-red-600 mt-1">{error}</p>}
-    </>
-  );
-};
-
 export const AddMemberForm: React.FC<AddMemberFormProps> = ({ token, isAr, isDark, gender = '', onCancel, onSent }) => {
   const relations = useMemo(() => {
     if (gender === 'male') return RELATIONS.filter((r) => ['wife', 'mother', 'father'].includes(r.value));
@@ -84,9 +36,6 @@ export const AddMemberForm: React.FC<AddMemberFormProps> = ({ token, isAr, isDar
   const [nationalId, setNationalId] = useState('');
   // Optional. The backend saves a phone typed by the card owner UNVERIFIED (no SMS) until the relative proves it.
   const [phone, setPhone] = useState('');
-  const [front, setFront] = useState<File | null>(null);
-  const [back, setBack] = useState<File | null>(null);
-  const [photo, setPhoto] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [bad, setBad] = useState<Record<string, string>>({});
@@ -95,7 +44,7 @@ export const AddMemberForm: React.FC<AddMemberFormProps> = ({ token, isAr, isDar
   // Every relation but a son/daughter (added by first name in AddChildForm) needs the FULL name.
   // A father is typed with the grandfather's name only (the backend adds the member's second name).
   const isFather = relationship === 'father';
-  const complete = (isFather ? name.trim().length > 1 : name.trim().split(/\s+/).length > 1) && /^\d{14}$/.test(nationalId) && (phone === '' || /^\+?\d{8,15}$/.test(phone)) && !!front && !!back && !!photo;
+  const complete = (isFather ? name.trim().length > 1 : name.trim().split(/\s+/).length > 1) && /^\d{14}$/.test(nationalId) && (phone === '' || /^\+?\d{8,15}$/.test(phone));
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -109,9 +58,6 @@ export const AddMemberForm: React.FC<AddMemberFormProps> = ({ token, isAr, isDar
     body.append('relationship', relationship);
     body.append('national_id', nationalId);
     if (phone) body.append('phone', phone);
-    body.append('id_front', front!);
-    body.append('id_back', back!);
-    body.append('photo', photo!);
 
     try {
       await addFamilyMember(token, body);
@@ -166,8 +112,8 @@ export const AddMemberForm: React.FC<AddMemberFormProps> = ({ token, isAr, isDar
 
       <p className={`text-[10.5px] leading-relaxed ${isDark ? 'text-[#94A3B8]' : 'text-slate-500'}`}>
         {isAr
-          ? 'كل البيانات والصور مطلوبة، والفرد بيتفعّل بعد ما الإدارة تراجع.'
-          : 'Every field and picture is required. The member is activated after the admin reviews the request.'}
+          ? 'كل البيانات مطلوبة ما عدا الموبايل، والفرد بيتفعّل بعد ما الإدارة تراجع.'
+          : 'Every field except the phone is required. The member is activated after the admin reviews the request.'}
       </p>
 
       <form onSubmit={submit} className="space-y-2.5">
@@ -212,24 +158,6 @@ export const AddMemberForm: React.FC<AddMemberFormProps> = ({ token, isAr, isDar
           <input type="tel" inputMode="tel" dir="ltr" maxLength={16} value={phone} onChange={(e) => { setPhone(e.target.value.replace(/[^\d+]/g, '')); clear('phone'); }} className={`${cls('phone')} font-mono`} aria-invalid={!!bad.phone} aria-label={isAr ? 'رقم الهاتف' : 'Phone'} />
           {why('phone')}
           <p className={`text-[10px] mt-0.5 ${isDark ? 'text-[#94A3B8]' : 'text-slate-500'}`}>{isAr ? 'هيفضل «مش متأكد منه» لحد ما صاحبه يأكده.' : 'Shown as "not verified" until its owner confirms it.'}</p>
-        </div>
-
-        <div className="grid grid-cols-2 gap-2">
-          <div>
-            <span className={label}>{isAr ? 'وش البطاقة' : 'ID front'}</span>
-            <CameraField label={isAr ? 'صوّر الوش' : 'Photo of front'} file={front} onChange={(f) => { setFront(f); clear('id_front'); }} error={bad.id_front} facing="environment" isAr={isAr} isDark={isDark} />
-          </div>
-          <div>
-            <span className={label}>{isAr ? 'ضهر البطاقة' : 'ID back'}</span>
-            <CameraField label={isAr ? 'صوّر الضهر' : 'Photo of back'} file={back} onChange={(f) => { setBack(f); clear('id_back'); }} error={bad.id_back} facing="environment" isAr={isAr} isDark={isDark} />
-          </div>
-        </div>
-
-        <div>
-          <span className={label}>{isAr ? 'صورة الفرد' : 'Member photo'}</span>
-          <div className="w-1/2">
-            <CameraField label={isAr ? 'صوّر الشخص' : 'Photo of the person'} file={photo} onChange={(f) => { setPhoto(f); clear('photo'); }} error={bad.photo} facing="user" isAr={isAr} isDark={isDark} />
-          </div>
         </div>
 
         {error && <p role="alert" className="text-[11.5px] font-bold text-red-700 bg-red-50 border border-red-300 rounded-xl px-3 py-2">{error}</p>}

@@ -40,6 +40,7 @@ import { StoreMapView } from './StoreMapView';
 import { offerRange, StoreDetailView } from './StoreDetailView';
 import { ErrorState, ListSkeleton, LoadMore } from './ui/Feedback';
 import { Thumb } from './ui/Thumb';
+import { VisitsTag } from './ui/VisitsTag';
 
 interface StoreViewProps {
   /** Which sub-tab is open — the URL decides (/store or /products). */
@@ -121,7 +122,7 @@ export const StoreView: React.FC<StoreViewProps> = ({
   }
 
   return (
-    <div className={`${activeSubTab === 'map' ? '-mt-2.5 space-y-1.5' : 'space-y-4 pt-2'} pb-24 animate-in fade-in duration-200 ${isAr ? 'text-right' : 'text-left'}`}>
+    <div className={`compact-rows ${activeSubTab === 'map' ? '-mt-2.5 space-y-1.5' : '-mt-1.5 space-y-1.5'} pb-24 animate-in fade-in duration-200 ${isAr ? 'text-right' : 'text-left'}`}>
       {/* 
         TOP SEGMENTED SWITCHER:
         - المتاجر (متاجر بن وعسل وزيت زتون)
@@ -129,7 +130,7 @@ export const StoreView: React.FC<StoreViewProps> = ({
       */}
       <div className="flex items-center gap-2">
         {/* Accordion tabs: the open one shows its name and takes the room; the others shrink to a small icon. Pressing any of them opens it and shrinks the rest. */}
-        <div className={`bg-slate-100 p-1 rounded-2xl flex items-center shadow-inner shrink-0 ${activeSubTab === 'map' ? 'gap-1.5' : 'gap-1'}`}>
+        <div className={`bg-slate-100 p-0.5 rounded-2xl flex items-center shadow-inner shrink-0 ${activeSubTab === 'map' ? 'gap-1.5' : 'gap-1'}`}>
           {([
             ['stores', isAr ? 'المتاجر' : 'Stores', StoreIcon],
             ['products', isAr ? 'منتجاتنا' : 'Products', Package],
@@ -147,7 +148,7 @@ export const StoreView: React.FC<StoreViewProps> = ({
                 aria-label={label}
                 aria-pressed={open}
                 title={label}
-                className={`py-2 rounded-xl text-xs font-bold transition-all duration-200 flex items-center justify-center gap-1.5 overflow-hidden ${
+                className={`py-1.5 rounded-xl text-xs font-bold transition-all duration-200 flex items-center justify-center gap-1.5 overflow-hidden ${
                   gold
                     ? 'list-attention shrink-0 px-2 !text-[11px] !gap-1'
                     : open
@@ -171,7 +172,7 @@ export const StoreView: React.FC<StoreViewProps> = ({
               placeholder={isAr ? 'اسم، عنوان، مدينة، محافظة، موضوع...' : 'Name, address, city, governorate, topic...'}
               title={isAr ? 'ابحث بالاسم أو العنوان أو المدينة أو المحافظة أو الموضوع' : 'Search by name, address, city, governorate or topic'}
               aria-label={activeSubTab === 'products' ? (isAr ? 'ابحث عن منتج' : 'Search for a product') : isAr ? 'ابحث عن متجر' : 'Search for a store'}
-              className="w-full h-11 bg-white border border-slate-200/90 rounded-2xl py-2 pr-9 pl-7 text-[11px] font-medium placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#941946]/20 focus:border-[#941946] transition-all shadow-xs"
+              className="w-full h-9 bg-white border border-slate-200/90 rounded-xl py-1 pr-9 pl-7 text-[11px] font-medium placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#941946]/20 focus:border-[#941946] transition-all shadow-xs"
             />
             <Search className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2" />
             {storeSearchQuery && (
@@ -204,7 +205,7 @@ export const StoreView: React.FC<StoreViewProps> = ({
         />
       ) : (
         /* ==================== THE STORES VIEW (2 PER ROW) ==================== */
-        <div className="space-y-4">
+        <div className="space-y-1.5">
           {/* Category Filter Pills */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
             {[{ id: null as number | null, name: isAr ? 'كل المتاجر' : 'All stores' }, ...(categories.data ?? [])].map((cat) => {
@@ -213,7 +214,7 @@ export const StoreView: React.FC<StoreViewProps> = ({
                 <button
                   key={cat.id ?? 'all'}
                   onClick={() => setCategoryId(cat.id)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition-all ${
                     isSelected
                       ? 'bg-[#941946] text-white shadow-xs scale-102'
                       : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200/80'
@@ -228,7 +229,7 @@ export const StoreView: React.FC<StoreViewProps> = ({
           <StoreAreaFilter govId={govId} cityId={cityId} onChange={(g, c) => { setGovId(g); setCityId(c); setSort('none'); }} />
 
           {/* Order: nearest first, or the biggest offer first. */}
-          <div className="bg-white rounded-2xl px-3 py-2 border border-slate-200/90 shadow-2xs flex items-center gap-2 overflow-x-auto no-scrollbar text-xs font-bold text-slate-800">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar text-xs font-bold text-slate-800">
             {([['nearest', isAr ? 'الأقرب' : 'Nearest', Navigation], ['discount', isAr ? 'الأعلى خصم' : 'Top discount', Percent], ['visits', isAr ? 'الأكتر زيارة' : 'Most visited', Eye], ['newest', isAr ? 'الأحدث' : 'Newest', Clock]] as const).map(([id, label, Icon]) => (
               <button
                 key={id}
@@ -272,6 +273,9 @@ export const StoreView: React.FC<StoreViewProps> = ({
                       <Thumb src={store.logo} alt={store.title} kind="store" fit="contain" className="w-full h-full group-hover:scale-108 transition-transform duration-500" />
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent pointer-events-none"></div>
 
+                      {/* The free corner: the offer is top right, the category bottom right. */}
+                      <VisitsTag visits={store.visits} className="absolute top-2 left-2" />
+
                       {offer && (
                         <div className="absolute top-2 right-2">
                           <span className="px-2 py-0.5 bg-[#941946] text-white text-[9px] font-black rounded-lg shadow-sm">
@@ -290,15 +294,30 @@ export const StoreView: React.FC<StoreViewProps> = ({
                     <div className="p-2.5 space-y-1">
                       <h3 className="text-sm font-black text-slate-900 group-hover:text-[#941946] transition-colors line-clamp-2 leading-snug">{store.title}</h3>
                       {store.online_only || (!store.branch && !store.branches_count) ? (
-                        <p className="text-[10px] text-slate-500 line-clamp-1">{isAr ? 'متجر إلكتروني' : 'Online store'}</p>
+                        <p className="text-[10px] text-slate-500 line-clamp-1 text-center">{isAr ? 'متجر إلكتروني' : 'Online store'}</p>
                       ) : (
-                        <p className="text-[10px] text-slate-500 line-clamp-1 flex items-center gap-1">
-                          <MapPin className="w-3 h-3 shrink-0" />
-                          <span className="truncate">{distance ?? [store.branch?.city, store.branch?.governorate].filter(Boolean).join(' - ')}</span>
-                        </p>
-                      )}
-                      {store.branches_count > 1 && (
-                        <p className="text-[10px] text-slate-400 line-clamp-1">{isAr ? `${store.branches_count} فروع` : `${store.branches_count} branches`}</p>
+                        // The lead branch, as on the medical cards (the backend picks it: the nearest one, inside the chosen governorate / city):
+                        // distance and number of branches side by side, then its city and governorate on a line of their own. No street address.
+                        <div data-testid={`store-facts-${store.id}`} className="space-y-1 text-[10px] font-black">
+                          {(distance || store.branches_count > 1) && (
+                            <div className="flex items-center justify-center gap-1">
+                              {distance && (
+                                <span className="flex items-center gap-0.5 rounded-full bg-sky-100 px-1.5 py-0.5 text-sky-800">
+                                  <MapPin className="w-3 h-3 shrink-0" />
+                                  {distance}
+                                </span>
+                              )}
+                              {store.branches_count > 1 && (
+                                <span className="shrink-0 rounded-full bg-amber-100 px-1.5 py-0.5 text-amber-800">{isAr ? `${store.branches_count} فروع` : `${store.branches_count} branches`}</span>
+                              )}
+                            </div>
+                          )}
+                          {(store.branch?.city || store.branch?.governorate) && (
+                            <p data-testid={`store-place-${store.id}`} className="mx-auto w-fit rounded-lg bg-emerald-100 px-1.5 py-0.5 text-center leading-snug text-emerald-800">
+                              {[store.branch.city, store.branch.governorate].filter(Boolean).join(' - ')}
+                            </p>
+                          )}
+                        </div>
                       )}
                     </div>
                   </div>

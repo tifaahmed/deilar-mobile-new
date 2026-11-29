@@ -1,47 +1,44 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { Header } from '../components/Header';
 import { LanguageProvider } from '../context/LanguageContext';
 import { updateSession } from '../utils/session';
-import { fetchProfile } from '../api/auth';
+import { saveArea } from '../utils/area';
 
-vi.mock('../api/auth', () => ({ fetchProfile: vi.fn().mockResolvedValue({ avatarUrl: null }) }));
 vi.mock('../components/AreaModal', () => ({ AreaModal: () => <div>area-popup</div> }));
 vi.mock('../router', async (orig) => ({ ...(await orig<typeof import('../router')>()), Link: ({ children }: { children: React.ReactNode }) => <a>{children}</a> }));
 
 const header = () => render(
   <LanguageProvider>
-    <Header currentLocationName="Giza" currentPoint={{ lat: 30, lng: 31 }} onLocationSelect={() => undefined} onRequestGps={() => undefined} isGpsLoading={false} />
+    <Header currentLocationName="Giza" currentPoint={{ lat: 30, lng: 31 }} />
   </LanguageProvider>,
 );
 
 describe('Header', () => {
-  it('shows the first name and a marker that opens the location menu', () => {
+  it('shows the first name and a marker that opens the area popup, never a dropdown', async () => {
     updateSession({ name: 'Mostafa Ahmed Ali' });
     const { container } = header();
     expect(screen.getByText('Mostafa')).toBeTruthy();
     expect(screen.queryByText(/Ahmed/)).toBeNull();
     expect(screen.queryByText('Giza')).toBeNull();
 
-    // The marker is the button that names the location prompt; it opens the menu (no saved area in this test).
-    expect(container.querySelector('div.absolute.top-full')).toBeNull();
+    // No saved area (this is when the old dropdown used to appear).
     fireEvent.click(container.querySelector('button[aria-label]') as HTMLElement);
-    expect(container.querySelector('div.absolute.top-full')).not.toBeNull();
+    expect(await screen.findByText('area-popup')).toBeTruthy();
+    expect(container.querySelector('div.absolute.top-full')).toBeNull();
   });
 
-  it('with a photo shows it and hides the name on a narrow header; the name stays visible when there is no photo', async () => {
-    updateSession({ name: 'Mostafa Ahmed Ali', token: 't' });
-    vi.mocked(fetchProfile).mockResolvedValueOnce({ avatarUrl: 'https://x.test/me.jpg' } as Awaited<ReturnType<typeof fetchProfile>>);
+  it('opens the same popup when an area is already saved', async () => {
+    saveArea({ governorate: { id: 1, name: 'Giza' } });
+    updateSession({ name: 'Mostafa' });
     const { container } = header();
-
-    await waitFor(() => expect(container.querySelector('img[src="https://x.test/me.jpg"]')).not.toBeNull());
-    // Tailwind: hidden below 420px, inline from there.
-    expect(screen.getByText('Mostafa').className).toContain('hidden');
-    expect(screen.getByText('Mostafa').className).toContain('min-[420px]:inline');
+    fireEvent.click(container.querySelector('button[aria-label]') as HTMLElement);
+    expect(await screen.findByText('area-popup')).toBeTruthy();
+    saveArea(null);
   });
 
-  it('without a photo the name is never hidden', () => {
-    updateSession({ name: 'Mostafa Ahmed Ali', token: undefined });
+  it('never hides the name, signed in or not', () => {
+    updateSession({ name: 'Mostafa Ahmed Ali', token: 't' });
     header();
     expect(screen.getByText('Mostafa').className).not.toContain('hidden');
   });

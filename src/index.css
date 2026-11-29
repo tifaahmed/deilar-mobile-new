@@ -397,3 +397,52 @@ html.dark, .dark {
   60% { scale: 1.2; opacity: 1; }
   to { scale: 1; opacity: 1; }
 }
+
+/* Every pressable thing is a 3D key, like the games (`utils/tapFeedback.ts`). At rest a button with a face stands on a dark slab;
+   pressed (`data-pressed`) it goes down into it. `--tw-ring-shadow` keeps a «selected» ring. `data-flat` opts out of the slab. */
+:where(button, a[href], [role="button"], .cursor-pointer):where([class*="rounded"]):where([class^="bg-"], [class*=" bg-"]):not(:disabled, [data-no-click], [data-flat], .bg-transparent, .inset-0) {
+  box-shadow: var(--tw-ring-shadow, 0 0 #0000), 0 5px 0 rgb(0 0 0 / 0.28);
+  transition: transform 190ms ease-out, box-shadow 190ms ease-out, background-color 150ms;
+}
+[data-pressed] {
+  transform: translateY(5px) !important;
+  box-shadow: var(--tw-ring-shadow, 0 0 #0000), 0 0 0 rgb(0 0 0 / 0), inset 0 4px 8px rgb(0 0 0 / 0.3) !important;
+  filter: brightness(0.9);
+  transition: transform 90ms ease-out, box-shadow 90ms ease-out !important;
+}
+
+/* Home strips (`HomeShelf`): three arrows light up one after the other towards the hidden cards, and the strip gives a small
+   sideways shake now and then. It holds still under a finger. */
+.shelf-arrow {
+  animation: shelf-arrow-run 1.2s ease-in-out infinite;
+}
+@keyframes shelf-arrow-run {
+  0%, 60%, 100% { opacity: 0.25; transform: none; }
+  30% { opacity: 1; transform: translateX(var(--shelf-way, 2px)); }
+}
+[dir="rtl"] .shelf-arrow { --shelf-way: -2px; }
+
+.shelf-nudge {
+  --shelf-shift: -14px;
+  animation: shelf-nudge 4s ease-in-out 1.5s infinite;
+}
+[dir="rtl"] .shelf-nudge { --shelf-shift: 14px; }
+.shelf-strip:active .shelf-nudge {
+  animation: none;
+}
+@keyframes shelf-nudge {
+  0%, 60%, 100% { transform: translateX(0); }
+  68% { transform: translateX(var(--shelf-shift)); }
+  76% { transform: translateX(calc(var(--shelf-shift) * -0.15)); }
+  84% { transform: translateX(calc(var(--shelf-shift) * 0.5)); }
+  92% { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shelf-arrow, .shelf-nudge { animation: none; }
+}
+
+/* The stores page packs its filter rows tightly: its keys stand on a lower slab. */
+.compact-rows :where(button):where([class*="rounded"]):where([class^="bg-"], [class*=" bg-"]):not(:disabled, [data-flat], [data-pressed]) {
+  box-shadow: var(--tw-ring-shadow, 0 0 #0000), 0 3px 0 rgb(0 0 0 / 0.22);
+}

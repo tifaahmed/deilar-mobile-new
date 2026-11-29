@@ -122,3 +122,41 @@ describe('sharing the referral code refills the plays', () => {
     expect(shareBonusToday()).toBe(1);
   });
 });
+
+import { applyPlaysPerDay, playsADayText, playsLeftText, playsPerDay } from '../utils/quizLimit';
+
+describe('the plays a day are the backend\'s', () => {
+  beforeEach(() => localStorage.clear());
+
+  it('a phone that was never told uses the default', () => {
+    expect(playsPerDay()).toBe(PLAYS_PER_DAY);
+  });
+
+  it('keeps the last figure on the phone and opens or closes sections by it', () => {
+    registerPlay(FOOTBALL);
+    const { result } = renderHook(() => useQuizLimit(FOOTBALL));
+    expect(result.current.locked).toBe(true);
+
+    act(() => applyPlaysPerDay(3));
+    expect(playsPerDay()).toBe(3);
+    expect(localStorage.getItem('deilar_quiz_plays_per_day')).toBe('3');
+    expect(result.current.left).toBe(2);
+
+    act(() => applyPlaysPerDay(1));
+    expect(result.current.locked).toBe(true);
+  });
+
+  it('a reply without it, or with nonsense, changes nothing', () => {
+    applyPlaysPerDay(4);
+    [undefined, null, 0, -1, 1.5, '7'].forEach(applyPlaysPerDay);
+    expect(playsPerDay()).toBe(4);
+  });
+
+  it('words the number', () => {
+    expect(playsADayText(1, true)).toBe('محاولة واحدة في اليوم لكل قسم');
+    expect(playsADayText(2, true)).toBe('محاولتين في اليوم لكل قسم');
+    expect(playsLeftText(1, true)).toBe('🎮 باقيلك محاولة النهارده');
+    expect(playsLeftText(3, true)).toBe('🎮 باقيلك 3 محاولات النهارده');
+    expect(playsLeftText(1, false)).toBe('🎮 1 play left today');
+  });
+});

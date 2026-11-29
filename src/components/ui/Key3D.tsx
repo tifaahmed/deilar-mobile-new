@@ -41,6 +41,7 @@ export const Key3D: React.FC<Key3DProps> = ({ face, onActivate, faceClassName = 
   return (
     <button
       type="button"
+      data-no-click
       onClick={press}
       onPointerDown={() => { if (!busy.current) { setDown(true); } }}
       onPointerLeave={() => { if (!busy.current) setDown(false); }}

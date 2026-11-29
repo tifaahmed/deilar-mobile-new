@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import aliases from '../data/quizAliases.json';
 
 /**
  * Which questions of a section this player has met, per section (`quiz` key).
@@ -30,6 +31,18 @@ export const contentKey = (q: PoolItem): string => {
   }
   return key;
 };
+
+/**
+ * Questions that were REMOVED because they asked the same thing as another one (src/data/quizAliases.json:
+ * `[quiz, removed id, quiz that keeps it, kept id]`). A player who answered the removed one has answered the kept one: their
+ * saved progress stays as it is and the kept question never comes to them. A removed id is never given to a new question.
+ */
+const REPLACED = new Map<string, Array<{ from: string; fromId: number; id: number }>>();
+for (const [from, fromId, to, id] of aliases as Array<[string, number, string, number]>) {
+  const list = REPLACED.get(to) ?? [];
+  list.push({ from, fromId, id });
+  REPLACED.set(to, list);
+}
 
 export interface SectionProgress {
   stage: number;
@@ -95,7 +108,7 @@ export function recordProgress(quiz: string, pool: PoolItem[], questionId: numbe
 
   // The stage is done when every DIFFERENT question has been answered once (questions with the same words are one question):
   // an answered question never comes back, so the stage is the whole section.
-  const answeredKeys = new Set(pool.filter((q) => next.lifetime[q.id]).map(contentKey));
+  const answeredKeys = answeredKeysOf(quiz, pool, next.lifetime);
   const stageCompleted = pool.every((q) => answeredKeys.has(contentKey(q)));
   if (stageCompleted) {
     next.stage = p.stage + 1;
@@ -106,6 +119,15 @@ export function recordProgress(quiz: string, pool: PoolItem[], questionId: numbe
 
   save(quiz, next);
   return { stage: next.stage, stageCompleted };
+}
+
+/** The words of every question of `pool` this player has answered, under its own id or under the id of a removed twin. */
+function answeredKeysOf(quiz: string, pool: PoolItem[], lifetime: SectionProgress['lifetime']): Set<string> {
+  const all = readAll();
+  const twins = new Set(
+    (REPLACED.get(quiz) ?? []).filter((r) => (r.from === quiz ? lifetime : all[r.from]?.lifetime)?.[r.fromId]).map((r) => r.id),
+  );
+  return new Set(pool.filter((q) => lifetime[q.id] || twins.has(q.id)).map(contentKey));
 }
 
 const shuffle = <T,>(items: T[]): T[] => {
@@ -153,8 +175,7 @@ export function pickQuestions<T extends { id: number; difficulty: number; questi
  * Owner rule 2026-11-18: a question that was answered once is never shown again, for good (`lifetime` is kept across stages).
  */
 export function unansweredOf<T extends { id: number; question?: string }>(quiz: string, pool: T[]): T[] {
-  const lifetime = getProgress(quiz).lifetime;
-  const answeredKeys = new Set(pool.filter((q) => lifetime[q.id]).map(contentKey));
+  const answeredKeys = answeredKeysOf(quiz, pool, getProgress(quiz).lifetime);
   return pool.filter((q) => !answeredKeys.has(contentKey(q)));
 }
 

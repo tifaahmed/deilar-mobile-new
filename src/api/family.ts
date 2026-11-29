@@ -1,4 +1,4 @@
-import { absoluteUrl, apiDelete, apiGetAuth, apiPatch, apiPost } from './http';
+import { apiDelete, apiGetAuth, apiPatch, apiPost } from './http';
 
 export type ApprovalStatus = 'pending' | 'approved' | 'rejected';
 
@@ -25,8 +25,8 @@ export const addFamilyChild = (token: string, body: { first_name: string; relati
   apiPost<{ data: { family_member: FamilyPerson } }>('/family/children', body, undefined, token);
 
 /**
- * Sends a relative for staff approval. `body` carries name, relationship, national_id and the
- * three images (id_front, id_back, photo) — all required. Throws `ApiError` (422 carries `errors`).
+ * Sends a relative for staff approval. `body` carries name, relationship, national_id and an optional phone
+ * (the app sends no pictures). Throws `ApiError` (422 carries `errors`).
  */
 export const RELATIVE_ADDED_EVENT = 'deilar:relative-added';
 
@@ -47,7 +47,6 @@ export interface FamilyCirclePerson {
   phone: string | null;
   /** False for a phone typed in by the primary member that no SMS code has proven yet. */
   phone_verified?: boolean;
-  avatar_url?: string | null;
   membership_number: string;
   /** The holder of the primary card. */
   is_primary: boolean;
@@ -62,7 +61,7 @@ export interface FamilyCirclePerson {
   is_trial?: boolean;
   /** The day this card ends (a trial relative carries the primary's date). */
   expires_on?: string | null;
-  /** The card owner may complete / photograph / remove this person (never themselves). */
+  /** The card owner may complete / remove this person (never themselves). */
   editable?: boolean;
   /** Only on the card owner's own family; null for anyone else's view. */
   national_id?: string | null;
@@ -96,10 +95,3 @@ export const deleteRelative = (token: string, id: number) =>
     announceRelativesChanged();
     return r;
   });
-
-/** Sets the profile photo of one of the owner's relatives (an image up to 2 MB); resolves to its URL. */
-export const uploadRelativeAvatar = (token: string, id: number, file: File) => {
-  const form = new FormData();
-  form.append('avatar', file);
-  return apiPost<{ data: { avatar_url: string | null } }>(`/family/relatives/${id}/avatar`, form, undefined, token).then((r) => absoluteUrl(r.data.avatar_url));
-};

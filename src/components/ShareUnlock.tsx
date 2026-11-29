@@ -7,8 +7,9 @@ import { useShareRefillsLeft } from '../utils/quizLimit';
 import { requestAccess } from '../utils/accessEvents';
 
 /**
- * «شارك كود الإحالة وافتح المحاولات تاني»: the way back into a quiz whose daily plays are used up. Tapping it goes straight to the
- * invite screen, where sharing the code tells the backend to refill today's plays on every section. Shown to everyone (a guest is sent to sign in first: a code needs a card); while today's refill is used up (`share_refills_left_today` = 0) it turns into a polite note instead.
+ * The way back into a quiz whose daily plays are used up: goes to the invite screen. The extra play comes when a friend REGISTERS
+ * with the code (the backend decides); tapping share earns nothing. The "already used" note shows only if the backend reports
+ * `share_refills_left_today` = 0 (it sends the figure only while an admin has the share refill switched on). A guest signs in first.
  */
 export const ShareUnlockButton: React.FC<{ className?: string }> = ({ className = '' }) => {
   const isAr = useIsAr();
@@ -26,7 +27,7 @@ export const ShareUnlockButton: React.FC<{ className?: string }> = ({ className 
   return (
     <button type="button" dir={isAr ? 'rtl' : 'ltr'} onClick={() => (token ? navigate('/account/invite') : requestAccess('choose'))} data-testid="quiz-share-unlock" className={`flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-600 px-3 py-3 text-sm font-black text-white shadow-md ${className}`}>
       <Gift className="h-4 w-4 shrink-0" />
-      {token ? (isAr ? 'شارك كود الإحالة وافتح المحاولات تاني' : 'Share to unlock again') : isAr ? 'سجّل وشارك كود الإحالة عشان تفتح المحاولات تاني' : 'Sign in and share your code to unlock again'}
+      {token ? (isAr ? 'ادعي صاحبك: لما يسجّل بكودك تتفتحلك محاولة كمان' : 'Invite a friend: you get another play when they sign up with your code') : isAr ? 'سجّل وادعي صاحبك: لما يسجّل بكودك تتفتحلك محاولة كمان' : 'Sign in and invite a friend to get another play'}
     </button>
   );
 };

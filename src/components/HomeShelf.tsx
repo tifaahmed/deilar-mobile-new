@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { FacilityCard, StoreCard } from '../api/types';
 import { useLanguage } from '../context/LanguageContext';
@@ -9,6 +9,9 @@ import { DiscountTag } from './DiscountInfoPopup';
 import { offerDiscountInfo } from '../utils/discountInfo';
 
 const MAX_ITEMS = 12; // the whole strip is fetched at once; «see more» closes it
+/** Strips the member has already slid (until the app is closed): they know it slides, so it stops shaking. */
+const slid = new Set<string>();
+const SLID_PX = 4; // past this it is a slide, not a wobble of the finger
 
 interface HomeShelfProps {
   kind: 'medical' | 'store';
@@ -19,7 +22,7 @@ interface HomeShelfProps {
 }
 
 /**
- * One home-page strip («أفضل المتاجر», «أحدث مقدمي الخدمة الطبية»...). It never moves by itself: the member drags it.
+ * One home-page strip («أفضل المتاجر», «أحدث مقدمي الخدمة الطبية»...). It never scrolls by itself: the member drags it (a small shake now and then shows that it can, and stops for good once this strip was slid).
  * It holds twelve cards (the server keeps them saved and rebuilds them daily), and the last tile is «شاهد المزيد», which opens
  * the stores map / the medical map with the same order already applied.
  */
@@ -28,6 +31,8 @@ export const HomeShelf: React.FC<HomeShelfProps> = ({ kind, sort, title, items: 
   const medical = kind === 'medical';
   const items = (given ?? []).slice(0, MAX_ITEMS);
   const list = { loading: given === null };
+  const key = `${kind}-${sort}`;
+  const [still, setStill] = useState(() => slid.has(key));
   if (!list.loading && items.length === 0) return null;
 
   const more = medical ? { tab: 'map' as const, view: 'list' as const, sort, radius: 0 } : { tab: 'store' as const, storeMap: true, storeSort: sort };
@@ -36,13 +41,23 @@ export const HomeShelf: React.FC<HomeShelfProps> = ({ kind, sort, title, items: 
   return (
     <section className="space-y-2" aria-label={title}>
       <h2 className="px-1">
-        <Link to={more} className="inline-flex items-center gap-1 text-sm font-black text-slate-800 active:opacity-70">
+        {/* Drawn as a button so it is understood as pressable; the three running arrows say «the strip below slides». */}
+        <Link to={more} className="inline-flex items-center gap-2 rounded-full bg-[#941946] py-1.5 ps-4 pe-2 text-sm font-black text-white">
           {title}
-          <Arrow className="w-4 h-4 text-[#941946]" aria-hidden="true" />
+          <span className="inline-flex items-center rounded-full bg-white px-1.5 py-0.5 text-[#941946]" data-testid="shelf-arrows" aria-hidden="true">
+            {[0, 1, 2].map((i) => (
+              <Arrow key={i} strokeWidth={4} className="shelf-arrow w-3.5 h-3.5 -mx-[3px]" style={{ animationDelay: `${i * 0.2}s` }} />
+            ))}
+          </span>
         </Link>
       </h2>
-      <div dir={isAr ? 'rtl' : 'ltr'} className="overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden -mx-1 px-1">
-        <div className="flex w-max gap-2.5">
+      <div
+        dir={isAr ? 'rtl' : 'ltr'}
+        data-testid={`shelf-strip-${key}`}
+        // Right-to-left strips count `scrollLeft` below zero, hence the absolute value.
+        onScroll={(e) => { if (!still && Math.abs(e.currentTarget.scrollLeft) > SLID_PX) { slid.add(key); setStill(true); } }}
+        className="shelf-strip overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden -mx-1 px-1">
+        <div className={`flex w-max gap-2.5 ${items.length > 0 && !still ? 'shelf-nudge' : ''}`}>
           {list.loading && items.length === 0 && [0, 1, 2].map((i) => <div key={i} className="w-36 h-40 rounded-2xl bg-slate-100 animate-pulse shrink-0" />)}
           {items.map((it) => {
             const store = !medical;

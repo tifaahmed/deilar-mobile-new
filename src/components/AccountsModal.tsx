@@ -17,7 +17,7 @@ interface AccountsModalProps {
   onLogout: () => void;
 }
 
-const labelOf = (a: SavedAccount, isAr: boolean) => a.name || a.phone || a.leadPhone || (a.cardNumber ? `#${a.cardNumber}` : isAr ? 'حساب' : 'Account');
+const labelOf = (a: SavedAccount, isAr: boolean) => a.name || a.phone || a.leadPhone || (isAr ? 'حساب' : 'Account');
 
 /**
  * The accounts held on this phone. Pressing one makes it the active account at once — no code: its own sign-in is still valid.
@@ -63,7 +63,7 @@ export const AccountsModal: React.FC<AccountsModalProps> = ({ mode, onClose, onA
               <span className="w-9 h-9 rounded-full bg-[#941946] text-white font-black flex items-center justify-center shrink-0">{labelOf(a, isAr).replace('#', '').charAt(0).toUpperCase()}</span>
               <span className="flex-1 min-w-0">
                 <span className="block text-sm font-black truncate">{labelOf(a, isAr)}</span>
-                <span className="block text-[11px] font-semibold text-slate-500 truncate" dir="ltr">{[a.phone, a.cardNumber && `#${a.cardNumber}`].filter(Boolean).join(' · ')}</span>
+                <span className="block text-[11px] font-semibold text-slate-500 truncate" dir="ltr">{a.phone}</span>
               </span>
               {a.token === active && <span className="flex items-center gap-1 text-[11px] font-black text-[#941946]"><Check className="w-4 h-4" />{isAr ? 'الحالي' : 'Current'}</span>}
             </button>

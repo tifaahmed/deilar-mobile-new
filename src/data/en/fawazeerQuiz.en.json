@@ -483,22 +483,6 @@
       "design": "cards"
     },
     {
-      "id": 2,
-      "question": "What gets bigger when you take from it and smaller when you add to it?",
-      "options": [
-        "The sea",
-        "A hole",
-        "A mountain",
-        "A river"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Digging makes a hole bigger; filling it makes it smaller.",
-      "category": "Brain teasers",
-      "difficulty": 2,
-      "emoji": "🧩",
-      "design": "grid"
-    },
-    {
       "id": 3,
       "question": "What speaks every language of the world but has no tongue?",
       "options": [
@@ -577,22 +561,6 @@
       "difficulty": 1,
       "emoji": "💡",
       "design": "bubbles"
-    },
-    {
-      "id": 13,
-      "question": "What has many teeth but does not bite?",
-      "options": [
-        "A saw",
-        "A comb",
-        "A key",
-        "A gun"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "A comb has many teeth.",
-      "category": "General riddles",
-      "difficulty": 2,
-      "emoji": "🔍",
-      "design": "poster"
     },
     {
       "id": 14,
@@ -691,70 +659,6 @@
       "design": "bubbles"
     },
     {
-      "id": 778,
-      "question": "Which planet is called the Red Planet?",
-      "options": [
-        "Mars",
-        "Venus",
-        "Jupiter",
-        "Saturn"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Iron oxide makes Mars look red.",
-      "category": "Science & nature",
-      "difficulty": 1,
-      "emoji": "🔑",
-      "design": "grid"
-    },
-    {
-      "id": 779,
-      "question": "What is the largest organ of the human body?",
-      "options": [
-        "The skin",
-        "The liver",
-        "The heart",
-        "The brain"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "The skin covers the whole body.",
-      "category": "Science & nature",
-      "difficulty": 4,
-      "emoji": "🎩",
-      "design": "bubbles"
-    },
-    {
-      "id": 780,
-      "question": "Which gas makes up more than 78% of Earth's atmosphere?",
-      "options": [
-        "Nitrogen",
-        "Oxygen",
-        "Carbon dioxide",
-        "Hydrogen"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Nitrogen is the biggest part of the air.",
-      "category": "Science & nature",
-      "difficulty": 8,
-      "emoji": "🧩",
-      "design": "stadium"
-    },
-    {
-      "id": 781,
-      "question": "What is the fastest animal on land?",
-      "options": [
-        "The cheetah",
-        "The lion",
-        "The gazelle",
-        "The horse"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "A cheetah can reach about 100 km/h.",
-      "category": "Science & nature",
-      "difficulty": 4,
-      "emoji": "💡",
-      "design": "poster"
-    },
-    {
       "id": 782,
       "question": "Which material is called \"black gold\"?",
       "options": [
@@ -769,22 +673,6 @@
       "difficulty": 1,
       "emoji": "🧠",
       "design": "polaroid"
-    },
-    {
-      "id": 785,
-      "question": "Which planet in the solar system is closest to the Sun?",
-      "options": [
-        "Mercury",
-        "Venus",
-        "Earth",
-        "Mars"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Mercury is closest to the Sun.",
-      "category": "Science & nature",
-      "difficulty": 4,
-      "emoji": "✨",
-      "design": "cards"
     },
     {
       "id": 786,
@@ -835,22 +723,6 @@
       "design": "polaroid"
     },
     {
-      "id": 791,
-      "question": "What runs without feet?",
-      "options": [
-        "A river",
-        "A clock",
-        "A book",
-        "A pen"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "A river runs.",
-      "category": "Mind tricks",
-      "difficulty": 1,
-      "emoji": "💡",
-      "design": "neon"
-    },
-    {
       "id": 792,
       "question": "What has a tongue but cannot speak?",
       "options": [
@@ -881,22 +753,6 @@
       "difficulty": 4,
       "emoji": "🤔",
       "design": "stadium"
-    },
-    {
-      "id": 798,
-      "question": "What has keys but does not open a door?",
-      "options": [
-        "A car",
-        "A safe",
-        "A bag",
-        "A piano"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "A piano has keys.",
-      "category": "Riddles",
-      "difficulty": 4,
-      "emoji": "🤔",
-      "design": "neon"
     },
     {
       "id": 799,
@@ -1043,22 +899,6 @@
       "design": "cards"
     },
     {
-      "id": 809,
-      "question": "What hears without ears and speaks without a tongue?",
-      "options": [
-        "An echo",
-        "A radio",
-        "A telephone",
-        "A parrot"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "An echo repeats what it hears.",
-      "category": "Riddles",
-      "difficulty": 8,
-      "emoji": "🤔",
-      "design": "grid"
-    },
-    {
       "id": 810,
       "question": "What comes in without asking and leaves without saying goodbye?",
       "options": [
@@ -1185,22 +1025,6 @@
       "difficulty": 4,
       "emoji": "🤔",
       "design": "stadium"
-    },
-    {
-      "id": 820,
-      "question": "What speaks without a mouth and hears without an ear?",
-      "options": [
-        "A telephone",
-        "An echo",
-        "A radio",
-        "A parrot"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "An echo repeats sounds.",
-      "category": "Riddles",
-      "difficulty": 8,
-      "emoji": "🤔",
-      "design": "poster"
     },
     {
       "id": 823,
@@ -3859,22 +3683,6 @@
       "design": "poster"
     },
     {
-      "id": 1309,
-      "question": "What number is missing: 0, 1, 1, 2, 3, 5, 8, ...?",
-      "options": [
-        "11",
-        "13",
-        "12",
-        "10"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "It is the Fibonacci sequence.",
-      "category": "Maths puzzles",
-      "difficulty": 9,
-      "emoji": "🔢",
-      "design": "polaroid"
-    },
-    {
       "id": 1310,
       "question": "What number is missing: 11, 22, 33, 44, ...?",
       "options": [
@@ -4081,22 +3889,6 @@
       "difficulty": 4,
       "emoji": "🤔",
       "design": "poster"
-    },
-    {
-      "id": 1341,
-      "question": "Which marine mammal is called the giant of the oceans?",
-      "options": [
-        "The blue whale",
-        "The shark",
-        "The octopus",
-        "The seal"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "The blue whale is the largest animal ever.",
-      "category": "Riddles",
-      "difficulty": 5,
-      "emoji": "🤔",
-      "design": "polaroid"
     },
     {
       "id": 1342,
@@ -4355,22 +4147,6 @@
       "design": "neon"
     },
     {
-      "id": 1359,
-      "question": "What cuts across the land but never moves?",
-      "options": [
-        "A road",
-        "A river",
-        "A fence",
-        "A bridge"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "A road cuts across the land.",
-      "category": "Riddles",
-      "difficulty": 7,
-      "emoji": "🤔",
-      "design": "comic"
-    },
-    {
       "id": 1360,
       "question": "What drinks but is never full?",
       "options": [
@@ -4529,22 +4305,6 @@
       "difficulty": 9,
       "emoji": "🤔",
       "design": "grid"
-    },
-    {
-      "id": 1370,
-      "question": "Which animal carries its young in a pouch on its belly?",
-      "options": [
-        "The dog",
-        "The kangaroo",
-        "The monkey",
-        "The lion"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Kangaroos carry joeys in a pouch.",
-      "category": "Riddles",
-      "difficulty": 4,
-      "emoji": "🤔",
-      "design": "bubbles"
     },
     {
       "id": 1371,
@@ -5699,54 +5459,6 @@
       "design": "cards"
     },
     {
-      "id": 1606,
-      "question": "Who am I? I am the biggest planet in the solar system and have a Great Red Spot.",
-      "options": [
-        "Jupiter",
-        "Saturn",
-        "Neptune",
-        "Mars"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Jupiter's Great Red Spot is a giant storm.",
-      "category": "Riddles",
-      "difficulty": 8,
-      "emoji": "🤔",
-      "design": "neon"
-    },
-    {
-      "id": 1607,
-      "question": "Who am I? I am a planet surrounded by beautiful rings of ice and rock.",
-      "options": [
-        "Saturn",
-        "Jupiter",
-        "Uranus",
-        "Venus"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Saturn has the best-known rings.",
-      "category": "Riddles",
-      "difficulty": 5,
-      "emoji": "🤔",
-      "design": "comic"
-    },
-    {
-      "id": 1608,
-      "question": "Who am I? I am the Red Planet with the biggest volcano in the solar system.",
-      "options": [
-        "Venus",
-        "Mercury",
-        "Mars",
-        "Neptune"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "Olympus Mons is on Mars.",
-      "category": "Riddles",
-      "difficulty": 8,
-      "emoji": "🤔",
-      "design": "cards"
-    },
-    {
       "id": 1609,
       "question": "Who am I? I am a planet tilted on my side, frozen and blue-green.",
       "options": [
@@ -5761,54 +5473,6 @@
       "difficulty": 10,
       "emoji": "🤔",
       "design": "grid"
-    },
-    {
-      "id": 1610,
-      "question": "Who am I? I am the star that the Earth goes around.",
-      "options": [
-        "The Moon",
-        "Venus",
-        "The Sun",
-        "Mars"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "The Earth orbits the Sun.",
-      "category": "Riddles",
-      "difficulty": 1,
-      "emoji": "🤔",
-      "design": "bubbles"
-    },
-    {
-      "id": 1611,
-      "question": "Who am I? I am the organ that pumps blood and beats day and night.",
-      "options": [
-        "The liver",
-        "The brain",
-        "The kidney",
-        "The heart"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "The heart never stops.",
-      "category": "Riddles",
-      "difficulty": 2,
-      "emoji": "🤔",
-      "design": "stadium"
-    },
-    {
-      "id": 1612,
-      "question": "Who am I? I am an organ that keeps your memories and thoughts and controls your body.",
-      "options": [
-        "The heart",
-        "The stomach",
-        "The brain",
-        "The lung"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "The brain controls the body.",
-      "category": "Riddles",
-      "difficulty": 2,
-      "emoji": "🤔",
-      "design": "poster"
     },
     {
       "id": 1613,
@@ -5827,38 +5491,6 @@
       "design": "polaroid"
     },
     {
-      "id": 1614,
-      "question": "Who am I? I am the desert animal that stores fat in my hump.",
-      "options": [
-        "The horse",
-        "The camel",
-        "The elephant",
-        "The buffalo"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "A camel stores fat in its hump.",
-      "category": "Riddles",
-      "difficulty": 2,
-      "emoji": "🤔",
-      "design": "neon"
-    },
-    {
-      "id": 1615,
-      "question": "Who am I? I am a bird that cannot fly but swims and lives on the ice.",
-      "options": [
-        "The ostrich",
-        "The emu",
-        "The kiwi",
-        "The penguin"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Penguins swim well.",
-      "category": "Riddles",
-      "difficulty": 5,
-      "emoji": "🤔",
-      "design": "comic"
-    },
-    {
       "id": 1616,
       "question": "Who am I? I am a huge sea animal that breathes air and feeds my young with milk.",
       "options": [
@@ -5875,22 +5507,6 @@
       "design": "cards"
     },
     {
-      "id": 1617,
-      "question": "Who am I? I am an insect living in a kingdom, making wax and honey.",
-      "options": [
-        "The bee",
-        "The ant",
-        "The wasp",
-        "The butterfly"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Bees make honey and wax.",
-      "category": "Riddles",
-      "difficulty": 5,
-      "emoji": "🤔",
-      "design": "grid"
-    },
-    {
       "id": 1618,
       "question": "Who am I? I am a black-and-white animal that eats bamboo in China.",
       "options": [
@@ -5905,22 +5521,6 @@
       "difficulty": 5,
       "emoji": "🤔",
       "design": "bubbles"
-    },
-    {
-      "id": 1619,
-      "question": "Who am I? I am the animal that does not like water but is called the king.",
-      "options": [
-        "The dolphin",
-        "The seal",
-        "The lion",
-        "The frog"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "The lion is the king of the jungle.",
-      "category": "Riddles",
-      "difficulty": 5,
-      "emoji": "🤔",
-      "design": "stadium"
     },
     {
       "id": 1620,
@@ -5987,22 +5587,6 @@
       "design": "comic"
     },
     {
-      "id": 1624,
-      "question": "Who am I? I am the highest mountain in the world.",
-      "options": [
-        "Kilimanjaro",
-        "Everest",
-        "Mont Blanc",
-        "Aconcagua"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Everest is 8,849 m.",
-      "category": "Riddles",
-      "difficulty": 4,
-      "emoji": "🤔",
-      "design": "cards"
-    },
-    {
       "id": 1625,
       "question": "Who am I? I am the longest river in Africa and I flow through Egypt.",
       "options": [
@@ -6019,54 +5603,6 @@
       "design": "grid"
     },
     {
-      "id": 1626,
-      "question": "Who am I? I am the biggest hot desert in the world.",
-      "options": [
-        "The Empty Quarter",
-        "The Kalahari",
-        "The Gobi",
-        "The Sahara"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "The Sahara covers much of North Africa.",
-      "category": "Riddles",
-      "difficulty": 4,
-      "emoji": "🤔",
-      "design": "bubbles"
-    },
-    {
-      "id": 1627,
-      "question": "Who am I? I am the deepest trench in the oceans.",
-      "options": [
-        "The Tonga Trench",
-        "The Mariana Trench",
-        "The Java Trench",
-        "The Puerto Rico Trench"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "The Mariana Trench is about 11 km deep.",
-      "category": "Riddles",
-      "difficulty": 9,
-      "emoji": "🤔",
-      "design": "stadium"
-    },
-    {
-      "id": 1628,
-      "question": "Who am I? I am the longest wall built by people.",
-      "options": [
-        "The Wall of Jerusalem",
-        "The Berlin Wall",
-        "The Wall of Cairo",
-        "The Great Wall of China"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "The Great Wall is thousands of kilometres long.",
-      "category": "Riddles",
-      "difficulty": 4,
-      "emoji": "🤔",
-      "design": "poster"
-    },
-    {
       "id": 1629,
       "question": "Who am I? I am the instrument that shows directions and has a magnetic needle.",
       "options": [
@@ -6081,22 +5617,6 @@
       "difficulty": 2,
       "emoji": "🤔",
       "design": "polaroid"
-    },
-    {
-      "id": 1630,
-      "question": "Who am I? I am a tool that measures body temperature.",
-      "options": [
-        "A scale",
-        "A thermometer",
-        "A barometer",
-        "A ruler"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "A thermometer measures temperature.",
-      "category": "Riddles",
-      "difficulty": 1,
-      "emoji": "🤔",
-      "design": "neon"
     },
     {
       "id": 1631,
@@ -6305,22 +5825,6 @@
       "difficulty": 2,
       "emoji": "🤔",
       "design": "stadium"
-    },
-    {
-      "id": 1644,
-      "question": "Who am I? I am the shape with no sides and no corners.",
-      "options": [
-        "A circle",
-        "A triangle",
-        "A square",
-        "A rhombus"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "A circle has no corners.",
-      "category": "Riddles",
-      "difficulty": 2,
-      "emoji": "🤔",
-      "design": "poster"
     },
     {
       "id": 1667,
@@ -6627,22 +6131,6 @@
       "design": "polaroid"
     },
     {
-      "id": 1686,
-      "question": "Karim put balls in 9 boxes, 3 in each. How many balls are there in total?",
-      "options": [
-        "17",
-        "23",
-        "47",
-        "27"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "9 × 3 = 27.",
-      "category": "Maths puzzles",
-      "difficulty": 5,
-      "emoji": "🔢",
-      "design": "neon"
-    },
-    {
       "id": 1687,
       "question": "Huda put books in 7 boxes, 6 in each. How many books are there in total?",
       "options": [
@@ -6691,38 +6179,6 @@
       "design": "grid"
     },
     {
-      "id": 1690,
-      "question": "Laila put pens in 3 boxes, 9 in each. How many pens are there in total?",
-      "options": [
-        "24",
-        "29",
-        "47",
-        "27"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "3 × 9 = 27.",
-      "category": "Maths puzzles",
-      "difficulty": 5,
-      "emoji": "🔢",
-      "design": "bubbles"
-    },
-    {
-      "id": 1691,
-      "question": "Huda put pens in 5 boxes, 6 in each. How many pens are there in total?",
-      "options": [
-        "30",
-        "40",
-        "24",
-        "20"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "5 × 6 = 30.",
-      "category": "Maths puzzles",
-      "difficulty": 5,
-      "emoji": "🔢",
-      "design": "stadium"
-    },
-    {
       "id": 1692,
       "question": "Youssef put balloons in 9 boxes, 4 in each. How many balloons are there in total?",
       "options": [
@@ -6737,38 +6193,6 @@
       "difficulty": 5,
       "emoji": "🔢",
       "design": "poster"
-    },
-    {
-      "id": 1693,
-      "question": "Mona put balls in 6 boxes, 5 in each. How many balls are there in total?",
-      "options": [
-        "24",
-        "50",
-        "27",
-        "30"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "6 × 5 = 30.",
-      "category": "Maths puzzles",
-      "difficulty": 4,
-      "emoji": "🔢",
-      "design": "polaroid"
-    },
-    {
-      "id": 1694,
-      "question": "Karim put apples in 9 boxes, 3 in each. How many apples are there in total?",
-      "options": [
-        "47",
-        "21",
-        "23",
-        "27"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "9 × 3 = 27.",
-      "category": "Maths puzzles",
-      "difficulty": 5,
-      "emoji": "🔢",
-      "design": "neon"
     },
     {
       "id": 1695,
@@ -7073,38 +6497,6 @@
       "difficulty": 6,
       "emoji": "🔢",
       "design": "bubbles"
-    },
-    {
-      "id": 20000,
-      "question": "What is 6 × 6?",
-      "options": [
-        "36",
-        "37",
-        "18",
-        "35"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "6 × 6 = 36.",
-      "category": "Maths puzzles",
-      "difficulty": 3,
-      "emoji": "🧩",
-      "design": "cards"
-    },
-    {
-      "id": 20001,
-      "question": "What is 6 × 7?",
-      "options": [
-        "42",
-        "45",
-        "44",
-        "43"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "6 × 7 = 42.",
-      "category": "Maths puzzles",
-      "difficulty": 3,
-      "emoji": "🧩",
-      "design": "grid"
     },
     {
       "id": 20002,
@@ -7889,118 +7281,6 @@
       "difficulty": 9,
       "emoji": "🧩",
       "design": "polaroid"
-    },
-    {
-      "id": 20054,
-      "question": "What is 15 × 6?",
-      "options": [
-        "94",
-        "80",
-        "180",
-        "90"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "15 × 6 = 90.",
-      "category": "Maths puzzles",
-      "difficulty": 6,
-      "emoji": "🧩",
-      "design": "neon"
-    },
-    {
-      "id": 20055,
-      "question": "What is 15 × 7?",
-      "options": [
-        "210",
-        "95",
-        "109",
-        "105"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "15 × 7 = 105.",
-      "category": "Maths puzzles",
-      "difficulty": 6,
-      "emoji": "🧩",
-      "design": "comic"
-    },
-    {
-      "id": 20056,
-      "question": "What is 15 × 8?",
-      "options": [
-        "120",
-        "240",
-        "122",
-        "125"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "15 × 8 = 120.",
-      "category": "Maths puzzles",
-      "difficulty": 6,
-      "emoji": "🧩",
-      "design": "cards"
-    },
-    {
-      "id": 20057,
-      "question": "What is 15 × 9?",
-      "options": [
-        "67",
-        "135",
-        "125",
-        "134"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "15 × 9 = 135.",
-      "category": "Maths puzzles",
-      "difficulty": 6,
-      "emoji": "🧩",
-      "design": "grid"
-    },
-    {
-      "id": 20058,
-      "question": "What is 15 × 10?",
-      "options": [
-        "300",
-        "150",
-        "155",
-        "154"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "15 × 10 = 150.",
-      "category": "Maths puzzles",
-      "difficulty": 6,
-      "emoji": "🧩",
-      "design": "bubbles"
-    },
-    {
-      "id": 20059,
-      "question": "What is 15 × 11?",
-      "options": [
-        "165",
-        "82",
-        "166",
-        "163"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "15 × 11 = 165.",
-      "category": "Maths puzzles",
-      "difficulty": 6,
-      "emoji": "🧩",
-      "design": "stadium"
-    },
-    {
-      "id": 20060,
-      "question": "What is 15 × 12?",
-      "options": [
-        "180",
-        "177",
-        "182",
-        "175"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "15 × 12 = 180.",
-      "category": "Maths puzzles",
-      "difficulty": 7,
-      "emoji": "🧩",
-      "design": "poster"
     },
     {
       "id": 20061,
@@ -11859,22 +11139,6 @@
       "design": "stadium"
     },
     {
-      "id": 20308,
-      "question": "Sara buys 3 packs with 6 stickers in each. How many stickers is that?",
-      "options": [
-        "18",
-        "22",
-        "14",
-        "21"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "3 × 6 = 18.",
-      "category": "Maths puzzles",
-      "difficulty": 4,
-      "emoji": "🧩",
-      "design": "poster"
-    },
-    {
       "id": 20309,
       "question": "Karim has 48 coins and gives away 8. How many are left?",
       "options": [
@@ -11889,22 +11153,6 @@
       "difficulty": 2,
       "emoji": "🧩",
       "design": "polaroid"
-    },
-    {
-      "id": 20310,
-      "question": "Karim buys 8 packs with 7 coins in each. How many coins is that?",
-      "options": [
-        "58",
-        "57",
-        "56",
-        "112"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "8 × 7 = 56.",
-      "category": "Maths puzzles",
-      "difficulty": 4,
-      "emoji": "🧩",
-      "design": "neon"
     },
     {
       "id": 20311,
@@ -11923,22 +11171,6 @@
       "design": "comic"
     },
     {
-      "id": 20312,
-      "question": "Huda buys 13 packs with 8 cards in each. How many cards is that?",
-      "options": [
-        "104",
-        "103",
-        "109",
-        "100"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "13 × 8 = 104.",
-      "category": "Maths puzzles",
-      "difficulty": 4,
-      "emoji": "🧩",
-      "design": "cards"
-    },
-    {
       "id": 20313,
       "question": "Youssef has 62 marbles and gives away 3. How many are left?",
       "options": [
@@ -11953,22 +11185,6 @@
       "difficulty": 2,
       "emoji": "🧩",
       "design": "grid"
-    },
-    {
-      "id": 20314,
-      "question": "Youssef buys 3 packs with 9 marbles in each. How many marbles is that?",
-      "options": [
-        "37",
-        "27",
-        "30",
-        "17"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "3 × 9 = 27.",
-      "category": "Maths puzzles",
-      "difficulty": 4,
-      "emoji": "🧩",
-      "design": "bubbles"
     },
     {
       "id": 20315,
@@ -12083,22 +11299,6 @@
       "design": "grid"
     },
     {
-      "id": 20322,
-      "question": "Omar buys 8 packs with 6 oranges in each. How many oranges is that?",
-      "options": [
-        "48",
-        "46",
-        "43",
-        "58"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "8 × 6 = 48.",
-      "category": "Maths puzzles",
-      "difficulty": 4,
-      "emoji": "🧩",
-      "design": "bubbles"
-    },
-    {
       "id": 20323,
       "question": "Sara has 37 stickers and gives away 13. How many are left?",
       "options": [
@@ -12113,22 +11313,6 @@
       "difficulty": 2,
       "emoji": "🧩",
       "design": "stadium"
-    },
-    {
-      "id": 20324,
-      "question": "Sara buys 13 packs with 7 stickers in each. How many stickers is that?",
-      "options": [
-        "91",
-        "88",
-        "81",
-        "89"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "13 × 7 = 91.",
-      "category": "Maths puzzles",
-      "difficulty": 4,
-      "emoji": "🧩",
-      "design": "poster"
     },
     {
       "id": 20325,
@@ -12147,22 +11331,6 @@
       "design": "polaroid"
     },
     {
-      "id": 20326,
-      "question": "Karim buys 3 packs with 8 coins in each. How many coins is that?",
-      "options": [
-        "48",
-        "22",
-        "21",
-        "24"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "3 × 8 = 24.",
-      "category": "Maths puzzles",
-      "difficulty": 4,
-      "emoji": "🧩",
-      "design": "neon"
-    },
-    {
       "id": 20327,
       "question": "Huda has 51 cards and gives away 8. How many are left?",
       "options": [
@@ -12177,22 +11345,6 @@
       "difficulty": 2,
       "emoji": "🧩",
       "design": "comic"
-    },
-    {
-      "id": 20328,
-      "question": "Huda buys 8 packs with 9 cards in each. How many cards is that?",
-      "options": [
-        "36",
-        "76",
-        "144",
-        "72"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "8 × 9 = 72.",
-      "category": "Maths puzzles",
-      "difficulty": 4,
-      "emoji": "🧩",
-      "design": "cards"
     },
     {
       "id": 20329,
@@ -12307,22 +11459,6 @@
       "design": "comic"
     },
     {
-      "id": 20336,
-      "question": "Mona buys 13 packs with 6 books in each. How many books is that?",
-      "options": [
-        "78",
-        "156",
-        "80",
-        "82"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "13 × 6 = 78.",
-      "category": "Maths puzzles",
-      "difficulty": 4,
-      "emoji": "🧩",
-      "design": "cards"
-    },
-    {
       "id": 20337,
       "question": "Omar has 26 oranges and gives away 3. How many are left?",
       "options": [
@@ -12371,22 +11507,6 @@
       "design": "stadium"
     },
     {
-      "id": 20340,
-      "question": "Sara buys 8 packs with 8 stickers in each. How many stickers is that?",
-      "options": [
-        "32",
-        "64",
-        "61",
-        "66"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "8 × 8 = 64.",
-      "category": "Maths puzzles",
-      "difficulty": 4,
-      "emoji": "🧩",
-      "design": "poster"
-    },
-    {
       "id": 20341,
       "question": "Karim has 40 coins and gives away 13. How many are left?",
       "options": [
@@ -12401,22 +11521,6 @@
       "difficulty": 2,
       "emoji": "🧩",
       "design": "polaroid"
-    },
-    {
-      "id": 20342,
-      "question": "Karim buys 13 packs with 9 coins in each. How many coins is that?",
-      "options": [
-        "117",
-        "58",
-        "116",
-        "121"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "13 × 9 = 117.",
-      "category": "Maths puzzles",
-      "difficulty": 4,
-      "emoji": "🧩",
-      "design": "neon"
     },
     {
       "id": 20343,
@@ -12435,22 +11539,6 @@
       "design": "comic"
     },
     {
-      "id": 20344,
-      "question": "Huda buys 3 packs with 3 cards in each. How many cards is that?",
-      "options": [
-        "9",
-        "5",
-        "7",
-        "12"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "3 × 3 = 9.",
-      "category": "Maths puzzles",
-      "difficulty": 4,
-      "emoji": "🧩",
-      "design": "cards"
-    },
-    {
       "id": 20345,
       "question": "Youssef has 54 marbles and gives away 8. How many are left?",
       "options": [
@@ -12467,22 +11555,6 @@
       "design": "grid"
     },
     {
-      "id": 20346,
-      "question": "Youssef buys 8 packs with 4 marbles in each. How many marbles is that?",
-      "options": [
-        "29",
-        "32",
-        "30",
-        "35"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "8 × 4 = 32.",
-      "category": "Maths puzzles",
-      "difficulty": 4,
-      "emoji": "🧩",
-      "design": "bubbles"
-    },
-    {
       "id": 20347,
       "question": "Nour has 61 pencils and gives away 13. How many are left?",
       "options": [
@@ -12497,22 +11569,6 @@
       "difficulty": 2,
       "emoji": "🧩",
       "design": "stadium"
-    },
-    {
-      "id": 20348,
-      "question": "Nour buys 13 packs with 5 pencils in each. How many pencils is that?",
-      "options": [
-        "65",
-        "66",
-        "63",
-        "61"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "13 × 5 = 65.",
-      "category": "Maths puzzles",
-      "difficulty": 4,
-      "emoji": "🧩",
-      "design": "poster"
     },
     {
       "id": 20349,
@@ -16209,6 +15265,950 @@
       "difficulty": 4,
       "emoji": "🧩",
       "design": "stadium"
+    },
+    {
+      "id": 20580,
+      "question": "What is black when you buy it, red when you use it and grey when you throw it away?",
+      "options": [
+        "Iron",
+        "Paper",
+        "Cotton",
+        "Charcoal"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The answer: Charcoal.",
+      "category": "Riddles",
+      "difficulty": 3,
+      "emoji": "🧩",
+      "design": "cards"
+    },
+    {
+      "id": 20581,
+      "question": "What walks on four legs in the morning, two at noon and three in the evening?",
+      "options": [
+        "A chair",
+        "A cat",
+        "A human being",
+        "A table"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The answer: A human being.",
+      "category": "Riddles",
+      "difficulty": 5,
+      "emoji": "🧩",
+      "design": "grid"
+    },
+    {
+      "id": 20582,
+      "question": "A tree has 12 branches with 30 leaves each. What do the branches stand for?",
+      "options": [
+        "The days of the week",
+        "The months of the year",
+        "The hours of the day",
+        "The seasons"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The answer: The months of the year.",
+      "category": "Riddles",
+      "difficulty": 4,
+      "emoji": "🧩",
+      "design": "bubbles"
+    },
+    {
+      "id": 20583,
+      "question": "Which house has no doors or windows and can be eaten?",
+      "options": [
+        "A tent",
+        "A nest",
+        "A cave",
+        "An egg"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The answer: An egg.",
+      "category": "Riddles",
+      "difficulty": 2,
+      "emoji": "🧩",
+      "design": "poster"
+    },
+    {
+      "id": 20584,
+      "question": "What only moves forward when you hit it on the head?",
+      "options": [
+        "A donkey",
+        "A ball",
+        "A nail",
+        "A clock"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The answer: A nail.",
+      "category": "Riddles",
+      "difficulty": 3,
+      "emoji": "🧩",
+      "design": "polaroid"
+    },
+    {
+      "id": 20585,
+      "question": "A father has five daughters and each daughter has one brother. How many children does he have?",
+      "options": [
+        "10",
+        "6",
+        "5",
+        "7"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The answer: 6.",
+      "category": "Logic puzzles",
+      "difficulty": 5,
+      "emoji": "🧩",
+      "design": "neon"
+    },
+    {
+      "id": 20586,
+      "question": "In a race you pass the runner in second place. What place are you in now?",
+      "options": [
+        "Second",
+        "First",
+        "Third",
+        "Last"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The answer: Second.",
+      "category": "Brain teasers",
+      "difficulty": 6,
+      "emoji": "🧩",
+      "design": "comic"
+    },
+    {
+      "id": 20587,
+      "question": "How many months of the year have at least 28 days?",
+      "options": [
+        "1",
+        "6",
+        "11",
+        "12"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The answer: 12.",
+      "category": "Brain teasers",
+      "difficulty": 5,
+      "emoji": "🧩",
+      "design": "cards"
+    },
+    {
+      "id": 20588,
+      "question": "An electric train is heading north. Which way does its smoke blow?",
+      "options": [
+        "South",
+        "North",
+        "It makes no smoke",
+        "East"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The answer: It makes no smoke.",
+      "category": "Brain teasers",
+      "difficulty": 5,
+      "emoji": "🧩",
+      "design": "grid"
+    },
+    {
+      "id": 20589,
+      "question": "A clock strikes 3 times in 4 seconds at equal gaps. How many seconds does it take to strike 6 times?",
+      "options": [
+        "10",
+        "8",
+        "12",
+        "9"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The answer: 10.",
+      "category": "Maths puzzles",
+      "difficulty": 9,
+      "emoji": "🧩",
+      "design": "stadium"
+    },
+    {
+      "id": 20590,
+      "question": "A farmer has 17 sheep and all but 9 die. How many are left?",
+      "options": [
+        "8",
+        "17",
+        "0",
+        "9"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The answer: 9.",
+      "category": "Brain teasers",
+      "difficulty": 5,
+      "emoji": "🧩",
+      "design": "poster"
+    },
+    {
+      "id": 20591,
+      "question": "A bat and a ball cost 11 pounds and the bat costs 10 pounds more than the ball. What does the ball cost?",
+      "options": [
+        "One pound",
+        "Two pounds",
+        "Half a pound",
+        "A quarter pound"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The answer: Half a pound.",
+      "category": "Maths puzzles",
+      "difficulty": 8,
+      "emoji": "🧩",
+      "design": "polaroid"
+    },
+    {
+      "id": 20592,
+      "question": "A snail in a 10 metre well climbs 3 metres each day and slips back 2 each night. On which day does it get out?",
+      "options": [
+        "The tenth",
+        "The eighth",
+        "The seventh",
+        "The ninth"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The answer: The eighth.",
+      "category": "Maths puzzles",
+      "difficulty": 9,
+      "emoji": "🧩",
+      "design": "neon"
+    },
+    {
+      "id": 20593,
+      "question": "To cut a rope into 5 pieces, how many cuts do you make?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "3"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The answer: 4.",
+      "category": "Logic puzzles",
+      "difficulty": 4,
+      "emoji": "🧩",
+      "design": "comic"
+    },
+    {
+      "id": 20594,
+      "question": "Three cats catch three mice in three minutes. How long does one cat need to catch one mouse?",
+      "options": [
+        "1 minute",
+        "9 minutes",
+        "6 minutes",
+        "3 minutes"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The answer: 3 minutes.",
+      "category": "Logic puzzles",
+      "difficulty": 6,
+      "emoji": "🧩",
+      "design": "cards"
+    },
+    {
+      "id": 20595,
+      "question": "What is a quarter of 400 plus a quarter of 40?",
+      "options": [
+        "100",
+        "140",
+        "110",
+        "104"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The answer: 110.",
+      "category": "Maths puzzles",
+      "difficulty": 4,
+      "emoji": "🧩",
+      "design": "grid"
+    },
+    {
+      "id": 20596,
+      "question": "A number multiplied by itself, minus the number, gives 56. What is the number?",
+      "options": [
+        "7",
+        "8",
+        "9",
+        "6"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The answer: 8.",
+      "category": "Maths puzzles",
+      "difficulty": 7,
+      "emoji": "🧩",
+      "design": "bubbles"
+    },
+    {
+      "id": 20597,
+      "question": "Three consecutive numbers add up to 72. What is the largest?",
+      "options": [
+        "25",
+        "24",
+        "23",
+        "26"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The answer: 25.",
+      "category": "Maths puzzles",
+      "difficulty": 6,
+      "emoji": "🧩",
+      "design": "stadium"
+    },
+    {
+      "id": 20598,
+      "question": "A father is three times as old as his son and together they are 48. How old is the son?",
+      "options": [
+        "16",
+        "14",
+        "18",
+        "12"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The answer: 12.",
+      "category": "Maths puzzles",
+      "difficulty": 6,
+      "emoji": "🧩",
+      "design": "poster"
+    },
+    {
+      "id": 20599,
+      "question": "A yard has hens and rabbits with 10 heads and 28 legs. How many rabbits are there?",
+      "options": [
+        "6",
+        "5",
+        "4",
+        "3"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The answer: 4.",
+      "category": "Maths puzzles",
+      "difficulty": 7,
+      "emoji": "🧩",
+      "design": "polaroid"
+    },
+    {
+      "id": 20600,
+      "question": "What is half of a third of sixty?",
+      "options": [
+        "20",
+        "10",
+        "15",
+        "30"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The answer: 10.",
+      "category": "Maths puzzles",
+      "difficulty": 3,
+      "emoji": "🧩",
+      "design": "neon"
+    },
+    {
+      "id": 20601,
+      "question": "A shirt costs 200 pounds with 15 percent off. What do you pay?",
+      "options": [
+        "170 pounds",
+        "185 pounds",
+        "165 pounds",
+        "175 pounds"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The answer: 170 pounds.",
+      "category": "Maths puzzles",
+      "difficulty": 5,
+      "emoji": "🧩",
+      "design": "comic"
+    },
+    {
+      "id": 20602,
+      "question": "What comes next: 121, 144, 169, ...?",
+      "options": [
+        "189",
+        "200",
+        "225",
+        "196"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The answer: 196.",
+      "category": "Maths puzzles",
+      "difficulty": 7,
+      "emoji": "🧩",
+      "design": "cards"
+    },
+    {
+      "id": 20603,
+      "question": "What comes next: 100, 91, 83, 76, ...?",
+      "options": [
+        "69",
+        "70",
+        "71",
+        "68"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The answer: 70.",
+      "category": "Maths puzzles",
+      "difficulty": 6,
+      "emoji": "🧩",
+      "design": "bubbles"
+    },
+    {
+      "id": 20604,
+      "question": "How many right angles does a square have?",
+      "options": [
+        "4",
+        "2",
+        "3",
+        "8"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The answer: 4.",
+      "category": "Maths puzzles",
+      "difficulty": 1,
+      "emoji": "🧩",
+      "design": "stadium"
+    },
+    {
+      "id": 20605,
+      "question": "What sound does a wolf make?",
+      "options": [
+        "A roar",
+        "A howl",
+        "A bark",
+        "A meow"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The answer: A howl.",
+      "category": "Word puzzles",
+      "difficulty": 2,
+      "emoji": "🧩",
+      "design": "neon"
+    },
+    {
+      "id": 20606,
+      "question": "What sound does a dove make?",
+      "options": [
+        "A coo",
+        "A neigh",
+        "A caw",
+        "A hiss"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The answer: A coo.",
+      "category": "Word puzzles",
+      "difficulty": 4,
+      "emoji": "🧩",
+      "design": "comic"
+    },
+    {
+      "id": 20607,
+      "question": "What is a young deer called?",
+      "options": [
+        "A colt",
+        "A kid",
+        "A fawn",
+        "A joey"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The answer: A fawn.",
+      "category": "Word puzzles",
+      "difficulty": 5,
+      "emoji": "🧩",
+      "design": "grid"
+    },
+    {
+      "id": 20608,
+      "question": "What is a young swan called?",
+      "options": [
+        "A gosling",
+        "A cygnet",
+        "An owlet",
+        "A poult"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The answer: A cygnet.",
+      "category": "Word puzzles",
+      "difficulty": 8,
+      "emoji": "🧩",
+      "design": "bubbles"
+    },
+    {
+      "id": 20609,
+      "question": "What is a group of lions called?",
+      "options": [
+        "A pride",
+        "A herd",
+        "A flock",
+        "A school"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The answer: A pride.",
+      "category": "Word puzzles",
+      "difficulty": 4,
+      "emoji": "🧩",
+      "design": "stadium"
+    },
+    {
+      "id": 20611,
+      "question": "What is the opposite of \"obscure\"?",
+      "options": [
+        "Deep",
+        "Dark",
+        "Clear",
+        "Hard"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The answer: Clear.",
+      "category": "Word puzzles",
+      "difficulty": 5,
+      "emoji": "🧩",
+      "design": "polaroid"
+    },
+    {
+      "id": 20612,
+      "question": "What is the opposite of \"pessimist\"?",
+      "options": [
+        "Realist",
+        "Optimist",
+        "Cynic",
+        "Critic"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The answer: Optimist.",
+      "category": "Word puzzles",
+      "difficulty": 3,
+      "emoji": "🧩",
+      "design": "neon"
+    },
+    {
+      "id": 20613,
+      "question": "Complete the saying: A friend in need is a friend ...",
+      "options": [
+        "indeed",
+        "in deed only",
+        "forever",
+        "at last"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The answer: indeed.",
+      "category": "Proverbs & sayings",
+      "difficulty": 3,
+      "emoji": "🧩",
+      "design": "comic"
+    },
+    {
+      "id": 20614,
+      "question": "Complete the saying: Cut your coat according to your ...",
+      "options": [
+        "size",
+        "taste",
+        "season",
+        "cloth"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The answer: cloth.",
+      "category": "Proverbs & sayings",
+      "difficulty": 5,
+      "emoji": "🧩",
+      "design": "cards"
+    },
+    {
+      "id": 20615,
+      "question": "Complete the saying: Once bitten, twice ...",
+      "options": [
+        "sorry",
+        "safe",
+        "shy",
+        "sure"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The answer: shy.",
+      "category": "Proverbs & sayings",
+      "difficulty": 4,
+      "emoji": "🧩",
+      "design": "grid"
+    },
+    {
+      "id": 20616,
+      "question": "Complete the saying: All that glitters is not ...",
+      "options": [
+        "silver",
+        "gold",
+        "glass",
+        "bright"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The answer: gold.",
+      "category": "Proverbs & sayings",
+      "difficulty": 2,
+      "emoji": "🧩",
+      "design": "bubbles"
+    },
+    {
+      "id": 20617,
+      "question": "Complete the saying: Where there is a will there is a ...",
+      "options": [
+        "way",
+        "win",
+        "wish",
+        "wall"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The answer: way.",
+      "category": "Proverbs & sayings",
+      "difficulty": 1,
+      "emoji": "🧩",
+      "design": "stadium"
+    },
+    {
+      "id": 20618,
+      "question": "Complete the saying: The early bird catches the ...",
+      "options": [
+        "train",
+        "sun",
+        "seed",
+        "worm"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The answer: worm.",
+      "category": "Proverbs & sayings",
+      "difficulty": 1,
+      "emoji": "🧩",
+      "design": "poster"
+    },
+    {
+      "id": 20619,
+      "question": "Complete the saying: Too many cooks spoil the ...",
+      "options": [
+        "bread",
+        "feast",
+        "broth",
+        "kitchen"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The answer: broth.",
+      "category": "Proverbs & sayings",
+      "difficulty": 4,
+      "emoji": "🧩",
+      "design": "polaroid"
+    },
+    {
+      "id": 20620,
+      "question": "Which is the odd one out: lion, tiger, leopard, deer?",
+      "options": [
+        "Lion",
+        "Deer",
+        "Tiger",
+        "Leopard"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The answer: Deer.",
+      "category": "Logic puzzles",
+      "difficulty": 2,
+      "emoji": "🧩",
+      "design": "neon"
+    },
+    {
+      "id": 20621,
+      "question": "Which is the odd one out: Nile, Euphrates, Tigris, Baltic?",
+      "options": [
+        "Baltic",
+        "Nile",
+        "Euphrates",
+        "Tigris"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The answer: Baltic.",
+      "category": "Logic puzzles",
+      "difficulty": 4,
+      "emoji": "🧩",
+      "design": "comic"
+    },
+    {
+      "id": 20622,
+      "question": "Which is the odd one out: guitar, violin, harp, drum?",
+      "options": [
+        "Guitar",
+        "Violin",
+        "Harp",
+        "Drum"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The answer: Drum.",
+      "category": "Logic puzzles",
+      "difficulty": 3,
+      "emoji": "🧩",
+      "design": "cards"
+    },
+    {
+      "id": 20623,
+      "question": "Adam is taller than Sam and Sam is taller than Hany. Who is the shortest?",
+      "options": [
+        "Adam",
+        "Sam",
+        "Hany",
+        "All equal"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The answer: Hany.",
+      "category": "Logic puzzles",
+      "difficulty": 2,
+      "emoji": "🧩",
+      "design": "grid"
+    },
+    {
+      "id": 20624,
+      "question": "If yesterday was Sunday, what is the day after tomorrow?",
+      "options": [
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Monday"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The answer: Wednesday.",
+      "category": "Logic puzzles",
+      "difficulty": 5,
+      "emoji": "🧩",
+      "design": "bubbles"
+    },
+    {
+      "id": 20625,
+      "question": "For your mother's sister's son, what is your mother?",
+      "options": [
+        "His aunt",
+        "His niece",
+        "His grandmother",
+        "His sister"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The answer: His aunt.",
+      "category": "Brain teasers",
+      "difficulty": 4,
+      "emoji": "🧩",
+      "design": "stadium"
+    },
+    {
+      "id": 20626,
+      "question": "Your father's only brother has exactly one brother. Who is that brother?",
+      "options": [
+        "Your mother's brother",
+        "Your grandfather",
+        "Your cousin",
+        "Your father"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The answer: Your father.",
+      "category": "Brain teasers",
+      "difficulty": 6,
+      "emoji": "🧩",
+      "design": "poster"
+    },
+    {
+      "id": 20627,
+      "question": "What is in the middle of \"Paris\"?",
+      "options": [
+        "The Eiffel Tower",
+        "The Seine",
+        "The letter R",
+        "The Louvre"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The answer: The letter R.",
+      "category": "Brain teasers",
+      "difficulty": 6,
+      "emoji": "🧩",
+      "design": "polaroid"
+    },
+    {
+      "id": 20628,
+      "question": "What word is spelt wrong in every dictionary?",
+      "options": [
+        "Right",
+        "Wrong",
+        "Error",
+        "Mistake"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The answer: Wrong.",
+      "category": "Brain teasers",
+      "difficulty": 7,
+      "emoji": "🧩",
+      "design": "neon"
+    },
+    {
+      "id": 20629,
+      "question": "What is a young kangaroo called?",
+      "options": [
+        "A pup",
+        "A fawn",
+        "A chick",
+        "A joey"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The answer: A joey.",
+      "category": "Word puzzles",
+      "difficulty": 5,
+      "emoji": "🧩",
+      "design": "cards"
+    },
+    {
+      "id": 20630,
+      "question": "What is a group of fish called?",
+      "options": [
+        "A pride",
+        "A pack",
+        "A school",
+        "A swarm"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The answer: A school.",
+      "category": "Word puzzles",
+      "difficulty": 3,
+      "emoji": "🧩",
+      "design": "grid"
+    },
+    {
+      "id": 20632,
+      "question": "Complete the saying: Look before you ...",
+      "options": [
+        "laugh",
+        "leave",
+        "listen",
+        "leap"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The answer: leap.",
+      "category": "Proverbs & sayings",
+      "difficulty": 2,
+      "emoji": "🧩",
+      "design": "poster"
+    },
+    {
+      "id": 20633,
+      "question": "Complete the saying: Better late than ...",
+      "options": [
+        "sorry",
+        "early",
+        "never",
+        "nothing"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The answer: never.",
+      "category": "Proverbs & sayings",
+      "difficulty": 1,
+      "emoji": "🧩",
+      "design": "polaroid"
+    },
+    {
+      "id": 20634,
+      "question": "Complete the saying: Actions speak louder than ...",
+      "options": [
+        "drums",
+        "words",
+        "crowds",
+        "thunder"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The answer: words.",
+      "category": "Proverbs & sayings",
+      "difficulty": 1,
+      "emoji": "🧩",
+      "design": "neon"
+    },
+    {
+      "id": 20635,
+      "question": "Complete the saying: Do not count your chickens before they ...",
+      "options": [
+        "hatch",
+        "run",
+        "grow",
+        "crow"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The answer: hatch.",
+      "category": "Proverbs & sayings",
+      "difficulty": 3,
+      "emoji": "🧩",
+      "design": "comic"
+    },
+    {
+      "id": 20636,
+      "question": "What is half of 2 plus 2?",
+      "options": [
+        "2",
+        "4",
+        "1",
+        "3"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The answer: 3.",
+      "category": "Brain teasers",
+      "difficulty": 6,
+      "emoji": "🧩",
+      "design": "cards"
+    },
+    {
+      "id": 20637,
+      "question": "What is 15 percent of 400?",
+      "options": [
+        "40",
+        "45",
+        "60",
+        "75"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The answer: 60.",
+      "category": "Maths puzzles",
+      "difficulty": 5,
+      "emoji": "🧩",
+      "design": "grid"
+    },
+    {
+      "id": 20638,
+      "question": "What is twice three quarters of 100?",
+      "options": [
+        "150",
+        "75",
+        "125",
+        "175"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The answer: 150.",
+      "category": "Maths puzzles",
+      "difficulty": 5,
+      "emoji": "🧩",
+      "design": "stadium"
+    },
+    {
+      "id": 20639,
+      "question": "What is a group of whales called?",
+      "options": [
+        "A pride",
+        "A flock",
+        "A pack",
+        "A pod"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The answer: A pod.",
+      "category": "Word puzzles",
+      "difficulty": 5,
+      "emoji": "🧩",
+      "design": "cards"
+    },
+    {
+      "id": 20640,
+      "question": "Complete the saying: Easy come, easy ...",
+      "options": [
+        "get",
+        "give",
+        "go",
+        "gain"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The answer: go.",
+      "category": "Proverbs & sayings",
+      "difficulty": 2,
+      "emoji": "🧩",
+      "design": "grid"
     }
   ]
 }

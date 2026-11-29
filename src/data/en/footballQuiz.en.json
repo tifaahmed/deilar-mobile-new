@@ -419,22 +419,6 @@
       "design": "grid"
     },
     {
-      "id": 9027,
-      "question": "Which country won the first World Cup in 1930?",
-      "options": [
-        "Uruguay",
-        "Argentina",
-        "Brazil",
-        "Italy"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Uruguay beat Argentina 4-2 in the final.",
-      "category": "World Cup",
-      "difficulty": 8,
-      "emoji": "⚽",
-      "design": "bubbles"
-    },
-    {
       "id": 9028,
       "question": "Who is the only goalkeeper to have won the Ballon d'Or?",
       "options": [
@@ -563,22 +547,6 @@
       "design": "comic"
     },
     {
-      "id": 6,
-      "question": "Which Argentine legend scored the \"Goal of the Century\" and the \"Hand of God\" at the 1986 World Cup?",
-      "options": [
-        "Diego Maradona",
-        "Mario Kempes",
-        "Gabriel Batistuta",
-        "Juan Román Riquelme"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Both goals came against England in the quarter-final.",
-      "category": "Football legends",
-      "difficulty": 5,
-      "emoji": "⚽",
-      "design": "cards"
-    },
-    {
       "id": 7,
       "question": "Which French captain won the 1998 World Cup and scored two headers in the final?",
       "options": [
@@ -593,22 +561,6 @@
       "difficulty": 5,
       "emoji": "⚽",
       "design": "bubbles"
-    },
-    {
-      "id": 8,
-      "question": "Which Arab club has won the CAF Champions League the most times?",
-      "options": [
-        "Al Ahly (Egypt)",
-        "Zamalek",
-        "Wydad Casablanca",
-        "Espérance de Tunis"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Al Ahly leads the list of African champions.",
-      "category": "African competitions",
-      "difficulty": 3,
-      "emoji": "⚽",
-      "design": "grid"
     },
     {
       "id": 9,
@@ -1105,22 +1057,6 @@
       "difficulty": 5,
       "emoji": "🎯",
       "design": "grid"
-    },
-    {
-      "id": 40,
-      "question": "Who is the all-time top scorer in World Cup history with 16 goals?",
-      "options": [
-        "Pelé",
-        "Gerd Müller",
-        "Ronaldo Nazário",
-        "Miroslav Klose"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Klose scored 16 goals in four World Cups between 2002 and 2014.",
-      "category": "World Cup",
-      "difficulty": 4,
-      "emoji": "⚽",
-      "design": "cards"
     },
     {
       "id": 41,
@@ -1651,22 +1587,6 @@
       "design": "cards"
     },
     {
-      "id": 78,
-      "question": "What is the name of Manchester United's stadium, nicknamed \"the Theatre of Dreams\"?",
-      "options": [
-        "Anfield",
-        "Old Trafford",
-        "Stamford Bridge",
-        "Etihad Stadium"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Old Trafford has been United's home since 1910.",
-      "category": "Premier League",
-      "difficulty": 2,
-      "emoji": "🟨",
-      "design": "bubbles"
-    },
-    {
       "id": 79,
       "question": "What is the name of Liverpool's stadium, where fans sing \"You'll Never Walk Alone\"?",
       "options": [
@@ -2161,22 +2081,6 @@
       "difficulty": 2,
       "emoji": "🔥",
       "design": "polaroid"
-    },
-    {
-      "id": 111,
-      "question": "Which team won the 2020 European Championship (played in 2021)?",
-      "options": [
-        "Croatia",
-        "Belgium",
-        "Italy",
-        "Germany"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "Italy beat England on penalties.",
-      "category": "Clubs & national teams",
-      "difficulty": 2,
-      "emoji": "👟",
-      "design": "cards"
     },
     {
       "id": 112,
@@ -3107,22 +3011,6 @@
       "design": "grid"
     },
     {
-      "id": 170,
-      "question": "Who scored the fastest goal in World Cup history, in seconds?",
-      "options": [
-        "Hakan Şükür (10.8 seconds)",
-        "Pelé",
-        "Klose",
-        "Cristiano Ronaldo"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Şükür scored against South Korea in 2002.",
-      "category": "World Cup",
-      "difficulty": 10,
-      "emoji": "🥇",
-      "design": "grid"
-    },
-    {
       "id": 171,
       "question": "Which European club won all six trophies available in 2009?",
       "options": [
@@ -3491,22 +3379,6 @@
       "design": "stadium"
     },
     {
-      "id": 196,
-      "question": "Who won the Golden Boot at the 2018 World Cup with six goals?",
-      "options": [
-        "Harry Kane",
-        "Romelu Lukaku",
-        "Kylian Mbappé",
-        "Antoine Griezmann"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Kane scored six goals in Russia.",
-      "category": "World Cup",
-      "difficulty": 7,
-      "emoji": "🏆",
-      "design": "poster"
-    },
-    {
       "id": 197,
       "question": "Who won the Golden Boot at the 2014 World Cup in Brazil?",
       "options": [
@@ -3667,22 +3539,6 @@
       "design": "neon"
     },
     {
-      "id": 207,
-      "question": "Who scored Spain's winning goal in extra time in the 2010 World Cup final?",
-      "options": [
-        "Xavi",
-        "David Villa",
-        "Andrés Iniesta",
-        "Fernando Torres"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "Iniesta scored in the 116th minute.",
-      "category": "World Cup",
-      "difficulty": 7,
-      "emoji": "🏆",
-      "design": "comic"
-    },
-    {
       "id": 208,
       "question": "Where was the 2022 World Cup final between Argentina and France played?",
       "options": [
@@ -3793,22 +3649,6 @@
       "difficulty": 2,
       "emoji": "🏆",
       "design": "neon"
-    },
-    {
-      "id": 215,
-      "question": "Which team became the first Arab and African side to reach a World Cup semi-final, in 2022?",
-      "options": [
-        "Saudi Arabia",
-        "Tunisia",
-        "Morocco",
-        "Qatar"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "Morocco lost to France in the semi-final.",
-      "category": "World Cup",
-      "difficulty": 3,
-      "emoji": "🏆",
-      "design": "comic"
     },
     {
       "id": 216,
@@ -4577,22 +4417,6 @@
       "difficulty": 5,
       "emoji": "🌍",
       "design": "comic"
-    },
-    {
-      "id": 265,
-      "question": "Which coach led Egypt to three Africa Cup of Nations titles in a row in 2006, 2008 and 2010?",
-      "options": [
-        "Hassan Shehata",
-        "Mahmoud El Gohary",
-        "Hany Ramzy",
-        "Carlos Queiroz"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Shehata led the Pharaohs to a historic hat-trick.",
-      "category": "African competitions",
-      "difficulty": 5,
-      "emoji": "🌍",
-      "design": "grid"
     },
     {
       "id": 266,
@@ -6467,22 +6291,6 @@
       "design": "comic"
     },
     {
-      "id": 384,
-      "question": "Which team won the 2024 European Championship after beating England in the final?",
-      "options": [
-        "France",
-        "Germany",
-        "Portugal",
-        "Spain"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Spain won 2-1 in Berlin.",
-      "category": "Clubs & national teams",
-      "difficulty": 2,
-      "emoji": "🛡️",
-      "design": "cards"
-    },
-    {
       "id": 385,
       "question": "Which young Spanish player was the youngest at Euro 2024 and won the Young Player award?",
       "options": [
@@ -6499,38 +6307,6 @@
       "design": "grid"
     },
     {
-      "id": 386,
-      "question": "Which team won Euro 2016 with Éder's extra-time goal?",
-      "options": [
-        "France",
-        "Germany",
-        "England",
-        "Portugal"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Portugal beat France 1-0.",
-      "category": "Clubs & national teams",
-      "difficulty": 4,
-      "emoji": "🛡️",
-      "design": "bubbles"
-    },
-    {
-      "id": 387,
-      "question": "Which team beat England on penalties in the Euro 2020 final at Wembley?",
-      "options": [
-        "Spain",
-        "France",
-        "The Netherlands",
-        "Italy"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Italy won 3-2 on penalties.",
-      "category": "Clubs & national teams",
-      "difficulty": 4,
-      "emoji": "🛡️",
-      "design": "stadium"
-    },
-    {
       "id": 388,
       "question": "Which team surprised the world by winning Euro 1992 after replacing Yugoslavia?",
       "options": [
@@ -6545,22 +6321,6 @@
       "difficulty": 7,
       "emoji": "🛡️",
       "design": "poster"
-    },
-    {
-      "id": 389,
-      "question": "Which team surprised the world by winning Euro 2004 under German coach Otto Rehhagel?",
-      "options": [
-        "Portugal",
-        "Greece",
-        "Czech Republic",
-        "The Netherlands"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Greece beat Portugal 1-0 in the final.",
-      "category": "Clubs & national teams",
-      "difficulty": 5,
-      "emoji": "🛡️",
-      "design": "polaroid"
     },
     {
       "id": 390,
@@ -6739,22 +6499,6 @@
       "design": "cards"
     },
     {
-      "id": 401,
-      "question": "Which team won the 1998 Africa Cup of Nations under Egyptian coach Mahmoud El-Gohary?",
-      "options": [
-        "Cameroon",
-        "South Africa",
-        "Egypt",
-        "Nigeria"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "Egypt won in Burkina Faso.",
-      "category": "African competitions",
-      "difficulty": 10,
-      "emoji": "🌍",
-      "design": "grid"
-    },
-    {
       "id": 402,
       "question": "Which club won the 2023–24 CAF Champions League, beating Espérance in the final?",
       "options": [
@@ -6881,22 +6625,6 @@
       "difficulty": 6,
       "emoji": "🌍",
       "design": "grid"
-    },
-    {
-      "id": 410,
-      "question": "In which country was the 2018 World Cup, in which Egypt played, held?",
-      "options": [
-        "Brazil",
-        "Russia",
-        "Qatar",
-        "Germany"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Russia hosted the 2018 World Cup.",
-      "category": "Arab football",
-      "difficulty": 2,
-      "emoji": "🌍",
-      "design": "bubbles"
     },
     {
       "id": 411,
@@ -7539,22 +7267,6 @@
       "design": "bubbles"
     },
     {
-      "id": 451,
-      "question": "How many starting players does each team have in a football match?",
-      "options": [
-        "10",
-        "12",
-        "11",
-        "9"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "Each team starts with 11 players.",
-      "category": "Laws of the game",
-      "difficulty": 1,
-      "emoji": "📋",
-      "design": "stadium"
-    },
-    {
       "id": 452,
       "question": "How long is each half of an official football match?",
       "options": [
@@ -7601,22 +7313,6 @@
       "difficulty": 1,
       "emoji": "📋",
       "design": "neon"
-    },
-    {
-      "id": 455,
-      "question": "Which card means a player is sent off the pitch?",
-      "options": [
-        "Yellow",
-        "Green",
-        "Red",
-        "Blue"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "A straight red card means a player is sent off.",
-      "category": "Laws of the game",
-      "difficulty": 1,
-      "emoji": "📋",
-      "design": "comic"
     },
     {
       "id": 456,
@@ -8563,22 +8259,6 @@
       "design": "bubbles"
     },
     {
-      "id": 516,
-      "question": "Who is the youngest player to have scored at a World Cup, aged 17?",
-      "options": [
-        "Messi",
-        "Mbappé",
-        "Pelé",
-        "Ronaldo"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "Pelé scored in 1958 aged 17.",
-      "category": "World Cup",
-      "difficulty": 4,
-      "emoji": "🏆",
-      "design": "poster"
-    },
-    {
       "id": 517,
       "question": "How many goals did Messi score at the 2022 World Cup?",
       "options": [
@@ -8691,22 +8371,6 @@
       "design": "stadium"
     },
     {
-      "id": 524,
-      "question": "Which team scored seven goals against Brazil in the 2014 World Cup semi-final?",
-      "options": [
-        "The Netherlands",
-        "Argentina",
-        "France",
-        "Germany"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Germany won 7-1.",
-      "category": "World Cup",
-      "difficulty": 2,
-      "emoji": "🏆",
-      "design": "poster"
-    },
-    {
       "id": 525,
       "question": "Which team beat Saudi Arabia 5-0 in the 2018 World Cup opener?",
       "options": [
@@ -8721,22 +8385,6 @@
       "difficulty": 6,
       "emoji": "🏆",
       "design": "polaroid"
-    },
-    {
-      "id": 526,
-      "question": "Which African team reached the semi-finals of the 2022 World Cup?",
-      "options": [
-        "Senegal",
-        "Ghana",
-        "Cameroon",
-        "Morocco"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Morocco lost to France.",
-      "category": "World Cup",
-      "difficulty": 2,
-      "emoji": "🏆",
-      "design": "neon"
     },
     {
       "id": 527,
@@ -8835,22 +8483,6 @@
       "design": "polaroid"
     },
     {
-      "id": 534,
-      "question": "Which player scored the famous \"Hand of God\" goal?",
-      "options": [
-        "Lionel Messi",
-        "Gabriel Batistuta",
-        "Diego Maradona",
-        "Mario Kempes"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "Maradona scored it in the 1986 World Cup.",
-      "category": "World Cup",
-      "difficulty": 1,
-      "emoji": "🏆",
-      "design": "neon"
-    },
-    {
       "id": 535,
       "question": "Against which team did Maradona score the \"Hand of God\" and \"Goal of the Century\" in the 1986 quarter-final?",
       "options": [
@@ -8929,22 +8561,6 @@
       "difficulty": 4,
       "emoji": "🏆",
       "design": "stadium"
-    },
-    {
-      "id": 540,
-      "question": "Who captained Argentina to the 2022 World Cup?",
-      "options": [
-        "Di María",
-        "Lionel Messi",
-        "Nicolás Otamendi",
-        "Emiliano Martínez"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Messi finally lifted the trophy.",
-      "category": "World Cup",
-      "difficulty": 1,
-      "emoji": "🏆",
-      "design": "poster"
     },
     {
       "id": 541,
@@ -10515,22 +10131,6 @@
       "design": "neon"
     },
     {
-      "id": 639,
-      "question": "Which team won the World Cup in 1930?",
-      "options": [
-        "Argentina",
-        "Brazil",
-        "Czechoslovakia",
-        "Uruguay"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Uruguay won the first World Cup.",
-      "category": "World Cup",
-      "difficulty": 8,
-      "emoji": "🏆",
-      "design": "comic"
-    },
-    {
       "id": 640,
       "question": "Which team won the World Cup in 1934?",
       "options": [
@@ -10739,22 +10339,6 @@
       "design": "poster"
     },
     {
-      "id": 653,
-      "question": "Which team won the World Cup in 1994?",
-      "options": [
-        "Sweden",
-        "Brazil",
-        "Hungary",
-        "Portugal"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Brazil won in the USA.",
-      "category": "World Cup",
-      "difficulty": 8,
-      "emoji": "🏆",
-      "design": "polaroid"
-    },
-    {
       "id": 654,
       "question": "Which team won the World Cup in 1998?",
       "options": [
@@ -10803,22 +10387,6 @@
       "design": "cards"
     },
     {
-      "id": 657,
-      "question": "Which team won the World Cup in 2010?",
-      "options": [
-        "Spain",
-        "England",
-        "Portugal",
-        "Sweden"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Spain won in South Africa.",
-      "category": "World Cup",
-      "difficulty": 3,
-      "emoji": "🏆",
-      "design": "grid"
-    },
-    {
       "id": 658,
       "question": "Which team won the World Cup in 2014?",
       "options": [
@@ -10849,22 +10417,6 @@
       "difficulty": 3,
       "emoji": "🏆",
       "design": "stadium"
-    },
-    {
-      "id": 660,
-      "question": "Which team won the World Cup in 2022?",
-      "options": [
-        "Portugal",
-        "The Netherlands",
-        "Italy",
-        "Argentina"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Argentina won in Qatar.",
-      "category": "World Cup",
-      "difficulty": 3,
-      "emoji": "🏆",
-      "design": "poster"
     },
     {
       "id": 661,
@@ -11667,22 +11219,6 @@
       "design": "neon"
     },
     {
-      "id": 711,
-      "question": "Which team plays at the Camp Nou?",
-      "options": [
-        "Porto",
-        "Barcelona",
-        "Paris Saint-Germain",
-        "Benfica"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Camp Nou is Barcelona's stadium.",
-      "category": "Stadiums",
-      "difficulty": 3,
-      "emoji": "🏟️",
-      "design": "comic"
-    },
-    {
       "id": 712,
       "question": "Which team plays at the Santiago Bernabéu?",
       "options": [
@@ -11873,22 +11409,6 @@
       "difficulty": 3,
       "emoji": "🏟️",
       "design": "stadium"
-    },
-    {
-      "id": 724,
-      "question": "Which team plays at La Bombonera?",
-      "options": [
-        "Paris Saint-Germain",
-        "Manchester City",
-        "Liverpool",
-        "Boca Juniors"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Boca play at La Bombonera.",
-      "category": "Stadiums",
-      "difficulty": 3,
-      "emoji": "🏟️",
-      "design": "poster"
     },
     {
       "id": 725,
@@ -12099,22 +11619,6 @@
       "design": "grid"
     },
     {
-      "id": 738,
-      "question": "Which shirt number is famously linked to Steven Gerrard?",
-      "options": [
-        "6",
-        "11",
-        "8",
-        "2"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "Gerrard wore number 8.",
-      "category": "Football legends",
-      "difficulty": 8,
-      "emoji": "⭐",
-      "design": "bubbles"
-    },
-    {
       "id": 739,
       "question": "Which shirt number is famously linked to Andrés Iniesta?",
       "options": [
@@ -12225,22 +11729,6 @@
       "difficulty": 8,
       "emoji": "⭐",
       "design": "bubbles"
-    },
-    {
-      "id": 747,
-      "question": "Which shirt number is famously linked to David Beckham?",
-      "options": [
-        "7",
-        "4",
-        "1",
-        "11"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Beckham wore number 7.",
-      "category": "Football legends",
-      "difficulty": 8,
-      "emoji": "⭐",
-      "design": "stadium"
     },
     {
       "id": 748,
@@ -13041,22 +12529,6 @@
       "difficulty": 2,
       "emoji": "📋",
       "design": "polaroid"
-    },
-    {
-      "id": 798,
-      "question": "In which city is FIFA's headquarters?",
-      "options": [
-        "Bern",
-        "Geneva",
-        "Zurich",
-        "Lausanne"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "FIFA is based in Zurich.",
-      "category": "Laws of the game",
-      "difficulty": 3,
-      "emoji": "📋",
-      "design": "neon"
     },
     {
       "id": 799,
@@ -15235,22 +14707,6 @@
       "design": "neon"
     },
     {
-      "id": 935,
-      "question": "Which club won the Bundesliga in 2023–24 without losing?",
-      "options": [
-        "Bayern Munich",
-        "Bayer Leverkusen",
-        "Dortmund",
-        "Leipzig"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Leverkusen won the league unbeaten.",
-      "category": "Bundesliga",
-      "difficulty": 5,
-      "emoji": "⚽",
-      "design": "comic"
-    },
-    {
       "id": 936,
       "question": "Who coached Bayer Leverkusen to the 2023–24 Bundesliga title?",
       "options": [
@@ -15537,22 +14993,6 @@
       "difficulty": 1,
       "emoji": "🌍",
       "design": "grid"
-    },
-    {
-      "id": 954,
-      "question": "Which club has won the most Egyptian Premier League titles?",
-      "options": [
-        "Zamalek",
-        "Al Ahly",
-        "Ismaily",
-        "Al Ittihad Alexandria"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Al Ahly has over 40 titles.",
-      "category": "Arab football",
-      "difficulty": 2,
-      "emoji": "🌍",
-      "design": "bubbles"
     },
     {
       "id": 955,
@@ -16163,22 +15603,6 @@
       "design": "cards"
     },
     {
-      "id": 993,
-      "question": "Which club won the first-ever Premier League season, in 1992–93?",
-      "options": [
-        "Liverpool",
-        "Tottenham",
-        "Manchester United",
-        "Arsenal"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "United won the first Premier League.",
-      "category": "Champions League",
-      "difficulty": 10,
-      "emoji": "🏆",
-      "design": "grid"
-    },
-    {
       "id": 994,
       "question": "Which Scottish club was the first British team to win the European Cup, in 1967?",
       "options": [
@@ -16275,22 +15699,6 @@
       "design": "comic"
     },
     {
-      "id": 1000,
-      "question": "Who scored Spain's winning goal in the 2010 World Cup final?",
-      "options": [
-        "Andrés Iniesta",
-        "David Villa",
-        "Fernando Torres",
-        "Xabi Alonso"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Iniesta scored in extra time.",
-      "category": "World Cup",
-      "difficulty": 5,
-      "emoji": "🏆",
-      "design": "cards"
-    },
-    {
       "id": 1001,
       "question": "Which country does Neymar play for?",
       "options": [
@@ -16337,6 +15745,598 @@
       "difficulty": 1,
       "emoji": "⭐",
       "design": "stadium"
+    },
+    {
+      "id": 9033,
+      "question": "What is the nationality of footballer Cristiano Ronaldo?",
+      "options": [
+        "New Zealand",
+        "Portugal",
+        "United States",
+        "Iran"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Cristiano Ronaldo is a footballer from Portugal.",
+      "category": "Players",
+      "difficulty": 1,
+      "emoji": "⚽",
+      "design": "bubbles"
+    },
+    {
+      "id": 9035,
+      "question": "In which year was the club Manchester United F.C. founded?",
+      "options": [
+        "1874",
+        "1878",
+        "1887",
+        "1879"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Manchester United F.C. was founded in 1878.",
+      "category": "Clubs",
+      "difficulty": 1,
+      "emoji": "📅",
+      "design": "stadium"
+    },
+    {
+      "id": 9038,
+      "question": "In which year was the club Coritiba F.C. founded?",
+      "options": [
+        "1909",
+        "1907",
+        "1918",
+        "1910"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Coritiba F.C. was founded in 1909.",
+      "category": "Clubs",
+      "difficulty": 1,
+      "emoji": "📅",
+      "design": "bubbles"
+    },
+    {
+      "id": 9039,
+      "question": "What is the nationality of footballer Pelé?",
+      "options": [
+        "Georgia",
+        "Brazil",
+        "Egypt",
+        "Belgium"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Pelé is a footballer from Brazil.",
+      "category": "Players",
+      "difficulty": 1,
+      "emoji": "⚽",
+      "design": "bubbles"
+    },
+    {
+      "id": 9040,
+      "question": "In which year was footballer David Beckham born?",
+      "options": [
+        "1973",
+        "1968",
+        "1975",
+        "1982"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "David Beckham was born in 1975.",
+      "category": "Players",
+      "difficulty": 1,
+      "emoji": "🎂",
+      "design": "stadium"
+    },
+    {
+      "id": 9041,
+      "question": "In which year was the club Manchester City F.C. founded?",
+      "options": [
+        "1892",
+        "1885",
+        "1894",
+        "1901"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Manchester City F.C. was founded in 1894.",
+      "category": "Clubs",
+      "difficulty": 1,
+      "emoji": "📅",
+      "design": "bubbles"
+    },
+    {
+      "id": 9042,
+      "question": "What is the nationality of footballer Diego Maradona?",
+      "options": [
+        "Spain",
+        "Senegal",
+        "Slovenia",
+        "Argentina"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Diego Maradona is a footballer from Argentina.",
+      "category": "Players",
+      "difficulty": 1,
+      "emoji": "⚽",
+      "design": "comic"
+    },
+    {
+      "id": 9043,
+      "question": "In which year was footballer Johan Cruyff born?",
+      "options": [
+        "1947",
+        "1954",
+        "1940",
+        "1942"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Johan Cruyff was born in 1947.",
+      "category": "Players",
+      "difficulty": 1,
+      "emoji": "🎂",
+      "design": "polaroid"
+    },
+    {
+      "id": 9044,
+      "question": "In which year was the club Atlético Madrid founded?",
+      "options": [
+        "1902",
+        "1903",
+        "1912",
+        "1899"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Atlético Madrid was founded in 1903.",
+      "category": "Clubs",
+      "difficulty": 1,
+      "emoji": "📅",
+      "design": "cards"
+    },
+    {
+      "id": 9045,
+      "question": "What is the nationality of footballer Neymar?",
+      "options": [
+        "Honduras",
+        "Mexico",
+        "Colombia",
+        "Brazil"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Neymar is a footballer from Brazil.",
+      "category": "Players",
+      "difficulty": 1,
+      "emoji": "⚽",
+      "design": "grid"
+    },
+    {
+      "id": 9046,
+      "question": "In which year was footballer Francesco Totti born?",
+      "options": [
+        "1976",
+        "1973",
+        "1980",
+        "1978"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Francesco Totti was born in 1976.",
+      "category": "Players",
+      "difficulty": 1,
+      "emoji": "🎂",
+      "design": "stadium"
+    },
+    {
+      "id": 9047,
+      "question": "In which year was the club AS Roma founded?",
+      "options": [
+        "1922",
+        "1928",
+        "1931",
+        "1927"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "AS Roma was founded in 1927.",
+      "category": "Clubs",
+      "difficulty": 1,
+      "emoji": "📅",
+      "design": "neon"
+    },
+    {
+      "id": 9048,
+      "question": "What is the nationality of footballer Zinedine Zidane?",
+      "options": [
+        "Belgium",
+        "France",
+        "Iceland",
+        "Sweden"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Zinedine Zidane is a footballer from France.",
+      "category": "Players",
+      "difficulty": 1,
+      "emoji": "⚽",
+      "design": "polaroid"
+    },
+    {
+      "id": 9049,
+      "question": "In which year was footballer Ronaldo born?",
+      "options": [
+        "1978",
+        "1983",
+        "1976",
+        "1974"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Ronaldo was born in 1976.",
+      "category": "Players",
+      "difficulty": 1,
+      "emoji": "🎂",
+      "design": "comic"
+    },
+    {
+      "id": 9050,
+      "question": "In which year was the club Paris Saint-Germain FC founded?",
+      "options": [
+        "1963",
+        "1974",
+        "1970",
+        "1971"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Paris Saint-Germain FC was founded in 1970.",
+      "category": "Clubs",
+      "difficulty": 1,
+      "emoji": "📅",
+      "design": "neon"
+    },
+    {
+      "id": 9052,
+      "question": "In which year was footballer Zlatan Ibrahimović born?",
+      "options": [
+        "1976",
+        "1980",
+        "1981",
+        "1984"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Zlatan Ibrahimović was born in 1981.",
+      "category": "Players",
+      "difficulty": 1,
+      "emoji": "🎂",
+      "design": "stadium"
+    },
+    {
+      "id": 9053,
+      "question": "In which year was the club S.C. Corinthians Paulista founded?",
+      "options": [
+        "1911",
+        "1910",
+        "1913",
+        "1901"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "S.C. Corinthians Paulista was founded in 1910.",
+      "category": "Clubs",
+      "difficulty": 1,
+      "emoji": "📅",
+      "design": "comic"
+    },
+    {
+      "id": 9056,
+      "question": "In which year was the club Everton F.C. founded?",
+      "options": [
+        "1871",
+        "1874",
+        "1885",
+        "1878"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Everton F.C. was founded in 1878.",
+      "category": "Clubs",
+      "difficulty": 1,
+      "emoji": "📅",
+      "design": "grid"
+    },
+    {
+      "id": 9057,
+      "question": "What is the nationality of footballer Kylian Mbappé?",
+      "options": [
+        "France",
+        "Switzerland",
+        "Bosnia and Herzegovina",
+        "Greece"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Kylian Mbappé is a footballer from France.",
+      "category": "Players",
+      "difficulty": 1,
+      "emoji": "⚽",
+      "design": "grid"
+    },
+    {
+      "id": 9058,
+      "question": "In which year was footballer Franz Beckenbauer born?",
+      "options": [
+        "1949",
+        "1942",
+        "1945",
+        "1943"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Franz Beckenbauer was born in 1945.",
+      "category": "Players",
+      "difficulty": 1,
+      "emoji": "🎂",
+      "design": "bubbles"
+    },
+    {
+      "id": 9059,
+      "question": "In which year was the club Aston Villa F.C. founded?",
+      "options": [
+        "1877",
+        "1874",
+        "1871",
+        "1878"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Aston Villa F.C. was founded in 1874.",
+      "category": "Clubs",
+      "difficulty": 1,
+      "emoji": "📅",
+      "design": "poster"
+    },
+    {
+      "id": 9060,
+      "question": "What is the nationality of footballer Johan Cruyff?",
+      "options": [
+        "Colombia",
+        "Peru",
+        "Kingdom of the Netherlands",
+        "Portugal"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Johan Cruyff is a footballer from Kingdom of the Netherlands.",
+      "category": "Players",
+      "difficulty": 1,
+      "emoji": "⚽",
+      "design": "cards"
+    },
+    {
+      "id": 9061,
+      "question": "In which year was footballer Gianluigi Buffon born?",
+      "options": [
+        "1977",
+        "1978",
+        "1969",
+        "1981"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Gianluigi Buffon was born in 1978.",
+      "category": "Players",
+      "difficulty": 1,
+      "emoji": "🎂",
+      "design": "poster"
+    },
+    {
+      "id": 9062,
+      "question": "In which year was the club Eintracht Frankfurt founded?",
+      "options": [
+        "1904",
+        "1897",
+        "1903",
+        "1899"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Eintracht Frankfurt was founded in 1899.",
+      "category": "Clubs",
+      "difficulty": 1,
+      "emoji": "📅",
+      "design": "comic"
+    },
+    {
+      "id": 9063,
+      "question": "What is the nationality of footballer Francesco Totti?",
+      "options": [
+        "Chile",
+        "Italy",
+        "Paraguay",
+        "United Kingdom"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Francesco Totti is a footballer from Italy.",
+      "category": "Players",
+      "difficulty": 1,
+      "emoji": "⚽",
+      "design": "stadium"
+    },
+    {
+      "id": 9064,
+      "question": "In which year was footballer Alex Ferguson born?",
+      "options": [
+        "1934",
+        "1941",
+        "1939",
+        "1943"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Alex Ferguson was born in 1941.",
+      "category": "Players",
+      "difficulty": 1,
+      "emoji": "🎂",
+      "design": "comic"
+    },
+    {
+      "id": 9065,
+      "question": "In which year was the club Tottenham Hotspur F.C. founded?",
+      "options": [
+        "1877",
+        "1882",
+        "1873",
+        "1881"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Tottenham Hotspur F.C. was founded in 1882.",
+      "category": "Clubs",
+      "difficulty": 1,
+      "emoji": "📅",
+      "design": "stadium"
+    },
+    {
+      "id": 9066,
+      "question": "What is the nationality of footballer Ronaldo?",
+      "options": [
+        "Bosnia and Herzegovina",
+        "Switzerland",
+        "Australia",
+        "Brazil"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Ronaldo is a footballer from Brazil.",
+      "category": "Players",
+      "difficulty": 1,
+      "emoji": "⚽",
+      "design": "grid"
+    },
+    {
+      "id": 9067,
+      "question": "In which year was footballer José Mourinho born?",
+      "options": [
+        "1960",
+        "1963",
+        "1964",
+        "1959"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "José Mourinho was born in 1963.",
+      "category": "Players",
+      "difficulty": 1,
+      "emoji": "🎂",
+      "design": "bubbles"
+    },
+    {
+      "id": 9068,
+      "question": "In which year was the club SS Lazio founded?",
+      "options": [
+        "1900",
+        "1905",
+        "1907",
+        "1897"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "SS Lazio was founded in 1900.",
+      "category": "Clubs",
+      "difficulty": 1,
+      "emoji": "📅",
+      "design": "comic"
+    },
+    {
+      "id": 9070,
+      "question": "What is the nationality of footballer David Beckham?",
+      "options": [
+        "United Kingdom",
+        "Cameroon",
+        "Russia",
+        "Albania"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "David Beckham is a footballer from United Kingdom.",
+      "category": "Players",
+      "difficulty": 1,
+      "emoji": "⚽",
+      "design": "stadium"
+    },
+    {
+      "id": 9071,
+      "question": "In which year was footballer Karim Benzema born?",
+      "options": [
+        "1990",
+        "1987",
+        "1996",
+        "1986"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Karim Benzema was born in 1987.",
+      "category": "Players",
+      "difficulty": 1,
+      "emoji": "🎂",
+      "design": "stadium"
+    },
+    {
+      "id": 9072,
+      "question": "What is the nationality of footballer Zlatan Ibrahimović?",
+      "options": [
+        "Turkey",
+        "Senegal",
+        "Sweden",
+        "North Macedonia"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Zlatan Ibrahimović is a footballer from Sweden.",
+      "category": "Players",
+      "difficulty": 1,
+      "emoji": "⚽",
+      "design": "polaroid"
+    },
+    {
+      "id": 9073,
+      "question": "In which year was footballer Mesut Özil born?",
+      "options": [
+        "1988",
+        "1989",
+        "1986",
+        "1981"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Mesut Özil was born in 1988.",
+      "category": "Players",
+      "difficulty": 1,
+      "emoji": "🎂",
+      "design": "grid"
+    },
+    {
+      "id": 9074,
+      "question": "In which year was the club Borussia Dortmund founded?",
+      "options": [
+        "1909",
+        "1918",
+        "1911",
+        "1902"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Borussia Dortmund was founded in 1909.",
+      "category": "Clubs",
+      "difficulty": 1,
+      "emoji": "📅",
+      "design": "bubbles"
+    },
+    {
+      "id": 9076,
+      "question": "In which year was footballer Andrés Iniesta born?",
+      "options": [
+        "1975",
+        "1984",
+        "1988",
+        "1993"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Andrés Iniesta was born in 1984.",
+      "category": "Players",
+      "difficulty": 1,
+      "emoji": "🎂",
+      "design": "comic"
+    },
+    {
+      "id": 9077,
+      "question": "What is the nationality of footballer Alex Ferguson?",
+      "options": [
+        "United Kingdom",
+        "Costa Rica",
+        "Austria",
+        "Russia"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Alex Ferguson is a footballer from United Kingdom.",
+      "category": "Players",
+      "difficulty": 1,
+      "emoji": "⚽",
+      "design": "grid"
     }
   ]
 }

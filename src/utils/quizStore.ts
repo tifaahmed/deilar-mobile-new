@@ -2,7 +2,7 @@ import { useSyncExternalStore, useMemo } from 'react';
 import { apiGet, apiGetAuth, apiPost, ApiError } from '../api/http';
 import { getSession } from './session';
 import { reportClientError } from './reportError';
-import { applyShareState } from './quizLimit';
+import { applyPlaysPerDay, applyShareState } from './quizLimit';
 
 /**
  * The quiz game's answers, kept on the phone and sent to the backend in the background.
@@ -46,7 +46,8 @@ const rulesOf = (): QuizRules | null => {
 };
 
 /** Keeps the rules in a reply (`points_wrong`, `speed_tiers`) for offline play. */
-function saveRules(d: { points_wrong?: number; speed_tiers?: SpeedTier[]; share_bonus_plays_today?: number; share_refills_left_today?: number }): void {
+function saveRules(d: { points_wrong?: number; speed_tiers?: SpeedTier[]; plays_per_day?: number; share_bonus_plays_today?: number; share_refills_left_today?: number }): void {
+  applyPlaysPerDay(d.plays_per_day);
   applyShareState(d);
   if (typeof d.points_wrong !== 'number') return;
   write(RULES_KEY, JSON.stringify({ points_wrong: Math.min(0, d.points_wrong), speed_tiers: d.speed_tiers } satisfies QuizRules));
@@ -404,7 +405,7 @@ const CATALOG_KEY = 'deilar_badge_catalog';
 /** Reads every badge on offer (public: no sign-in needed) and keeps it on the phone for offline. Quiet on failure. */
 export async function refreshBadgeCatalog(): Promise<void> {
   try {
-    const { data } = await apiGet<{ data: { badges: BadgeDef[]; points_wrong?: number; speed_tiers?: SpeedTier[] } }>('/mobile/loyalty/badges', undefined, { ttl: 0 });
+    const { data } = await apiGet<{ data: { badges: BadgeDef[]; points_wrong?: number; speed_tiers?: SpeedTier[]; plays_per_day?: number } }>('/mobile/loyalty/badges', undefined, { ttl: 0 });
     write(CATALOG_KEY, JSON.stringify(data.badges));
     saveRules(data);
   } catch {

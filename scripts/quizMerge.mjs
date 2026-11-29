@@ -7,6 +7,7 @@
  * <section> is football | fawazeer | general | history | cinema. The new file may be a plain list or `{ "questions": [...] }` in the
  * same shape as the section's own file. A new question is skipped when
  *   - its words are already in the section (the same words with another number or another id are the same question),
+ *   - it asks something the bank already asks, in other words or in another section (scripts/quizDedup.mjs),
  *   - its words repeat inside the new file itself, or
  *   - it is not valid (not 4 different options, a wrong correctAnswerIndex, no difficulty 1-10, no image/emoji, a picture
  *     that is not in the section's assets folder ...).
@@ -16,6 +17,8 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { bankIndex } from './quizDedup.mjs';
+import { retiredIds, wholeBank } from './quizBank.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -68,11 +71,14 @@ export function problemWith(q, hasImage) {
  * @param {object[]} existing
  * @param {object[]} incoming
  * @param {(name: string) => boolean} [hasImage]
+ * @param {{ others?: object[], retired?: number[] }} [bank] `others`: the questions of the other sections and files, which a
+ *   new one must not repeat either; `retired`: ids of removed questions, never given out again
  * @returns {{ merged: object[], added: object[], duplicates: number, invalid: Array<{ at: number, why: string }> }}
  */
-export function merge(existing, incoming, hasImage = () => true) {
+export function merge(existing, incoming, hasImage = () => true, { others = [], retired = [] } = {}) {
   const known = new Set(existing.map((q) => sameWords(q.question)));
-  let nextId = existing.reduce((max, q) => Math.max(max, q.id), 0) + 1;
+  const asked = bankIndex([...existing, ...others]);
+  let nextId = [...existing.map((q) => q.id), ...retired].reduce((max, id) => Math.max(max, id), 0) + 1;
   const added = [];
   const invalid = [];
   let duplicates = 0;
@@ -82,8 +88,9 @@ export function merge(existing, incoming, hasImage = () => true) {
     if (why) return void invalid.push({ at, why });
 
     const key = sameWords(q.question);
-    if (known.has(key)) return void (duplicates += 1);
+    if (known.has(key) || asked.find(q)) return void (duplicates += 1);
     known.add(key);
+    asked.add(q);
 
     const out = {
       id: nextId++,
@@ -118,7 +125,10 @@ function main(argv) {
   const dataPath = resolve(ROOT, spec.data);
   const file = JSON.parse(readFileSync(dataPath, 'utf8'));
   const incoming = questionsOf(JSON.parse(readFileSync(resolve(source), 'utf8')));
-  const { merged, added, duplicates, invalid } = merge(questionsOf(file), incoming, (name) => existsSync(resolve(ROOT, spec.assets, name)));
+  const { merged, added, duplicates, invalid } = merge(questionsOf(file), incoming, (name) => existsSync(resolve(ROOT, spec.assets, name)), {
+    others: wholeBank('ar'),
+    retired: retiredIds(section, 'ar').filter((id) => id < 10001),
+  });
 
   console.log(`Section ${section}: ${questionsOf(file).length} questions before`);
   console.log(`  new file: ${incoming.length} questions`);

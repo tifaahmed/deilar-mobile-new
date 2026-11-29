@@ -52,7 +52,8 @@ export const RelativeFeePanel: React.FC<{ token: string }> = ({ token }) => {
     return () => window.removeEventListener(RELATIVE_ADDED_EVENT, load);
   }, [load]);
 
-  if (!screen || screen.fee.per_relative <= 0) return null;
+  // A relative's own price may exist even when the general one is off; a free relative gets neither, so nothing is drawn.
+  if (!screen || (screen.fee.per_relative <= 0 && !screen.waiting.some((w) => w.plans?.length))) return null;
 
   const { fee, payment_methods: pm } = screen;
   const money = (v: number) => `${formatNumber(v, isAr)} ${isAr ? 'ج.م' : 'EGP'}`;
@@ -63,7 +64,12 @@ export const RelativeFeePanel: React.FC<{ token: string }> = ({ token }) => {
   const waiting = canPay ? screen.waiting : [];
   const ids = picked ?? waiting.filter((w) => w.state !== 'active').map((w) => w.id);
   const chosen = waiting.filter((w) => ids.includes(w.id));
-  const total = chosenPlan.price * chosen.length;
+  const priceFor = (w: RelativeFeeScreen['waiting'][number], key: 'month' | 'year') =>
+    w.plans?.find((p) => p.key === key)?.price ?? plans.find((p) => p.key === key)?.price ?? 0;
+  const total = chosen.reduce((sum, w) => sum + priceFor(w, chosenPlan.key), 0);
+  /** The plan button: the one price when everybody ticked pays it, else what the ticked ones pay together. */
+  const planPrice = (p: (typeof plans)[number]) =>
+    chosen.every((w) => priceFor(w, p.key) === p.price) ? p.price : chosen.reduce((sum, w) => sum + priceFor(w, p.key), 0);
   // What the member's points and wallet could take off. Estimates mirroring the backend (whole pounds of points, then the wallet on the rest);
   // the backend decides at checkout and its figures replace these.
   const rate = loyalty.money?.points_per_egp ?? 0;
@@ -150,6 +156,7 @@ export const RelativeFeePanel: React.FC<{ token: string }> = ({ token }) => {
               <label key={w.id} className="flex items-center gap-2 p-2 rounded-xl bg-white border border-amber-200 cursor-pointer">
                 <input type="checkbox" checked={ids.includes(w.id)} onChange={(e) => setPicked(e.target.checked ? [...ids, w.id] : ids.filter((i) => i !== w.id))} />
                 <span className="font-bold">{w.name}</span>
+                {priceFor(w, chosenPlan.key) !== chosenPlan.price && <span className="text-[10px] font-bold">{money(priceFor(w, chosenPlan.key))}</span>}
                 {w.expiration_date && <span className="ms-auto text-[10px] text-slate-500">{isAr ? `لحد ${w.expiration_date}` : `until ${w.expiration_date}`}</span>}
               </label>
             ))}
@@ -159,7 +166,7 @@ export const RelativeFeePanel: React.FC<{ token: string }> = ({ token }) => {
               {plans.map((p) => (
                 <button key={p.key} type="button" aria-pressed={plan === p.key} onClick={() => setPlan(p.key)}
                   className={`flex-1 py-2 rounded-xl border font-bold cursor-pointer ${plan === p.key ? 'border-[#941946] bg-rose-50' : 'border-amber-200 bg-white'}`}>
-                  {p.key === 'month' ? (isAr ? `شهر — ${money(p.price)}` : `1 month — ${money(p.price)}`) : (isAr ? `سنة — ${money(p.price)}` : `Year — ${money(p.price)}`)}
+                  {p.key === 'month' ? (isAr ? `شهر — ${money(planPrice(p))}` : `1 month — ${money(planPrice(p))}`) : (isAr ? `سنة — ${money(planPrice(p))}` : `Year — ${money(planPrice(p))}`)}
                 </button>
               ))}
             </div>

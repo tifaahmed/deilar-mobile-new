@@ -23,6 +23,7 @@ import { ErrorState, ListSkeleton, LoadMore } from './ui/Feedback';
 import { Thumb } from './ui/Thumb';
 import { openReferProvider } from './ReferProviderButton';
 import { pinLabelHtml } from '../utils/pinLabel';
+import { declutterPinLabels } from '../utils/pinDeclutter';
 import { createClusterMotion, type DrawnGroup } from '../utils/clusterMotion';
 import { MapPinFacts } from './MapPinFacts';
 import { RadiusPicker } from './RadiusPicker';
@@ -267,6 +268,7 @@ export const StoreMapView: React.FC<StoreMapViewProps> = ({ userLocation, onOpen
         layer.addLayer(m);
         drawn.push({ lat: pin.lat, lng: pin.lng, ids: [pin.id], marker: m });
       }
+      declutterPinLabels(map, drawn, activePin?.id);
       clusterMotion.current(map, layer, drawn);
     };
 

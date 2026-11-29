@@ -77,7 +77,8 @@ export const ProductsView: React.FC<ProductsViewProps> = ({ query, onQueryChange
   // What is being edited in the drawer; it only takes effect on "Apply".
   const [draft, setDraft] = useState<{ type: number | null; store: number | null; sort: Sort }>({ type: null, store: null, sort: 'newest' });
 
-  const stores = useApi(drawerOpen ? `filter-stores:${isAr}` : null, (signal) => api.stores({ per_page: 40 }, signal).then((r) => r.data));
+  // Only stores that actually sell something: choosing any other would show an empty page.
+  const stores = useApi(drawerOpen ? `filter-stores:with-products:${isAr}` : null, (signal) => api.stores({ has_products: 1, per_page: 40 }, signal).then((r) => r.data.filter((s) => s.products_count > 0)));
   const activeFilters = (selectedTypeId !== null ? 1 : 0) + (storeId !== null ? 1 : 0) + (sort !== 'newest' ? 1 : 0);
 
   const openDrawer = () => {

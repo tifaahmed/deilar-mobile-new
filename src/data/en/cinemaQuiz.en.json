@@ -1699,22 +1699,6 @@
    "design": "grid"
   },
   {
-   "id": 107,
-   "question": "The novel 'The Nightingale's Prayer', adapted into a famous film, was written by:",
-   "options": [
-    "Taha Hussein",
-    "Naguib Mahfouz",
-    "Tawfiq al-Hakim",
-    "Yahya Haqqi"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Taha Hussein. Taha Hussein was called the Dean of Arabic Literature.",
-   "category": "Egyptian Films",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "bubbles"
-  },
-  {
    "id": 108,
    "question": "Who starred in the series 'El Prince' (2020)?",
    "options": [
@@ -2563,22 +2547,6 @@
    "design": "poster"
   },
   {
-   "id": 161,
-   "question": "What is special about Adel Emam's character in \"Prince of Darkness\" (Amir El-Zalam)?",
-   "options": [
-    "An officer with amnesia",
-    "A blind former air-force pilot",
-    "A deaf man",
-    "A paralysed man"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: A blind former air-force pilot. Rami Emam directed it in 2002.",
-   "category": "Egyptian Films",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "polaroid"
-  },
-  {
    "id": 162,
    "question": "Who played 'Hassan Arabesque'?",
    "options": [
@@ -2753,22 +2721,6 @@
    "difficulty": 2,
    "emoji": "🎬",
    "design": "neon"
-  },
-  {
-   "id": 173,
-   "question": "Who directed \"El-Gezira\" (The Island)?",
-   "options": [
-    "Marwan Hamed",
-    "Sherif Arafa",
-    "Tarek El-Eryan",
-    "Amr Arafa"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Sherif Arafa. It was released in 2007.",
-   "category": "Filmmakers",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "cards"
   },
   {
    "id": 174,
@@ -3169,22 +3121,6 @@
    "difficulty": 6,
    "emoji": "🎬",
    "design": "stadium"
-  },
-  {
-   "id": 199,
-   "question": "Who directed 'Ice Cream in Gleem' (1992), starring Amr Diab?",
-   "options": [
-    "Sherif Arafa",
-    "Samir Seif",
-    "Khairy Beshara",
-    "Nader Galal"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: Khairy Beshara. Khairy Beshara directed this musical film.",
-   "category": "Filmmakers",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "comic"
   },
   {
    "id": 200,
@@ -3779,22 +3715,6 @@
    "design": "neon"
   },
   {
-   "id": 237,
-   "question": "Who directed 'Yomeddine'?",
-   "options": [
-    "Mohamed Diab",
-    "Amr Salama",
-    "Tamer El-Said",
-    "Abu Bakr Shawky"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Abu Bakr Shawky. It was his first feature film.",
-   "category": "Filmmakers",
-   "difficulty": 7,
-   "emoji": "🎬",
-   "design": "cards"
-  },
-  {
    "id": 238,
    "question": "Who wrote the series 'El-Aila' (1994)?",
    "options": [
@@ -3809,22 +3729,6 @@
    "difficulty": 6,
    "emoji": "🎬",
    "design": "stadium"
-  },
-  {
-   "id": 239,
-   "question": "In which 2018 film did Akram Hosny co-star with Tamer Hosny?",
-   "options": [
-    "Omar wa Salma",
-    "Captain Hima",
-    "El-Badla",
-    "Sayed El-Atefy"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: El-Badla. Two friends pose as police officers.",
-   "category": "Egyptian Films",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "comic"
   },
   {
    "id": 240,
@@ -3857,22 +3761,6 @@
    "difficulty": 3,
    "emoji": "🎬",
    "design": "polaroid"
-  },
-  {
-   "id": 242,
-   "question": "What role did Adel Imam play in The Yacoubian Building?",
-   "options": [
-    "Taha El-Shazly",
-    "Zaki El-Dessouky",
-    "Hatem Rasheed",
-    "El-Hag Azzam"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Zaki El-Dessouky. Zaki Pasha El-Dessouky (2006).",
-   "category": "Stars",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "grid"
   },
   {
    "id": 243,
@@ -4003,22 +3891,6 @@
    "design": "grid"
   },
   {
-   "id": 251,
-   "question": "Who directed the series 'Umm Kulthum'?",
-   "options": [
-    "Inas El-Degheidy",
-    "Hala Khalil",
-    "Enaam Mohamed Ali",
-    "Sandra Nashaat"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: Enaam Mohamed Ali. A leading Egyptian TV drama director.",
-   "category": "Filmmakers",
-   "difficulty": 6,
-   "emoji": "🎬",
-   "design": "bubbles"
-  },
-  {
    "id": 252,
    "question": "In which Egyptian city was the first film screening in Egypt held, in 1896?",
    "options": [
@@ -4033,22 +3905,6 @@
    "difficulty": 3,
    "emoji": "🎬",
    "design": "neon"
-  },
-  {
-   "id": 253,
-   "question": "Who played the headmaster in Madraset El-Moshaghbeen?",
-   "options": [
-    "Said Saleh",
-    "Abdallah Farghaly",
-    "Abdel Moneim Madbouly",
-    "Hassan Mostafa"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Abdallah Farghaly. Abdallah Farghaly was the headmaster.",
-   "category": "Theatre",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "cards"
   },
   {
    "id": 254,
@@ -4563,22 +4419,6 @@
    "design": "cards"
   },
   {
-   "id": 286,
-   "question": "Who directed \"Sahar El-Layali\" (2003)?",
-   "options": [
-    "Wael Ihsan",
-    "Khaled Youssef",
-    "Marwan Hamed",
-    "Hany Khalifa"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Hany Khalifa. An ensemble cast of the young stars of the time.",
-   "category": "Filmmakers",
-   "difficulty": 6,
-   "emoji": "🎬",
-   "design": "stadium"
-  },
-  {
    "id": 287,
    "question": "In \"Ramadan Mabrouk Abul Alamein Hammouda\", Henedy works as...?",
    "options": [
@@ -4593,22 +4433,6 @@
    "difficulty": 3,
    "emoji": "🎬",
    "design": "comic"
-  },
-  {
-   "id": 288,
-   "question": "Who directed 'My Father Up the Tree'?",
-   "options": [
-    "Henry Barakat",
-    "Hassan al-Imam",
-    "Atef Salem",
-    "Hussein Kamal"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Hussein Kamal. Nadia Lutfi and Mervat Amin co-starred.",
-   "category": "Filmmakers",
-   "difficulty": 6,
-   "emoji": "🎬",
-   "design": "poster"
   },
   {
    "id": 289,
@@ -4755,22 +4579,6 @@
    "design": "polaroid"
   },
   {
-   "id": 298,
-   "question": "Who stars in the sitcom \"Ragel wa Set Settat\" (A Man and Six Women)?",
-   "options": [
-    "Ashraf Abdel Baky",
-    "Ahmed Mekky",
-    "Hany Ramzy",
-    "Ahmed Adam"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Ashraf Abdel Baky. It ran for several Ramadan seasons.",
-   "category": "Stars",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "grid"
-  },
-  {
    "id": 299,
    "question": "Who directed 'Return My Heart' (Rodd Qalbi, 1957)?",
    "options": [
@@ -4913,22 +4721,6 @@
    "difficulty": 6,
    "emoji": "🎬",
    "design": "bubbles"
-  },
-  {
-   "id": 308,
-   "question": "Who directed the 1953 film 'Raya wa Sekina'?",
-   "options": [
-    "Hassan El-Imam",
-    "Niazi Mostafa",
-    "Salah Abu Seif",
-    "Ezz El-Dine Zulficar"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: Salah Abu Seif. Inspired by the notorious Alexandria murder case.",
-   "category": "Theatre",
-   "difficulty": 7,
-   "emoji": "🎬",
-   "design": "neon"
   },
   {
    "id": 309,
@@ -5091,22 +4883,6 @@
    "design": "stadium"
   },
   {
-   "id": 319,
-   "question": "Who played the young Abdel Halim in the film 'Halim'?",
-   "options": [
-    "Haitham Ahmed Zaki",
-    "Karim Abdel Aziz",
-    "Ahmed El-Sakka",
-    "Mohamed Ramadan"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Haitham Ahmed Zaki. He is the son of the film's star, Ahmed Zaki.",
-   "category": "Egyptian Drama",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "comic"
-  },
-  {
    "id": 320,
    "question": "Who played Sheikh El-Shaarawy in 'Imam El-Doaa'?",
    "options": [
@@ -5121,22 +4897,6 @@
    "difficulty": 5,
    "emoji": "🎬",
    "design": "poster"
-  },
-  {
-   "id": 321,
-   "question": "'Clash' (2016) opened Cannes' Un Certain Regard section. Who directed it?",
-   "options": [
-    "Marwan Hamed",
-    "Mohamed Diab",
-    "Amr Salama",
-    "Tamer Mohsen"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Mohamed Diab. Clash takes place entirely inside a police transport van.",
-   "category": "Filmmakers",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "polaroid"
   },
   {
    "id": 322,
@@ -5507,22 +5267,6 @@
    "design": "poster"
   },
   {
-   "id": 345,
-   "question": "Who played Averroes in \"Destiny\" (El-Masir)?",
-   "options": [
-    "Nour El-Sherif",
-    "Mahmoud Hemeida",
-    "Ezzat El-Alaily",
-    "Yehia El-Fakharany"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Nour El-Sherif. The film was released in 1997.",
-   "category": "Stars",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "polaroid"
-  },
-  {
    "id": 346,
    "question": "Who played Reda, the eldest brother in \"Welad Rizk\"?",
    "options": [
@@ -5603,22 +5347,6 @@
    "design": "stadium"
   },
   {
-   "id": 351,
-   "question": "Which film was Naguib el-Rihani's last, released after his death in 1949?",
-   "options": [
-    "Si Omar",
-    "Lebet el-Set",
-    "Abu Halmous",
-    "Ghazal al-Banat"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Ghazal al-Banat. Rihani died before Ghazal al-Banat, with Leila Mourad and directed by Anwar Wagdi, was released.",
-   "category": "Cinema History",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "comic"
-  },
-  {
    "id": 352,
    "question": "Who played 'El-Omda Soliman Ghanem' in 'Layali El-Helmeya'?",
    "options": [
@@ -5635,22 +5363,6 @@
    "design": "poster"
   },
   {
-   "id": 353,
-   "question": "Which actor played 'Si El-Sayed' Ahmed Abdel Gawad in the film version of Naguib Mahfouz's trilogy?",
-   "options": [
-    "Imad Hamdi",
-    "Mahmoud El-Meligy",
-    "Yehia Shahin",
-    "Zaki Rostom"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: Yehia Shahin. Yehia Shahin played Ahmed Abdel Gawad in Palace Walk, Palace of Desire and Sugar Street.",
-   "category": "Cinema History",
-   "difficulty": 6,
-   "emoji": "🎬",
-   "design": "polaroid"
-  },
-  {
    "id": 354,
    "question": "Which actress did Nour El-Sherif marry?",
    "options": [
@@ -5665,22 +5377,6 @@
    "difficulty": 2,
    "emoji": "🎬",
    "design": "grid"
-  },
-  {
-   "id": 355,
-   "question": "Who directed the film \"El Kit Kat\"?",
-   "options": [
-    "Atef El-Tayeb",
-    "Daoud Abdel Sayed",
-    "Mohamed Khan",
-    "Khairy Beshara"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Daoud Abdel Sayed. The film was released in 1991.",
-   "category": "Filmmakers",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "bubbles"
   },
   {
    "id": 356,
@@ -6003,22 +5699,6 @@
    "design": "comic"
   },
   {
-   "id": 376,
-   "question": "What was Umm Kulthum's first film?",
-   "options": [
-    "Salama",
-    "Widad",
-    "Fatma",
-    "Dananir"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Widad. It was released in 1936.",
-   "category": "Musical Cinema",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "poster"
-  },
-  {
    "id": 377,
    "question": "Who wrote 'Taht El Saytara'?",
    "options": [
@@ -6081,38 +5761,6 @@
    "difficulty": 3,
    "emoji": "🎬",
    "design": "neon"
-  },
-  {
-   "id": 381,
-   "question": "Which director made \"Haramiya fi KG2\" and \"Malaky Eskendereya\"?",
-   "options": [
-    "Inas El-Degheidy",
-    "Kamla Abou Zekry",
-    "Sandra Nashaat",
-    "Hala Khalil"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: Sandra Nashaat. One of Egypt's most successful commercial filmmakers.",
-   "category": "Filmmakers",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "cards"
-  },
-  {
-   "id": 382,
-   "question": "Who was called 'The Cinderella of the Arab Screen'?",
-   "options": [
-    "Faten Hamama",
-    "Nadia Lutfi",
-    "Magda",
-    "Soad Hosny"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Soad Hosny. Her famous films include 'Take Care of Zouzou'.",
-   "category": "Stars",
-   "difficulty": 1,
-   "emoji": "🎬",
-   "design": "stadium"
   },
   {
    "id": 383,
@@ -6243,22 +5891,6 @@
    "design": "stadium"
   },
   {
-   "id": 391,
-   "question": "Who played Umm Kulthum in the series 'Umm Kulthum'?",
-   "options": [
-    "Yousra",
-    "Sabreen",
-    "Athar El-Hakim",
-    "Laila Eloui"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Sabreen. The series aired in 2000.",
-   "category": "Egyptian Drama",
-   "difficulty": 2,
-   "emoji": "🎬",
-   "design": "comic"
-  },
-  {
    "id": 392,
    "question": "Which Naguib Mahfouz novel inspired several films such as 'The Hunger' and 'Al-Tut wal-Nabbout'?",
    "options": [
@@ -6387,22 +6019,6 @@
    "design": "comic"
   },
   {
-   "id": 400,
-   "question": "Who directed 'Watch Out for Zouzou' (1972), starring Soad Hosny?",
-   "options": [
-    "Hussein Kamal",
-    "Hassan al-Imam",
-    "Ali Badrakhan",
-    "Mohamed Khan"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Hassan al-Imam. Hassan al-Imam directed it; Salah Jahin wrote the songs.",
-   "category": "Filmmakers",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "poster"
-  },
-  {
    "id": 401,
    "question": "Who played 'Refaat Ismail' in 'Paranormal' (Ma Waraa El Tabiaa, 2020)?",
    "options": [
@@ -6467,22 +6083,6 @@
    "design": "neon"
   },
   {
-   "id": 405,
-   "question": "Which actor, once a cavalry officer, was called the 'Knight of Arab Cinema'?",
-   "options": [
-    "Ahmed Mazhar",
-    "Kamal El-Shennawi",
-    "Salah Zulfikar",
-    "Emad Hamdy"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Ahmed Mazhar. Ahmed Mazhar served in the cavalry before acting.",
-   "category": "Stars",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "cards"
-  },
-  {
    "id": 406,
    "question": "In \"The Egg and the Stone\", what was Mostataa's job before he became a charlatan?",
    "options": [
@@ -6513,22 +6113,6 @@
    "difficulty": 5,
    "emoji": "🎬",
    "design": "comic"
-  },
-  {
-   "id": 408,
-   "question": "What was Farid al-Atrash's first film, co-starring his sister Asmahan?",
-   "options": [
-    "Love of My Life",
-    "Eternal Melody",
-    "Lady Ghost",
-    "Triumph of Youth"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Triumph of Youth. It was released in 1941.",
-   "category": "Musical Cinema",
-   "difficulty": 6,
-   "emoji": "🎬",
-   "design": "poster"
   },
   {
    "id": 409,
@@ -6819,22 +6403,6 @@
    "design": "grid"
   },
   {
-   "id": 427,
-   "question": "Ahmed Mekky directed a film before becoming famous as an actor. Which one?",
-   "options": [
-    "Waraket Shafra",
-    "Sahar El Layaly",
-    "El Hassa El Sabaa (The Seventh Sense)",
-    "Malaky Eskendereya"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: El Hassa El Sabaa (The Seventh Sense). 'The Seventh Sense' (2005) starred Ahmed El-Fishawy.",
-   "category": "Filmmakers",
-   "difficulty": 7,
-   "emoji": "🎬",
-   "design": "bubbles"
-  },
-  {
    "id": 428,
    "question": "'Feathers' (Rish, 2021), winner of the Critics' Week Grand Prize at Cannes, was directed by?",
    "options": [
@@ -7009,22 +6577,6 @@
    "difficulty": 6,
    "emoji": "🎬",
    "design": "stadium"
-  },
-  {
-   "id": 439,
-   "question": "Which director worked with Osama Anwar Okasha on 'Layali El-Helmeya', 'El-Shahd wel Domoue' and 'El-Masrawya'?",
-   "options": [
-    "Mohamed Fadel",
-    "Gamal Abdel Hamid",
-    "Yehia El-Alamy",
-    "Ismail Abdel Hafiz"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Ismail Abdel Hafiz. They formed a successful duo for years.",
-   "category": "Filmmakers",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "comic"
   },
   {
    "id": 440,
@@ -7299,38 +6851,6 @@
    "design": "poster"
   },
   {
-   "id": 457,
-   "question": "Who was the female lead opposite Abdel Halim in 'Al-Wessada al-Khaleya'?",
-   "options": [
-    "Nadia Lotfy",
-    "Lobna Abdel Aziz",
-    "Mariam Fakhr Eddine",
-    "Zubeida Tharwat"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Lobna Abdel Aziz. The film was released in 1957.",
-   "category": "Musical Cinema",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "polaroid"
-  },
-  {
-   "id": 458,
-   "question": "Who directed \"Land of Fear\" (Ard El-Khof)?",
-   "options": [
-    "Atef El-Tayeb",
-    "Daoud Abdel Sayed",
-    "Khairy Beshara",
-    "Osama Fawzy"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Daoud Abdel Sayed. It was released in 2000.",
-   "category": "Filmmakers",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "grid"
-  },
-  {
    "id": 459,
    "question": "Who co-starred with Karim Abdel Aziz in \"Haramiya fi KG2\"?",
    "options": [
@@ -7523,22 +7043,6 @@
    "design": "stadium"
   },
   {
-   "id": 471,
-   "question": "'The Empty Pillow' (1957), starring Abdel Halim Hafez, is based on a story by:",
-   "options": [
-    "Youssef El-Sebai",
-    "Mohamed Abdel Halim Abdallah",
-    "Tawfiq al-Hakim",
-    "Ihsan Abdel Quddous"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Ihsan Abdel Quddous. Salah Abu Seif directed it from Ihsan Abdel Quddous's story.",
-   "category": "Egyptian Films",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "comic"
-  },
-  {
    "id": 472,
    "question": "Which star married Layla Murad and co-starred with her in many films?",
    "options": [
@@ -7569,22 +7073,6 @@
    "difficulty": 4,
    "emoji": "🎬",
    "design": "polaroid"
-  },
-  {
-   "id": 474,
-   "question": "Which philosopher is Youssef Chahine's \"Destiny\" (El-Masir) about?",
-   "options": [
-    "Ibn Khaldun",
-    "Averroes (Ibn Rushd)",
-    "Avicenna (Ibn Sina)",
-    "Al-Farabi"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Averroes (Ibn Rushd). It is set in Andalusia.",
-   "category": "Egyptian Films",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "grid"
   },
   {
    "id": 475,
@@ -7635,22 +7123,6 @@
    "design": "cards"
   },
   {
-   "id": 478,
-   "question": "In 'A Taste of Fear' Shadia played Fouada. Who played Itris?",
-   "options": [
-    "Yehia Shahin",
-    "Mahmoud El-Meligy",
-    "Rushdy Abaza",
-    "Mahmoud Morsi"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Mahmoud Morsi. The film is famous for the line 'Itris's marriage to Fouada is void'.",
-   "category": "Filmmakers",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "stadium"
-  },
-  {
    "id": 479,
    "question": "Which Faten Hamama film helped spark debate on amending Egypt's personal status law?",
    "options": [
@@ -7665,22 +7137,6 @@
    "difficulty": 5,
    "emoji": "🎬",
    "design": "comic"
-  },
-  {
-   "id": 480,
-   "question": "Which government building does the hero visit to finish paperwork in \"Terrorism and Kebab\"?",
-   "options": [
-    "The High Court",
-    "The Maspero building",
-    "The Mogamma in Tahrir Square",
-    "The Interior Ministry"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: The Mogamma in Tahrir Square. He wanted to transfer his children to another school.",
-   "category": "Egyptian Films",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "poster"
   },
   {
    "id": 481,
@@ -7713,22 +7169,6 @@
    "difficulty": 7,
    "emoji": "🎬",
    "design": "grid"
-  },
-  {
-   "id": 483,
-   "question": "Which composer, nicknamed 'Artist of the People', wrote the operetta 'Al-Ashara al-Tayyiba'?",
-   "options": [
-    "Mohamed Abdel Wahab",
-    "Sayed Darwish",
-    "Zakaria Ahmed",
-    "Riad El-Sonbaty"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Sayed Darwish. He is regarded as the renewer of Arabic music.",
-   "category": "Theatre",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "bubbles"
   },
   {
    "id": 484,
@@ -7795,22 +7235,6 @@
    "design": "comic"
   },
   {
-   "id": 488,
-   "question": "Who co-starred with Abdel Halim in 'Maboudat al-Gamahir'?",
-   "options": [
-    "Lobna Abdel Aziz",
-    "Zubeida Tharwat",
-    "Shadia",
-    "Mariam Fakhr Eddine"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: Shadia. The film was released in 1967.",
-   "category": "Musical Cinema",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "poster"
-  },
-  {
    "id": 489,
    "question": "In which film did Soad Hosny sing 'Ya Wad Ya Te'eel'?",
    "options": [
@@ -7841,22 +7265,6 @@
    "difficulty": 3,
    "emoji": "🎬",
    "design": "grid"
-  },
-  {
-   "id": 491,
-   "question": "What is Adel Emam's character called in \"Playing with the Big Boys\"?",
-   "options": [
-    "Hassan Sabanekh",
-    "Youssef El-Mansy",
-    "Magdy Nour",
-    "Hassan Bahnasy Bahloul"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Hassan Bahnasy Bahloul. He tips off police about crimes, claiming he dreamed them.",
-   "category": "Stars",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "bubbles"
   },
   {
    "id": 492,
@@ -7939,22 +7347,6 @@
    "design": "poster"
   },
   {
-   "id": 497,
-   "question": "The film \"El-Maslaha\" (2012) paired Ahmed El-Sakka with...?",
-   "options": [
-    "Karim Abdel Aziz",
-    "Ahmed Ezz",
-    "Ahmed Helmy",
-    "Hany Salama"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Ahmed Ezz. A narcotics officer faces a big drug dealer.",
-   "category": "Stars",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "polaroid"
-  },
-  {
    "id": 498,
    "question": "Who starred as Ram in Youssef Chahine's El-Mohager (The Emigrant)?",
    "options": [
@@ -8001,38 +7393,6 @@
    "difficulty": 5,
    "emoji": "🎬",
    "design": "neon"
-  },
-  {
-   "id": 501,
-   "question": "Who directed \"Omaret Yacoubian\"?",
-   "options": [
-    "Sherif Arafa",
-    "Khaled Youssef",
-    "Marwan Hamed",
-    "Amr Arafa"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: Marwan Hamed. It was his first feature film; his father Wahid Hamed wrote the script.",
-   "category": "Filmmakers",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "cards"
-  },
-  {
-   "id": 502,
-   "question": "Who starred in 'Khally Balak min Zouzou'?",
-   "options": [
-    "Nelly",
-    "Sherihan",
-    "Mervat Amin",
-    "Soad Hosny"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Soad Hosny. It was released in 1972 and was a huge hit.",
-   "category": "Musical Cinema",
-   "difficulty": 2,
-   "emoji": "🎬",
-   "design": "stadium"
   },
   {
    "id": 503,
@@ -8259,22 +7619,6 @@
    "design": "neon"
   },
   {
-   "id": 517,
-   "question": "Who directed 'The Innocent' (1986), starring Ahmed Zaki?",
-   "options": [
-    "Atef El-Tayeb",
-    "Sherif Arafa",
-    "Ali Badrakhan",
-    "Daoud Abdel Sayed"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Atef El-Tayeb. Ahmed Zaki played the conscript Ahmed Sabaa El-Leil.",
-   "category": "Filmmakers",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "cards"
-  },
-  {
    "id": 518,
    "question": "Who directed \"El-Keif\"?",
    "options": [
@@ -8355,22 +7699,6 @@
    "design": "grid"
   },
   {
-   "id": 523,
-   "question": "Who co-starred with Adel Emam in \"Hassan and Morcos\"?",
-   "options": [
-    "Nour El-Sherif",
-    "Mahmoud Yassin",
-    "Omar Sharif",
-    "Hussein Fahmy"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: Omar Sharif. The film deals with Muslim-Christian unity.",
-   "category": "Stars",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "bubbles"
-  },
-  {
    "id": 524,
    "question": "The play \"Sokk ala Banatak\" starred...?",
    "options": [
@@ -8385,22 +7713,6 @@
    "difficulty": 4,
    "emoji": "🎬",
    "design": "neon"
-  },
-  {
-   "id": 525,
-   "question": "Who played 'Morsi al-Zanaty' in 'Madrasat al-Mushaghibin'?",
-   "options": [
-    "Said Saleh",
-    "Younes Shalaby",
-    "Ahmed Zaki",
-    "Hadi El-Gayyar"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Said Saleh. Famous for the line about Morsi, son of El-Zanaty, being defeated.",
-   "category": "Theatre",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "cards"
   },
   {
    "id": 526,
@@ -8497,22 +7809,6 @@
    "difficulty": 4,
    "emoji": "🎬",
    "design": "bubbles"
-  },
-  {
-   "id": 532,
-   "question": "In \"El-Kebir Awi\", Ahmed Mekky plays El-Kebir and his twin brother...?",
-   "options": [
-    "Bouha",
-    "Okal",
-    "Johnny",
-    "Tito"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: Johnny. A brother raised in America who comes back to the village.",
-   "category": "Stars",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "neon"
   },
   {
    "id": 533,
@@ -8851,22 +8147,6 @@
    "design": "polaroid"
   },
   {
-   "id": 554,
-   "question": "Who directed 'The Beginning and the End' (1960), based on Naguib Mahfouz's novel?",
-   "options": [
-    "Salah Abu Seif",
-    "Kamal El-Sheikh",
-    "Hussein Kamal",
-    "Youssef Chahine"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Salah Abu Seif. Salah Abu Seif directed it, starring Omar Sharif, Farid Shawqi and Sanaa Gamil.",
-   "category": "Filmmakers",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "grid"
-  },
-  {
    "id": 555,
    "question": "Who starred with Laila Mourad in Ghazal El-Banat, his last film?",
    "options": [
@@ -8979,22 +8259,6 @@
    "design": "polaroid"
   },
   {
-   "id": 562,
-   "question": "The line 'Nothing is sweeter than honour' is associated with which actor?",
-   "options": [
-    "Mahmoud el-Meleigy",
-    "Tawfik el-Deken",
-    "Stephan Rosti",
-    "Zaki Rostom"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Tawfik el-Deken. He was known for sardonic villain roles.",
-   "category": "Famous Lines",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "grid"
-  },
-  {
    "id": 563,
    "question": "What is the job of Nour El-Sherif's character in \"A Hot Night\" (Leila Sakhena)?",
    "options": [
@@ -9009,22 +8273,6 @@
    "difficulty": 4,
    "emoji": "🎬",
    "design": "bubbles"
-  },
-  {
-   "id": 564,
-   "question": "Who directed the 1930 silent film 'Zeinab'?",
-   "options": [
-    "Youssef Wahbi",
-    "Ahmed Badrakhan",
-    "Togo Mizrahi",
-    "Mohamed Karim"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Mohamed Karim. Based on Mohamed Hussein Heikal's novel.",
-   "category": "Cinema History",
-   "difficulty": 7,
-   "emoji": "🎬",
-   "design": "neon"
   },
   {
    "id": 565,
@@ -9073,22 +8321,6 @@
    "difficulty": 6,
    "emoji": "🎬",
    "design": "comic"
-  },
-  {
-   "id": 568,
-   "question": "Who was nicknamed 'The Musician of Generations'?",
-   "options": [
-    "Farid al-Atrash",
-    "Mohamed Fawzi",
-    "Baligh Hamdi",
-    "Mohamed Abdel Wahab"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Mohamed Abdel Wahab. He starred in several musicals in the 1930s and 1940s.",
-   "category": "Stars",
-   "difficulty": 1,
-   "emoji": "🎬",
-   "design": "poster"
   },
   {
    "id": 569,
@@ -9265,22 +8497,6 @@
    "difficulty": 4,
    "emoji": "🎬",
    "design": "bubbles"
-  },
-  {
-   "id": 580,
-   "question": "Who played 'Mayor Etman' in 'The Second Wife'?",
-   "options": [
-    "Mahmoud el-Meleigy",
-    "Shukry Sarhan",
-    "Abdel Moneim Ibrahim",
-    "Salah Mansour"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Salah Mansour. It is one of his best-known roles.",
-   "category": "Egyptian Films",
-   "difficulty": 6,
-   "emoji": "🎬",
-   "design": "neon"
   },
   {
    "id": 581,
@@ -9539,22 +8755,6 @@
    "design": "neon"
   },
   {
-   "id": 597,
-   "question": "Who is actor Karim Abdel Aziz's father?",
-   "options": [
-    "Actor Salah El-Saadany",
-    "Director Atef El-Tayeb",
-    "Director Mohamed Abdel Aziz",
-    "Actor Mahmoud Abdel Aziz"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: Director Mohamed Abdel Aziz. Karim is the son of director Mohamed Abdel Aziz, not of Mahmoud Abdel Aziz.",
-   "category": "Stars",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "cards"
-  },
-  {
    "id": 598,
    "question": "Who directed the play 'Madraset El-Moshaghbeen'?",
    "options": [
@@ -9585,22 +8785,6 @@
    "difficulty": 5,
    "emoji": "🎬",
    "design": "comic"
-  },
-  {
-   "id": 600,
-   "question": "Who played Atris in Shei' Men El-Khof?",
-   "options": [
-    "Farid Shawqi",
-    "Mahmoud Morsi",
-    "Yehia Shahin",
-    "Shoukry Sarhan"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Mahmoud Morsi. Mahmoud Morsi, opposite Shadia (1969).",
-   "category": "Stars",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "poster"
   },
   {
    "id": 601,
@@ -9795,22 +8979,6 @@
    "design": "neon"
   },
   {
-   "id": 613,
-   "question": "Who was nicknamed 'The Dark-Skinned Nightingale'?",
-   "options": [
-    "Mohamed Fawzi",
-    "Farid al-Atrash",
-    "Abdel Halim Hafez",
-    "Mohamed Abdel Wahab"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: Abdel Halim Hafez. He starred in 16 films.",
-   "category": "Stars",
-   "difficulty": 1,
-   "emoji": "🎬",
-   "design": "cards"
-  },
-  {
    "id": 614,
    "question": "Who sang the theme song of 'Layali El-Helmeya'?",
    "options": [
@@ -9891,38 +9059,6 @@
    "design": "grid"
   },
   {
-   "id": 619,
-   "question": "Who directed \"Sleepless Nights\" (Sahar El-Layali)?",
-   "options": [
-    "Mohamed Yassin",
-    "Sherif Arafa",
-    "Amr Arafa",
-    "Hany Khalifa"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Hany Khalifa. It was released in 2003.",
-   "category": "Filmmakers",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "bubbles"
-  },
-  {
-   "id": 620,
-   "question": "Who was the female lead opposite Abdel Halim in 'Youm min Omri'?",
-   "options": [
-    "Zubeida Tharwat",
-    "Magda",
-    "Shadia",
-    "Faten Hamama"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Zubeida Tharwat. It was released in 1961.",
-   "category": "Musical Cinema",
-   "difficulty": 6,
-   "emoji": "🎬",
-   "design": "neon"
-  },
-  {
    "id": 621,
    "question": "What did 'Fadda El-Maadawy' want to do with Mofid Abu El-Ghar's villa?",
    "options": [
@@ -10001,22 +9137,6 @@
    "difficulty": 5,
    "emoji": "🎬",
    "design": "polaroid"
-  },
-  {
-   "id": 626,
-   "question": "Who was the third member, with Samir Ghanem and George Sedhom, of 'Thulathi Adwaa El-Masrah'?",
-   "options": [
-    "Said Saleh",
-    "Younes Shalaby",
-    "El-Deif Ahmed",
-    "Mohamed Awad"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: El-Deif Ahmed. He died young in the 1970s.",
-   "category": "Theatre",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "grid"
   },
   {
    "id": 627,
@@ -10211,22 +9331,6 @@
    "design": "stadium"
   },
   {
-   "id": 639,
-   "question": "Who played Qinawi the newspaper seller in Bab El-Hadid (Cairo Station)?",
-   "options": [
-    "Farid Shawqi",
-    "Hassan El-Baroudi",
-    "Youssef Chahine",
-    "Shoukry Sarhan"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: Youssef Chahine. Chahine directed and acted in it (1958).",
-   "category": "Stars",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "comic"
-  },
-  {
    "id": 640,
    "question": "Who directed 'Al-Karnak' (1975), based on Naguib Mahfouz's novel?",
    "options": [
@@ -10291,22 +9395,6 @@
    "design": "bubbles"
   },
   {
-   "id": 644,
-   "question": "Who directed \"Nasser 56\"?",
-   "options": [
-    "Mohamed Khan",
-    "Samir Seif",
-    "Ali Badrakhan",
-    "Mohamed Fadel"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Mohamed Fadel. The film was shot in black and white.",
-   "category": "Filmmakers",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "neon"
-  },
-  {
    "id": 645,
    "question": "Which of these is NOT one of the Zulfikar brothers?",
    "options": [
@@ -10337,38 +9425,6 @@
    "difficulty": 4,
    "emoji": "🎬",
    "design": "stadium"
-  },
-  {
-   "id": 647,
-   "question": "Who delivered the famous line 'Morsi El-Zanaty lost, men!'?",
-   "options": [
-    "Ahmed Zaki",
-    "Hassan Mostafa",
-    "Said Saleh",
-    "Younes Shalaby"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: Said Saleh. Said Saleh, in Madraset El-Moshaghbeen.",
-   "category": "Theatre",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "comic"
-  },
-  {
-   "id": 648,
-   "question": "Which presenter is associated with the puppet 'Bakloz'?",
-   "options": [
-    "Abla Fadila",
-    "Mama Nagwa",
-    "Mama Samia",
-    "Salwa Hegazy"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Mama Nagwa. They co-presented children's TV in Egypt.",
-   "category": "Kids & Fawazeer",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "poster"
   },
   {
    "id": 649,
@@ -10433,22 +9489,6 @@
    "difficulty": 2,
    "emoji": "🎬",
    "design": "neon"
-  },
-  {
-   "id": 653,
-   "question": "Who wrote the trilogy filmed as 'Palace Walk', 'Palace of Desire' and 'Sugar Street'?",
-   "options": [
-    "Naguib Mahfouz",
-    "Youssef El Sebai",
-    "Tawfiq al-Hakim",
-    "Yahya Haqqi"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Naguib Mahfouz. Mahfouz won the Nobel Prize in Literature in 1988.",
-   "category": "Egyptian Films",
-   "difficulty": 2,
-   "emoji": "🎬",
-   "design": "cards"
   },
   {
    "id": 654,
@@ -10595,22 +9635,6 @@
    "design": "stadium"
   },
   {
-   "id": 663,
-   "question": "Who directed 'Life or Death' (1954)?",
-   "options": [
-    "Salah Abu Seif",
-    "Kamal El Sheikh",
-    "Henry Barakat",
-    "Ezz El-Dine Zulfikar"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Kamal El Sheikh. Emad Hamdi starred in it.",
-   "category": "Filmmakers",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "comic"
-  },
-  {
    "id": 664,
    "question": "Who wrote 'El-Raya El-Beida'?",
    "options": [
@@ -10627,38 +9651,6 @@
    "design": "poster"
   },
   {
-   "id": 665,
-   "question": "'Al-Wessada al-Khaleya' is based on a story by which writer?",
-   "options": [
-    "Naguib Mahfouz",
-    "Youssef El-Sebai",
-    "Ihsan Abdel Quddous",
-    "Tawfiq al-Hakim"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: Ihsan Abdel Quddous. 'Abi Fawq al-Shagara' is also based on his story.",
-   "category": "Musical Cinema",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "polaroid"
-  },
-  {
-   "id": 666,
-   "question": "What was Soad Hosny's last film?",
-   "options": [
-    "Maw'ed Ala El-Asha",
-    "Ahl El-Qemma",
-    "El-Raei wel Nesaa",
-    "El-Karnak"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: El-Raei wel Nesaa. El-Raei wel Nesaa (1991) with Ahmed Zaki and Yousra.",
-   "category": "Egyptian Films",
-   "difficulty": 6,
-   "emoji": "🎬",
-   "design": "grid"
-  },
-  {
    "id": 667,
    "question": "In what year was the first Cairo International Film Festival held?",
    "options": [
@@ -10673,22 +9665,6 @@
    "difficulty": 6,
    "emoji": "🎬",
    "design": "bubbles"
-  },
-  {
-   "id": 668,
-   "question": "'Paranormal' (Ma Waraa El Tabiaa) is based on the book series of which author?",
-   "options": [
-    "Nabil Farouk",
-    "Ahmed Mourad",
-    "Mohamed Sadek",
-    "Ahmed Khaled Tawfik"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Ahmed Khaled Tawfik. It was directed by Amr Salama.",
-   "category": "Filmmakers",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "neon"
   },
   {
    "id": 669,
@@ -10721,22 +9697,6 @@
    "difficulty": 3,
    "emoji": "🎬",
    "design": "stadium"
-  },
-  {
-   "id": 671,
-   "question": "Where does most of 'Terrorism and Kebab' take place?",
-   "options": [
-    "The Mogamma building in Tahrir",
-    "Cairo's main railway station",
-    "Cairo Airport",
-    "The Citadel"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: The Mogamma building in Tahrir. The hero takes hostages inside the famous government building in Tahrir Square.",
-   "category": "Filmmakers",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "comic"
   },
   {
    "id": 672,
@@ -10867,22 +9827,6 @@
    "design": "comic"
   },
   {
-   "id": 680,
-   "question": "Who sang the theme of the cartoon 'Bakkar'?",
-   "options": [
-    "Ali El-Haggar",
-    "Mohamed Mounir",
-    "Mohamed El-Helw",
-    "Medhat Saleh"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Mohamed Mounir. An Egyptian cartoon aired in Ramadan.",
-   "category": "Kids & Fawazeer",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "poster"
-  },
-  {
    "id": 681,
    "question": "In \"Welad El-Am\", who played the enemy intelligence officer?",
    "options": [
@@ -10963,22 +9907,6 @@
    "design": "cards"
   },
   {
-   "id": 686,
-   "question": "What is the name of the soldier Ahmed Zaki played in El-Baree (The Innocent)?",
-   "options": [
-    "Ahmed Sabe' El-Leil",
-    "Hassan Hodhod",
-    "Montaser",
-    "Yehia El-Manqabady"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Ahmed Sabe' El-Leil. El-Baree (1986), directed by Atef El-Tayeb.",
-   "category": "Stars",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "stadium"
-  },
-  {
    "id": 687,
    "question": "Which actor was in the cast of \"Sleepless Nights\"?",
    "options": [
@@ -11025,22 +9953,6 @@
    "difficulty": 6,
    "emoji": "🎬",
    "design": "polaroid"
-  },
-  {
-   "id": 690,
-   "question": "Who wrote the novel \"El-Feel El-Azraq\", later adapted for the screen?",
-   "options": [
-    "Alaa Al Aswany",
-    "Ahmed Mourad",
-    "Youssef Ziedan",
-    "Belal Fadl"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Ahmed Mourad. He also wrote \"1919\", which became the film \"Kira & El Gin\".",
-   "category": "Filmmakers",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "grid"
   },
   {
    "id": 691,
@@ -11139,22 +10051,6 @@
    "design": "poster"
   },
   {
-   "id": 697,
-   "question": "'Ismailia Back and Forth' (1997), which launched the new comedy wave, starred:",
-   "options": [
-    "Adel Imam and Said Saleh",
-    "Ahmed Helmy and Mona Zaki",
-    "Mohamed Fouad and Mohamed Henedy",
-    "Alaa Wali El-Din and Ashraf Abdel Baky"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: Mohamed Fouad and Mohamed Henedy. It broke box-office records and launched Henedy's stardom.",
-   "category": "Filmmakers",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "polaroid"
-  },
-  {
    "id": 698,
    "question": "What was Umm Kulthum's last film?",
    "options": [
@@ -11169,38 +10065,6 @@
    "difficulty": 4,
    "emoji": "🎬",
    "design": "grid"
-  },
-  {
-   "id": 699,
-   "question": "The line 'Etris's marriage to Fouada is void' comes from which film?",
-   "options": [
-    "The Land",
-    "The Second Wife",
-    "A Touch of Fear",
-    "The Nightingale's Prayer"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: A Touch of Fear. The villagers chant it in the film.",
-   "category": "Famous Lines",
-   "difficulty": 2,
-   "emoji": "🎬",
-   "design": "bubbles"
-  },
-  {
-   "id": 700,
-   "question": "Who played the corrupt policeman Hatem in \"Chaos\" (Heya Fawda)?",
-   "options": [
-    "Khaled El-Sawy",
-    "Khaled Saleh",
-    "Mahmoud Hemeida",
-    "Bassem Samra"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Khaled Saleh. Chahine's last film, co-directed with Khaled Youssef.",
-   "category": "Stars",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "neon"
   },
   {
    "id": 701,
@@ -11251,22 +10115,6 @@
    "design": "comic"
   },
   {
-   "id": 704,
-   "question": "\"The Yacoubian Building\" is based on a novel by which writer?",
-   "options": [
-    "Naguib Mahfouz",
-    "Youssef El-Qaid",
-    "Alaa Al Aswany",
-    "Gamal El-Ghitani"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: Alaa Al Aswany. Wahid Hamed wrote the screenplay.",
-   "category": "Filmmakers",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "poster"
-  },
-  {
    "id": 705,
    "question": "What character did Naguib el-Rihani play in 'Ghazal al-Banat'?",
    "options": [
@@ -11299,22 +10147,6 @@
    "design": "grid"
   },
   {
-   "id": 707,
-   "question": "Who played Mohamed Abu Swelam in 'The Land'?",
-   "options": [
-    "Ezzat El-Alayli",
-    "Mahmoud El-Meligy",
-    "Hamdy Ahmed",
-    "Yehia Shahin"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Mahmoud El-Meligy. El-Meligy's final scene clinging to his land is famous.",
-   "category": "Filmmakers",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "bubbles"
-  },
-  {
    "id": 708,
    "question": "Who was Naguib el-Rihani's best-known writing partner for the stage?",
    "options": [
@@ -11345,22 +10177,6 @@
    "difficulty": 3,
    "emoji": "🎬",
    "design": "cards"
-  },
-  {
-   "id": 710,
-   "question": "Who starred in \"El-Nazer\" (The Headmaster)?",
-   "options": [
-    "Mohamed Henedy",
-    "Hany Ramzy",
-    "Alaa Wali El-Din",
-    "Ahmed Adam"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: Alaa Wali El-Din. Sherif Arafa directed it in 2000.",
-   "category": "Stars",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "stadium"
   },
   {
    "id": 711,
@@ -11459,22 +10275,6 @@
    "design": "neon"
   },
   {
-   "id": 717,
-   "question": "\"Omar wa Salma\" (2007) stars Tamer Hosny and...?",
-   "options": [
-    "Mona Zaki",
-    "Mai Ezz El-Din",
-    "Yasmine Abdel Aziz",
-    "Donia Samir Ghanem"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Mai Ezz El-Din. It was followed by two more parts.",
-   "category": "Egyptian Films",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "cards"
-  },
-  {
    "id": 718,
    "question": "Who played Youssef, Sheikh Hosny's son, in \"El Kit Kat\"?",
    "options": [
@@ -11505,38 +10305,6 @@
    "difficulty": 6,
    "emoji": "🎬",
    "design": "comic"
-  },
-  {
-   "id": 720,
-   "question": "Which director is associated with the Fawazeer of Nelly, Sherihan and Fatoota?",
-   "options": [
-    "Mohamed Fadel",
-    "Ismail Abdel Hafiz",
-    "Hussein Kamal",
-    "Fahmy Abdel Hamid"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Fahmy Abdel Hamid. He is seen as the pioneer of TV Fawazeer.",
-   "category": "Kids & Fawazeer",
-   "difficulty": 6,
-   "emoji": "🎬",
-   "design": "poster"
-  },
-  {
-   "id": 721,
-   "question": "What was the first Egyptian talking film (1932), starring Youssef Wahbi?",
-   "options": [
-    "Zeinab",
-    "The White Rose",
-    "Laila",
-    "Awlad al-Zawat (Sons of Aristocrats)"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Awlad al-Zawat (Sons of Aristocrats). Awlad al-Zawat, directed by Mohamed Karim, is regarded as the first Egyptian talkie.",
-   "category": "Cinema History",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "polaroid"
   },
   {
    "id": 722,
@@ -11619,22 +10387,6 @@
    "design": "stadium"
   },
   {
-   "id": 727,
-   "question": "In \"Asef ala El-Izaag\", who played Ahmed Helmy's father?",
-   "options": [
-    "Hassan Hosny",
-    "Mahmoud Hemida",
-    "Salah Abdallah",
-    "Ezzat Abou Ouf"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Mahmoud Hemida. The film was directed by Khaled Marei (2008).",
-   "category": "Stars",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "comic"
-  },
-  {
    "id": 728,
    "question": "Who founded Studio Misr?",
    "options": [
@@ -11649,22 +10401,6 @@
    "difficulty": 2,
    "emoji": "🎬",
    "design": "poster"
-  },
-  {
-   "id": 729,
-   "question": "Who played Saladin in El-Naser Salah El-Din?",
-   "options": [
-    "Ahmed Mazhar",
-    "Salah Zulfikar",
-    "Omar Sharif",
-    "Rushdy Abaza"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Ahmed Mazhar. El-Naser Salah El-Din (1963), by Youssef Chahine.",
-   "category": "Stars",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "polaroid"
   },
   {
    "id": 730,
@@ -11731,22 +10467,6 @@
    "design": "cards"
   },
   {
-   "id": 734,
-   "question": "What is the real name of 'Mama Nagwa'?",
-   "options": [
-    "Nagwa Fouad",
-    "Nagwa Sultan",
-    "Nagwa Ibrahim",
-    "Nagwa Abdallah"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: Nagwa Ibrahim. An Egyptian presenter and actress.",
-   "category": "Kids & Fawazeer",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "stadium"
-  },
-  {
    "id": 735,
    "question": "Who co-starred with Ahmed Zaki in the series 'Howa we Heya'?",
    "options": [
@@ -11761,22 +10481,6 @@
    "difficulty": 6,
    "emoji": "🎬",
    "design": "comic"
-  },
-  {
-   "id": 736,
-   "question": "What is the third and final part of Naguib Mahfouz's trilogy that was filmed?",
-   "options": [
-    "Palace Walk",
-    "Palace of Desire",
-    "The Harafish",
-    "Sugar Street (Al-Sukkariya)"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Sugar Street (Al-Sukkariya). The trilogy: Palace Walk, Palace of Desire, then Sugar Street.",
-   "category": "Egyptian Films",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "poster"
   },
   {
    "id": 737,
@@ -11907,38 +10611,6 @@
    "design": "poster"
   },
   {
-   "id": 745,
-   "question": "Who was called 'The Harp of Arabic Song'?",
-   "options": [
-    "Shadia",
-    "Umm Kulthum",
-    "Layla Murad",
-    "Nagat El Saghira"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: Layla Murad. She was one of the great stars of musical cinema.",
-   "category": "Stars",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "polaroid"
-  },
-  {
-   "id": 746,
-   "question": "Which dancer co-starred with Farid al-Atrash in films such as 'Love of My Life' and 'Lady Ghost'?",
-   "options": [
-    "Tahia Carioca",
-    "Samia Gamal",
-    "Naima Akef",
-    "Hind Rostom"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Samia Gamal. They were a famous screen duo in the 1940s.",
-   "category": "Musical Cinema",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "grid"
-  },
-  {
    "id": 747,
    "question": "Who directed the 'El Ekhteyar' series?",
    "options": [
@@ -11985,38 +10657,6 @@
    "difficulty": 5,
    "emoji": "🎬",
    "design": "cards"
-  },
-  {
-   "id": 750,
-   "question": "Who wrote the song lyrics of 'Khally Balak min Zouzou'?",
-   "options": [
-    "Salah Jahin",
-    "Ahmed Rami",
-    "Mamoun El-Shennawy",
-    "Hussein El-Sayed"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Salah Jahin. Including 'Ya Wad ya Te'il'.",
-   "category": "Musical Cinema",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "stadium"
-  },
-  {
-   "id": 751,
-   "question": "Who played \"Abdel Malek Zarzour\" in \"Ibrahim El-Abyad\"?",
-   "options": [
-    "Mahmoud Abdel Aziz",
-    "Nour El-Sherif",
-    "Amr Waked",
-    "Khaled Saleh"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Mahmoud Abdel Aziz. One of the most famous roles of his later years.",
-   "category": "Stars",
-   "difficulty": 6,
-   "emoji": "🎬",
-   "design": "comic"
   },
   {
    "id": 752,
@@ -12113,22 +10753,6 @@
    "difficulty": 2,
    "emoji": "🎬",
    "design": "cards"
-  },
-  {
-   "id": 758,
-   "question": "Who was the star of the children's fawazeer 'Amo Fouad'?",
-   "options": [
-    "Samir Ghanem",
-    "Yehia El-Fakharany",
-    "Fouad El-Mohandes",
-    "Mohamed Sobhy"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: Fouad El-Mohandes. His name became linked with children in Ramadan.",
-   "category": "Kids & Fawazeer",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "stadium"
   },
   {
    "id": 759,
@@ -12259,38 +10883,6 @@
    "design": "stadium"
   },
   {
-   "id": 767,
-   "question": "Which famous character did Mohamed Saad first play in El-Nazer?",
-   "options": [
-    "Okal",
-    "Katkout",
-    "El-Limby",
-    "Booha"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: El-Limby. El-Limby first appeared in El-Nazer (2000).",
-   "category": "Stars",
-   "difficulty": 2,
-   "emoji": "🎬",
-   "design": "comic"
-  },
-  {
-   "id": 768,
-   "question": "Who directed \"Saidi fi El-Gamaa El-Amrikia\"?",
-   "options": [
-    "Sherif Arafa",
-    "Wael Ihsan",
-    "Tarek El-Eryan",
-    "Said Hamed"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Said Hamed. He also directed \"Hammam fi Amsterdam\".",
-   "category": "Filmmakers",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "poster"
-  },
-  {
    "id": 769,
    "question": "What was the comedy trio of Samir Ghanem, George Sidhom and El-Deif Ahmed called?",
    "options": [
@@ -12355,38 +10947,6 @@
    "design": "neon"
   },
   {
-   "id": 773,
-   "question": "Who starred in the film \"El-Nazer\" (2000)?",
-   "options": [
-    "Mohamed Henedy",
-    "Hany Ramzy",
-    "Ashraf Abdel Baky",
-    "Alaa Wali El-Din"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Alaa Wali El-Din. It was directed by Sherif Arafa.",
-   "category": "Egyptian Films",
-   "difficulty": 2,
-   "emoji": "🎬",
-   "design": "cards"
-  },
-  {
-   "id": 774,
-   "question": "Who wrote the film 'The Terrorist' (1994), starring Adel Imam?",
-   "options": [
-    "Wahid Hamed",
-    "Lenin El-Ramly",
-    "Youssef Maaty",
-    "Mahfouz Abdel Rahman"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Lenin El-Ramly. Lenin El-Ramly wrote it; Nader Galal directed.",
-   "category": "Egyptian Films",
-   "difficulty": 6,
-   "emoji": "🎬",
-   "design": "stadium"
-  },
-  {
    "id": 775,
    "question": "'The Empire of M' (1972), starring Faten Hamama, is based on a story by:",
    "options": [
@@ -12401,22 +10961,6 @@
    "difficulty": 5,
    "emoji": "🎬",
    "design": "comic"
-  },
-  {
-   "id": 776,
-   "question": "In which year was the El Gouna Film Festival launched?",
-   "options": [
-    "2017",
-    "2010",
-    "2005",
-    "2021"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: 2017. Founded by Naguib and Samih Sawiris in El Gouna on the Red Sea.",
-   "category": "Cinema History",
-   "difficulty": 6,
-   "emoji": "🎬",
-   "design": "poster"
   },
   {
    "id": 777,
@@ -12481,38 +11025,6 @@
    "difficulty": 5,
    "emoji": "🎬",
    "design": "neon"
-  },
-  {
-   "id": 781,
-   "question": "Who played the farmer 'Mohamed Abu Swelam' in 'The Land'?",
-   "options": [
-    "Farid Shawqi",
-    "Ezzat El Alaili",
-    "Yehia Chahine",
-    "Mahmoud el-Meleigy"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Mahmoud el-Meleigy. His final scene, dragged across his land, is one of Egyptian cinema's most famous.",
-   "category": "Egyptian Films",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "cards"
-  },
-  {
-   "id": 782,
-   "question": "Which character did Adel Imam play in \"Omaret Yacoubian\" (The Yacoubian Building)?",
-   "options": [
-    "Taha El-Shazly",
-    "Zaki El-Dessouky",
-    "Hatem Rasheed",
-    "El-Hag Azzam"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Zaki El-Dessouky. The film is based on Alaa Al Aswany's novel (2006).",
-   "category": "Stars",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "stadium"
   },
   {
    "id": 783,
@@ -12641,38 +11153,6 @@
    "difficulty": 7,
    "emoji": "🎬",
    "design": "stadium"
-  },
-  {
-   "id": 791,
-   "question": "What was Studio Misr's first film (1936), starring Umm Kulthum?",
-   "options": [
-    "Wedad",
-    "Fatma",
-    "Salama",
-    "Dananir"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Wedad. Wedad was Studio Misr's first production and Umm Kulthum's first film.",
-   "category": "Cinema History",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "comic"
-  },
-  {
-   "id": 792,
-   "question": "Who played 'Hamida' in 'Midaq Alley' (1963)?",
-   "options": [
-    "Soad Hosny",
-    "Shadia",
-    "Hind Rostom",
-    "Nadia Lutfi"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Shadia. From Naguib Mahfouz's novel.",
-   "category": "Egyptian Films",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "poster"
   },
   {
    "id": 793,
@@ -12851,22 +11331,6 @@
    "design": "bubbles"
   },
   {
-   "id": 804,
-   "question": "In the film \"El-Mansy\", what is Adel Imam's job?",
-   "options": [
-    "Building doorman",
-    "Taxi driver",
-    "Archive clerk",
-    "Railway switchman"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Railway switchman. The film stars Adel Imam and Yousra (1993).",
-   "category": "Stars",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "neon"
-  },
-  {
    "id": 805,
    "question": "Who directed 'Taht El Saytara'?",
    "options": [
@@ -12881,54 +11345,6 @@
    "difficulty": 6,
    "emoji": "🎬",
    "design": "cards"
-  },
-  {
-   "id": 806,
-   "question": "\"El Kit Kat\" is based on the novel \"The Heron\" by which writer?",
-   "options": [
-    "Ibrahim Aslan",
-    "Naguib Mahfouz",
-    "Youssef Idris",
-    "Khairy Shalaby"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Ibrahim Aslan. The story is set in the Kit Kat district of Imbaba.",
-   "category": "Filmmakers",
-   "difficulty": 6,
-   "emoji": "🎬",
-   "design": "stadium"
-  },
-  {
-   "id": 807,
-   "question": "What is Ahmed El-Sakka's character's name in \"El-Gezira\"?",
-   "options": [
-    "Ibrahim El-Abyad",
-    "Tito",
-    "Mansour El-Hefny",
-    "Reda Rizk"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: Mansour El-Hefny. Directed by Sherif Arafa (2007).",
-   "category": "Stars",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "comic"
-  },
-  {
-   "id": 808,
-   "question": "Who played 'Said Mahran' in 'The Thief and the Dogs' (1962)?",
-   "options": [
-    "Shukry Sarhan",
-    "Kamal el-Shennawi",
-    "Farid Shawqi",
-    "Mahmoud Morsi"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Shukry Sarhan. From Naguib Mahfouz's novel, directed by Kamal El Sheikh.",
-   "category": "Egyptian Films",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "poster"
   },
   {
    "id": 809,
@@ -12979,22 +11395,6 @@
    "design": "bubbles"
   },
   {
-   "id": 812,
-   "question": "Who played Saladin in Youssef Chahine's 'Saladin the Victorious'?",
-   "options": [
-    "Rushdy Abaza",
-    "Omar Sharif",
-    "Ahmed Mazhar",
-    "Salah Zulfikar"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: Ahmed Mazhar. Ahmed Mazhar played Saladin in the 1963 film.",
-   "category": "Filmmakers",
-   "difficulty": 2,
-   "emoji": "🎬",
-   "design": "neon"
-  },
-  {
    "id": 813,
    "question": "What was Abdel Halim Hafez's last film?",
    "options": [
@@ -13009,38 +11409,6 @@
    "difficulty": 3,
    "emoji": "🎬",
    "design": "cards"
-  },
-  {
-   "id": 814,
-   "question": "Who played \"Ram\" in Youssef Chahine's \"The Emigrant\" (El-Mohager)?",
-   "options": [
-    "Hany Salama",
-    "Khaled El-Nabawy",
-    "Ahmed Ezz",
-    "Mahmoud Hemeida"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Khaled El-Nabawy. The film was released in 1994.",
-   "category": "Stars",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "stadium"
-  },
-  {
-   "id": 815,
-   "question": "'Feathers', winner of the Critics' Week Grand Prize at Cannes 2021, was directed by:",
-   "options": [
-    "A.B. Shawky",
-    "Omar El-Zohairy",
-    "Yousry Nasrallah",
-    "Tamer El-Said"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Omar El-Zohairy. Feathers is about a father turned into a chicken by a magic trick.",
-   "category": "Filmmakers",
-   "difficulty": 7,
-   "emoji": "🎬",
-   "design": "comic"
   },
   {
    "id": 816,
@@ -13139,22 +11507,6 @@
    "design": "cards"
   },
   {
-   "id": 822,
-   "question": "Which actor did Layla Murad marry and make many films with?",
-   "options": [
-    "Hussein Sedki",
-    "Yehia Shahin",
-    "Anwar Wagdi",
-    "Emad Hamdy"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: Anwar Wagdi. Including 'Layla Bint al-Fuqaraa' and 'Ghazal al-Banat'.",
-   "category": "Musical Cinema",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "stadium"
-  },
-  {
    "id": 823,
    "question": "Abdel Halim Hafez's last film, 'My Father Up the Tree' (1969), is based on a story by:",
    "options": [
@@ -13249,22 +11601,6 @@
    "difficulty": 3,
    "emoji": "🎬",
    "design": "neon"
-  },
-  {
-   "id": 829,
-   "question": "What was Omar Sharif's first film?",
-   "options": [
-    "Struggle in the Valley",
-    "Struggle on the Pier",
-    "Our Best Days",
-    "A Man in Our House"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Struggle in the Valley. Opposite Faten Hamama, directed by Youssef Chahine in 1954.",
-   "category": "Stars",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "cards"
   },
   {
    "id": 830,
@@ -13411,38 +11747,6 @@
    "design": "stadium"
   },
   {
-   "id": 839,
-   "question": "The novel 'The Yacoubian Building', filmed in 2006, was written by:",
-   "options": [
-    "Ahmed Mourad",
-    "Alaa Al-Aswany",
-    "Bahaa Taher",
-    "Khaled Al-Khamissi"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Alaa Al-Aswany. Alaa Al-Aswany's novel came out in 2002 and was widely read.",
-   "category": "Egyptian Films",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "comic"
-  },
-  {
-   "id": 840,
-   "question": "Who wrote the series 'Raafat El-Haggan'?",
-   "options": [
-    "Osama Anwar Okasha",
-    "Wahid Hamed",
-    "Mohamed Safaa Amer",
-    "Saleh Morsi"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Saleh Morsi. Saleh Morsi was known for espionage literature.",
-   "category": "Filmmakers",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "poster"
-  },
-  {
    "id": 841,
    "question": "In \"Ayez Haqqi\", the hero demands to sell...?",
    "options": [
@@ -13507,22 +11811,6 @@
    "design": "neon"
   },
   {
-   "id": 845,
-   "question": "Who wrote \"The Embassy in the Building\"?",
-   "options": [
-    "Lenin El-Ramly",
-    "Wahid Hamed",
-    "Belal Fadl",
-    "Youssef Maaty"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Youssef Maaty. Amr Arafa directed it.",
-   "category": "Filmmakers",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "cards"
-  },
-  {
    "id": 846,
    "question": "Who were the two leads of 'Nelly we Sherihan' (2016)?",
    "options": [
@@ -13569,38 +11857,6 @@
    "difficulty": 7,
    "emoji": "🎬",
    "design": "poster"
-  },
-  {
-   "id": 849,
-   "question": "Who played the headmaster in the play \"Madraset El-Moshaghbeen\"?",
-   "options": [
-    "Hassan Mostafa",
-    "Abdel Moneim Madbouly",
-    "Said Saleh",
-    "Younes Shalaby"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Hassan Mostafa. The cast included Adel Imam, Said Saleh, Ahmed Zaki and Younes Shalaby.",
-   "category": "Theatre",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "polaroid"
-  },
-  {
-   "id": 850,
-   "question": "Which singer starred in 'Ismailia Back and Forth' (Ismailia Rayeh Gai)?",
-   "options": [
-    "Amr Diab",
-    "Hany Shaker",
-    "Mohamed Fouad",
-    "Mohamed Mounir"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: Mohamed Fouad. Released in 1997, co-starring Mohamed Henedy.",
-   "category": "Egyptian Films",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "grid"
   },
   {
    "id": 851,
@@ -13699,22 +11955,6 @@
    "design": "poster"
   },
   {
-   "id": 857,
-   "question": "How many characters does Ahmed Helmy play in \"Keda Reda\"?",
-   "options": [
-    "Two brothers",
-    "Four",
-    "Three triplet brothers",
-    "Five"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: Three triplet brothers. The three brothers pose as one man in public.",
-   "category": "Egyptian Films",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "polaroid"
-  },
-  {
    "id": 858,
    "question": "Who were the two female leads with Abdel Halim in 'Abi Fawq al-Shagara'?",
    "options": [
@@ -13745,38 +11985,6 @@
    "difficulty": 6,
    "emoji": "🎬",
    "design": "bubbles"
-  },
-  {
-   "id": 860,
-   "question": "Who directed 'The Bus Driver' (1982), starring Nour El-Sherif?",
-   "options": [
-    "Mohamed Khan",
-    "Khairy Beshara",
-    "Raafat El-Mihi",
-    "Atef El-Tayeb"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Atef El-Tayeb. The Bus Driver is a key film of the New Realism movement.",
-   "category": "Filmmakers",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "neon"
-  },
-  {
-   "id": 861,
-   "question": "Which actor was called 'Beast of the Screen' and 'King of the Terso'?",
-   "options": [
-    "Shoukry Sarhan",
-    "Mahmoud El-Meliguy",
-    "Ahmed Ramzy",
-    "Farid Shawqi"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Farid Shawqi. Farid Shawqi was hugely popular with the cheap-seat ('terso') audience.",
-   "category": "Stars",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "cards"
   },
   {
    "id": 862,
@@ -13811,22 +12019,6 @@
    "design": "comic"
   },
   {
-   "id": 864,
-   "question": "What role did Mahmoud Abdel Aziz play in El-Kit Kat?",
-   "options": [
-    "Sheikh Hosny, the blind man",
-    "Mansour El-Hefny",
-    "Abdel Malek Zarzour",
-    "Raafat El-Haggan"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Sheikh Hosny, the blind man. El-Kit Kat (1991) by Daoud Abdel Sayed.",
-   "category": "Stars",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "poster"
-  },
-  {
    "id": 865,
    "question": "Who starred in the series 'El-Daly'?",
    "options": [
@@ -13843,22 +12035,6 @@
    "design": "polaroid"
   },
   {
-   "id": 866,
-   "question": "Who directed 'Return My Heart' (Rodda Qalbi, 1957)?",
-   "options": [
-    "Ezz El-Dine Zulficar",
-    "Hassan al-Imam",
-    "Ahmed Badrakhan",
-    "Kamal El-Sheikh"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Ezz El-Dine Zulficar. Ezz El-Dine Zulficar directed it from Youssef El-Sebai's novel.",
-   "category": "Filmmakers",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "grid"
-  },
-  {
    "id": 867,
    "question": "Who played Hassan al-Banna in the first part of 'El Gamaa'?",
    "options": [
@@ -13873,70 +12049,6 @@
    "difficulty": 6,
    "emoji": "🎬",
    "design": "bubbles"
-  },
-  {
-   "id": 868,
-   "question": "Which classic play did Yehia El-Fakharany famously stage at the National Theatre?",
-   "options": [
-    "King Lear",
-    "Macbeth",
-    "Hamlet",
-    "Othello"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: King Lear. He has staged Shakespeare's King Lear more than once.",
-   "category": "Theatre",
-   "difficulty": 6,
-   "emoji": "🎬",
-   "design": "neon"
-  },
-  {
-   "id": 869,
-   "question": "Which film brought together Amr Diab and Omar Sharif?",
-   "options": [
-    "Ice Cream fi Gleem",
-    "Dehk w Le'b w Gad w Hob",
-    "El-Afareet",
-    "Omar wa Salma"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Dehk w Le'b w Gad w Hob. Released in 1993, with Yousra.",
-   "category": "Musical Cinema",
-   "difficulty": 6,
-   "emoji": "🎬",
-   "design": "cards"
-  },
-  {
-   "id": 870,
-   "question": "In which play did Adel Imam play a servant in a rich household?",
-   "options": [
-    "Bodyguard",
-    "El-Wad Sayed El-Shaghal",
-    "El-Zaeem",
-    "Madraset El-Moshaghbeen"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: El-Wad Sayed El-Shaghal. One of his most famous plays.",
-   "category": "Theatre",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "stadium"
-  },
-  {
-   "id": 871,
-   "question": "Who directed 'Terrorism and Kebab' (1992), starring Adel Imam?",
-   "options": [
-    "Nader Galal",
-    "Samir Seif",
-    "Raafat El-Mihi",
-    "Sherif Arafa"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Sherif Arafa. Written by Wahid Hamed, it is set inside the Mogamma building in Tahrir.",
-   "category": "Filmmakers",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "comic"
   },
   {
    "id": 872,
@@ -14003,38 +12115,6 @@
    "design": "bubbles"
   },
   {
-   "id": 876,
-   "question": "What was Mohamed Abdel Wahab's first film as a star (1933)?",
-   "options": [
-    "Long Live Love",
-    "Tears of Love",
-    "The White Rose",
-    "A Bullet in the Heart"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: The White Rose. The White Rose, directed by Mohamed Karim, was Abdel Wahab's first film.",
-   "category": "Cinema History",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "neon"
-  },
-  {
-   "id": 877,
-   "question": "Who directed 'Chitchat on the Nile' (1971)?",
-   "options": [
-    "Kamal El Sheikh",
-    "Salah Abu Seif",
-    "Hussein Kamal",
-    "Hassan al-Imam"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: Hussein Kamal. From Naguib Mahfouz's novel, starring Emad Hamdi.",
-   "category": "Filmmakers",
-   "difficulty": 7,
-   "emoji": "🎬",
-   "design": "cards"
-  },
-  {
    "id": 878,
    "question": "Which singer starred in \"Ice Cream in Gleem\"?",
    "options": [
@@ -14097,22 +12177,6 @@
    "difficulty": 5,
    "emoji": "🎬",
    "design": "polaroid"
-  },
-  {
-   "id": 882,
-   "question": "The film 'El Feel El Azraq' (The Blue Elephant) is based on a novel by whom?",
-   "options": [
-    "Ahmed Khaled Tawfik",
-    "Ahmed Mourad",
-    "Mohamed Sadek",
-    "Alaa Al Aswany"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Ahmed Mourad. Marwan Hamed adapted the novel.",
-   "category": "Egyptian Films",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "grid"
   },
   {
    "id": 883,
@@ -14179,22 +12243,6 @@
    "design": "stadium"
   },
   {
-   "id": 887,
-   "question": "The novel 'Return My Heart', made into a famous film about the July Revolution, was written by:",
-   "options": [
-    "Ihsan Abdel Quddous",
-    "Youssef El-Sebai",
-    "Naguib Mahfouz",
-    "Abdel Rahman al-Sharqawi"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Youssef El-Sebai. Youssef El-Sebai wrote it; it follows Ali and Engy.",
-   "category": "Egyptian Films",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "comic"
-  },
-  {
    "id": 888,
    "question": "Which singer is Soad Hosny's sister?",
    "options": [
@@ -14209,22 +12257,6 @@
    "difficulty": 3,
    "emoji": "🎬",
    "design": "poster"
-  },
-  {
-   "id": 889,
-   "question": "Who directed 'Kit Kat', in which Mahmoud Abdel Aziz played Sheikh Hosny?",
-   "options": [
-    "Khairy Beshara",
-    "Daoud Abdel Sayed",
-    "Atef El-Tayeb",
-    "Raafat El-Mihi"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Daoud Abdel Sayed. The blind Sheikh Hosny is one of Egyptian cinema's most famous characters.",
-   "category": "Filmmakers",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "polaroid"
   },
   {
    "id": 890,
@@ -14257,22 +12289,6 @@
    "difficulty": 5,
    "emoji": "🎬",
    "design": "bubbles"
-  },
-  {
-   "id": 892,
-   "question": "Who starred in the film \"Saidi fi El-Gamaa El-Amrikia\" (An Upper Egyptian at the AUC)?",
-   "options": [
-    "Mohamed Saad",
-    "Mohamed Henedy",
-    "Hany Ramzy",
-    "Alaa Wali El-Din"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Mohamed Henedy. It was released in 1998 and broke box-office records at the time.",
-   "category": "Egyptian Films",
-   "difficulty": 2,
-   "emoji": "🎬",
-   "design": "neon"
   },
   {
    "id": 893,
@@ -14323,38 +12339,6 @@
    "design": "comic"
   },
   {
-   "id": 896,
-   "question": "Faten Hamama first appeared as a child in an Abdel Wahab film. Which one?",
-   "options": [
-    "Al-Warda al-Bayda",
-    "Domou' al-Hob",
-    "Rasasa fil Qalb",
-    "Youm Saeed"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Youm Saeed. It was released in 1940.",
-   "category": "Kids & Fawazeer",
-   "difficulty": 6,
-   "emoji": "🎬",
-   "design": "poster"
-  },
-  {
-   "id": 897,
-   "question": "Who directed 'Khally Balak min Zouzou'?",
-   "options": [
-    "Hussein Kamal",
-    "Hassan El-Imam",
-    "Salah Abu Seif",
-    "Youssef Chahine"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Hassan El-Imam. He was known for melodramas and musicals.",
-   "category": "Musical Cinema",
-   "difficulty": 6,
-   "emoji": "🎬",
-   "design": "polaroid"
-  },
-  {
    "id": 898,
    "question": "Faten Hamama first appeared as a child in Yom Saeed opposite which singer?",
    "options": [
@@ -14387,54 +12371,6 @@
    "design": "bubbles"
   },
   {
-   "id": 900,
-   "question": "'Kira wel Gin' is based on the novel '1919' by which author?",
-   "options": [
-    "Ezzedine Choukri Fishere",
-    "Ahmed Mourad",
-    "Alaa Al Aswany",
-    "Youssef Ziedan"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Ahmed Mourad. Directed by Marwan Hamed.",
-   "category": "Egyptian Films",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "neon"
-  },
-  {
-   "id": 901,
-   "question": "Who is famous for the exclamation 'Ya Lel-Hol!'?",
-   "options": [
-    "Youssef Wahbi",
-    "Hussein Riad",
-    "Zaki Rostom",
-    "Naguib El-Rihani"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Youssef Wahbi. The phrase is tied to Youssef Wahbi.",
-   "category": "Famous Lines",
-   "difficulty": 2,
-   "emoji": "🎬",
-   "design": "cards"
-  },
-  {
-   "id": 902,
-   "question": "What is the name of Bakkar's goat in the Egyptian cartoon?",
-   "options": [
-    "Rashida",
-    "Zeinab",
-    "Fathiya",
-    "Saniya"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Rashida. Bakkar is a Nubian boy from southern Egypt.",
-   "category": "Kids & Fawazeer",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "stadium"
-  },
-  {
    "id": 903,
    "question": "What does Masry Sayed El-Araby return to Egypt carrying in \"Black Honey\"?",
    "options": [
@@ -14449,22 +12385,6 @@
    "difficulty": 4,
    "emoji": "🎬",
    "design": "comic"
-  },
-  {
-   "id": 904,
-   "question": "Which actor was nicknamed 'the Mayor of Drama' for his role in 'Layali El-Helmeya'?",
-   "options": [
-    "Salah El-Saadany",
-    "Salah Zulfikar",
-    "Ezzat El-Alaily",
-    "Mahmoud El-Gendy"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Salah El-Saadany. Because of the role of Omda Soliman Ghanem.",
-   "category": "Egyptian Drama",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "poster"
   },
   {
    "id": 905,
@@ -14529,22 +12449,6 @@
    "difficulty": 1,
    "emoji": "🎬",
    "design": "neon"
-  },
-  {
-   "id": 909,
-   "question": "Which actress is Ahmed Helmy's wife?",
-   "options": [
-    "Mona Zaki",
-    "Yasmine Abdel Aziz",
-    "Menna Shalaby",
-    "Hanan Turk"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Mona Zaki. They married in 2002.",
-   "category": "Stars",
-   "difficulty": 2,
-   "emoji": "🎬",
-   "design": "cards"
   },
   {
    "id": 910,
@@ -14627,38 +12531,6 @@
    "design": "grid"
   },
   {
-   "id": 915,
-   "question": "Who founded Studio Misr (1935)?",
-   "options": [
-    "Mohamed Karim",
-    "Youssef Wahbi",
-    "Aziza Amir",
-    "Talaat Harb"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Talaat Harb. He was the founder of Banque Misr.",
-   "category": "Cinema History",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "bubbles"
-  },
-  {
-   "id": 916,
-   "question": "What is Timour's job, played by Ahmed El-Sakka, in \"Timour and Shafika\"?",
-   "options": [
-    "Traffic officer",
-    "Bodyguard to a woman minister",
-    "Pilot",
-    "Football coach"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Bodyguard to a woman minister. Mona Zaki played the minister Shafika.",
-   "category": "Egyptian Films",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "neon"
-  },
-  {
    "id": 917,
    "question": "Which actress was called the 'Darling (Dalou'a) of Egyptian cinema'?",
    "options": [
@@ -14707,22 +12579,6 @@
    "design": "comic"
   },
   {
-   "id": 920,
-   "question": "Who directed the play 'Madrasat al-Mushaghibin'?",
-   "options": [
-    "Samir El-Asfoury",
-    "Sherif Arafa",
-    "Galal El-Sharqawy",
-    "Hussein Kamal"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: Galal El-Sharqawy. He is one of Egypt's leading stage directors.",
-   "category": "Theatre",
-   "difficulty": 7,
-   "emoji": "🎬",
-   "design": "poster"
-  },
-  {
    "id": 921,
    "question": "Who were the two leads of 'Nasl El Aghrab' (2021)?",
    "options": [
@@ -14737,22 +12593,6 @@
    "difficulty": 4,
    "emoji": "🎬",
    "design": "polaroid"
-  },
-  {
-   "id": 922,
-   "question": "The story of 'The Sin' (Al-Haram) was written by:",
-   "options": [
-    "Youssef Idris",
-    "Yahya Haqqi",
-    "Naguib Mahfouz",
-    "Ihsan Abdel Quddous"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Youssef Idris. Youssef Idris was a master of the short story.",
-   "category": "Egyptian Films",
-   "difficulty": 6,
-   "emoji": "🎬",
-   "design": "grid"
   },
   {
    "id": 923,
@@ -14801,22 +12641,6 @@
    "difficulty": 2,
    "emoji": "🎬",
    "design": "cards"
-  },
-  {
-   "id": 926,
-   "question": "What is the name of the village where 'El Kabeer Awi' takes place?",
-   "options": [
-    "Kafr Delhab",
-    "El Mazarita",
-    "Nagaa El Arab",
-    "Mit Okba"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: El Mazarita. El Mazarita is a fictional Upper Egyptian village ruled by 'El Kabeer'.",
-   "category": "Egyptian Drama",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "stadium"
   },
   {
    "id": 927,
@@ -14883,54 +12707,6 @@
    "design": "grid"
   },
   {
-   "id": 931,
-   "question": "Who played El-Sayed Ahmed Abdel Gawad in the film Bein El-Qasrein?",
-   "options": [
-    "Emad Hamdy",
-    "Zaki Rostom",
-    "Yehia Shahin",
-    "Mahmoud Morsi"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: Yehia Shahin. Yehia Shahin played 'Si El-Sayed' (1964).",
-   "category": "Stars",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "bubbles"
-  },
-  {
-   "id": 932,
-   "question": "Which 2019 Sherif Arafa film deals with the War of Attrition?",
-   "options": [
-    "The Island",
-    "The Passage (Al-Mamar)",
-    "Cousins",
-    "Mafia"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: The Passage (Al-Mamar). Ahmed Ezz starred in The Passage, about an operation behind enemy lines.",
-   "category": "Filmmakers",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "neon"
-  },
-  {
-   "id": 933,
-   "question": "Who directed 'Halim' (2006), Ahmed Zaki's last film?",
-   "options": [
-    "Sherif Arafa",
-    "Marwan Hamed",
-    "Mohamed Khan",
-    "Khaled Youssef"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Sherif Arafa. Ahmed Zaki died during the filming of Halim, a biopic of Abdel Halim Hafez.",
-   "category": "Filmmakers",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "cards"
-  },
-  {
    "id": 934,
    "question": "Which film was Egypt's first official submission for the Oscar for Best Foreign Language Film?",
    "options": [
@@ -14945,22 +12721,6 @@
    "difficulty": 5,
    "emoji": "🎬",
    "design": "stadium"
-  },
-  {
-   "id": 935,
-   "question": "Who played Umm Kulthum in the 1999 series 'Umm Kulthum'?",
-   "options": [
-    "Yousra",
-    "Sabreen",
-    "Laila Elwi",
-    "Elham Shahin"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Sabreen. The series was a huge success.",
-   "category": "Egyptian Drama",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "comic"
   },
   {
    "id": 936,
@@ -15027,22 +12787,6 @@
    "design": "bubbles"
   },
   {
-   "id": 940,
-   "question": "What was Adel Imam's character in the play Madraset El-Moshaghbeen?",
-   "options": [
-    "Mansour, the headmaster's son",
-    "Bahgat El-Abasiry",
-    "Morsi El-Zanaty",
-    "Lotfy"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Bahgat El-Abasiry. Bahgat El-Abasiry led the troublemakers.",
-   "category": "Theatre",
-   "difficulty": 2,
-   "emoji": "🎬",
-   "design": "neon"
-  },
-  {
    "id": 941,
    "question": "What was Yehia El-Fakharany's character in Layali El-Helmeya?",
    "options": [
@@ -15073,54 +12817,6 @@
    "difficulty": 5,
    "emoji": "🎬",
    "design": "stadium"
-  },
-  {
-   "id": 943,
-   "question": "Who voiced 'Bogy' in 'Bogy we Tamtam'?",
-   "options": [
-    "Younes Shalaby",
-    "Said Saleh",
-    "Mohamed Henedy",
-    "Samir Ghanem"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Younes Shalaby. His distinctive voice became the show's trademark.",
-   "category": "Kids & Fawazeer",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "comic"
-  },
-  {
-   "id": 944,
-   "question": "'Al-Keif' (1985) paired Mahmoud Abdel Aziz with:",
-   "options": [
-    "Yehia El-Fakharany",
-    "Nour El-Sherif",
-    "Ahmed Zaki",
-    "Adel Imam"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Yehia El-Fakharany. Yehia El-Fakharany played the chemist trying to fool addicts.",
-   "category": "Filmmakers",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "poster"
-  },
-  {
-   "id": 945,
-   "question": "Which director is called 'the pioneer of realism' in Egyptian cinema?",
-   "options": [
-    "Salah Abu Seif",
-    "Hassan al-Imam",
-    "Fatin Abdel Wahab",
-    "Niazi Mostafa"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Salah Abu Seif. His films include 'The Tough Guy' and 'The Beginning and the End'.",
-   "category": "Stars",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "polaroid"
   },
   {
    "id": 946,
@@ -15155,22 +12851,6 @@
    "design": "bubbles"
   },
   {
-   "id": 948,
-   "question": "What is the name of the character Mahmoud Abdel Aziz played in \"El Kit Kat\"?",
-   "options": [
-    "Sheikh Metwally",
-    "Sheikh Hosny",
-    "Uncle Gaber",
-    "Hajj Azzam"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Sheikh Hosny. Sheikh Hosny is a blind man who acts as if he can see.",
-   "category": "Stars",
-   "difficulty": 2,
-   "emoji": "🎬",
-   "design": "neon"
-  },
-  {
    "id": 949,
    "question": "'Nasser El-Desouky' is one of Mohamed Ramadan's best-known roles. In which series?",
    "options": [
@@ -15187,22 +12867,6 @@
    "design": "cards"
   },
   {
-   "id": 950,
-   "question": "Who directed \"678\"?",
-   "options": [
-    "Khaled Youssef",
-    "Mohamed Diab",
-    "Ahmed Abdallah",
-    "Marwan Hamed"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Mohamed Diab. It was his directing debut, in 2010.",
-   "category": "Filmmakers",
-   "difficulty": 5,
-   "emoji": "🎬",
-   "design": "stadium"
-  },
-  {
    "id": 951,
    "question": "Who starred in the play 'Entaha El-Dars Ya Ghabi'?",
    "options": [
@@ -15217,54 +12881,6 @@
    "difficulty": 5,
    "emoji": "🎬",
    "design": "comic"
-  },
-  {
-   "id": 952,
-   "question": "Who played Soad Hosny in the 2006 series 'Al-Cinderella'?",
-   "options": [
-    "Menna Shalaby",
-    "Hend Sabry",
-    "Yasmine Abdel Aziz",
-    "Mona Zaki"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Mona Zaki. The series told Soad Hosny's life story.",
-   "category": "Egyptian Drama",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "poster"
-  },
-  {
-   "id": 953,
-   "question": "Who played 'Bahgat El-Abaseery' in 'Madraset El-Moshaghbeen'?",
-   "options": [
-    "Said Saleh",
-    "Ahmed Zaki",
-    "Adel Emam",
-    "Younes Shalaby"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: Adel Emam. One of Egypt's most famous plays.",
-   "category": "Theatre",
-   "difficulty": 2,
-   "emoji": "🎬",
-   "design": "polaroid"
-  },
-  {
-   "id": 954,
-   "question": "Who wrote the series 'Layali El-Helmeya'?",
-   "options": [
-    "Osama Anwar Okasha",
-    "Wahid Hamed",
-    "Mohamed Galal Abdel Qawi",
-    "Mahfouz Abdel Rahman"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Osama Anwar Okasha. It is one of the most famous Egyptian dramas.",
-   "category": "Filmmakers",
-   "difficulty": 2,
-   "emoji": "🎬",
-   "design": "grid"
   },
   {
    "id": 955,
@@ -15393,22 +13009,6 @@
    "difficulty": 6,
    "emoji": "🎬",
    "design": "grid"
-  },
-  {
-   "id": 963,
-   "question": "Who directed 'The Nightingale's Prayer' (Doaa al-Karawan, 1959)?",
-   "options": [
-    "Salah Abu Seif",
-    "Kamal El Sheikh",
-    "Atef Salem",
-    "Henry Barakat"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Henry Barakat. It starred Faten Hamama and Ahmed Mazhar.",
-   "category": "Filmmakers",
-   "difficulty": 3,
-   "emoji": "🎬",
-   "design": "bubbles"
   },
   {
    "id": 964,
@@ -15635,22 +13235,6 @@
    "design": "polaroid"
   },
   {
-   "id": 978,
-   "question": "\"Halim\" was the last film of which star?",
-   "options": [
-    "Ahmed Zaki",
-    "Nour El-Sherif",
-    "Mahmoud Abdel Aziz",
-    "Mamdouh Abdel Alim"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Ahmed Zaki. Ahmed Zaki died in 2005 before filming was finished.",
-   "category": "Stars",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "grid"
-  },
-  {
    "id": 979,
    "question": "Where does Ahmed Sabaa El-Leil serve in \"The Innocent\"?",
    "options": [
@@ -15699,22 +13283,6 @@
    "design": "cards"
   },
   {
-   "id": 982,
-   "question": "Who starred in the series Raafat El-Haggan?",
-   "options": [
-    "Mahmoud Yassin",
-    "Nour El-Sherif",
-    "Yehia El-Fakharany",
-    "Mahmoud Abdel Aziz"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Mahmoud Abdel Aziz. Written by Saleh Morsi.",
-   "category": "Egyptian Drama",
-   "difficulty": 2,
-   "emoji": "🎬",
-   "design": "stadium"
-  },
-  {
    "id": 983,
    "question": "What was Salah Zulfikar's profession before acting?",
    "options": [
@@ -15729,22 +13297,6 @@
    "difficulty": 4,
    "emoji": "🎬",
    "design": "comic"
-  },
-  {
-   "id": 984,
-   "question": "Who played the journalist Hatem Rasheed in \"The Yacoubian Building\"?",
-   "options": [
-    "Khaled Saleh",
-    "Bassem Samra",
-    "Khaled El-Sawy",
-    "Ahmed Rateb"
-   ],
-   "correctAnswerIndex": 2,
-   "explanation": "Correct answer: Khaled El-Sawy. The role drew strong critical attention.",
-   "category": "Stars",
-   "difficulty": 6,
-   "emoji": "🎬",
-   "design": "poster"
   },
   {
    "id": 985,
@@ -15777,22 +13329,6 @@
    "difficulty": 3,
    "emoji": "🎬",
    "design": "grid"
-  },
-  {
-   "id": 987,
-   "question": "What was the last film Umm Kulthum starred in (1947)?",
-   "options": [
-    "Wedad",
-    "Fatma",
-    "Nashid al-Amal",
-    "Aida"
-   ],
-   "correctAnswerIndex": 1,
-   "explanation": "Correct answer: Fatma. Fatma (1947) was the last of Umm Kulthum's six films.",
-   "category": "Cinema History",
-   "difficulty": 6,
-   "emoji": "🎬",
-   "design": "bubbles"
   },
   {
    "id": 988,
@@ -15875,22 +13411,6 @@
    "design": "poster"
   },
   {
-   "id": 993,
-   "question": "Who were the members of 'Tholathy Adwaa al-Masrah'?",
-   "options": [
-    "Samir Ghanem, George Sidhom and El-Deif Ahmed",
-    "Adel Imam, Said Saleh and Younes Shalaby",
-    "Fouad El-Mohandes, Shwikar and Madbouly",
-    "Mohamed Sobhy, Lenin El-Ramly and Henedy"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Samir Ghanem, George Sidhom and El-Deif Ahmed. They were famous for comic musical sketches.",
-   "category": "Theatre",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "polaroid"
-  },
-  {
    "id": 994,
    "question": "Who starred in \"The President's Chef\" (Tabbakh El-Rayes)?",
    "options": [
@@ -15907,22 +13427,6 @@
    "design": "grid"
   },
   {
-   "id": 995,
-   "question": "Youssef Chahine's film 'The Land' (Al-Ard) is based on a novel by:",
-   "options": [
-    "Abdel Rahman al-Sharqawi",
-    "Youssef Idris",
-    "Naguib Mahfouz",
-    "Yahya Haqqi"
-   ],
-   "correctAnswerIndex": 0,
-   "explanation": "Correct answer: Abdel Rahman al-Sharqawi. The Land (1970) is adapted from Abdel Rahman al-Sharqawi's novel.",
-   "category": "Filmmakers",
-   "difficulty": 4,
-   "emoji": "🎬",
-   "design": "bubbles"
-  },
-  {
    "id": 996,
    "question": "Which actress was famed for having the most beautiful eyes in Egyptian cinema?",
    "options": [
@@ -15937,22 +13441,6 @@
    "difficulty": 5,
    "emoji": "🎬",
    "design": "neon"
-  },
-  {
-   "id": 997,
-   "question": "Who played the character 'Fattouta' in the fawazeer?",
-   "options": [
-    "George Sidhom",
-    "Younes Shalaby",
-    "Mohamed Henedy",
-    "Samir Ghanem"
-   ],
-   "correctAnswerIndex": 3,
-   "explanation": "Correct answer: Samir Ghanem. A tiny character in an oversized green suit.",
-   "category": "Kids & Fawazeer",
-   "difficulty": 2,
-   "emoji": "🎬",
-   "design": "cards"
   },
   {
    "id": 998,
@@ -15987,20 +13475,2532 @@
    "design": "comic"
   },
   {
-   "id": 1000,
-   "question": "The silent film 'Zeinab' (1930) is based on a novel by:",
+   "id": 1002,
+   "question": "In which year was the Egyptian film \"Cairo Station\" released?",
    "options": [
-    "Taha Hussein",
-    "Tawfiq al-Hakim",
-    "Mohamed Hussein Heikal",
-    "Mustafa Lutfi al-Manfaluti"
+    "1958",
+    "1956",
+    "1955",
+    "1962"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "\"Cairo Station\" was released in 1958.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "cards"
+  },
+  {
+   "id": 1004,
+   "question": "In which year was the Egyptian performer Omar Sharif born?",
+   "options": [
+    "1929",
+    "1932",
+    "1930",
+    "1928"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "Omar Sharif was born in 1932.",
+   "category": "Egyptian stars",
+   "difficulty": 1,
+   "emoji": "⭐",
+   "design": "polaroid"
+  },
+  {
+   "id": 1005,
+   "question": "Who directed the Egyptian series \"The End\"?",
+   "options": [
+    "Kamla Abou Zekry",
+    "Yasser Samy",
+    "Ismail Abdel Hafez",
+    "Mohamed Nabih"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"The End\" was directed by Yasser Samy.",
+   "category": "Egyptian series",
+   "difficulty": 1,
+   "emoji": "📺",
+   "design": "neon"
+  },
+  {
+   "id": 1006,
+   "question": "Who directed the Egyptian film \"The Night of Counting the Years\"?",
+   "options": [
+    "Ali Idrees",
+    "Amr Arafa",
+    "Shadi Abdel Salam",
+    "Mounir Rady"
    ],
    "correctAnswerIndex": 2,
-   "explanation": "Correct answer: Mohamed Hussein Heikal. Mohamed Karim directed it.",
-   "category": "Cinema History",
-   "difficulty": 9,
+   "explanation": "\"The Night of Counting the Years\" was directed by Shadi Abdel Salam.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "comic"
+  },
+  {
+   "id": 1007,
+   "question": "In which year was the Egyptian film \"The Night of Counting the Years\" released?",
+   "options": [
+    "1962",
+    "1965",
+    "1969",
+    "1971"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "\"The Night of Counting the Years\" was released in 1969.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "cards"
+  },
+  {
+   "id": 1008,
+   "question": "Who wrote the screenplay of the Egyptian film \"Cairo Station\"?",
+   "options": [
+    "Wahid Hamed",
+    "Mohamed Khan",
+    "Abdel Hai Adib",
+    "Aziza Amir"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "The screenplay of \"Cairo Station\" was written by Abdel Hai Adib.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "✍️",
+   "design": "bubbles"
+  },
+  {
+   "id": 1010,
+   "question": "Who directed the Egyptian series \"Bakkar\"?",
+   "options": [
+    "Mona Abu El-Nasr",
+    "Mohammed Fadel",
+    "Waleed El Halafawy",
+    "Mohamed Samy"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "\"Bakkar\" was directed by Mona Abu El-Nasr.",
+   "category": "Egyptian series",
+   "difficulty": 1,
+   "emoji": "📺",
+   "design": "stadium"
+  },
+  {
+   "id": 1011,
+   "question": "Who directed the Egyptian film \"The Nile Hilton Incident\"?",
+   "options": [
+    "Youssef Chahine",
+    "Hala Khalil",
+    "Tarik Saleh",
+    "Moataz El Touni"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "\"The Nile Hilton Incident\" was directed by Tarik Saleh.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "polaroid"
+  },
+  {
+   "id": 1012,
+   "question": "In which year was the Egyptian film \"The Nile Hilton Incident\" released?",
+   "options": [
+    "2008",
+    "2017",
+    "2010",
+    "2018"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"The Nile Hilton Incident\" was released in 2017.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "stadium"
+  },
+  {
+   "id": 1013,
+   "question": "Who wrote the screenplay of the Egyptian film \"Yomeddine\"?",
+   "options": [
+    "Tamer El Said",
+    "Ahmed Rashwan",
+    "Abu Bakr Shawky",
+    "Zeinab Aziz"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "The screenplay of \"Yomeddine\" was written by Abu Bakr Shawky.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "✍️",
+   "design": "bubbles"
+  },
+  {
+   "id": 1014,
+   "question": "In which year was the Egyptian performer Dalida born?",
+   "options": [
+    "1924",
+    "1933",
+    "1942",
+    "1929"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "Dalida was born in 1933.",
+   "category": "Egyptian stars",
+   "difficulty": 1,
+   "emoji": "⭐",
+   "design": "grid"
+  },
+  {
+   "id": 1015,
+   "question": "Who directed the Egyptian series \"Saraya Abdeen\"?",
+   "options": [
+    "Sameh Abdulaziz",
+    "Amr Arafa",
+    "Yasser Samy",
+    "Kamla Abou Zekry"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"Saraya Abdeen\" was directed by Amr Arafa.",
+   "category": "Egyptian series",
+   "difficulty": 2,
+   "emoji": "📺",
+   "design": "neon"
+  },
+  {
+   "id": 1016,
+   "question": "Who directed the Egyptian film \"Destiny\"?",
+   "options": [
+    "Khorm Farid",
+    "Ahmad Abdalla",
+    "Mahmoud Zulfikar",
+    "Youssef Chahine"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "\"Destiny\" was directed by Youssef Chahine.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "cards"
+  },
+  {
+   "id": 1017,
+   "question": "In which year was the Egyptian film \"The Nightingale's Prayer\" released?",
+   "options": [
+    "1959",
+    "1962",
+    "1956",
+    "1950"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "\"The Nightingale's Prayer\" was released in 1959.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "neon"
+  },
+  {
+   "id": 1018,
+   "question": "Who wrote the screenplay of the Egyptian film \"Cairo 678\"?",
+   "options": [
+    "Wahid Hamed",
+    "Faisal Nada",
+    "Morad Mostafa",
+    "Mohamed Diab"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "The screenplay of \"Cairo 678\" was written by Mohamed Diab.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "✍️",
+   "design": "polaroid"
+  },
+  {
+   "id": 1019,
+   "question": "In which year was the Egyptian performer Amr Diab born?",
+   "options": [
+    "1959",
+    "1954",
+    "1961",
+    "1957"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "Amr Diab was born in 1961.",
+   "category": "Egyptian stars",
+   "difficulty": 1,
+   "emoji": "⭐",
+   "design": "polaroid"
+  },
+  {
+   "id": 1020,
+   "question": "Who directed the Egyptian series \"Napoleon wel Mahrousa\"?",
+   "options": [
+    "Sameh Abdulaziz",
+    "Amr Arafa",
+    "Mohammad Shaker Khodeir",
+    "Chawki Mejri"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "\"Napoleon wel Mahrousa\" was directed by Chawki Mejri.",
+   "category": "Egyptian series",
+   "difficulty": 2,
+   "emoji": "📺",
+   "design": "comic"
+  },
+  {
+   "id": 1021,
+   "question": "Who directed the Egyptian film \"Clash\"?",
+   "options": [
+    "Ahmed Badrakhan",
+    "Mohamed Diab",
+    "Kamla Abou Zekry",
+    "Sherif Mandour"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"Clash\" was directed by Mohamed Diab.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "bubbles"
+  },
+  {
+   "id": 1023,
+   "question": "Who wrote the screenplay of the Egyptian film \"Brooks, Meadows and Lovely Faces\"?",
+   "options": [
+    "Yousry Nasrallah",
+    "Maher Sabry",
+    "Abdel Hai Adib",
+    "Nour Zaki"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "The screenplay of \"Brooks, Meadows and Lovely Faces\" was written by Yousry Nasrallah.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "✍️",
+   "design": "cards"
+  },
+  {
+   "id": 1025,
+   "question": "Who directed the Egyptian series \"Al Helmeya Nights\"?",
+   "options": [
+    "Hussein Kamal",
+    "Amr Salama",
+    "Ismail Abdel Hafez",
+    "Yasser Samy"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "\"Al Helmeya Nights\" was directed by Ismail Abdel Hafez.",
+   "category": "Egyptian series",
+   "difficulty": 3,
+   "emoji": "📺",
+   "design": "poster"
+  },
+  {
+   "id": 1026,
+   "question": "Who directed the Egyptian film \"The Square\"?",
+   "options": [
+    "Jehane Noujaim",
+    "Ehab Rady",
+    "Marwan Hamed",
+    "Ahmed Yehia"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "\"The Square\" was directed by Jehane Noujaim.",
+   "category": "Egyptian films",
+   "difficulty": 1,
    "emoji": "🎬",
    "design": "poster"
+  },
+  {
+   "id": 1027,
+   "question": "In which year was the Egyptian film \"Yomeddine\" released?",
+   "options": [
+    "2011",
+    "2018",
+    "2021",
+    "2020"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"Yomeddine\" was released in 2018.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "cards"
+  },
+  {
+   "id": 1029,
+   "question": "In which year was the Egyptian performer Faten Hamama born?",
+   "options": [
+    "1931",
+    "1922",
+    "1929",
+    "1927"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "Faten Hamama was born in 1931.",
+   "category": "Egyptian stars",
+   "difficulty": 1,
+   "emoji": "⭐",
+   "design": "stadium"
+  },
+  {
+   "id": 1030,
+   "question": "Who directed the Egyptian series \"Al Mal W Al Banon\"?",
+   "options": [
+    "Ramy Imam",
+    "Amr Arafa",
+    "Hussein Kamal",
+    "Magdy Abu Emeira"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "\"Al Mal W Al Banon\" was directed by Magdy Abu Emeira.",
+   "category": "Egyptian series",
+   "difficulty": 3,
+   "emoji": "📺",
+   "design": "cards"
+  },
+  {
+   "id": 1031,
+   "question": "Who directed the Egyptian film \"Adieu Bonaparte\"?",
+   "options": [
+    "Ahmad Diyaeldin",
+    "Salah Abu Seif",
+    "Youssef Chahine",
+    "Helmy Halim"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "\"Adieu Bonaparte\" was directed by Youssef Chahine.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "cards"
+  },
+  {
+   "id": 1032,
+   "question": "In which year was the Egyptian film \"The Yacoubian Building\" released?",
+   "options": [
+    "2004",
+    "2006",
+    "2013",
+    "2002"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"The Yacoubian Building\" was released in 2006.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "poster"
+  },
+  {
+   "id": 1033,
+   "question": "Who wrote the screenplay of the Egyptian film \"Scheherazade, Tell Me a Story\"?",
+   "options": [
+    "Wahid Hamed",
+    "Yousry Nasrallah",
+    "Youssef Chahine",
+    "Peter Mimi"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "The screenplay of \"Scheherazade, Tell Me a Story\" was written by Yousry Nasrallah.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "✍️",
+   "design": "polaroid"
+  },
+  {
+   "id": 1034,
+   "question": "In which year was the Egyptian performer Mena Massoud born?",
+   "options": [
+    "1987",
+    "1989",
+    "1991",
+    "1996"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "Mena Massoud was born in 1991.",
+   "category": "Egyptian stars",
+   "difficulty": 1,
+   "emoji": "⭐",
+   "design": "poster"
+  },
+  {
+   "id": 1035,
+   "question": "Who directed the Egyptian series \"Jaafar El Omda\"?",
+   "options": [
+    "Hadi El Bagoury",
+    "Mohamed Samy",
+    "Ramy Imam",
+    "Mona Abu El-Nasr"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"Jaafar El Omda\" was directed by Mohamed Samy.",
+   "category": "Egyptian series",
+   "difficulty": 3,
+   "emoji": "📺",
+   "design": "neon"
+  },
+  {
+   "id": 1036,
+   "question": "Who directed the Egyptian film \"I Want a Solution\"?",
+   "options": [
+    "Mahmoud Kamel",
+    "Khairy Beshara",
+    "Ibrahim Lama",
+    "Said Marzouk"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "\"I Want a Solution\" was directed by Said Marzouk.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "bubbles"
+  },
+  {
+   "id": 1037,
+   "question": "In which year was the Egyptian film \"The Land\" released?",
+   "options": [
+    "1965",
+    "1969",
+    "1972",
+    "1974"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"The Land\" was released in 1969.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "polaroid"
+  },
+  {
+   "id": 1038,
+   "question": "Who wrote the screenplay of the Egyptian film \"Jamila, the Algerian\"?",
+   "options": [
+    "Kamel El-Telmissany",
+    "Zeinab Aziz",
+    "Zeina Durra",
+    "Naguib Mahfouz"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "The screenplay of \"Jamila, the Algerian\" was written by Naguib Mahfouz.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "✍️",
+   "design": "grid"
+  },
+  {
+   "id": 1039,
+   "question": "In which year was the Egyptian performer Youssef Chahine born?",
+   "options": [
+    "1926",
+    "1919",
+    "1933",
+    "1927"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "Youssef Chahine was born in 1926.",
+   "category": "Egyptian stars",
+   "difficulty": 1,
+   "emoji": "⭐",
+   "design": "polaroid"
+  },
+  {
+   "id": 1040,
+   "question": "Who directed the Egyptian series \"The Family of Mr Shalash\"?",
+   "options": [
+    "Sameh Abdulaziz",
+    "Kamla Abou Zekry",
+    "Mohamed Nabih",
+    "Mona Abu El-Nasr"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "\"The Family of Mr Shalash\" was directed by Mohamed Nabih.",
+   "category": "Egyptian series",
+   "difficulty": 4,
+   "emoji": "📺",
+   "design": "grid"
+  },
+  {
+   "id": 1041,
+   "question": "Who directed the Egyptian film \"Lust\"?",
+   "options": [
+    "Amr Arafa",
+    "Khaled El Hagar",
+    "Mounir Rady",
+    "Mahmoud Zulfikar"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"Lust\" was directed by Khaled El Hagar.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "poster"
+  },
+  {
+   "id": 1042,
+   "question": "In which year was the Egyptian film \"Adieu Bonaparte\" released?",
+   "options": [
+    "1985",
+    "1990",
+    "1989",
+    "1980"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "\"Adieu Bonaparte\" was released in 1985.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "cards"
+  },
+  {
+   "id": 1043,
+   "question": "Who wrote the screenplay of the Egyptian film \"The Sixth Day\"?",
+   "options": [
+    "Youssef Chahine",
+    "Ahmed Mourad",
+    "Nour Zaki",
+    "Youssef Wahbi"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "The screenplay of \"The Sixth Day\" was written by Youssef Chahine.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "✍️",
+   "design": "bubbles"
+  },
+  {
+   "id": 1045,
+   "question": "Who directed the Egyptian series \"The Return of the Spirit\"?",
+   "options": [
+    "Mohammed Fadel",
+    "Hussein Kamal",
+    "a'sd fwladkar",
+    "Gamal Abdelhamid"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"The Return of the Spirit\" was directed by Hussein Kamal.",
+   "category": "Egyptian series",
+   "difficulty": 4,
+   "emoji": "📺",
+   "design": "stadium"
+  },
+  {
+   "id": 1046,
+   "question": "Who directed the Egyptian film \"Empire M\"?",
+   "options": [
+    "Mohamed Abdelaziz",
+    "Khaled Marei",
+    "Hussein Kamal",
+    "Helmy Halim"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "\"Empire M\" was directed by Hussein Kamal.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "polaroid"
+  },
+  {
+   "id": 1047,
+   "question": "In which year was the Egyptian film \"Alexandria... Why?\" released?",
+   "options": [
+    "1976",
+    "1979",
+    "1986",
+    "1970"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"Alexandria... Why?\" was released in 1979.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "grid"
+  },
+  {
+   "id": 1048,
+   "question": "Who wrote the screenplay of the Egyptian film \"Heliopolis\"?",
+   "options": [
+    "Redwan al-Kashif",
+    "Guido Zurli",
+    "Ahmad Abdalla",
+    "Mohamed Khan"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "The screenplay of \"Heliopolis\" was written by Ahmad Abdalla.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "✍️",
+   "design": "bubbles"
+  },
+  {
+   "id": 1050,
+   "question": "Who directed the Egyptian series \"Yatarabaa Fi Euzuin\"?",
+   "options": [
+    "Ramy Imam",
+    "Mohammed Fadel",
+    "Magdy Abu Emeira",
+    "Mohamed Nabih"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "\"Yatarabaa Fi Euzuin\" was directed by Magdy Abu Emeira.",
+   "category": "Egyptian series",
+   "difficulty": 5,
+   "emoji": "📺",
+   "design": "bubbles"
+  },
+  {
+   "id": 1051,
+   "question": "Who directed the Egyptian film \"People on the Top\"?",
+   "options": [
+    "Ali Badrakhan",
+    "Ahmed Galal",
+    "Hussein Kamal",
+    "Ahmed Kamel Morsi"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "\"People on the Top\" was directed by Ali Badrakhan.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "bubbles"
+  },
+  {
+   "id": 1052,
+   "question": "In which year was the Egyptian film \"The Square\" released?",
+   "options": [
+    "2016",
+    "2013",
+    "2018",
+    "2006"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"The Square\" was released in 2013.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "polaroid"
+  },
+  {
+   "id": 1053,
+   "question": "Who wrote the screenplay of the Egyptian film \"Poisonous Roses\"?",
+   "options": [
+    "Fawzi Saleh",
+    "Badi' Khayri",
+    "Naguib Mahfouz",
+    "Anwar Wagdi"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "The screenplay of \"Poisonous Roses\" was written by Fawzi Saleh.",
+   "category": "Egyptian films",
+   "difficulty": 2,
+   "emoji": "✍️",
+   "design": "cards"
+  },
+  {
+   "id": 1054,
+   "question": "In which year was the Egyptian performer Abdelhalim Hafez born?",
+   "options": [
+    "1926",
+    "1934",
+    "1924",
+    "1929"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "Abdelhalim Hafez was born in 1929.",
+   "category": "Egyptian stars",
+   "difficulty": 1,
+   "emoji": "⭐",
+   "design": "poster"
+  },
+  {
+   "id": 1055,
+   "question": "Who directed the Egyptian series \"Nagy Attallah Squad\"?",
+   "options": [
+    "Yasser Samy",
+    "Ramy Imam",
+    "Sameh Abdulaziz",
+    "Amr Arafa"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"Nagy Attallah Squad\" was directed by Ramy Imam.",
+   "category": "Egyptian series",
+   "difficulty": 5,
+   "emoji": "📺",
+   "design": "stadium"
+  },
+  {
+   "id": 1056,
+   "question": "Who directed the Egyptian film \"Chased by the Dogs\"?",
+   "options": [
+    "Kamal El Sheikh",
+    "Tewfik Saleh",
+    "Mohamed Yassin",
+    "Sandra Nashaat"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "\"Chased by the Dogs\" was directed by Kamal El Sheikh.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "cards"
+  },
+  {
+   "id": 1057,
+   "question": "In which year was the Egyptian film \"Lust\" released?",
+   "options": [
+    "2008",
+    "2016",
+    "2011",
+    "2014"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "\"Lust\" was released in 2011.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "cards"
+  },
+  {
+   "id": 1058,
+   "question": "Who wrote the screenplay of the Egyptian film \"Microphone\"?",
+   "options": [
+    "Ahmad Abdalla",
+    "Omar Taher",
+    "Ibrahim El Batout",
+    "Amal Ramsis"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "The screenplay of \"Microphone\" was written by Ahmad Abdalla.",
+   "category": "Egyptian films",
+   "difficulty": 2,
+   "emoji": "✍️",
+   "design": "neon"
+  },
+  {
+   "id": 1060,
+   "question": "Who directed the Egyptian series \"Al Do' El Shared\"?",
+   "options": [
+    "Ramy Imam",
+    "Hussein Kamal",
+    "Magdy Abu Emeira",
+    "Chawki Mejri"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "\"Al Do' El Shared\" was directed by Magdy Abu Emeira.",
+   "category": "Egyptian series",
+   "difficulty": 6,
+   "emoji": "📺",
+   "design": "grid"
+  },
+  {
+   "id": 1061,
+   "question": "Who directed the Egyptian film \"In the Heliopolis Flat\"?",
+   "options": [
+    "Inas El Dighade",
+    "Ahmed El Gendy",
+    "Mohamed Khan",
+    "Marwan Hamed"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "\"In the Heliopolis Flat\" was directed by Mohamed Khan.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "stadium"
+  },
+  {
+   "id": 1062,
+   "question": "In which year was the Egyptian film \"Saladin the Victorious\" released?",
+   "options": [
+    "1963",
+    "1962",
+    "1966",
+    "1970"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "\"Saladin the Victorious\" was released in 1963.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "stadium"
+  },
+  {
+   "id": 1063,
+   "question": "Who wrote the screenplay of the Egyptian film \"Hassan and Nayima\"?",
+   "options": [
+    "Mahmoud Zulfikar",
+    "Mohammed Naser Ali",
+    "Anwar Wagdi",
+    "Henry Barakat"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "The screenplay of \"Hassan and Nayima\" was written by Henry Barakat.",
+   "category": "Egyptian films",
+   "difficulty": 2,
+   "emoji": "✍️",
+   "design": "comic"
+  },
+  {
+   "id": 1064,
+   "question": "In which year was the Egyptian performer Shadia born?",
+   "options": [
+    "1931",
+    "1928",
+    "1933",
+    "1936"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "Shadia was born in 1931.",
+   "category": "Egyptian stars",
+   "difficulty": 1,
+   "emoji": "⭐",
+   "design": "bubbles"
+  },
+  {
+   "id": 1065,
+   "question": "Who directed the Egyptian series \"Ze'ab El Gabal\"?",
+   "options": [
+    "Ramy Imam",
+    "Magdy Abu Emeira",
+    "Hadi El Bagoury",
+    "Mohammad Shaker Khodeir"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"Ze'ab El Gabal\" was directed by Magdy Abu Emeira.",
+   "category": "Egyptian series",
+   "difficulty": 6,
+   "emoji": "📺",
+   "design": "stadium"
+  },
+  {
+   "id": 1066,
+   "question": "Who directed the Egyptian film \"Ibn el Nil\"?",
+   "options": [
+    "Tarek Alarian",
+    "Ahmed Galal",
+    "Youssef Chahine",
+    "Hosameldin Mostafa"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "\"Ibn el Nil\" was directed by Youssef Chahine.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "comic"
+  },
+  {
+   "id": 1067,
+   "question": "In which year was the Egyptian film \"Empire M\" released?",
+   "options": [
+    "1969",
+    "1973",
+    "1965",
+    "1972"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "\"Empire M\" was released in 1972.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "polaroid"
+  },
+  {
+   "id": 1068,
+   "question": "Who wrote the screenplay of the Egyptian film \"An Egyptian Story\"?",
+   "options": [
+    "Yusuf Idris",
+    "Samir Abdelazim",
+    "Badi' Khayri",
+    "Youssef Chahine"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "The screenplay of \"An Egyptian Story\" was written by Youssef Chahine.",
+   "category": "Egyptian films",
+   "difficulty": 2,
+   "emoji": "✍️",
+   "design": "bubbles"
+  },
+  {
+   "id": 1069,
+   "question": "In which year was the Egyptian performer Farid al-Atrash born?",
+   "options": [
+    "1914",
+    "1922",
+    "1917",
+    "1918"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "Farid al-Atrash was born in 1917.",
+   "category": "Egyptian stars",
+   "difficulty": 1,
+   "emoji": "⭐",
+   "design": "grid"
+  },
+  {
+   "id": 1070,
+   "question": "Who directed the Egyptian series \"Zat\"?",
+   "options": [
+    "Hussein Kamal",
+    "Waleed El Halafawy",
+    "Mona Abu El-Nasr",
+    "Kamla Abou Zekry"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "\"Zat\" was directed by Kamla Abou Zekry.",
+   "category": "Egyptian series",
+   "difficulty": 6,
+   "emoji": "📺",
+   "design": "polaroid"
+  },
+  {
+   "id": 1071,
+   "question": "Who directed the Egyptian film \"Alexandria Again and Forever\"?",
+   "options": [
+    "Youssef Wahbi",
+    "Youssef Chahine",
+    "Helmy Halim",
+    "Sameh Abdulaziz"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"Alexandria Again and Forever\" was directed by Youssef Chahine.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "grid"
+  },
+  {
+   "id": 1072,
+   "question": "In which year was the Egyptian film \"Scheherazade, Tell Me a Story\" released?",
+   "options": [
+    "2014",
+    "2011",
+    "2009",
+    "2006"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "\"Scheherazade, Tell Me a Story\" was released in 2009.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "cards"
+  },
+  {
+   "id": 1073,
+   "question": "Who wrote the screenplay of the Egyptian film \"Al Haram\"?",
+   "options": [
+    "Guido Zurli",
+    "Mohamed Khan",
+    "Mehammad Amin",
+    "Yusuf Idris"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "The screenplay of \"Al Haram\" was written by Yusuf Idris.",
+   "category": "Egyptian films",
+   "difficulty": 2,
+   "emoji": "✍️",
+   "design": "cards"
+  },
+  {
+   "id": 1074,
+   "question": "In which year was the Egyptian performer Soad Hosny born?",
+   "options": [
+    "1943",
+    "1945",
+    "1948",
+    "1946"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "Soad Hosny was born in 1943.",
+   "category": "Egyptian stars",
+   "difficulty": 1,
+   "emoji": "⭐",
+   "design": "cards"
+  },
+  {
+   "id": 1075,
+   "question": "Who directed the Egyptian series \"Valentino\"?",
+   "options": [
+    "Ramy Imam",
+    "Gamal Abdelhamid",
+    "a'sd fwladkar",
+    "Mohammed Fadel"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "\"Valentino\" was directed by Ramy Imam.",
+   "category": "Egyptian series",
+   "difficulty": 7,
+   "emoji": "📺",
+   "design": "poster"
+  },
+  {
+   "id": 1076,
+   "question": "Who directed the Egyptian film \"Jamila, the Algerian\"?",
+   "options": [
+    "Khaled Marei",
+    "Youssef Wahbi",
+    "Niazi Mostafa",
+    "Youssef Chahine"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "\"Jamila, the Algerian\" was directed by Youssef Chahine.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "bubbles"
+  },
+  {
+   "id": 1077,
+   "question": "In which year was the Egyptian film \"Chased by the Dogs\" released?",
+   "options": [
+    "1960",
+    "1955",
+    "1962",
+    "1957"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "\"Chased by the Dogs\" was released in 1962.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "bubbles"
+  },
+  {
+   "id": 1078,
+   "question": "Who wrote the screenplay of the Egyptian film \"A Date With Life\"?",
+   "options": [
+    "Alaa Al Aswany",
+    "Tamer El Said",
+    "Ezz El Dine Zulficar",
+    "Mahmood Soliman"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "The screenplay of \"A Date With Life\" was written by Ezz El Dine Zulficar.",
+   "category": "Egyptian films",
+   "difficulty": 2,
+   "emoji": "✍️",
+   "design": "poster"
+  },
+  {
+   "id": 1079,
+   "question": "In which year was the Egyptian performer Sherine born?",
+   "options": [
+    "1980",
+    "1975",
+    "1985",
+    "1979"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "Sherine was born in 1980.",
+   "category": "Egyptian stars",
+   "difficulty": 1,
+   "emoji": "⭐",
+   "design": "polaroid"
+  },
+  {
+   "id": 1080,
+   "question": "Who directed the Egyptian series \"Raya and Sakina\"?",
+   "options": [
+    "Ismail Abdel Hafez",
+    "Magdy Abu Emeira",
+    "Gamal Abdelhamid",
+    "Yasser Samy"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "\"Raya and Sakina\" was directed by Gamal Abdelhamid.",
+   "category": "Egyptian series",
+   "difficulty": 7,
+   "emoji": "📺",
+   "design": "neon"
+  },
+  {
+   "id": 1081,
+   "question": "Who directed the Egyptian film \"Sleepless\"?",
+   "options": [
+    "Sherif Arafa",
+    "Hala Khalil",
+    "Mohamed Samy",
+    "Salah Abu Seif"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "\"Sleepless\" was directed by Salah Abu Seif.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "comic"
+  },
+  {
+   "id": 1082,
+   "question": "In which year was the Egyptian film \"People on the Top\" released?",
+   "options": [
+    "1985",
+    "1986",
+    "1979",
+    "1981"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "\"People on the Top\" was released in 1981.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "grid"
+  },
+  {
+   "id": 1083,
+   "question": "Who wrote the screenplay of the Egyptian film \"The Leech\"?",
+   "options": [
+    "Belal Fadl",
+    "Badr Lama",
+    "Mohamed Diab",
+    "Amīn Yūsuf Ghurāb"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "The screenplay of \"The Leech\" was written by Amīn Yūsuf Ghurāb.",
+   "category": "Egyptian films",
+   "difficulty": 2,
+   "emoji": "✍️",
+   "design": "polaroid"
+  },
+  {
+   "id": 1084,
+   "question": "In which year was the Egyptian performer Amr Waked born?",
+   "options": [
+    "1971",
+    "1973",
+    "1972",
+    "1964"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "Amr Waked was born in 1973.",
+   "category": "Egyptian stars",
+   "difficulty": 1,
+   "emoji": "⭐",
+   "design": "polaroid"
+  },
+  {
+   "id": 1085,
+   "question": "Who directed the Egyptian series \"Every Week Has a Friday\"?",
+   "options": [
+    "Waleed El Halafawy",
+    "a'sd fwladkar",
+    "Mohammad Shaker Khodeir",
+    "Ismail Abdel Hafez"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "\"Every Week Has a Friday\" was directed by Mohammad Shaker Khodeir.",
+   "category": "Egyptian series",
+   "difficulty": 8,
+   "emoji": "📺",
+   "design": "stadium"
+  },
+  {
+   "id": 1086,
+   "question": "Who directed the Egyptian film \"Asmaa\"?",
+   "options": [
+    "Ali Idrees",
+    "Abbas Kamel",
+    "Said Marzouk",
+    "Amr Salama"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "\"Asmaa\" was directed by Amr Salama.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "bubbles"
+  },
+  {
+   "id": 1087,
+   "question": "In which year was the Egyptian film \"I Want a Solution\" released?",
+   "options": [
+    "1979",
+    "1978",
+    "1975",
+    "1982"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "\"I Want a Solution\" was released in 1975.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "neon"
+  },
+  {
+   "id": 1088,
+   "question": "Who wrote the screenplay of the Egyptian film \"The Traveller\"?",
+   "options": [
+    "Ahmad Maher",
+    "Tarik Saleh",
+    "Abo El Seoud El Ebiary",
+    "Wael Abd-Allah"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "The screenplay of \"The Traveller\" was written by Ahmad Maher.",
+   "category": "Egyptian films",
+   "difficulty": 2,
+   "emoji": "✍️",
+   "design": "comic"
+  },
+  {
+   "id": 1090,
+   "question": "Who directed the Egyptian series \"Super Meero\"?",
+   "options": [
+    "a'sd fwladkar",
+    "Mohamed Nabih",
+    "Waleed El Halafawy",
+    "Mona Abu El-Nasr"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "\"Super Meero\" was directed by Waleed El Halafawy.",
+   "category": "Egyptian series",
+   "difficulty": 8,
+   "emoji": "📺",
+   "design": "cards"
+  },
+  {
+   "id": 1092,
+   "question": "In which year was the Egyptian film \"Brooks, Meadows and Lovely Faces\" released?",
+   "options": [
+    "2017",
+    "2016",
+    "2007",
+    "2015"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"Brooks, Meadows and Lovely Faces\" was released in 2016.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "grid"
+  },
+  {
+   "id": 1094,
+   "question": "In which year was the Egyptian performer Laila Mourad born?",
+   "options": [
+    "1918",
+    "1914",
+    "1927",
+    "1913"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "Laila Mourad was born in 1918.",
+   "category": "Egyptian stars",
+   "difficulty": 1,
+   "emoji": "⭐",
+   "design": "poster"
+  },
+  {
+   "id": 1095,
+   "question": "Who directed the Egyptian series \"Finding Ola\"?",
+   "options": [
+    "Hadi El Bagoury",
+    "Mohamed Samy",
+    "Mona Abu El-Nasr",
+    "Kamla Abou Zekry"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "\"Finding Ola\" was directed by Hadi El Bagoury.",
+   "category": "Egyptian series",
+   "difficulty": 8,
+   "emoji": "📺",
+   "design": "poster"
+  },
+  {
+   "id": 1096,
+   "question": "Who directed the Egyptian film \"Ard al-Salam\"?",
+   "options": [
+    "Ali Ragab",
+    "Kamal El Sheikh",
+    "Mohamed Diab",
+    "Said Hamed"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"Ard al-Salam\" was directed by Kamal El Sheikh.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "comic"
+  },
+  {
+   "id": 1097,
+   "question": "In which year was the Egyptian film \"Asmaa\" released?",
+   "options": [
+    "2015",
+    "2014",
+    "2011",
+    "2013"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "\"Asmaa\" was released in 2011.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "bubbles"
+  },
+  {
+   "id": 1098,
+   "question": "Who wrote the screenplay of the Egyptian film \"The Sparrow\"?",
+   "options": [
+    "Ahmed Rashwan",
+    "Youssef Chahine",
+    "Aziza Amir",
+    "Shahad Ameen"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "The screenplay of \"The Sparrow\" was written by Youssef Chahine.",
+   "category": "Egyptian films",
+   "difficulty": 2,
+   "emoji": "✍️",
+   "design": "grid"
+  },
+  {
+   "id": 1100,
+   "question": "Who directed the Egyptian series \"Ahlam Al Fata Al Taeer\"?",
+   "options": [
+    "Mohammad Shaker Khodeir",
+    "Mona Abu El-Nasr",
+    "Mohammed Fadel",
+    "Magdy Abu Emeira"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "\"Ahlam Al Fata Al Taeer\" was directed by Mohammed Fadel.",
+   "category": "Egyptian series",
+   "difficulty": 9,
+   "emoji": "📺",
+   "design": "neon"
+  },
+  {
+   "id": 1101,
+   "question": "Who directed the Egyptian film \"Fatat El Masnaa\"?",
+   "options": [
+    "Ismail Farouk",
+    "Togo Mizrahi",
+    "Henry Barakat",
+    "Mohamed Khan"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "\"Fatat El Masnaa\" was directed by Mohamed Khan.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "grid"
+  },
+  {
+   "id": 1102,
+   "question": "In which year was the Egyptian film \"Sleepless\" released?",
+   "options": [
+    "1956",
+    "1957",
+    "1960",
+    "1966"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"Sleepless\" was released in 1957.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "comic"
+  },
+  {
+   "id": 1103,
+   "question": "Who wrote the screenplay of the Egyptian film \"All My Life\"?",
+   "options": [
+    "Zeinab Aziz",
+    "Abdel Hai Adib",
+    "Ahmed Badrakhan",
+    "Maher Sabry"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "The screenplay of \"All My Life\" was written by Maher Sabry.",
+   "category": "Egyptian films",
+   "difficulty": 2,
+   "emoji": "✍️",
+   "design": "poster"
+  },
+  {
+   "id": 1105,
+   "question": "Who directed the Egyptian series \"The Giza Killer\"?",
+   "options": [
+    "Mohammed Fadel",
+    "Ramy Imam",
+    "Hadi El Bagoury",
+    "Hussein Kamal"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "\"The Giza Killer\" was directed by Hadi El Bagoury.",
+   "category": "Egyptian series",
+   "difficulty": 9,
+   "emoji": "📺",
+   "design": "comic"
+  },
+  {
+   "id": 1106,
+   "question": "Who directed the Egyptian film \"The Impossible\"?",
+   "options": [
+    "Ali Ragab",
+    "Khaled Youssef",
+    "Hussein Kamal",
+    "Mohamed Ali"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "\"The Impossible\" was directed by Hussein Kamal.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "grid"
+  },
+  {
+   "id": 1107,
+   "question": "In which year was the Egyptian film \"Jamila, the Algerian\" released?",
+   "options": [
+    "1951",
+    "1958",
+    "1957",
+    "1949"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"Jamila, the Algerian\" was released in 1958.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "polaroid"
+  },
+  {
+   "id": 1108,
+   "question": "Who wrote the screenplay of the Egyptian film \"Dunia\"?",
+   "options": [
+    "Redwan al-Kashif",
+    "Omar Taher",
+    "Alaa Al Aswany",
+    "Mohammed Karim"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "The screenplay of \"Dunia\" was written by Mohammed Karim.",
+   "category": "Egyptian films",
+   "difficulty": 2,
+   "emoji": "✍️",
+   "design": "cards"
+  },
+  {
+   "id": 1111,
+   "question": "Who directed the Egyptian film \"Winter of Discontent\"?",
+   "options": [
+    "Ahmed Nader Galal",
+    "Ibrahim El Batout",
+    "El-Sayed Ziada",
+    "Marwan Hamed"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"Winter of Discontent\" was directed by Ibrahim El Batout.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "stadium"
+  },
+  {
+   "id": 1112,
+   "question": "In which year was the Egyptian film \"In the Heliopolis Flat\" released?",
+   "options": [
+    "2012",
+    "2002",
+    "2011",
+    "2007"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "\"In the Heliopolis Flat\" was released in 2007.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "neon"
+  },
+  {
+   "id": 1114,
+   "question": "In which year was the Egyptian performer Naima Akef born?",
+   "options": [
+    "1936",
+    "1938",
+    "1931",
+    "1929"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "Naima Akef was born in 1929.",
+   "category": "Egyptian stars",
+   "difficulty": 1,
+   "emoji": "⭐",
+   "design": "stadium"
+  },
+  {
+   "id": 1115,
+   "question": "Who directed the Egyptian series \"Zay Al Shams\"?",
+   "options": [
+    "Amr Salama",
+    "a'sd fwladkar",
+    "Amr Arafa",
+    "Sameh Abdulaziz"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "\"Zay Al Shams\" was directed by Sameh Abdulaziz.",
+   "category": "Egyptian series",
+   "difficulty": 10,
+   "emoji": "📺",
+   "design": "polaroid"
+  },
+  {
+   "id": 1116,
+   "question": "Who directed the Egyptian film \"Amira\"?",
+   "options": [
+    "Kamla Abou Zekry",
+    "Mohamed Diab",
+    "Mounir Rady",
+    "Togo Mizrahi"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"Amira\" was directed by Mohamed Diab.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "neon"
+  },
+  {
+   "id": 1117,
+   "question": "In which year was the Egyptian film \"Ibn el Nil\" released?",
+   "options": [
+    "1953",
+    "1955",
+    "1950",
+    "1951"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "\"Ibn el Nil\" was released in 1951.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "neon"
+  },
+  {
+   "id": 1120,
+   "question": "Who directed the Egyptian film \"Teenagers\"?",
+   "options": [
+    "Helmy Rafla",
+    "Ismail Farouk",
+    "Ahmad Diyaeldin",
+    "Kamel El-Telmissany"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "\"Teenagers\" was directed by Ahmad Diyaeldin.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "stadium"
+  },
+  {
+   "id": 1121,
+   "question": "In which year was the Egyptian film \"18 Days\" released?",
+   "options": [
+    "2017",
+    "2016",
+    "2008",
+    "2021"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "\"18 Days\" was released in 2017.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "stadium"
+  },
+  {
+   "id": 1122,
+   "question": "Who wrote the screenplay of the Egyptian film \"The Other\"?",
+   "options": [
+    "Guido Zurli",
+    "Youssef Chahine",
+    "Omar Taher",
+    "Ali El Zorkani"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "The screenplay of \"The Other\" was written by Youssef Chahine.",
+   "category": "Egyptian films",
+   "difficulty": 3,
+   "emoji": "✍️",
+   "design": "grid"
+  },
+  {
+   "id": 1123,
+   "question": "In which year was the Egyptian performer Ruby born?",
+   "options": [
+    "1976",
+    "1984",
+    "1980",
+    "1981"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "Ruby was born in 1981.",
+   "category": "Egyptian stars",
+   "difficulty": 1,
+   "emoji": "⭐",
+   "design": "cards"
+  },
+  {
+   "id": 1124,
+   "question": "Who directed the Egyptian film \"Hamido's son\"?",
+   "options": [
+    "Tarek Alarian",
+    "Atef El Tayeb",
+    "Ali Ragab",
+    "Fatin Abdelwehab"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "\"Hamido's son\" was directed by Fatin Abdelwehab.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "stadium"
+  },
+  {
+   "id": 1125,
+   "question": "In which year was the Egyptian film \"Fatat El Masnaa\" released?",
+   "options": [
+    "2012",
+    "2014",
+    "2013",
+    "2011"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"Fatat El Masnaa\" was released in 2014.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "stadium"
+  },
+  {
+   "id": 1126,
+   "question": "Who wrote the screenplay of the Egyptian film \"The Choice\"?",
+   "options": [
+    "Amr Salama",
+    "Eugene O'Neill",
+    "Youssef Chahine",
+    "Wahid Hamed"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "The screenplay of \"The Choice\" was written by Youssef Chahine.",
+   "category": "Egyptian films",
+   "difficulty": 3,
+   "emoji": "✍️",
+   "design": "stadium"
+  },
+  {
+   "id": 1127,
+   "question": "In which year was the Egyptian performer Hamza Namira born?",
+   "options": [
+    "1987",
+    "1980",
+    "1985",
+    "1989"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "Hamza Namira was born in 1980.",
+   "category": "Egyptian stars",
+   "difficulty": 1,
+   "emoji": "⭐",
+   "design": "bubbles"
+  },
+  {
+   "id": 1128,
+   "question": "Who directed the Egyptian film \"A Rumor of Love\"?",
+   "options": [
+    "Ali Idrees",
+    "Fatin Abdelwehab",
+    "Ahmad Diyaeldin",
+    "Sameh Abdulaziz"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"A Rumor of Love\" was directed by Fatin Abdelwehab.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "bubbles"
+  },
+  {
+   "id": 1129,
+   "question": "In which year was the Egyptian film \"Winter of Discontent\" released?",
+   "options": [
+    "2011",
+    "2020",
+    "2022",
+    "2013"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "\"Winter of Discontent\" was released in 2013.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "stadium"
+  },
+  {
+   "id": 1130,
+   "question": "Who wrote the screenplay of the Egyptian film \"The River of Love\"?",
+   "options": [
+    "Ezz El Dine Zulficar",
+    "Samir Abdelazim",
+    "Aziza Amir",
+    "Frank Agrama"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "The screenplay of \"The River of Love\" was written by Ezz El Dine Zulficar.",
+   "category": "Egyptian films",
+   "difficulty": 3,
+   "emoji": "✍️",
+   "design": "bubbles"
+  },
+  {
+   "id": 1131,
+   "question": "In which year was the Egyptian performer Hisham Abbas born?",
+   "options": [
+    "1960",
+    "1963",
+    "1968",
+    "1966"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "Hisham Abbas was born in 1963.",
+   "category": "Egyptian stars",
+   "difficulty": 1,
+   "emoji": "⭐",
+   "design": "grid"
+  },
+  {
+   "id": 1132,
+   "question": "Who directed the Egyptian film \"Before the Summer Crowds\"?",
+   "options": [
+    "Mohamed Khan",
+    "Khorm Farid",
+    "Elsayyed Bedeer",
+    "Mohamed Samy"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "\"Before the Summer Crowds\" was directed by Mohamed Khan.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "grid"
+  },
+  {
+   "id": 1133,
+   "question": "In which year was the Egyptian film \"Alexandria Again and Forever\" released?",
+   "options": [
+    "1993",
+    "1992",
+    "1990",
+    "1983"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "\"Alexandria Again and Forever\" was released in 1990.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "grid"
+  },
+  {
+   "id": 1136,
+   "question": "Who directed the Egyptian film \"I Love Cinema\"?",
+   "options": [
+    "Yousry Nasrallah",
+    "Osama Fawzi",
+    "Ahmed Badrakhan",
+    "Ibrahim El Batout"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"I Love Cinema\" was directed by Osama Fawzi.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "cards"
+  },
+  {
+   "id": 1137,
+   "question": "In which year was the Egyptian film \"Ard al-Salam\" released?",
+   "options": [
+    "1955",
+    "1957",
+    "1952",
+    "1961"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"Ard al-Salam\" was released in 1957.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "comic"
+  },
+  {
+   "id": 1138,
+   "question": "Who wrote the screenplay of the Egyptian film \"The Street Player\"?",
+   "options": [
+    "Khaled El Sawy",
+    "Tarik Saleh",
+    "Mohamed Hefzy",
+    "Mohamed Khan"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "The screenplay of \"The Street Player\" was written by Mohamed Khan.",
+   "category": "Egyptian films",
+   "difficulty": 3,
+   "emoji": "✍️",
+   "design": "polaroid"
+  },
+  {
+   "id": 1140,
+   "question": "Who directed the Egyptian film \"Forever Yours\"?",
+   "options": [
+    "Abdel Fattah Hassan",
+    "Youssef Chahine",
+    "Amr Arafa",
+    "Kamel El-Telmissany"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"Forever Yours\" was directed by Youssef Chahine.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "poster"
+  },
+  {
+   "id": 1141,
+   "question": "In which year was the Egyptian film \"Heliopolis\" released?",
+   "options": [
+    "2012",
+    "2010",
+    "2009",
+    "2002"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "\"Heliopolis\" was released in 2009.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "polaroid"
+  },
+  {
+   "id": 1142,
+   "question": "Who wrote the screenplay of the Egyptian film \"A Woman With a Bad Reputation\"?",
+   "options": [
+    "Mamdouh El Leithy",
+    "Fleur Albert",
+    "Tod Polson",
+    "Mohamed Diab"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "The screenplay of \"A Woman With a Bad Reputation\" was written by Mamdouh El Leithy.",
+   "category": "Egyptian films",
+   "difficulty": 3,
+   "emoji": "✍️",
+   "design": "bubbles"
+  },
+  {
+   "id": 1143,
+   "question": "In which year was the Egyptian performer Nour El-Sherif born?",
+   "options": [
+    "1941",
+    "1951",
+    "1948",
+    "1946"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "Nour El-Sherif was born in 1946.",
+   "category": "Egyptian stars",
+   "difficulty": 1,
+   "emoji": "⭐",
+   "design": "neon"
+  },
+  {
+   "id": 1144,
+   "question": "Who directed the Egyptian film \"A Night of Love\"?",
+   "options": [
+    "Ismail Farouk",
+    "Kamla Abou Zekry",
+    "Ahmed Badrakhan",
+    "Henry Barakat"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "\"A Night of Love\" was directed by Ahmed Badrakhan.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "bubbles"
+  },
+  {
+   "id": 1145,
+   "question": "In which year was the Egyptian film \"A Rumor of Love\" released?",
+   "options": [
+    "1963",
+    "1964",
+    "1960",
+    "1953"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "\"A Rumor of Love\" was released in 1960.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "polaroid"
+  },
+  {
+   "id": 1146,
+   "question": "Who wrote the screenplay of the Egyptian film \"Basra\"?",
+   "options": [
+    "Mohamed Samy",
+    "Ahmed Rashwan",
+    "Wael Hamdy",
+    "Belal Fadl"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "The screenplay of \"Basra\" was written by Ahmed Rashwan.",
+   "category": "Egyptian films",
+   "difficulty": 3,
+   "emoji": "✍️",
+   "design": "poster"
+  },
+  {
+   "id": 1147,
+   "question": "In which year was the Egyptian performer Fayza Ahmed born?",
+   "options": [
+    "1938",
+    "1941",
+    "1934",
+    "1929"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "Fayza Ahmed was born in 1934.",
+   "category": "Egyptian stars",
+   "difficulty": 1,
+   "emoji": "⭐",
+   "design": "bubbles"
+  },
+  {
+   "id": 1148,
+   "question": "Who directed the Egyptian film \"Afrita hanem\"?",
+   "options": [
+    "Ehab Rady",
+    "Mohamed Samy",
+    "Henry Barakat",
+    "Khairy Beshara"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "\"Afrita hanem\" was directed by Henry Barakat.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "comic"
+  },
+  {
+   "id": 1149,
+   "question": "In which year was the Egyptian film \"An Egyptian Story\" released?",
+   "options": [
+    "1986",
+    "1982",
+    "1979",
+    "1984"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"An Egyptian Story\" was released in 1982.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "bubbles"
+  },
+  {
+   "id": 1150,
+   "question": "Who wrote the screenplay of the Egyptian film \"Africano\"?",
+   "options": [
+    "Mahmood Soliman",
+    "Farouk Sabry",
+    "Mohamed Diab",
+    "Mehammad Amin"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "The screenplay of \"Africano\" was written by Mehammad Amin.",
+   "category": "Egyptian films",
+   "difficulty": 3,
+   "emoji": "✍️",
+   "design": "poster"
+  },
+  {
+   "id": 1151,
+   "question": "In which year was the Egyptian performer Donia Samir Ghanem born?",
+   "options": [
+    "1988",
+    "1985",
+    "1976",
+    "1978"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "Donia Samir Ghanem was born in 1985.",
+   "category": "Egyptian stars",
+   "difficulty": 1,
+   "emoji": "⭐",
+   "design": "comic"
+  },
+  {
+   "id": 1152,
+   "question": "Who directed the Egyptian film \"Nasser 56\"?",
+   "options": [
+    "Atef Salem",
+    "Mohammed Fadel",
+    "Tarek Alarian",
+    "Hala Khalil"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"Nasser 56\" was directed by Mohammed Fadel.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "grid"
+  },
+  {
+   "id": 1153,
+   "question": "In which year was the Egyptian film \"Al-Ustazah Fatimah\" released?",
+   "options": [
+    "1956",
+    "1952",
+    "1951",
+    "1954"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"Al-Ustazah Fatimah\" was released in 1952.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "comic"
+  },
+  {
+   "id": 1154,
+   "question": "Who wrote the screenplay of the Egyptian film \"La Tutf'e al-Shams\"?",
+   "options": [
+    "Omar Taher",
+    "Shahad Ameen",
+    "Ihsan Abdel Quddous",
+    "Tod Polson"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "The screenplay of \"La Tutf'e al-Shams\" was written by Ihsan Abdel Quddous.",
+   "category": "Egyptian films",
+   "difficulty": 3,
+   "emoji": "✍️",
+   "design": "stadium"
+  },
+  {
+   "id": 1155,
+   "question": "In which year was the Egyptian performer Taheyya Kariokka born?",
+   "options": [
+    "1910",
+    "1915",
+    "1908",
+    "1916"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "Taheyya Kariokka was born in 1915.",
+   "category": "Egyptian stars",
+   "difficulty": 1,
+   "emoji": "⭐",
+   "design": "cards"
+  },
+  {
+   "id": 1156,
+   "question": "Who directed the Egyptian film \"Al-Ustazah Fatimah\"?",
+   "options": [
+    "Ahmed Kamel Morsi",
+    "Said Marzouk",
+    "Atef Salem",
+    "Fatin Abdelwehab"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "\"Al-Ustazah Fatimah\" was directed by Fatin Abdelwehab.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "bubbles"
+  },
+  {
+   "id": 1157,
+   "question": "In which year was the Egyptian film \"Hamido's son\" released?",
+   "options": [
+    "1961",
+    "1950",
+    "1953",
+    "1957"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "\"Hamido's son\" was released in 1957.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "comic"
+  },
+  {
+   "id": 1158,
+   "question": "Who wrote the screenplay of the Egyptian film \"Aisha Can't Fly Away\"?",
+   "options": [
+    "Morad Mostafa",
+    "Belal Fadl",
+    "Mohamed Mostafa Sami",
+    "Henry Barakat"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "The screenplay of \"Aisha Can't Fly Away\" was written by Morad Mostafa.",
+   "category": "Egyptian films",
+   "difficulty": 3,
+   "emoji": "✍️",
+   "design": "polaroid"
+  },
+  {
+   "id": 1159,
+   "question": "Who directed the Egyptian film \"Miss Hanafi\"?",
+   "options": [
+    "Mohammed El Naggar",
+    "Mohamed Yassin",
+    "Fatin Abdelwehab",
+    "Sandra Nashaat"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "\"Miss Hanafi\" was directed by Fatin Abdelwehab.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "neon"
+  },
+  {
+   "id": 1160,
+   "question": "In which year was the Egyptian film \"Mother of the Bride\" released?",
+   "options": [
+    "1963",
+    "1954",
+    "1961",
+    "1964"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "\"Mother of the Bride\" was released in 1963.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "neon"
+  },
+  {
+   "id": 1161,
+   "question": "Who wrote the screenplay of the Egyptian film \"Chitchat on the Nile\"?",
+   "options": [
+    "Youssef Maaty",
+    "Naguib Mahfouz",
+    "Tarik Saleh",
+    "Alaa Al Aswany"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "The screenplay of \"Chitchat on the Nile\" was written by Naguib Mahfouz.",
+   "category": "Egyptian films",
+   "difficulty": 3,
+   "emoji": "✍️",
+   "design": "polaroid"
+  },
+  {
+   "id": 1162,
+   "question": "In which year was the Egyptian performer Tamer Hosny born?",
+   "options": [
+    "1986",
+    "1975",
+    "1977",
+    "1973"
+   ],
+   "correctAnswerIndex": 2,
+   "explanation": "Tamer Hosny was born in 1977.",
+   "category": "Egyptian stars",
+   "difficulty": 1,
+   "emoji": "⭐",
+   "design": "poster"
+  },
+  {
+   "id": 1163,
+   "question": "Who directed the Egyptian film \"Al Haram\"?",
+   "options": [
+    "Henry Barakat",
+    "Marwan Hamed",
+    "Sameh Abdulaziz",
+    "Atef El Tayeb"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "\"Al Haram\" was directed by Henry Barakat.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "comic"
+  },
+  {
+   "id": 1164,
+   "question": "In which year was the Egyptian film \"I Love Cinema\" released?",
+   "options": [
+    "2005",
+    "2004",
+    "2001",
+    "1999"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"I Love Cinema\" was released in 2004.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "poster"
+  },
+  {
+   "id": 1165,
+   "question": "Who wrote the screenplay of the Egyptian film \"The Unknown Woman\"?",
+   "options": [
+    "Mahmoud Zulfikar",
+    "Togo Mizrahi",
+    "Ahmed Abdel-Wahab",
+    "Mohamed Hefzy"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "The screenplay of \"The Unknown Woman\" was written by Mahmoud Zulfikar.",
+   "category": "Egyptian films",
+   "difficulty": 3,
+   "emoji": "✍️",
+   "design": "neon"
+  },
+  {
+   "id": 1166,
+   "question": "In which year was the Egyptian performer Magda Sabbahi born?",
+   "options": [
+    "1927",
+    "1931",
+    "1922",
+    "1930"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "Magda Sabbahi was born in 1931.",
+   "category": "Egyptian stars",
+   "difficulty": 1,
+   "emoji": "⭐",
+   "design": "neon"
+  },
+  {
+   "id": 1167,
+   "question": "Who directed the Egyptian film \"Yom Said\"?",
+   "options": [
+    "Hassan el-Imam",
+    "Mohammed Karim",
+    "Said Hamed",
+    "Ahmad Diyaeldin"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"Yom Said\" was directed by Mohammed Karim.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "neon"
+  },
+  {
+   "id": 1168,
+   "question": "In which year was the Egyptian film \"Poisonous Roses\" released?",
+   "options": [
+    "2022",
+    "2018",
+    "2014",
+    "2013"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"Poisonous Roses\" was released in 2018.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "comic"
+  },
+  {
+   "id": 1169,
+   "question": "Who wrote the screenplay of the Egyptian film \"Athar Fi al-Rimal\"?",
+   "options": [
+    "Mohamed Diab",
+    "Youssef El Sebai",
+    "Mehammad Amin",
+    "Ahmed Mourad"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "The screenplay of \"Athar Fi al-Rimal\" was written by Youssef El Sebai.",
+   "category": "Egyptian films",
+   "difficulty": 4,
+   "emoji": "✍️",
+   "design": "bubbles"
+  },
+  {
+   "id": 1170,
+   "question": "In which year was the Egyptian performer Nagat Elsaghira born?",
+   "options": [
+    "1933",
+    "1938",
+    "1945",
+    "1937"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "Nagat Elsaghira was born in 1938.",
+   "category": "Egyptian stars",
+   "difficulty": 1,
+   "emoji": "⭐",
+   "design": "grid"
+  },
+  {
+   "id": 1171,
+   "question": "Who directed the Egyptian film \"When We're Born\"?",
+   "options": [
+    "Tamer Ezzat",
+    "Kamla Abou Zekry",
+    "Ashraf Fahmy",
+    "Tarek Alarian"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "\"When We're Born\" was directed by Tamer Ezzat.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "neon"
+  },
+  {
+   "id": 1172,
+   "question": "In which year was the Egyptian film \"Teenagers\" released?",
+   "options": [
+    "1967",
+    "1960",
+    "1955",
+    "1962"
+   ],
+   "correctAnswerIndex": 1,
+   "explanation": "\"Teenagers\" was released in 1960.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "poster"
+  },
+  {
+   "id": 1173,
+   "question": "Who wrote the screenplay of the Egyptian film \"Rags and Tatters\"?",
+   "options": [
+    "Ahmad Abdalla",
+    "Ahmed Badrakhan",
+    "Togo Mizrahi",
+    "Lenin El-Ramly"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "The screenplay of \"Rags and Tatters\" was written by Ahmad Abdalla.",
+   "category": "Egyptian films",
+   "difficulty": 4,
+   "emoji": "✍️",
+   "design": "stadium"
+  },
+  {
+   "id": 1174,
+   "question": "In which year was the Egyptian performer Rushdy Abaza born?",
+   "options": [
+    "1930",
+    "1931",
+    "1922",
+    "1926"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "Rushdy Abaza was born in 1926.",
+   "category": "Egyptian stars",
+   "difficulty": 1,
+   "emoji": "⭐",
+   "design": "comic"
+  },
+  {
+   "id": 1175,
+   "question": "Who directed the Egyptian film \"Appointment with Happiness\"?",
+   "options": [
+    "Kamal El Sheikh",
+    "Ali Ragab",
+    "Ramy Imam",
+    "Ezz El Dine Zulficar"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "\"Appointment with Happiness\" was directed by Ezz El Dine Zulficar.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "grid"
+  },
+  {
+   "id": 1176,
+   "question": "In which year was the Egyptian film \"Microphone\" released?",
+   "options": [
+    "2006",
+    "2009",
+    "2015",
+    "2010"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "\"Microphone\" was released in 2010.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "stadium"
+  },
+  {
+   "id": 1177,
+   "question": "Who wrote the screenplay of the Egyptian film \"My Aunt's Theory\"?",
+   "options": [
+    "Omar Taher",
+    "Bashir El Deek",
+    "Mohamed Samy",
+    "Faisal Nada"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "The screenplay of \"My Aunt's Theory\" was written by Omar Taher.",
+   "category": "Egyptian films",
+   "difficulty": 4,
+   "emoji": "✍️",
+   "design": "comic"
+  },
+  {
+   "id": 1178,
+   "question": "In which year was the Egyptian performer Gamal Abdel-Hamid born?",
+   "options": [
+    "1957",
+    "1964",
+    "1956",
+    "1950"
+   ],
+   "correctAnswerIndex": 0,
+   "explanation": "Gamal Abdel-Hamid was born in 1957.",
+   "category": "Egyptian stars",
+   "difficulty": 1,
+   "emoji": "⭐",
+   "design": "stadium"
+  },
+  {
+   "id": 1179,
+   "question": "Who directed the Egyptian film \"Al-Kit Kat\"?",
+   "options": [
+    "Ahmed Yehia",
+    "Mahmoud Zulfikar",
+    "Hassan el-Imam",
+    "Daoud Abdel Sayed"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "\"Al-Kit Kat\" was directed by Daoud Abdel Sayed.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "stadium"
+  },
+  {
+   "id": 1180,
+   "question": "In which year was the Egyptian film \"Afrita hanem\" released?",
+   "options": [
+    "1945",
+    "1952",
+    "1956",
+    "1949"
+   ],
+   "correctAnswerIndex": 3,
+   "explanation": "\"Afrita hanem\" was released in 1949.",
+   "category": "Egyptian films",
+   "difficulty": 1,
+   "emoji": "🎬",
+   "design": "neon"
   }
  ]
 }

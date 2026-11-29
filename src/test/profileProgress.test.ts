@@ -8,8 +8,8 @@ describe('appProgress', () => {
   });
   it('re-reads the percentage over the fields the app asks for', () => {
     const r = appProgress({ percent: 50, total: 10, missing: ['email', 'address', 'avatar', 'national_id', 'job_title'] });
-    expect(r.missing).toEqual(['address', 'avatar', 'national_id']);
-    expect(r.percent).toBe(57);
+    expect(r.missing).toEqual(['address', 'national_id']);
+    expect(r.percent).toBe(67);
     expect(r.complete).toBe(false);
   });
 });

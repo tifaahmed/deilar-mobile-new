@@ -19,22 +19,6 @@
       "design": "cards"
     },
     {
-      "id": 9002,
-      "question": "Which is the largest planet in the solar system?",
-      "options": [
-        "Saturn",
-        "Jupiter",
-        "Earth",
-        "Mars"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Jupiter is more than 300 times the mass of Earth.",
-      "category": "Space",
-      "difficulty": 1,
-      "emoji": "🌍",
-      "design": "grid"
-    },
-    {
       "id": 9003,
       "question": "How many continents are there?",
       "options": [
@@ -81,22 +65,6 @@
       "difficulty": 2,
       "emoji": "🌍",
       "design": "poster"
-    },
-    {
-      "id": 9006,
-      "question": "What is the longest river in Africa?",
-      "options": [
-        "Congo",
-        "Nile",
-        "Niger",
-        "Zambezi"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "The Nile is about 6,650 km long.",
-      "category": "Geography",
-      "difficulty": 2,
-      "emoji": "🌍",
-      "design": "polaroid"
     },
     {
       "id": 9007,
@@ -467,38 +435,6 @@
       "design": "poster"
     },
     {
-      "id": 9030,
-      "question": "Who developed the theory of general relativity?",
-      "options": [
-        "Isaac Newton",
-        "Albert Einstein",
-        "Niels Bohr",
-        "Stephen Hawking"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Einstein published it in 1915.",
-      "category": "Science",
-      "difficulty": 8,
-      "emoji": "🌍",
-      "design": "polaroid"
-    },
-    {
-      "id": 9031,
-      "question": "What is the deepest known ocean trench?",
-      "options": [
-        "Puerto Rico Trench",
-        "Java Trench",
-        "Mariana Trench",
-        "Tonga Trench"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "The Mariana Trench is about 11 km deep.",
-      "category": "Geography",
-      "difficulty": 9,
-      "emoji": "🌍",
-      "design": "neon"
-    },
-    {
       "id": 9032,
       "question": "Which scientist formulated the three laws of planetary motion?",
       "options": [
@@ -513,22 +449,6 @@
       "difficulty": 10,
       "emoji": "🌍",
       "design": "comic"
-    },
-    {
-      "id": 9033,
-      "question": "Besides bromine, which element is liquid at room temperature?",
-      "options": [
-        "Mercury",
-        "Lead",
-        "Tin",
-        "Zinc"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Mercury is a liquid metal at room temperature.",
-      "category": "Science",
-      "difficulty": 10,
-      "emoji": "🌍",
-      "design": "cards"
     },
     {
       "id": 1,
@@ -561,22 +481,6 @@
       "difficulty": 1,
       "emoji": "🌌",
       "design": "cards"
-    },
-    {
-      "id": 3,
-      "question": "What is the longest river in the world?",
-      "options": [
-        "The Mississippi",
-        "The Amazon",
-        "The Yangtze",
-        "The Nile"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "The Nile in Africa is more than 6,650 km long.",
-      "category": "Geography & capitals",
-      "difficulty": 1,
-      "emoji": "🚀",
-      "design": "polaroid"
     },
     {
       "id": 4,
@@ -643,22 +547,6 @@
       "design": "cards"
     },
     {
-      "id": 8,
-      "question": "How many main colours does a rainbow have?",
-      "options": [
-        "5",
-        "7",
-        "8",
-        "6"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "A rainbow has seven colours, made when light is split.",
-      "category": "Science & discoveries",
-      "difficulty": 1,
-      "emoji": "🔬",
-      "design": "poster"
-    },
-    {
       "id": 9,
       "question": "What is the capital of Saudi Arabia?",
       "options": [
@@ -704,22 +592,6 @@
       "category": "Animals & nature",
       "difficulty": 1,
       "emoji": "📚",
-      "design": "bubbles"
-    },
-    {
-      "id": 13,
-      "question": "Which is the largest ocean in the world by area?",
-      "options": [
-        "The Pacific Ocean",
-        "The Indian Ocean",
-        "The Arctic Ocean",
-        "The Atlantic Ocean"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "The Pacific covers about a third of the Earth.",
-      "category": "Geography & capitals",
-      "difficulty": 1,
-      "emoji": "🧬",
       "design": "bubbles"
     },
     {
@@ -801,22 +673,6 @@
       "difficulty": 3,
       "emoji": "🔬",
       "design": "neon"
-    },
-    {
-      "id": 20,
-      "question": "Which planet is nicknamed the \"Red Planet\"?",
-      "options": [
-        "Venus",
-        "Mars",
-        "Jupiter",
-        "Saturn"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Mars looks red because of iron oxide.",
-      "category": "Space & astronomy",
-      "difficulty": 3,
-      "emoji": "🚀",
-      "design": "poster"
     },
     {
       "id": 21,
@@ -2867,22 +2723,6 @@
       "design": "neon"
     },
     {
-      "id": 157,
-      "question": "How many continents are there in the most common division?",
-      "options": [
-        "5",
-        "6",
-        "7",
-        "8"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "The usual count is seven continents.",
-      "category": "Geography & capitals",
-      "difficulty": 3,
-      "emoji": "🌌",
-      "design": "cards"
-    },
-    {
       "id": 158,
       "question": "Which artificial waterway connects the Mediterranean Sea to the Red Sea?",
       "options": [
@@ -3697,22 +3537,6 @@
       "difficulty": 3,
       "emoji": "💡",
       "design": "grid"
-    },
-    {
-      "id": 210,
-      "question": "What is the official currency of Japan?",
-      "options": [
-        "The naira",
-        "The yen",
-        "The Kuwaiti dinar",
-        "The yuan"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Japan uses the yen.",
-      "category": "General culture",
-      "difficulty": 2,
-      "emoji": "💡",
-      "design": "bubbles"
     },
     {
       "id": 211,
@@ -4771,22 +4595,6 @@
       "design": "grid"
     },
     {
-      "id": 306,
-      "question": "In which country are the Pyramids?",
-      "options": [
-        "Saudi Arabia",
-        "The United States",
-        "Spain",
-        "Egypt"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "The famous pyramids stand at Giza in Egypt.",
-      "category": "Geography",
-      "difficulty": 5,
-      "emoji": "🌍",
-      "design": "bubbles"
-    },
-    {
       "id": 307,
       "question": "In which country is the temple of Angkor Wat?",
       "options": [
@@ -5137,22 +4945,6 @@
       "difficulty": 6,
       "emoji": "🌍",
       "design": "cards"
-    },
-    {
-      "id": 329,
-      "question": "How many bones does an adult human have?",
-      "options": [
-        "180",
-        "300",
-        "250",
-        "206"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Babies are born with more bones that later fuse.",
-      "category": "Human body",
-      "difficulty": 5,
-      "emoji": "🫀",
-      "design": "grid"
     },
     {
       "id": 330,
@@ -5603,22 +5395,6 @@
       "design": "polaroid"
     },
     {
-      "id": 358,
-      "question": "What is the largest land animal of all?",
-      "options": [
-        "The rhinoceros",
-        "The giraffe",
-        "The polar bear",
-        "The African elephant"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "The African elephant can weigh over 6 tonnes.",
-      "category": "Animals",
-      "difficulty": 1,
-      "emoji": "🦁",
-      "design": "neon"
-    },
-    {
       "id": 359,
       "question": "Which animal is called the king of the jungle?",
       "options": [
@@ -5763,22 +5539,6 @@
       "design": "comic"
     },
     {
-      "id": 368,
-      "question": "Which insect makes honey?",
-      "options": [
-        "The ant",
-        "The bee",
-        "The wasp",
-        "The butterfly"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Bees make honey from nectar.",
-      "category": "Animals",
-      "difficulty": 1,
-      "emoji": "🦁",
-      "design": "cards"
-    },
-    {
       "id": 369,
       "question": "Which ocean animal has eight arms?",
       "options": [
@@ -5907,22 +5667,6 @@
       "design": "cards"
     },
     {
-      "id": 377,
-      "question": "Which gas do plants take in from the air?",
-      "options": [
-        "Oxygen",
-        "Nitrogen",
-        "Hydrogen",
-        "Carbon dioxide"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Plants absorb carbon dioxide.",
-      "category": "Nature",
-      "difficulty": 3,
-      "emoji": "🌿",
-      "design": "grid"
-    },
-    {
       "id": 378,
       "question": "What is the process by which plants make their food called?",
       "options": [
@@ -6001,22 +5745,6 @@
       "difficulty": 2,
       "emoji": "🌿",
       "design": "neon"
-    },
-    {
-      "id": 383,
-      "question": "What is the largest ocean on Earth?",
-      "options": [
-        "The Pacific Ocean",
-        "The Atlantic Ocean",
-        "The Indian Ocean",
-        "The Arctic Ocean"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "The Pacific is the largest and deepest.",
-      "category": "Geography",
-      "difficulty": 1,
-      "emoji": "🌍",
-      "design": "comic"
     },
     {
       "id": 384,
@@ -6611,22 +6339,6 @@
       "design": "poster"
     },
     {
-      "id": 421,
-      "question": "Who invented the practical light bulb?",
-      "options": [
-        "Alexander Bell",
-        "Michael Faraday",
-        "Thomas Edison",
-        "Albert Einstein"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "Edison made it practical in 1879.",
-      "category": "Inventions",
-      "difficulty": 1,
-      "emoji": "💡",
-      "design": "polaroid"
-    },
-    {
       "id": 422,
       "question": "Who built the first aeroplane together with his brother?",
       "options": [
@@ -6673,22 +6385,6 @@
       "difficulty": 8,
       "emoji": "💡",
       "design": "cards"
-    },
-    {
-      "id": 425,
-      "question": "Who discovered gravity after an apple fell, according to the popular story?",
-      "options": [
-        "Galileo",
-        "Isaac Newton",
-        "Einstein",
-        "Copernicus"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Newton explained gravity in 1687.",
-      "category": "Inventions",
-      "difficulty": 1,
-      "emoji": "💡",
-      "design": "grid"
     },
     {
       "id": 427,
@@ -7059,38 +6755,6 @@
       "design": "grid"
     },
     {
-      "id": 450,
-      "question": "What is the Red Planet called?",
-      "options": [
-        "Venus",
-        "Jupiter",
-        "Saturn",
-        "Mars"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Mars is the Red Planet.",
-      "category": "Space",
-      "difficulty": 1,
-      "emoji": "🚀",
-      "design": "bubbles"
-    },
-    {
-      "id": 451,
-      "question": "Which planet is known for its rings?",
-      "options": [
-        "Jupiter",
-        "Uranus",
-        "Saturn",
-        "Neptune"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "Saturn has the brightest rings.",
-      "category": "Space",
-      "difficulty": 1,
-      "emoji": "🚀",
-      "design": "stadium"
-    },
-    {
       "id": 452,
       "question": "What is the largest planet in the solar system?",
       "options": [
@@ -7217,22 +6881,6 @@
       "difficulty": 10,
       "emoji": "🚀",
       "design": "stadium"
-    },
-    {
-      "id": 460,
-      "question": "Who was the first human in space?",
-      "options": [
-        "Yuri Gagarin",
-        "Neil Armstrong",
-        "John Glenn",
-        "Buzz Aldrin"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Gagarin flew on Vostok 1.",
-      "category": "Space",
-      "difficulty": 2,
-      "emoji": "🚀",
-      "design": "poster"
     },
     {
       "id": 461,
@@ -7425,22 +7073,6 @@
       "difficulty": 3,
       "emoji": "🚀",
       "design": "cards"
-    },
-    {
-      "id": 473,
-      "question": "Which is the most abundant gas in Earth's atmosphere?",
-      "options": [
-        "Nitrogen",
-        "Oxygen",
-        "Carbon dioxide",
-        "Argon"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Nitrogen is 78% of the air.",
-      "category": "Science",
-      "difficulty": 6,
-      "emoji": "🔬",
-      "design": "grid"
     },
     {
       "id": 474,
@@ -7763,22 +7395,6 @@
       "design": "cards"
     },
     {
-      "id": 497,
-      "question": "Who wrote the play Romeo and Juliet?",
-      "options": [
-        "William Shakespeare",
-        "Charles Dickens",
-        "Homer",
-        "Dante"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Shakespeare wrote it in the 1590s.",
-      "category": "Art & literature",
-      "difficulty": 1,
-      "emoji": "🎨",
-      "design": "grid"
-    },
-    {
       "id": 498,
       "question": "Who wrote the play Hamlet?",
       "options": [
@@ -8067,22 +7683,6 @@
       "design": "stadium"
     },
     {
-      "id": 516,
-      "question": "Who wrote the novel \"The Land\" about the peasants of the countryside?",
-      "options": [
-        "Naguib Mahfouz",
-        "Abdel Rahman al-Sharqawi",
-        "Youssef El-Sebai",
-        "Ihsan Abdel Quddous"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Al-Sharqawi wrote Al-Ard in 1954.",
-      "category": "Art & literature",
-      "difficulty": 10,
-      "emoji": "🎨",
-      "design": "poster"
-    },
-    {
       "id": 517,
       "question": "Who wrote the novel \"Season of Migration to the North\"?",
       "options": [
@@ -8321,22 +7921,6 @@
       "difficulty": 1,
       "emoji": "🎨",
       "design": "stadium"
-    },
-    {
-      "id": 532,
-      "question": "Which composer is called the \"Musician of Generations\"?",
-      "options": [
-        "Abdel Halim Hafez",
-        "Farid al-Atrash",
-        "Mohamed Abdel Wahab",
-        "Sayed Darwish"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "Mohamed Abdel Wahab earned this title.",
-      "category": "Art & literature",
-      "difficulty": 3,
-      "emoji": "🎨",
-      "design": "poster"
     },
     {
       "id": 533,
@@ -10371,22 +9955,6 @@
       "design": "stadium"
     },
     {
-      "id": 660,
-      "question": "Which organ pumps blood around the body?",
-      "options": [
-        "The lungs",
-        "The liver",
-        "The heart",
-        "The brain"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "The heart pumps blood.",
-      "category": "Human body",
-      "difficulty": 1,
-      "emoji": "🫀",
-      "design": "poster"
-    },
-    {
       "id": 661,
       "question": "How many basic senses are there?",
       "options": [
@@ -11059,22 +10627,6 @@
       "design": "grid"
     },
     {
-      "id": 706,
-      "question": "What is the unit of work and energy?",
-      "options": [
-        "The watt",
-        "The joule",
-        "The newton",
-        "The ampere"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Energy is measured in joules.",
-      "category": "Science",
-      "difficulty": 7,
-      "emoji": "🔬",
-      "design": "bubbles"
-    },
-    {
       "id": 707,
       "question": "Which instrument makes very tiny things look bigger?",
       "options": [
@@ -11121,22 +10673,6 @@
       "difficulty": 1,
       "emoji": "🔬",
       "design": "polaroid"
-    },
-    {
-      "id": 710,
-      "question": "Which instrument shows directions?",
-      "options": [
-        "A compass",
-        "A scale",
-        "A clock",
-        "A ruler"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "A compass points north.",
-      "category": "Science",
-      "difficulty": 1,
-      "emoji": "🔬",
-      "design": "neon"
     },
     {
       "id": 711,
@@ -15779,22 +15315,6 @@
       "design": "grid"
     },
     {
-      "id": 1042,
-      "question": "What is the largest island in the world?",
-      "options": [
-        "Madagascar",
-        "Borneo",
-        "Greenland",
-        "Australia"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "Greenland is the largest island.",
-      "category": "Geography",
-      "difficulty": 4,
-      "emoji": "🌍",
-      "design": "bubbles"
-    },
-    {
       "id": 1043,
       "question": "What is the largest lake in Africa?",
       "options": [
@@ -16225,6 +15745,486 @@
       "difficulty": 4,
       "emoji": "🌍",
       "design": "neon"
+    },
+    {
+      "id": 9034,
+      "question": "What is the chemical symbol of iron?",
+      "options": [
+        "Cs",
+        "Fe",
+        "Ar",
+        "Rg"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The symbol of iron is Fe.",
+      "category": "Science",
+      "difficulty": 1,
+      "emoji": "🧪",
+      "design": "neon"
+    },
+    {
+      "id": 9035,
+      "question": "What is the chemical symbol of silver?",
+      "options": [
+        "Mo",
+        "Ag",
+        "As",
+        "Rn"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The symbol of silver is Ag.",
+      "category": "Science",
+      "difficulty": 1,
+      "emoji": "🧪",
+      "design": "neon"
+    },
+    {
+      "id": 9036,
+      "question": "What is the chemical symbol of hydrogen?",
+      "options": [
+        "Pd",
+        "Tl",
+        "H",
+        "Md"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The symbol of hydrogen is H.",
+      "category": "Science",
+      "difficulty": 1,
+      "emoji": "🧪",
+      "design": "neon"
+    },
+    {
+      "id": 9037,
+      "question": "What is the chemical symbol of oxygen?",
+      "options": [
+        "Np",
+        "K",
+        "Au",
+        "O"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The symbol of oxygen is O.",
+      "category": "Science",
+      "difficulty": 1,
+      "emoji": "🧪",
+      "design": "cards"
+    },
+    {
+      "id": 9038,
+      "question": "What is the chemical symbol of copper?",
+      "options": [
+        "Cu",
+        "Hg",
+        "Pb",
+        "Er"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The symbol of copper is Cu.",
+      "category": "Science",
+      "difficulty": 1,
+      "emoji": "🧪",
+      "design": "neon"
+    },
+    {
+      "id": 9039,
+      "question": "What is the chemical symbol of carbon?",
+      "options": [
+        "Sm",
+        "Ubn",
+        "Rh",
+        "C"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The symbol of carbon is C.",
+      "category": "Science",
+      "difficulty": 1,
+      "emoji": "🧪",
+      "design": "stadium"
+    },
+    {
+      "id": 9040,
+      "question": "What is the chemical symbol of aluminium?",
+      "options": [
+        "Sb",
+        "Al",
+        "V",
+        "Np"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The symbol of aluminium is Al.",
+      "category": "Science",
+      "difficulty": 1,
+      "emoji": "🧪",
+      "design": "stadium"
+    },
+    {
+      "id": 9041,
+      "question": "What is the chemical symbol of helium?",
+      "options": [
+        "Ni",
+        "Rn",
+        "Md",
+        "He"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The symbol of helium is He.",
+      "category": "Science",
+      "difficulty": 1,
+      "emoji": "🧪",
+      "design": "neon"
+    },
+    {
+      "id": 9042,
+      "question": "What is the chemical symbol of nitrogen?",
+      "options": [
+        "W",
+        "La",
+        "Pr",
+        "N"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The symbol of nitrogen is N.",
+      "category": "Science",
+      "difficulty": 1,
+      "emoji": "🧪",
+      "design": "stadium"
+    },
+    {
+      "id": 9043,
+      "question": "What is the chemical symbol of sulfur?",
+      "options": [
+        "Am",
+        "S",
+        "Rg",
+        "Po"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The symbol of sulfur is S.",
+      "category": "Science",
+      "difficulty": 1,
+      "emoji": "🧪",
+      "design": "bubbles"
+    },
+    {
+      "id": 9044,
+      "question": "What is the chemical symbol of lithium?",
+      "options": [
+        "B",
+        "Li",
+        "Au",
+        "Ar"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The symbol of lithium is Li.",
+      "category": "Science",
+      "difficulty": 1,
+      "emoji": "🧪",
+      "design": "bubbles"
+    },
+    {
+      "id": 9045,
+      "question": "What is the chemical symbol of lead?",
+      "options": [
+        "Re",
+        "Y",
+        "In",
+        "Pb"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The symbol of lead is Pb.",
+      "category": "Science",
+      "difficulty": 1,
+      "emoji": "🧪",
+      "design": "bubbles"
+    },
+    {
+      "id": 9046,
+      "question": "What is the chemical symbol of tin?",
+      "options": [
+        "Os",
+        "La",
+        "Sn",
+        "U"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The symbol of tin is Sn.",
+      "category": "Science",
+      "difficulty": 2,
+      "emoji": "🧪",
+      "design": "cards"
+    },
+    {
+      "id": 9047,
+      "question": "What is the chemical symbol of sodium?",
+      "options": [
+        "Na",
+        "Bi",
+        "He",
+        "Ar"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The symbol of sodium is Na.",
+      "category": "Science",
+      "difficulty": 2,
+      "emoji": "🧪",
+      "design": "grid"
+    },
+    {
+      "id": 9048,
+      "question": "What is the chemical symbol of mercury?",
+      "options": [
+        "Ti",
+        "Cl",
+        "Hg",
+        "K"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The symbol of mercury is Hg.",
+      "category": "Science",
+      "difficulty": 2,
+      "emoji": "🧪",
+      "design": "cards"
+    },
+    {
+      "id": 9049,
+      "question": "What is the chemical symbol of calcium?",
+      "options": [
+        "Cm",
+        "F",
+        "Kr",
+        "Ca"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The symbol of calcium is Ca.",
+      "category": "Science",
+      "difficulty": 2,
+      "emoji": "🧪",
+      "design": "stadium"
+    },
+    {
+      "id": 9050,
+      "question": "What is the chemical symbol of beryllium?",
+      "options": [
+        "Pt",
+        "W",
+        "Lr",
+        "Be"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The symbol of beryllium is Be.",
+      "category": "Science",
+      "difficulty": 2,
+      "emoji": "🧪",
+      "design": "poster"
+    },
+    {
+      "id": 9051,
+      "question": "What is the chemical symbol of neon?",
+      "options": [
+        "Li",
+        "Ne",
+        "Ho",
+        "Sc"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The symbol of neon is Ne.",
+      "category": "Science",
+      "difficulty": 2,
+      "emoji": "🧪",
+      "design": "stadium"
+    },
+    {
+      "id": 9052,
+      "question": "What is the chemical symbol of zinc?",
+      "options": [
+        "B",
+        "Dy",
+        "Zn",
+        "Be"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The symbol of zinc is Zn.",
+      "category": "Science",
+      "difficulty": 2,
+      "emoji": "🧪",
+      "design": "polaroid"
+    },
+    {
+      "id": 9053,
+      "question": "What is the chemical symbol of magnesium?",
+      "options": [
+        "Zr",
+        "Pt",
+        "Ar",
+        "Mg"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The symbol of magnesium is Mg.",
+      "category": "Science",
+      "difficulty": 2,
+      "emoji": "🧪",
+      "design": "polaroid"
+    },
+    {
+      "id": 9054,
+      "question": "What is the chemical symbol of silicon?",
+      "options": [
+        "Ca",
+        "Si",
+        "Ubu",
+        "P"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The symbol of silicon is Si.",
+      "category": "Science",
+      "difficulty": 2,
+      "emoji": "🧪",
+      "design": "neon"
+    },
+    {
+      "id": 9055,
+      "question": "What is the chemical symbol of potassium?",
+      "options": [
+        "N",
+        "Ca",
+        "Sm",
+        "K"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The symbol of potassium is K.",
+      "category": "Science",
+      "difficulty": 2,
+      "emoji": "🧪",
+      "design": "bubbles"
+    },
+    {
+      "id": 9056,
+      "question": "What is the chemical symbol of phosphorus?",
+      "options": [
+        "Ga",
+        "Ubu",
+        "P",
+        "Rb"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The symbol of phosphorus is P.",
+      "category": "Science",
+      "difficulty": 2,
+      "emoji": "🧪",
+      "design": "stadium"
+    },
+    {
+      "id": 9057,
+      "question": "What is the chemical symbol of fluorine?",
+      "options": [
+        "F",
+        "Rb",
+        "Ubn",
+        "Sg"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The symbol of fluorine is F.",
+      "category": "Science",
+      "difficulty": 2,
+      "emoji": "🧪",
+      "design": "comic"
+    },
+    {
+      "id": 9058,
+      "question": "What is the chemical symbol of uranium?",
+      "options": [
+        "U",
+        "Ni",
+        "Fe",
+        "F"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The symbol of uranium is U.",
+      "category": "Science",
+      "difficulty": 3,
+      "emoji": "🧪",
+      "design": "bubbles"
+    },
+    {
+      "id": 9059,
+      "question": "What is the chemical symbol of chlorine?",
+      "options": [
+        "Mg",
+        "Ga",
+        "Rb",
+        "Cl"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The symbol of chlorine is Cl.",
+      "category": "Science",
+      "difficulty": 3,
+      "emoji": "🧪",
+      "design": "stadium"
+    },
+    {
+      "id": 9060,
+      "question": "What is the chemical symbol of boron?",
+      "options": [
+        "Lr",
+        "Uue",
+        "B",
+        "Ubn"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The symbol of boron is B.",
+      "category": "Science",
+      "difficulty": 3,
+      "emoji": "🧪",
+      "design": "poster"
+    },
+    {
+      "id": 9061,
+      "question": "What is the chemical symbol of argon?",
+      "options": [
+        "Tb",
+        "Tm",
+        "Ne",
+        "Ar"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The symbol of argon is Ar.",
+      "category": "Science",
+      "difficulty": 3,
+      "emoji": "🧪",
+      "design": "polaroid"
+    },
+    {
+      "id": 9062,
+      "question": "What is the chemical symbol of titanium?",
+      "options": [
+        "U",
+        "At",
+        "Ce",
+        "Ti"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The symbol of titanium is Ti.",
+      "category": "Science",
+      "difficulty": 3,
+      "emoji": "🧪",
+      "design": "stadium"
+    },
+    {
+      "id": 9063,
+      "question": "What is the chemical symbol of chromium?",
+      "options": [
+        "Mo",
+        "Cr",
+        "Mn",
+        "Pr"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The symbol of chromium is Cr.",
+      "category": "Science",
+      "difficulty": 3,
+      "emoji": "🧪",
+      "design": "stadium"
     }
   ]
 }

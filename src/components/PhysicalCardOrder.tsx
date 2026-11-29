@@ -293,7 +293,6 @@ export const PhysicalCardOrder: React.FC<{ token: string }> = ({ token }) => {
             <div key={c.membership_number} className="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50">
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-bold truncate">{c.name}{c.is_me && <span className="ms-1.5 text-[10px] px-1.5 py-0.5 rounded-full bg-[#941946] text-white">{isAr ? 'أنت' : 'You'}</span>}</p>
-                <p dir="ltr" className="text-[10px] font-mono text-slate-500">#{c.membership_number}</p>
               </div>
               <div className="flex items-center gap-1.5">
                 <button type="button" aria-label="-" onClick={() => set(q - 1)} className="w-8 h-8 rounded-lg border border-slate-300 bg-white flex items-center justify-center cursor-pointer"><Minus className="w-4 h-4" /></button>

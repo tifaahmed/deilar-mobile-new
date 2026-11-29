@@ -1,22 +1,18 @@
 import React, { lazy, Suspense } from 'react';
-import { MapPin, Navigation, PackageSearch, ShoppingCart } from 'lucide-react';
-import { PRESET_LOCATIONS, placeName } from '../utils/geo';
+import { MapPin, PackageSearch, ShoppingCart } from 'lucide-react';
+import { placeName } from '../utils/geo';
 import { isAwaitingDelivery, useStoredOrders } from '../utils/orders';
 import { Link } from '../router';
 import { useArea } from '../utils/area';
 import { useSession } from '../utils/session';
-import { fetchProfile } from '../api/auth';
 const AreaModal = lazy(() => import('./AreaModal').then((m) => ({ default: m.AreaModal })));
 import { DeilarLogo } from './DeilarLogo';
 import { useLanguage } from '../context/LanguageContext';
 
 interface HeaderProps {
   currentLocationName: string;
-  /** Where the visitor is now; the city popup ranks cities by distance from it. */
+  /** Where the visitor is now; the popup ranks governorates and cities by distance from it. */
   currentPoint: { lat: number; lng: number };
-  onLocationSelect: (location: typeof PRESET_LOCATIONS[0]) => void;
-  onRequestGps: () => void;
-  isGpsLoading: boolean;
   cartCount?: number;
   onOpenCart?: () => void;
 }
@@ -24,30 +20,20 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({
   currentLocationName,
   currentPoint,
-  onLocationSelect,
-  onRequestGps,
-  isGpsLoading,
   cartCount = 0,
   onOpenCart,
 }) => {
-  const [showLocationDropdown, setShowLocationDropdown] = React.useState(false);
   const [isVisible, setIsVisible] = React.useState(true);
   const { language, brandName, t, isAr } = useLanguage();
   const area = useArea();
-  // The header names the person (first name only); the marker beside it opens the same location popup the old chip did.
+  // The header names the person (first name only); the marker beside it opens the location popup.
   const session = useSession();
   const firstName = (session.name ?? '').trim().split(/\s+/)[0];
-  const [photo, setPhoto] = React.useState<string | null>(null);
-  React.useEffect(() => {
-    if (!session.token) { setPhoto(null); return; }
-    let alive = true;
-    fetchProfile(session.token).then((p) => alive && setPhoto(p.avatarUrl), () => undefined);
-    return () => { alive = false; };
-  }, [session.token]);
   const ordersCount = useStoredOrders().filter(isAwaitingDelivery).length;
 
   const [showCityPopup, setShowCityPopup] = React.useState(false);
-  const openLocation = () => (area ? setShowCityPopup(true) : setShowLocationDropdown(!showLocationDropdown));
+  // One thing only, with or without a saved area: the popup that changes the governorate and the city. Never a dropdown.
+  const openLocation = () => setShowCityPopup(true);
   const areaLabel = area ? [area.governorate.name, area.city?.name].filter(Boolean).join(' - ') : placeName(currentLocationName, isAr);
 
   // Dynamic Scroll Direction Detection:
@@ -71,7 +57,6 @@ export const Header: React.FC<HeaderProps> = ({
         if (diff > 0) {
           // Scrolling DOWN -> Hide header
           setIsVisible(false);
-          setShowLocationDropdown(false);
         } else {
           // Scrolling UP -> Show header
           setIsVisible(true);
@@ -108,13 +93,11 @@ export const Header: React.FC<HeaderProps> = ({
         </Link>
 
         {/* Middle: Geographic Location Selector */}
-        <div className="relative">
+        <div>
           {firstName ? (
             <div className="flex items-center gap-1.5">
-              {photo && <img src={photo} alt="" onError={() => setPhoto(null)} className="w-8 h-8 rounded-full object-cover border border-slate-200 shrink-0" />}
-              {/* With a photo the name only shows when there is room (420px+); with none the name always shows, and a greeting joins it on wide screens. */}
-              <span className={`${photo ? 'hidden min-[420px]:inline' : ''} max-w-[6.875rem] sm:max-w-[8.75rem] truncate text-sm font-extrabold text-slate-900`}>
-                {!photo && <span className="hidden sm:inline font-semibold text-slate-500">{isAr ? 'أهلاً ' : 'Hi '}</span>}
+              <span className="max-w-[6.875rem] sm:max-w-[8.75rem] truncate text-sm font-extrabold text-slate-900">
+                <span className="hidden sm:inline font-semibold text-slate-500">{isAr ? 'أهلاً ' : 'Hi '}</span>
                 {firstName}
               </span>
               <button
@@ -135,44 +118,7 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <MapPin className="w-3.5 h-3.5 text-[#931A47] shrink-0" />
               <span className="max-w-[6.875rem] sm:max-w-[8.75rem] truncate text-[11px] font-semibold">{areaLabel}</span>
-              <span className="text-[9px] text-slate-400">▼</span>
             </button>
-          )}
-
-          {showLocationDropdown && (
-            <div className={`absolute top-full ${isAr ? 'left-0 text-right' : 'right-0 text-left'} mt-2 w-64 bg-white rounded-xl shadow-xl border border-slate-200 py-1.5 z-50 animate-in fade-in zoom-in-95 duration-150`}>
-              <div className="px-3 py-1.5 border-b border-slate-100">
-                <p className="text-xs font-bold text-slate-800">{t('selectLocationPrompt')}</p>
-              </div>
-              <button
-                onClick={() => {
-                  onRequestGps();
-                  setShowLocationDropdown(false);
-                }}
-                disabled={isGpsLoading}
-                className={`w-full ${isAr ? 'text-right' : 'text-left'} px-3 py-2 text-xs text-[#931A47] font-semibold hover:bg-rose-50 flex items-center justify-between transition-colors cursor-pointer`}
-              >
-                <span className="flex items-center gap-1.5">
-                  <Navigation className="w-3.5 h-3.5" />
-                  {isGpsLoading ? t('gpsLoading') : t('autoGps')}
-                </span>
-                <span className="text-[10px] bg-rose-100 text-rose-800 px-1.5 py-0.5 rounded">GPS</span>
-              </button>
-              <div className="border-t border-slate-100 my-1"></div>
-              {PRESET_LOCATIONS.filter((l) => !l.isGps).map((loc) => (
-                <button
-                  key={loc.name}
-                  onClick={() => {
-                    onLocationSelect(loc);
-                    setShowLocationDropdown(false);
-                  }}
-                  className={`w-full ${isAr ? 'text-right' : 'text-left'} px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-50 transition-colors flex items-center justify-between cursor-pointer`}
-                >
-                  <span>{placeName(loc.name, isAr)}</span>
-                  <span className="text-[10px] text-slate-400">{isAr ? 'مصر' : 'Egypt'}</span>
-                </button>
-              ))}
-            </div>
           )}
         </div>
 
@@ -206,9 +152,9 @@ export const Header: React.FC<HeaderProps> = ({
           )}
         </div>
       </div>
-      {showCityPopup && area && (
+      {showCityPopup && (
         <Suspense fallback={null}>
-          <AreaModal lat={(area.point ?? currentPoint).lat} lng={(area.point ?? currentPoint).lng} lockedGovernorateId={area.governorate.id} onClose={() => setShowCityPopup(false)} />
+          <AreaModal lat={(area?.point ?? currentPoint).lat} lng={(area?.point ?? currentPoint).lng} allGovernorates onClose={() => setShowCityPopup(false)} />
         </Suspense>
       )}
     </header>

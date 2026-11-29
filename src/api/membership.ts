@@ -117,14 +117,12 @@ export const subscribeByNumber = (number: string, channel?: OnlineChannel, plan?
     .catch(() => null);
 
 /**
- * Asks an admin to change the national ID on the card (it can no longer be edited directly). The photos of both
- * sides of the ID card are optional; nothing changes until the admin approves it in the dashboard.
+ * Asks an admin to change the national ID on the card (it can no longer be edited directly). No pictures are sent;
+ * nothing changes until the admin approves it in the dashboard.
  */
-export function requestNationalIdChange(token: string, body: { nationalId: string; front?: File | null; back?: File | null; note?: string }) {
+export function requestNationalIdChange(token: string, body: { nationalId: string; note?: string }) {
   const form = new FormData();
   form.append('national_id', body.nationalId);
-  if (body.front) form.append('front', body.front);
-  if (body.back) form.append('back', body.back);
   if (body.note?.trim()) form.append('note', body.note.trim());
   return apiPost<{ data: { requested: boolean; status: string } }>('/membership/national-id-change', form, undefined, token).then((r) => r.data);
 }

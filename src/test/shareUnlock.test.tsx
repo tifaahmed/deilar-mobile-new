@@ -22,7 +22,7 @@ describe('share to unlock again', () => {
     updateSession({ token: 'tok' });
     render(<ShareUnlockButton />);
     const btn = screen.getByTestId('quiz-share-unlock');
-    expect(btn.textContent).toContain('شارك كود الإحالة وافتح المحاولات تاني');
+    expect(btn.textContent).toContain('لما يسجّل بكودك تتفتحلك محاولة كمان');
     fireEvent.click(btn);
     expect(nav.navigate).toHaveBeenCalledWith('/account/invite');
   });

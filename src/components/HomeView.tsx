@@ -1,8 +1,6 @@
 import React from 'react';
 import { 
   Sparkles, 
-  MapPin, 
-  Search, 
   Percent, 
   ArrowLeft, 
   Clock, 
@@ -45,7 +43,6 @@ interface HomeViewProps {
   userLocation: { lat: number; lng: number; name: string };
   area: Area | null;
   onSelectProvider: (provider: FacilityCard) => void;
-  onSearchOpen: () => void;
 }
 
 /** Shorter Arabic names for the home tiles, which have room for one word. The type's full name shows everywhere else. */
@@ -55,7 +52,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
   userLocation,
   area,
   onSelectProvider,
-  onSearchOpen,
 }) => {
   const { isAr, t, brandName } = useLanguage();
 
@@ -74,28 +70,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
   return (
     <div className={`relative space-y-5 pb-24 pt-2 animate-in fade-in duration-200 ${isAr ? 'text-right' : 'text-left'}`}>
-      {/* 2. Quick Location & Search Bar */}
-      <section className="bg-white rounded-xl p-2.5 border border-slate-200/80 shadow-xs flex items-center gap-2">
-        <button
-          onClick={onSearchOpen}
-          className={`flex-1 flex items-center gap-2 text-slate-400 hover:text-slate-600 bg-slate-50 hover:bg-slate-100/80 px-3.5 py-2.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${isAr ? 'text-right' : 'text-left'}`}
-        >
-          <Search className="w-4 h-4 text-rose-600 shrink-0" />
-          <span className="truncate">
-            {isAr ? 'ابحث عن مقدم الخدمة' : 'Search for a service provider'}
-          </span>
-        </button>
-
-        <Link
-          to={{ tab: 'map' }}
-          className="flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 text-[#931A47] border border-rose-200/70 px-3 py-2.5 rounded-lg text-xs font-bold transition-colors shrink-0 cursor-pointer"
-          title={t('navMap')}
-          aria-label={t('navMap')}
-        >
-          <MapPin className="w-3.5 h-3.5 text-rose-700" />
-        </Link>
-      </section>
-
       {/* Endless strip of medical place types and store types, plus the button to the products page */}
       <section className="space-y-2">
         <ServiceSlider chips={chips} />

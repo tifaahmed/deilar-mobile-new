@@ -59,9 +59,9 @@
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>نستخدم موقعك لعرض أقرب المنشآت الطبية والمتاجر إليك. We use your location to show the nearest facilities and stores.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>نستخدم الكاميرا لتصوير بطاقة الرقم القومي وصورة القريب عند إضافته لكارتك. The camera is used to photograph ID cards and portraits of relatives you add.</string>
+	<string>لتصوير إيصال التحويل لو حبيت تبعته. The camera is used only if you choose to photograph a payment receipt.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>لاختيار صورة شخصية أو صورة بطاقة من معرض الصور. To pick a profile photo or an ID photo from your library.</string>
+	<string>لاختيار صورة إيصال التحويل من معرض الصور. To pick a payment receipt photo from your library.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>لحفظ صورة كارت ديلار في معرض الصور. To save your Deilar card image to your photos.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>

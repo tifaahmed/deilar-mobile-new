@@ -51,9 +51,9 @@ export const StoreAreaFilter: React.FC<Props> = ({ govId, cityId, onChange }) =>
   ];
 
   return (
-    <div data-testid="store-area-filter" className="bg-white rounded-2xl px-3 py-2 border border-slate-200/90 shadow-2xs space-y-2 text-[11px]">
+    <div data-testid="store-area-filter" className="space-y-1.5 text-[11px]">
       {rows.map((row) => (
-        <div key={row.key} className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <div key={row.key} className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
           {[{ id: null as number | null, name: row.all }, ...row.items].map((o) => {
             const isMine = o.id != null && o.id === row.mine;
             const isOn = row.value === o.id;

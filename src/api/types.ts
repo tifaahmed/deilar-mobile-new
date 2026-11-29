@@ -47,6 +47,8 @@ export interface FacilityCard {
   branch: Place | null;
   /** Set when opened from a map pin: the branch to scroll to and highlight. */
   focus_branch_id?: number;
+  /** Times the page was opened (list cards); absent on an older backend. */
+  visits?: number;
 }
 
 export interface BranchRow extends Place {
@@ -90,6 +92,8 @@ export interface StoreCard {
   online_only?: boolean;
   distance_km: number | null;
   branch: Place | null;
+  /** Times the page was opened (list cards); absent on an older backend. */
+  visits?: number;
 }
 
 /** The popup of one pin on the stores map. */

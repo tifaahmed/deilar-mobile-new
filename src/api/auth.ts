@@ -1,5 +1,5 @@
 import { saveImage } from '../utils/saveImage';
-import { apiDelete, apiGet, apiGetAuth, apiPost, apiPut, apiUrl, absoluteUrl } from './http';
+import { apiDelete, apiGet, apiGetAuth, apiPost, apiPut, apiUrl } from './http';
 import type { CardStatus } from './membership';
 
 import { rememberTrialDays } from '../utils/trialDays';
@@ -112,8 +112,6 @@ export interface Profile {
   name: string | null;
   email: string | null;
   phone: string | null;
-  /** The profile photo's address, or null when none was uploaded. */
-  avatarUrl: string | null;
   nationalId: string | null;
   gender: 'male' | 'female' | null;
   /** `YYYY-MM-DD`, or null when not given. */
@@ -132,7 +130,7 @@ export interface Profile {
 
 interface ProfileResponse {
   data: {
-    user: { name: string | null; email: string | null; phone: string | null; avatar_url?: string | null; gender?: string | null; date_of_birth?: string | null; membership: { national_id: string | null; job_title?: string | null; company_name?: string | null; governorate_id: number | null; city_id: number | null } | null };
+    user: { name: string | null; email: string | null; phone: string | null; gender?: string | null; date_of_birth?: string | null; membership: { national_id: string | null; job_title?: string | null; company_name?: string | null; governorate_id: number | null; city_id: number | null } | null };
     registration?: { overall?: { percent: number; missing: string[]; total?: number } };
     national_id_change?: Profile['idChange'];
   };
@@ -143,7 +141,6 @@ export const fetchProfile = (token: string): Promise<Profile> =>
     name: user.name,
     email: user.email,
     phone: user.phone,
-    avatarUrl: absoluteUrl(user.avatar_url),
     nationalId: user.membership?.national_id ?? null,
     dob: user.date_of_birth ?? null,
     jobTitle: user.membership?.job_title ?? null,
@@ -207,13 +204,6 @@ export const saveAddress = (token: string, body: {
 /** Saves the member's home address on the card (used by the personal-details form). */
 export const saveHomeAddress = (token: string, body: { governorate_id: number; city_id: number | null; street: string; building_number?: string }) =>
   saveAddress(token, { type: 'home', ...body });
-
-/** Uploads the profile photo (an image up to 2 MB). */
-export const uploadAvatar = (token: string, file: File) => {
-  const form = new FormData();
-  form.append('avatar', file);
-  return apiPost<{ data: { avatar_url: string | null } }>('/profile/avatar', form, undefined, token).then((r) => absoluteUrl(r.data.avatar_url));
-};
 
 /**
  * Deletes the signed-in member's account for good. The holder of a primary card takes every relative on it along.

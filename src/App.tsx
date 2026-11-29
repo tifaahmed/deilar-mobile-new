@@ -45,7 +45,6 @@ const ProfileView = lazy(() => import('./components/ProfileView').then((m) => ({
 const ProviderDetailView = lazy(() => import('./components/ProviderDetailView').then((m) => ({ default: m.ProviderDetailView })));
 const SearchModal = lazy(() => import('./components/SearchModal').then((m) => ({ default: m.SearchModal })));
 import { FloatingContactButton } from './components/FloatingContactButton';
-import { ReferProviderButton } from './components/ReferProviderButton';
 const CartCheckoutModal = lazy(() => import('./components/CartCheckoutModal').then((m) => ({ default: m.CartCheckoutModal })));
 const AccessModal = lazy(() => import('./components/AccessModal').then((m) => ({ default: m.AccessModal })));
 const AreaModal = lazy(() => import('./components/AreaModal').then((m) => ({ default: m.AreaModal })));
@@ -76,7 +75,6 @@ import { NoticeStack } from './components/Notice';
 import { useQuizPlaying } from './utils/quizPlaying';
 import type { AccessStep } from './components/AccessModal';
 import type { FacilityCard } from './api/types';
-import { PRESET_LOCATIONS } from './utils/geo';
 import { getSavedGps, GpsPoint, isSameSpot, saveGps } from './utils/gps';
 import { trackVisit } from './utils/trackVisit';
 import { LocationGate, NearestPrompt } from './components/LocationGate';
@@ -426,13 +424,6 @@ export default function App() {
     else if (!silenced && popupDueIn() === 0) setAccessStep('choose');
   };
 
-  const handleLocationPresetSelect = (loc: typeof PRESET_LOCATIONS[0]) => {
-    setUserLocation({
-      lat: loc.lat,
-      lng: loc.lng,
-      name: loc.name,
-    });
-  };
 
   const handleAddBeneficiary = (newBenData: Beneficiary | Omit<Beneficiary, 'id' | 'status'>) => {
     const newBen: Beneficiary = 'id' in newBenData
@@ -467,9 +458,6 @@ export default function App() {
         <Header
           currentLocationName={userLocation.name}
           currentPoint={userLocation}
-          onLocationSelect={handleLocationPresetSelect}
-          onRequestGps={handleRequestGps}
-          isGpsLoading={isGpsLoading}
           cartCount={totalCartCount}
           onOpenCart={openCart}
         />
@@ -518,7 +506,6 @@ export default function App() {
                   userLocation={userLocation}
                   area={area}
                   onSelectProvider={handleSelectProvider}
-                  onSearchOpen={() => setIsSearchOpen(true)}
                 />
               )}
 
@@ -609,7 +596,6 @@ export default function App() {
 
         {/* Floating Side Contact Icon with Number */}
         {route.section !== 'pay' && !quizPlaying && <FloatingContactButton />}
-        {route.section !== 'pay' && !quizPlaying && <ReferProviderButton />}
 
         {/* 
           CRITICAL USER REQUIREMENT:

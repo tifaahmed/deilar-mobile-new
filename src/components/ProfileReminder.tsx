@@ -20,7 +20,6 @@ const FIELD_LABELS: Record<string, { ar: string; en: string }> = {
   city_id: { ar: 'المدينة', en: 'city' },
   national_id: { ar: 'الرقم القومي', en: 'national ID' },
   address: { ar: 'العنوان', en: 'address' },
-  avatar: { ar: 'الصورة', en: 'photo' },
 };
 
 /**

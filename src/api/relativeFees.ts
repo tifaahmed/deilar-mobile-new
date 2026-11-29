@@ -18,11 +18,12 @@ export interface RelativeFeeInfo {
 export interface RelativeFeeScreen {
   fee: RelativeFeeInfo;
   payment_methods: { online: boolean; online_card: boolean; online_wallet: boolean; cod: boolean; wallet: boolean; instapay: boolean };
-  /** Whether this card may pay now; otherwise `reason`: `trial` (they try with the trial), `parent_not_paid` (a relative on an unpaid card buys a normal plan), `not_current`, `no_card`. */
+  /** Whether this card may pay now; otherwise `reason`: `trial` (they try with the trial), `free_relative` (staff made this relative free), `parent_not_paid` (a relative on an unpaid card buys a normal plan), `not_current`, `no_card`. */
   can_pay?: boolean;
   reason?: string | null;
   /** Who can be paid for: waiting relatives AND those already active or lapsed (renewal). A relative who signed in sees only themself. */
-  waiting: { id: number; name: string | null; relationship: string | null; state?: string; expiration_date?: string | null }[];
+  /** `plans` = this relative's own prices (they may differ from `fee.plans`); draw these. */
+  waiting: { id: number; name: string | null; relationship: string | null; state?: string; expiration_date?: string | null; plans?: RelativeFeeInfo['plans'] }[];
 }
 
 export const fetchRelativeFees = (token: string) => apiGetAuth<{ data: RelativeFeeScreen }>('/mobile/relative-fees', token).then((r) => r.data);

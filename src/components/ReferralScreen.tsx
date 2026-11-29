@@ -95,7 +95,7 @@ export const ReferralScreen: React.FC = () => {
   const n = (v: number) => formatNumber(v, isAr);
   const cur = isAr ? 'ج.م' : 'EGP';
 
-  /* A share gives today's quiz plays back on every section; never blocks or breaks the share itself. */
+  /* Relayed to the backend, which decides (a share earns nothing by default: the extra play comes when the friend registers). Never blocks the share. */
   const shared = () => { void registerReferralShare().then(setShareNotice); };
 
   const share = async () => {
@@ -129,6 +129,11 @@ export const ReferralScreen: React.FC = () => {
           <p className="text-3xl font-black tracking-widest text-[#941946]" dir="ltr" data-testid="referral-code">{info.code}</p>
           {qr && <img src={qr} alt={isAr ? 'QR للدعوة' : 'Invite QR code'} className="mx-auto w-48 h-48 rounded-2xl border border-slate-200" data-testid="referral-qr" />}
           <p className="text-[11px] text-slate-500">{isAr ? 'اعرض الـ QR على صاحبك ليفتحه بكاميرا موبايله، أو ابعتله اللينك.' : 'Show this QR to your friend to scan, or send the link.'}</p>
+          <p className="rounded-xl bg-emerald-50 p-2 text-xs font-black text-emerald-800 leading-relaxed" data-testid="referral-reward-rule">
+            {isAr
+              ? `لما صاحبك ينزّل التطبيق ويسجّل بكودك: تتفتحلك محاولة كمان في اللعبة${info.amounts.trial_bonus > 0 ? ` وينزلك ${n(info.amounts.trial_bonus)} ${cur} في محفظتك` : ''}. المشاركة لوحدها مش بتفتح حاجة.`
+              : `When your friend installs the app and signs up with your code, you get another quiz play${info.amounts.trial_bonus > 0 ? ` and ${n(info.amounts.trial_bonus)} ${cur} in your wallet` : ''}. Sharing alone adds nothing.`}
+          </p>
           <div className="grid grid-cols-2 gap-2">
             <button type="button" onClick={() => void share()} className="flex items-center justify-center gap-1.5 px-3 py-3 rounded-2xl bg-[#941946] text-white text-sm font-black cursor-pointer" data-testid="referral-share">
               <Share2 className="w-4 h-4" /> {isAr ? 'مشاركة' : 'Share'}

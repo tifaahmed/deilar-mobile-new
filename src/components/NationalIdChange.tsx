@@ -20,13 +20,11 @@ interface NationalIdChangeProps {
 
 const ID_RE = /^[23]\d{13}$/;
 
-/** The card's national ID is locked: to change it the member files a request with the new number and (optionally) photos of the ID card. */
+/** The card's national ID is locked: to change it the member files a request with the new number and nothing else (the app takes no ID card pictures). */
 export const NationalIdChange: React.FC<NationalIdChangeProps> = ({ current, request, token, dark, onSent }) => {
   const { isAr } = useLanguage();
   const [open, setOpen] = useState(false);
   const [nationalId, setNationalId] = useState('');
-  const [front, setFront] = useState<File | null>(null);
-  const [back, setBack] = useState<File | null>(null);
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -49,7 +47,7 @@ export const NationalIdChange: React.FC<NationalIdChangeProps> = ({ current, req
     setBusy(true);
     setError(null);
     try {
-      await requestNationalIdChange(token, { nationalId, front, back, note });
+      await requestNationalIdChange(token, { nationalId, note });
       setDone(true);
       setOpen(false);
       onSent();
@@ -91,7 +89,7 @@ export const NationalIdChange: React.FC<NationalIdChangeProps> = ({ current, req
             </p>
           )}
           <p className="text-[11px] text-slate-500 leading-relaxed">
-            {isAr ? 'الرقم القومي مبيتعدّلش على طول. عشان تغيّره ابعت طلب ومعاه صورة البطاقة (وش وضهر) وإحنا هنراجعه ونعتمده.' : 'The national ID cannot be edited directly. To change it, send a request with photos of your ID card (front and back) and we will review and approve it.'}
+            {isAr ? 'الرقم القومي مبيتعدّلش على طول. عشان تغيّره ابعت طلب بالرقم الصح وإحنا هنراجعه ونعتمده.' : 'The national ID cannot be edited directly. To change it, send a request with the correct number and we will review and approve it.'}
           </p>
           <button type="button" onClick={() => setOpen(true)} className="w-full py-2.5 rounded-xl border border-[#941946] text-[#941946] text-xs font-bold hover:bg-[#941946]/5 cursor-pointer">
             {isAr ? 'طلب تغيير الرقم القومي' : 'Request a national ID change'}
@@ -118,16 +116,6 @@ export const NationalIdChange: React.FC<NationalIdChangeProps> = ({ current, req
                 <span dir="ltr" className={`absolute ${isAr ? 'left-3' : 'right-3'} top-1/2 -translate-y-1/2 text-[11px] font-mono font-bold ${ID_RE.test(nationalId) ? 'text-emerald-600' : nationalId.length ? 'text-amber-600' : 'text-slate-400'}`}>{nationalId.length}/14</span>
               </div>
             </label>
-
-            <div className="grid grid-cols-2 gap-2">
-              {([['front', front, setFront, isAr ? 'وش البطاقة' : 'ID card front'], ['back', back, setBack, isAr ? 'ضهر البطاقة' : 'ID card back']] as const).map(([key, file, setFile, text]) => (
-                <label key={key} className="block space-y-1">
-                  <span className="text-[11px] font-bold">{text} <span className="text-slate-400 font-normal">({isAr ? 'اختياري' : 'optional'})</span></span>
-                  <input type="file" accept="image/*" onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="w-full text-[11px] file:mr-2 file:rounded-lg file:border-0 file:bg-slate-100 file:px-2.5 file:py-1.5 file:text-[11px] file:font-bold" />
-                  {file && <span className="block text-[10px] text-emerald-700 truncate">{file.name}</span>}
-                </label>
-              ))}
-            </div>
 
             <textarea value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} rows={2} placeholder={isAr ? 'ملاحظة (اختياري)' : 'Note (optional)'} className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-[#941946]" />
 

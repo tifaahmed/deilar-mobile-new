@@ -24,8 +24,10 @@ import { fetchLocations, fetchNearestAreas, searchDirectory, type Locations, typ
 import { useLanguage } from '../context/LanguageContext';
 import { ErrorState, ListSkeleton, LoadMore } from './ui/Feedback';
 import { Thumb } from './ui/Thumb';
+import { VisitsTag } from './ui/VisitsTag';
 import { openReferProvider } from './ReferProviderButton';
 import { pinLabelHtml } from '../utils/pinLabel';
+import { declutterPinLabels } from '../utils/pinDeclutter';
 import { createClusterMotion, type DrawnGroup } from '../utils/clusterMotion';
 import { MapPinFacts } from './MapPinFacts';
 import { RadiusPicker } from './RadiusPicker';
@@ -363,6 +365,7 @@ export const MapView: React.FC<MapViewProps> = ({ userLocation, view, onViewChan
         layer.addLayer(marker);
         drawn.push({ lat: pin.lat, lng: pin.lng, ids: [pin.id], marker: marker });
       }
+      declutterPinLabels(map, drawn, activePin?.id);
       clusterMotion.current(map, layer, drawn);
     };
 
@@ -782,7 +785,10 @@ export const MapView: React.FC<MapViewProps> = ({ userLocation, view, onViewChan
               className="p-3.5 bg-white rounded-xl border border-slate-200/90 shadow-xs hover:border-rose-300 hover:shadow-md transition-all cursor-pointer flex flex-col gap-3 group"
             >
               <div className="flex items-start gap-3 min-w-0">
-                <Thumb src={provider.logo} alt={provider.name} kind="facility" fit="contain" className="w-12 h-12 rounded-xl border border-slate-200/80 shrink-0" />
+                <div className="relative shrink-0">
+                  <Thumb src={provider.logo} alt={provider.name} kind="facility" fit="contain" className="w-16 h-16 rounded-xl border border-slate-200/80" />
+                  <VisitsTag visits={provider.visits} className="absolute bottom-0.5 left-1/2 -translate-x-1/2 whitespace-nowrap" />
+                </div>
 
                 <div className="min-w-0">
                   <h4 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-rose-700 transition-colors line-clamp-2 break-words">{provider.name}</h4>

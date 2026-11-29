@@ -16,12 +16,15 @@ mkdirSync(CACHE, { recursive: true });
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/** A big answer that Wikidata cuts off half way fails every time: give up early and ask for it in halves (fetchBands). */
+const ATTEMPTS = 2;
+
 export async function sparql(query) {
   const file = join(CACHE, createHash('sha1').update(query).digest('hex') + '.json');
   if (existsSync(file)) return JSON.parse(readFileSync(file, 'utf8'));
   if (process.env.QUIZGEN_OFFLINE) throw new Error('not cached');
   globalThis.__quizgenNet = true;
-  for (let attempt = 1; attempt <= 6; attempt++) {
+  for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
     try {
       const res = await fetch('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(query), {
         headers: { Accept: 'application/sparql-results+json', 'User-Agent': 'quiz-data-builder/1.0' },
@@ -36,17 +39,18 @@ export async function sparql(query) {
     } catch (e) {
       console.error('wikidata error', String(e).slice(0, 80), 'attempt', attempt);
     }
-    await sleep(8000 * attempt);
+    if (attempt < ATTEMPTS) await sleep(4000 * attempt);
   }
   throw new Error('wikidata failed');
 }
 
 const ARABIC = /[؀-ۿ]/;
-const goodLabel = (v) => typeof v === 'string' && ARABIC.test(v) && !/^Q\d+$/.test(v) && v.length <= 60 && !/[()（）]/.test(v);
+const LATIN = /^[\p{Script=Latin}\p{N}\p{P}\p{Zs}]+$/u;
+const goodLabel = (v, lang = 'ar') => typeof v === 'string' && !v.includes('_') && (lang === 'en' ? LATIN.test(v) : ARABIC.test(v)) && !/^Q\d+$/.test(v) && v.length <= 60 && !/[()（）]/.test(v);
 const shuffle = (a) => { const o = [...a]; for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; };
 const DESIGNS = ['cards', 'grid', 'bubbles', 'stadium', 'poster', 'polaroid', 'neon', 'comic'];
 
-export function rowsOf(bindings, kind) {
+export function rowsOf(bindings, kind, lang = 'ar') {
   const byItem = new Map();
   // A name Wikidata had to disambiguate with brackets ("X (emperor)") is shared by another person/thing: the plain "X" is ambiguous too.
   const homonyms = new Set();
@@ -62,7 +66,7 @@ export function rowsOf(bindings, kind) {
     if (kind === 'year') { const y = String(b.ans?.value ?? '').match(/^-?\d{1,4}/)?.[0]; ans = y === undefined ? undefined : String(Number(y)); }
     if (kind === 'literal' || kind === 'number') ans = b.ans?.value;
     if (kind === 'year' && String(b.ans?.value ?? '').startsWith('-')) continue; // BCE: "which year" would be a trap
-    if (!item || !goodLabel(itemLabel) || !ans || ((kind === 'entity' || kind === 'member') && !goodLabel(ans))) continue;
+    if (!item || !goodLabel(itemLabel, lang) || !ans || ((kind === 'entity' || kind === 'member') && !goodLabel(ans, lang))) continue;
     const e = byItem.get(item) ?? { itemLabel, answers: new Set(), sl: Number(b.sl?.value ?? 0) };
     e.answers.add(ans);
     byItem.set(item, e);
@@ -75,7 +79,7 @@ export function rowsOf(bindings, kind) {
 
 export function build(recipe, bindings, limit = Infinity) {
   // `ansOk` keeps answers of ONE granularity (e.g. governorates only), so a wrong option can never also be true (a district inside a governorate)
-  const rows = rowsOf(recipe.ansOk ? bindings.filter((b) => recipe.ansOk(b.ansLabel?.value ?? '')) : bindings, recipe.kind);
+  const rows = rowsOf(recipe.ansOk ? bindings.filter((b) => recipe.ansOk(b.ansLabel?.value ?? '')) : bindings, recipe.kind, recipe.lang);
   // two items with the same name would be the same question
   const nameCount = new Map();
   rows.forEach((r) => nameCount.set(r.itemLabel, (nameCount.get(r.itemLabel) ?? 0) + 1));
@@ -120,14 +124,18 @@ export function build(recipe, bindings, limit = Infinity) {
 export async function fetchBands(recipe, bands = [[100, 9999], [50, 100], [30, 50], [20, 30], [14, 20], [10, 14], [7, 10]]) {
   const all = [];
   const failed = [];
-  for (const [min, max] of bands) {
+  const queue = bands.map(([min, max]) => [min, max]);
+  while (queue.length) {
+    const [min, max] = queue.shift();
     const q = recipe.query.replace('%BAND%', `FILTER(?sl >= ${min} && ?sl < ${max})`);
     try {
       const rows = await sparql(q);
       all.push(...rows);
       console.error(`  ${recipe.id} [${min}-${max}) ${rows.length}`);
     } catch {
-      failed.push(`${min}-${max}`);
+      const mid = max >= 9999 ? min * 2 : Math.floor((min + max) / 2);
+      if (mid > min && mid < max) queue.unshift([min, mid], [mid, max]);
+      else failed.push(`${min}-${max}`);
       console.error(`  ${recipe.id} [${min}-${max}) FAILED`);
     }
     if (globalThis.__quizgenNet) await sleep(1500); // only after a real request, not for an answer read from the cache

@@ -448,70 +448,6 @@
     "emoji": "🧩"
   },
   {
-    "id": 778,
-    "question": "ما هو الكوكب الملقب بالكوكب الأحمر؟",
-    "options": [
-      "المريخ",
-      "الزهرة",
-      "المشتري",
-      "زحل"
-    ],
-    "correctAnswerIndex": 0,
-    "explanation": "المريخ يمتلك لونا أحمر بسبب أكسيد الحديد.",
-    "category": "علوم وظواهر طبيعية",
-    "difficulty": 1,
-    "design": "grid",
-    "emoji": "🔑"
-  },
-  {
-    "id": 779,
-    "question": "ما هو أكبر عضو في جسم الإنسان؟",
-    "options": [
-      "الجلد",
-      "الكبد",
-      "القلب",
-      "الدماغ"
-    ],
-    "correctAnswerIndex": 0,
-    "explanation": "الجلد هو العضو الخارجي الأكبر مساحة.",
-    "category": "علوم وظواهر طبيعية",
-    "difficulty": 4,
-    "design": "bubbles",
-    "emoji": "🎩"
-  },
-  {
-    "id": 780,
-    "question": "غاز يشكل أكثر من 78% من الغلاف الجوي للأرض، ما هو؟",
-    "options": [
-      "النيتروجين",
-      "الأكسجين",
-      "ثاني أكسيد الكربون",
-      "الهيدروجين"
-    ],
-    "correctAnswerIndex": 0,
-    "explanation": "النيتروجين هو الغاز الأكثر وفرة في الهواء.",
-    "category": "علوم وظواهر طبيعية",
-    "difficulty": 8,
-    "design": "stadium",
-    "emoji": "🧩"
-  },
-  {
-    "id": 781,
-    "question": "ما هي أسرع الكائنات الحية برياً؟",
-    "options": [
-      "الفهد",
-      "الأسد",
-      "الغزال",
-      "الحصان"
-    ],
-    "correctAnswerIndex": 0,
-    "explanation": "الفهد العربي والأفريقي هو الأسرع برياً.",
-    "category": "علوم وظواهر طبيعية",
-    "difficulty": 4,
-    "design": "poster",
-    "emoji": "💡"
-  },
-  {
     "id": 782,
     "question": "مادة تسمى بالذهب الأسود، فما هي؟",
     "options": [
@@ -526,54 +462,6 @@
     "difficulty": 1,
     "design": "polaroid",
     "emoji": "🧠"
-  },
-  {
-    "id": 783,
-    "question": "ما هو العنصر الكيميائي الذي رمزه 'O'؟",
-    "options": [
-      "الأكسجين",
-      "الذهب",
-      "الحديد",
-      "الفضة"
-    ],
-    "correctAnswerIndex": 0,
-    "explanation": "رمز الأكسجين O في الجدول الدوري.",
-    "category": "علوم وظواهر طبيعية",
-    "difficulty": 1,
-    "design": "neon",
-    "emoji": "🔍"
-  },
-  {
-    "id": 784,
-    "question": "أطول نهر في العالم هو نهر...؟",
-    "options": [
-      "النيل",
-      "الأمازون",
-      "المسيسيبي",
-      "الدانوب"
-    ],
-    "correctAnswerIndex": 0,
-    "explanation": "نهر النيل هو أطول نهر في الكرة الأرضية.",
-    "category": "علوم وظواهر طبيعية",
-    "difficulty": 1,
-    "design": "comic",
-    "emoji": "🎯"
-  },
-  {
-    "id": 785,
-    "question": "أقرب كوكب للشمس في المجموعة الشمسية؟",
-    "options": [
-      "عطارد",
-      "الزهرة",
-      "الأرض",
-      "المريخ"
-    ],
-    "correctAnswerIndex": 0,
-    "explanation": "عطارد هو الأقرب مدارياً للشمس.",
-    "category": "علوم وظواهر طبيعية",
-    "difficulty": 4,
-    "design": "cards",
-    "emoji": "✨"
   },
   {
     "id": 786,
@@ -1982,22 +1870,6 @@
     "difficulty": 4,
     "emoji": "❓",
     "design": "stadium"
-  },
-  {
-    "id": 876,
-    "question": "أكمل المثل: درهم وقاية ...",
-    "options": [
-      "خير من درهم علاج",
-      "خير من دينار دواء",
-      "خير من قنطار علاج",
-      "أفضل من كيس دواء"
-    ],
-    "correctAnswerIndex": 2,
-    "explanation": "الإجابة الصحيحة: خير من قنطار علاج.",
-    "category": "أمثال وحكم",
-    "difficulty": 4,
-    "emoji": "❓",
-    "design": "poster"
   },
   {
     "id": 877,
@@ -5696,22 +5568,6 @@
     "design": "neon"
   },
   {
-    "id": 1239,
-    "question": "من قائل البيت: قفا نبك من ذكرى حبيب ومنزل؟",
-    "options": [
-      "امرؤ القيس",
-      "عنترة",
-      "زهير بن أبي سلمى",
-      "لبيد"
-    ],
-    "correctAnswerIndex": 0,
-    "explanation": "الإجابة الصحيحة: امرؤ القيس.",
-    "category": "أمثال وحكم",
-    "difficulty": 9,
-    "emoji": "❓",
-    "design": "comic"
-  },
-  {
     "id": 1240,
     "question": "من قائل البيت: ومن يتهيب صعود الجبال يعش أبد الدهر بين الحفر؟",
     "options": [
@@ -6816,22 +6672,6 @@
     "design": "poster"
   },
   {
-    "id": 1309,
-    "question": "ما العدد المفقود: 0، 1، 1، 2، 3، 5، 8، ..؟",
-    "options": [
-      "11",
-      "13",
-      "12",
-      "10"
-    ],
-    "correctAnswerIndex": 1,
-    "explanation": "الإجابة الصحيحة: 13.",
-    "category": "ألغاز رياضية",
-    "difficulty": 9,
-    "emoji": "🔢",
-    "design": "polaroid"
-  },
-  {
     "id": 1310,
     "question": "ما العدد المفقود: 11، 22، 33، 44، ..؟",
     "options": [
@@ -7328,22 +7168,6 @@
     "design": "poster"
   },
   {
-    "id": 1341,
-    "question": "ما الحيوان البحري الثديي الذي يطلق عليه عملاق المحيطات؟",
-    "options": [
-      "الحوت الأزرق",
-      "القرش",
-      "الأخطبوط",
-      "الفقمة"
-    ],
-    "correctAnswerIndex": 0,
-    "explanation": "الإجابة الصحيحة: الحوت الأزرق.",
-    "category": "فوازير",
-    "difficulty": 5,
-    "emoji": "🤔",
-    "design": "polaroid"
-  },
-  {
     "id": 1342,
     "question": "ما الحيوان الذي يغير جلده كل عام وهو زاحف؟",
     "options": [
@@ -7358,22 +7182,6 @@
     "difficulty": 8,
     "emoji": "🤔",
     "design": "neon"
-  },
-  {
-    "id": 1343,
-    "question": "ما الحشرة التي تعيش في مجتمع بقيادة ملكة وتصنع العسل؟",
-    "options": [
-      "النحلة",
-      "النملة",
-      "الدبور",
-      "الجندب"
-    ],
-    "correctAnswerIndex": 0,
-    "explanation": "الإجابة الصحيحة: النحلة.",
-    "category": "فوازير",
-    "difficulty": 2,
-    "emoji": "🤔",
-    "design": "comic"
   },
   {
     "id": 1344,
@@ -7616,22 +7424,6 @@
     "design": "neon"
   },
   {
-    "id": 1359,
-    "question": "ما هو الشيء الذي يقطع الأرض ولا يتحرك؟",
-    "options": [
-      "الطريق",
-      "النهر",
-      "السور",
-      "الجسر"
-    ],
-    "correctAnswerIndex": 0,
-    "explanation": "الإجابة الصحيحة: الطريق.",
-    "category": "فوازير",
-    "difficulty": 7,
-    "emoji": "🤔",
-    "design": "comic"
-  },
-  {
     "id": 1360,
     "question": "ما هو الشيء الذي يشرب ولا يرتوي؟",
     "options": [
@@ -7790,22 +7582,6 @@
     "difficulty": 9,
     "emoji": "🤔",
     "design": "grid"
-  },
-  {
-    "id": 1370,
-    "question": "ما الحيوان الذي يضع صغاره في جيب في بطنه؟",
-    "options": [
-      "الكلب",
-      "الكنغر",
-      "القرد",
-      "الأسد"
-    ],
-    "correctAnswerIndex": 1,
-    "explanation": "الإجابة الصحيحة: الكنغر.",
-    "category": "فوازير",
-    "difficulty": 4,
-    "emoji": "🤔",
-    "design": "bubbles"
   },
   {
     "id": 1371,
@@ -9424,38 +9200,6 @@
     "design": "comic"
   },
   {
-    "id": 1472,
-    "question": "ما الكلمة التي تتكون من هذه الحروف المبعثرة: (ش - ت - ى - ف - س - م)؟",
-    "options": [
-      "مستشفى",
-      "كمثرى",
-      "مثلجات",
-      "شوكولاتة"
-    ],
-    "correctAnswerIndex": 0,
-    "explanation": "الإجابة الصحيحة: مستشفى.",
-    "category": "ألغاز لغوية",
-    "difficulty": 10,
-    "emoji": "📖",
-    "design": "cards"
-  },
-  {
-    "id": 1473,
-    "question": "ما الكلمة التي تتكون من هذه الحروف المبعثرة: (ة - ت - م - ك - ب)؟",
-    "options": [
-      "فراولة",
-      "مكتبة",
-      "غابة",
-      "خيار"
-    ],
-    "correctAnswerIndex": 1,
-    "explanation": "الإجابة الصحيحة: مكتبة.",
-    "category": "ألغاز لغوية",
-    "difficulty": 10,
-    "emoji": "📖",
-    "design": "grid"
-  },
-  {
     "id": 1474,
     "question": "ما الكلمة التي تتكون من هذه الحروف المبعثرة: (ة - ا - ح - ل - ف - س)؟",
     "options": [
@@ -9614,22 +9358,6 @@
     "difficulty": 10,
     "emoji": "📖",
     "design": "stadium"
-  },
-  {
-    "id": 1484,
-    "question": "ما الكلمة التي تتكون من هذه الحروف المبعثرة: (ا - ر - ح - ص - ء)؟",
-    "options": [
-      "حلوى",
-      "رمان",
-      "صحراء",
-      "مثلجات"
-    ],
-    "correctAnswerIndex": 2,
-    "explanation": "الإجابة الصحيحة: صحراء.",
-    "category": "ألغاز لغوية",
-    "difficulty": 10,
-    "emoji": "📖",
-    "design": "poster"
   },
   {
     "id": 1485,
@@ -11568,54 +11296,6 @@
     "design": "polaroid"
   },
   {
-    "id": 1606,
-    "question": "من أنا؟ أنا أكبر كوكب في المجموعة الشمسية ولي بقعة حمراء عظيمة",
-    "options": [
-      "المشتري",
-      "زحل",
-      "نبتون",
-      "المريخ"
-    ],
-    "correctAnswerIndex": 0,
-    "explanation": "الإجابة الصحيحة: المشتري.",
-    "category": "فوازير",
-    "difficulty": 8,
-    "emoji": "🤔",
-    "design": "neon"
-  },
-  {
-    "id": 1607,
-    "question": "من أنا؟ أنا كوكب تحيط بي حلقات جميلة من الجليد والصخور",
-    "options": [
-      "زحل",
-      "المشتري",
-      "أورانوس",
-      "الزهرة"
-    ],
-    "correctAnswerIndex": 0,
-    "explanation": "الإجابة الصحيحة: زحل.",
-    "category": "فوازير",
-    "difficulty": 5,
-    "emoji": "🤔",
-    "design": "comic"
-  },
-  {
-    "id": 1608,
-    "question": "من أنا؟ أنا الكوكب الأحمر وعليّ أكبر بركان في المجموعة الشمسية",
-    "options": [
-      "الزهرة",
-      "عطارد",
-      "المريخ",
-      "نبتون"
-    ],
-    "correctAnswerIndex": 2,
-    "explanation": "الإجابة الصحيحة: المريخ.",
-    "category": "فوازير",
-    "difficulty": 8,
-    "emoji": "🤔",
-    "design": "cards"
-  },
-  {
     "id": 1609,
     "question": "من أنا؟ أنا كوكب مائل على جانبي ومتجمد وأبدو أزرق مخضراً",
     "options": [
@@ -11630,54 +11310,6 @@
     "difficulty": 10,
     "emoji": "🤔",
     "design": "grid"
-  },
-  {
-    "id": 1610,
-    "question": "من أنا؟ أنا النجم الذي تدور حوله الأرض",
-    "options": [
-      "القمر",
-      "الزهرة",
-      "الشمس",
-      "المريخ"
-    ],
-    "correctAnswerIndex": 2,
-    "explanation": "الإجابة الصحيحة: الشمس.",
-    "category": "فوازير",
-    "difficulty": 1,
-    "emoji": "🤔",
-    "design": "bubbles"
-  },
-  {
-    "id": 1611,
-    "question": "من أنا؟ أنا العضو الذي يضخ الدم ويخفق ليلاً ونهاراً",
-    "options": [
-      "الكبد",
-      "الدماغ",
-      "الكلية",
-      "القلب"
-    ],
-    "correctAnswerIndex": 3,
-    "explanation": "الإجابة الصحيحة: القلب.",
-    "category": "فوازير",
-    "difficulty": 2,
-    "emoji": "🤔",
-    "design": "stadium"
-  },
-  {
-    "id": 1612,
-    "question": "من أنا؟ أنا عضو أحتفظ بذكرياتك وأفكارك وتحكم جسمك",
-    "options": [
-      "القلب",
-      "المعدة",
-      "الدماغ",
-      "الرئة"
-    ],
-    "correctAnswerIndex": 2,
-    "explanation": "الإجابة الصحيحة: الدماغ.",
-    "category": "فوازير",
-    "difficulty": 2,
-    "emoji": "🤔",
-    "design": "poster"
   },
   {
     "id": 1613,
@@ -11696,38 +11328,6 @@
     "design": "polaroid"
   },
   {
-    "id": 1614,
-    "question": "من أنا؟ أنا الحيوان الذي يعيش في الصحراء ويخزن الدهون في سنامه",
-    "options": [
-      "الحصان",
-      "الجمل",
-      "الفيل",
-      "الجاموس"
-    ],
-    "correctAnswerIndex": 1,
-    "explanation": "الإجابة الصحيحة: الجمل.",
-    "category": "فوازير",
-    "difficulty": 2,
-    "emoji": "🤔",
-    "design": "neon"
-  },
-  {
-    "id": 1615,
-    "question": "من أنا؟ أنا طائر لا أطير ولكني أسبح وأعيش في الجليد",
-    "options": [
-      "النعامة",
-      "الإيمو",
-      "الكيوي",
-      "البطريق"
-    ],
-    "correctAnswerIndex": 3,
-    "explanation": "الإجابة الصحيحة: البطريق.",
-    "category": "فوازير",
-    "difficulty": 5,
-    "emoji": "🤔",
-    "design": "comic"
-  },
-  {
     "id": 1616,
     "question": "من أنا؟ أنا حيوان بحري ضخم وأتنفس الهواء وأرضع صغاري",
     "options": [
@@ -11744,22 +11344,6 @@
     "design": "cards"
   },
   {
-    "id": 1617,
-    "question": "من أنا؟ أنا حشرة أعيش في مملكة وأنتج الشمع والعسل",
-    "options": [
-      "النحلة",
-      "النملة",
-      "الدبور",
-      "الفراشة"
-    ],
-    "correctAnswerIndex": 0,
-    "explanation": "الإجابة الصحيحة: النحلة.",
-    "category": "فوازير",
-    "difficulty": 5,
-    "emoji": "🤔",
-    "design": "grid"
-  },
-  {
     "id": 1618,
     "question": "من أنا؟ أنا حيوان أبيض وأسود وآكل الخيزران في الصين",
     "options": [
@@ -11774,22 +11358,6 @@
     "difficulty": 5,
     "emoji": "🤔",
     "design": "bubbles"
-  },
-  {
-    "id": 1619,
-    "question": "من أنا؟ أنا الحيوان الذي لا يحب الماء ولكنه يلقب بالملك",
-    "options": [
-      "الدلفين",
-      "الفقمة",
-      "الأسد",
-      "الضفدع"
-    ],
-    "correctAnswerIndex": 2,
-    "explanation": "الإجابة الصحيحة: الأسد.",
-    "category": "فوازير",
-    "difficulty": 5,
-    "emoji": "🤔",
-    "design": "stadium"
   },
   {
     "id": 1620,
@@ -11854,118 +11422,6 @@
     "difficulty": 5,
     "emoji": "🤔",
     "design": "comic"
-  },
-  {
-    "id": 1624,
-    "question": "من أنا؟ أنا الجبل الأعلى في العالم",
-    "options": [
-      "كليمنجارو",
-      "إيفرست",
-      "مون بلان",
-      "أكونكاغوا"
-    ],
-    "correctAnswerIndex": 1,
-    "explanation": "الإجابة الصحيحة: إيفرست.",
-    "category": "فوازير",
-    "difficulty": 4,
-    "emoji": "🤔",
-    "design": "cards"
-  },
-  {
-    "id": 1625,
-    "question": "من أنا؟ أنا النهر الأطول في أفريقيا ويمر بمصر",
-    "options": [
-      "الكونغو",
-      "النيجر",
-      "الزامبيزي",
-      "النيل"
-    ],
-    "correctAnswerIndex": 3,
-    "explanation": "الإجابة الصحيحة: النيل.",
-    "category": "فوازير",
-    "difficulty": 2,
-    "emoji": "🤔",
-    "design": "grid"
-  },
-  {
-    "id": 1626,
-    "question": "من أنا؟ أنا أكبر صحراء حارة في العالم",
-    "options": [
-      "الربع الخالي",
-      "كالاهاري",
-      "غوبي",
-      "الصحراء الكبرى"
-    ],
-    "correctAnswerIndex": 3,
-    "explanation": "الإجابة الصحيحة: الصحراء الكبرى.",
-    "category": "فوازير",
-    "difficulty": 4,
-    "emoji": "🤔",
-    "design": "bubbles"
-  },
-  {
-    "id": 1627,
-    "question": "من أنا؟ أنا أعمق خندق في المحيطات",
-    "options": [
-      "خندق تونغا",
-      "خندق ماريانا",
-      "خندق جافا",
-      "خندق بورتوريكو"
-    ],
-    "correctAnswerIndex": 1,
-    "explanation": "الإجابة الصحيحة: خندق ماريانا.",
-    "category": "فوازير",
-    "difficulty": 9,
-    "emoji": "🤔",
-    "design": "stadium"
-  },
-  {
-    "id": 1628,
-    "question": "من أنا؟ أنا أطول سور بناه الإنسان",
-    "options": [
-      "سور القدس",
-      "سور برلين",
-      "سور القاهرة",
-      "سور الصين العظيم"
-    ],
-    "correctAnswerIndex": 3,
-    "explanation": "الإجابة الصحيحة: سور الصين العظيم.",
-    "category": "فوازير",
-    "difficulty": 4,
-    "emoji": "🤔",
-    "design": "poster"
-  },
-  {
-    "id": 1629,
-    "question": "من أنا؟ أنا الآلة التي تحدد الاتجاهات ولي إبرة مغناطيسية",
-    "options": [
-      "الساعة",
-      "الميزان",
-      "المسطرة",
-      "البوصلة"
-    ],
-    "correctAnswerIndex": 3,
-    "explanation": "الإجابة الصحيحة: البوصلة.",
-    "category": "فوازير",
-    "difficulty": 2,
-    "emoji": "🤔",
-    "design": "polaroid"
-  },
-  {
-    "id": 1630,
-    "question": "من أنا؟ أنا أداة تقيس درجة حرارة الجسم",
-    "options": [
-      "الميزان",
-      "الترمومتر",
-      "الباروميتر",
-      "المسطرة"
-    ],
-    "correctAnswerIndex": 1,
-    "explanation": "الإجابة الصحيحة: الترمومتر.",
-    "category": "فوازير",
-    "difficulty": 1,
-    "emoji": "🤔",
-    "design": "neon"
   },
   {
     "id": 1631,
@@ -12176,22 +11632,6 @@
     "design": "stadium"
   },
   {
-    "id": 1644,
-    "question": "من أنا؟ أنا الشكل الذي ليس له أضلاع ولا زوايا",
-    "options": [
-      "الدائرة",
-      "المثلث",
-      "المربع",
-      "المعين"
-    ],
-    "correctAnswerIndex": 0,
-    "explanation": "الإجابة الصحيحة: الدائرة.",
-    "category": "فوازير",
-    "difficulty": 2,
-    "emoji": "🤔",
-    "design": "poster"
-  },
-  {
     "id": 1645,
     "question": "من أنا؟ أنا الحرف الأول في اسمك إذا كان اسمك محمد",
     "options": [
@@ -12224,38 +11664,6 @@
     "design": "neon"
   },
   {
-    "id": 1647,
-    "question": "من أنا؟ أنا الكاتب الذي أبدع ثلاثية القاهرة ونلت نوبل",
-    "options": [
-      "طه حسين",
-      "توفيق الحكيم",
-      "يوسف إدريس",
-      "نجيب محفوظ"
-    ],
-    "correctAnswerIndex": 3,
-    "explanation": "الإجابة الصحيحة: نجيب محفوظ.",
-    "category": "فوازير",
-    "difficulty": 5,
-    "emoji": "🤔",
-    "design": "comic"
-  },
-  {
-    "id": 1648,
-    "question": "من أنا؟ أنا الأديب الذي لقب بعميد الأدب العربي رغم فقد البصر",
-    "options": [
-      "العقاد",
-      "المنفلوطي",
-      "طه حسين",
-      "الزيات"
-    ],
-    "correctAnswerIndex": 2,
-    "explanation": "الإجابة الصحيحة: طه حسين.",
-    "category": "فوازير",
-    "difficulty": 5,
-    "emoji": "🤔",
-    "design": "cards"
-  },
-  {
     "id": 1649,
     "question": "من أنا؟ أنا المغنية التي لقبت بكوكب الشرق",
     "options": [
@@ -12272,22 +11680,6 @@
     "design": "grid"
   },
   {
-    "id": 1650,
-    "question": "من أنا؟ أنا المطرب الذي لقب بالعندليب الأسمر",
-    "options": [
-      "فريد الأطرش",
-      "عبد الحليم حافظ",
-      "محمد فوزي",
-      "محمد رشدي"
-    ],
-    "correctAnswerIndex": 1,
-    "explanation": "الإجابة الصحيحة: عبد الحليم حافظ.",
-    "category": "فوازير",
-    "difficulty": 2,
-    "emoji": "🤔",
-    "design": "bubbles"
-  },
-  {
     "id": 1651,
     "question": "من أنا؟ أنا اللاعب المصري الذي لقب بالفرعون المصري ولعب مع ليفربول",
     "options": [
@@ -12302,22 +11694,6 @@
     "difficulty": 2,
     "emoji": "🤔",
     "design": "stadium"
-  },
-  {
-    "id": 1652,
-    "question": "من أنا؟ أنا اللاعب الأرجنتيني الذي فاز بكأس العالم 2022 ولقب بالبرغوث",
-    "options": [
-      "دييغو مارادونا",
-      "أنخيل دي ماريا",
-      "ليونيل ميسي",
-      "باولو ديبالا"
-    ],
-    "correctAnswerIndex": 2,
-    "explanation": "الإجابة الصحيحة: ليونيل ميسي.",
-    "category": "فوازير",
-    "difficulty": 2,
-    "emoji": "🤔",
-    "design": "poster"
   },
   {
     "id": 1653,
@@ -12848,22 +12224,6 @@
     "design": "polaroid"
   },
   {
-    "id": 1686,
-    "question": "وضعت كريم كرات في 9 علب، في كل علبة 3، كم المجموع؟",
-    "options": [
-      "17",
-      "23",
-      "47",
-      "27"
-    ],
-    "correctAnswerIndex": 3,
-    "explanation": "الإجابة الصحيحة: 27.",
-    "category": "ألغاز رياضية",
-    "difficulty": 5,
-    "emoji": "🔢",
-    "design": "neon"
-  },
-  {
     "id": 1687,
     "question": "وضعت هدى كتب في 7 علب، في كل علبة 6، كم المجموع؟",
     "options": [
@@ -12912,38 +12272,6 @@
     "design": "grid"
   },
   {
-    "id": 1690,
-    "question": "وضعت ليلى أقلام في 3 علب، في كل علبة 9، كم المجموع؟",
-    "options": [
-      "24",
-      "29",
-      "47",
-      "27"
-    ],
-    "correctAnswerIndex": 3,
-    "explanation": "الإجابة الصحيحة: 27.",
-    "category": "ألغاز رياضية",
-    "difficulty": 5,
-    "emoji": "🔢",
-    "design": "bubbles"
-  },
-  {
-    "id": 1691,
-    "question": "وضعت هدى أقلام في 5 علب، في كل علبة 6، كم المجموع؟",
-    "options": [
-      "30",
-      "40",
-      "24",
-      "20"
-    ],
-    "correctAnswerIndex": 0,
-    "explanation": "الإجابة الصحيحة: 30.",
-    "category": "ألغاز رياضية",
-    "difficulty": 5,
-    "emoji": "🔢",
-    "design": "stadium"
-  },
-  {
     "id": 1692,
     "question": "وضعت يوسف بالونات في 9 علب، في كل علبة 4، كم المجموع؟",
     "options": [
@@ -12958,38 +12286,6 @@
     "difficulty": 5,
     "emoji": "🔢",
     "design": "poster"
-  },
-  {
-    "id": 1693,
-    "question": "وضعت منى كرات في 6 علب، في كل علبة 5، كم المجموع؟",
-    "options": [
-      "24",
-      "50",
-      "27",
-      "30"
-    ],
-    "correctAnswerIndex": 3,
-    "explanation": "الإجابة الصحيحة: 30.",
-    "category": "ألغاز رياضية",
-    "difficulty": 4,
-    "emoji": "🔢",
-    "design": "polaroid"
-  },
-  {
-    "id": 1694,
-    "question": "وضعت كريم تفاحات في 9 علب، في كل علبة 3، كم المجموع؟",
-    "options": [
-      "47",
-      "21",
-      "23",
-      "27"
-    ],
-    "correctAnswerIndex": 3,
-    "explanation": "الإجابة الصحيحة: 27.",
-    "category": "ألغاز رياضية",
-    "difficulty": 5,
-    "emoji": "🔢",
-    "design": "neon"
   },
   {
     "id": 1695,
@@ -13582,38 +12878,6 @@
     "difficulty": 5,
     "emoji": "🔢",
     "design": "stadium"
-  },
-  {
-    "id": 1748,
-    "question": "أكمل السلسلة: 1، 3، 6، 10، 15، ...؟",
-    "options": [
-      "24",
-      "16",
-      "21",
-      "19"
-    ],
-    "correctAnswerIndex": 2,
-    "explanation": "الإجابة الصحيحة: 21.",
-    "category": "ألغاز رياضية",
-    "difficulty": 10,
-    "emoji": "🔢",
-    "design": "poster"
-  },
-  {
-    "id": 1749,
-    "question": "أكمل السلسلة: 1، 2، 4، 8، 16، ...؟",
-    "options": [
-      "12",
-      "32",
-      "38",
-      "31"
-    ],
-    "correctAnswerIndex": 1,
-    "explanation": "الإجابة الصحيحة: 32.",
-    "category": "ألغاز رياضية",
-    "difficulty": 7,
-    "emoji": "🔢",
-    "design": "polaroid"
   },
   {
     "id": 1750,
@@ -14560,134 +13824,6 @@
     "design": "cards"
   },
   {
-    "id": 1809,
-    "question": "ما مرادف كلمة (الأسد)؟",
-    "options": [
-      "السخط",
-      "الحسام",
-      "الكئيب",
-      "الليث"
-    ],
-    "correctAnswerIndex": 3,
-    "explanation": "الإجابة الصحيحة: الليث.",
-    "category": "ألغاز لغوية",
-    "difficulty": 8,
-    "emoji": "📖",
-    "design": "grid"
-  },
-  {
-    "id": 1810,
-    "question": "ما مرادف كلمة (السيف)؟",
-    "options": [
-      "الهانئ",
-      "الحسام",
-      "الظمأ",
-      "السرور"
-    ],
-    "correctAnswerIndex": 1,
-    "explanation": "الإجابة الصحيحة: الحسام.",
-    "category": "ألغاز لغوية",
-    "difficulty": 8,
-    "emoji": "📖",
-    "design": "bubbles"
-  },
-  {
-    "id": 1811,
-    "question": "ما مرادف كلمة (الحصان)؟",
-    "options": [
-      "الخل",
-      "المقدام",
-      "الجواد",
-      "الفزع"
-    ],
-    "correctAnswerIndex": 2,
-    "explanation": "الإجابة الصحيحة: الجواد.",
-    "category": "ألغاز لغوية",
-    "difficulty": 8,
-    "emoji": "📖",
-    "design": "stadium"
-  },
-  {
-    "id": 1812,
-    "question": "ما مرادف كلمة (القمر)؟",
-    "options": [
-      "البدر",
-      "الأسى",
-      "المقدام",
-      "الحسن"
-    ],
-    "correctAnswerIndex": 0,
-    "explanation": "الإجابة الصحيحة: البدر.",
-    "category": "ألغاز لغوية",
-    "difficulty": 8,
-    "emoji": "📖",
-    "design": "poster"
-  },
-  {
-    "id": 1813,
-    "question": "ما مرادف كلمة (الماء)؟",
-    "options": [
-      "الشراب",
-      "الليث",
-      "الحسن",
-      "الخصم"
-    ],
-    "correctAnswerIndex": 0,
-    "explanation": "الإجابة الصحيحة: الشراب.",
-    "category": "ألغاز لغوية",
-    "difficulty": 8,
-    "emoji": "📖",
-    "design": "polaroid"
-  },
-  {
-    "id": 1814,
-    "question": "ما مرادف كلمة (المطر)؟",
-    "options": [
-      "السرور",
-      "المنزل",
-      "الغيث",
-      "الخل"
-    ],
-    "correctAnswerIndex": 2,
-    "explanation": "الإجابة الصحيحة: الغيث.",
-    "category": "ألغاز لغوية",
-    "difficulty": 8,
-    "emoji": "📖",
-    "design": "neon"
-  },
-  {
-    "id": 1815,
-    "question": "ما مرادف كلمة (الخوف)؟",
-    "options": [
-      "البدر",
-      "البشر",
-      "الفزع",
-      "الحديث"
-    ],
-    "correctAnswerIndex": 2,
-    "explanation": "الإجابة الصحيحة: الفزع.",
-    "category": "ألغاز لغوية",
-    "difficulty": 8,
-    "emoji": "📖",
-    "design": "comic"
-  },
-  {
-    "id": 1816,
-    "question": "ما مرادف كلمة (الحزن)؟",
-    "options": [
-      "السرور",
-      "الشحيح",
-      "الأسى",
-      "الواهن"
-    ],
-    "correctAnswerIndex": 2,
-    "explanation": "الإجابة الصحيحة: الأسى.",
-    "category": "ألغاز لغوية",
-    "difficulty": 8,
-    "emoji": "📖",
-    "design": "cards"
-  },
-  {
     "id": 1817,
     "question": "ما مرادف كلمة (الفرح)؟",
     "options": [
@@ -14702,38 +13838,6 @@
     "difficulty": 8,
     "emoji": "📖",
     "design": "grid"
-  },
-  {
-    "id": 1818,
-    "question": "ما مرادف كلمة (الغضب)؟",
-    "options": [
-      "الفطن",
-      "المسغبة",
-      "السخط",
-      "الشحيح"
-    ],
-    "correctAnswerIndex": 2,
-    "explanation": "الإجابة الصحيحة: السخط.",
-    "category": "ألغاز لغوية",
-    "difficulty": 8,
-    "emoji": "📖",
-    "design": "bubbles"
-  },
-  {
-    "id": 1819,
-    "question": "ما مرادف كلمة (الكذب)؟",
-    "options": [
-      "الصدوق",
-      "الزور",
-      "الشراب",
-      "المقدام"
-    ],
-    "correctAnswerIndex": 1,
-    "explanation": "الإجابة الصحيحة: الزور.",
-    "category": "ألغاز لغوية",
-    "difficulty": 8,
-    "emoji": "📖",
-    "design": "stadium"
   },
   {
     "id": 1820,
@@ -14752,22 +13856,6 @@
     "design": "poster"
   },
   {
-    "id": 1821,
-    "question": "ما مرادف كلمة (الطريق)؟",
-    "options": [
-      "الضئيل",
-      "الواهن",
-      "الأسى",
-      "السبيل"
-    ],
-    "correctAnswerIndex": 3,
-    "explanation": "الإجابة الصحيحة: السبيل.",
-    "category": "ألغاز لغوية",
-    "difficulty": 8,
-    "emoji": "📖",
-    "design": "polaroid"
-  },
-  {
     "id": 1822,
     "question": "ما مرادف كلمة (الدار)؟",
     "options": [
@@ -14782,22 +13870,6 @@
     "difficulty": 8,
     "emoji": "📖",
     "design": "neon"
-  },
-  {
-    "id": 1823,
-    "question": "ما مرادف كلمة (الإنسان)؟",
-    "options": [
-      "الحسن",
-      "الفزع",
-      "اليسار",
-      "البشر"
-    ],
-    "correctAnswerIndex": 3,
-    "explanation": "الإجابة الصحيحة: البشر.",
-    "category": "ألغاز لغوية",
-    "difficulty": 9,
-    "emoji": "📖",
-    "design": "comic"
   },
   {
     "id": 1824,
@@ -14880,38 +13952,6 @@
     "design": "poster"
   },
   {
-    "id": 1829,
-    "question": "ما مرادف كلمة (الشجاع)؟",
-    "options": [
-      "السبيل",
-      "الباسل",
-      "الأسى",
-      "المتعجرف"
-    ],
-    "correctAnswerIndex": 1,
-    "explanation": "الإجابة الصحيحة: الباسل.",
-    "category": "ألغاز لغوية",
-    "difficulty": 9,
-    "emoji": "📖",
-    "design": "polaroid"
-  },
-  {
-    "id": 1830,
-    "question": "ما مرادف كلمة (الذكي)؟",
-    "options": [
-      "الخصم",
-      "الفطن",
-      "البدر",
-      "الليث"
-    ],
-    "correctAnswerIndex": 1,
-    "explanation": "الإجابة الصحيحة: الفطن.",
-    "category": "ألغاز لغوية",
-    "difficulty": 8,
-    "emoji": "📖",
-    "design": "neon"
-  },
-  {
     "id": 1831,
     "question": "ما مرادف كلمة (الضعيف)؟",
     "options": [
@@ -14926,38 +13966,6 @@
     "difficulty": 8,
     "emoji": "📖",
     "design": "comic"
-  },
-  {
-    "id": 1832,
-    "question": "ما مرادف كلمة (الكبير)؟",
-    "options": [
-      "المتعجرف",
-      "الجليل",
-      "الفزع",
-      "الطود"
-    ],
-    "correctAnswerIndex": 1,
-    "explanation": "الإجابة الصحيحة: الجليل.",
-    "category": "ألغاز لغوية",
-    "difficulty": 8,
-    "emoji": "📖",
-    "design": "cards"
-  },
-  {
-    "id": 1833,
-    "question": "ما مرادف كلمة (الصغير)؟",
-    "options": [
-      "الشحيح",
-      "الضئيل",
-      "الدميم",
-      "اليسار"
-    ],
-    "correctAnswerIndex": 1,
-    "explanation": "الإجابة الصحيحة: الضئيل.",
-    "category": "ألغاز لغوية",
-    "difficulty": 8,
-    "emoji": "📖",
-    "design": "grid"
   },
   {
     "id": 1834,
@@ -14990,22 +13998,6 @@
     "difficulty": 8,
     "emoji": "📖",
     "design": "stadium"
-  },
-  {
-    "id": 1836,
-    "question": "ما مرادف كلمة (الجميل)؟",
-    "options": [
-      "الشراب",
-      "الحسن",
-      "السرور",
-      "الخل"
-    ],
-    "correctAnswerIndex": 1,
-    "explanation": "الإجابة الصحيحة: الحسن.",
-    "category": "ألغاز لغوية",
-    "difficulty": 8,
-    "emoji": "📖",
-    "design": "poster"
   },
   {
     "id": 1837,
@@ -15070,54 +14062,6 @@
     "difficulty": 8,
     "emoji": "📖",
     "design": "cards"
-  },
-  {
-    "id": 1841,
-    "question": "ما مرادف كلمة (السعيد)؟",
-    "options": [
-      "الفزع",
-      "الواهن",
-      "الهانئ",
-      "البشر"
-    ],
-    "correctAnswerIndex": 2,
-    "explanation": "الإجابة الصحيحة: الهانئ.",
-    "category": "ألغاز لغوية",
-    "difficulty": 8,
-    "emoji": "📖",
-    "design": "grid"
-  },
-  {
-    "id": 1842,
-    "question": "ما مرادف كلمة (الصديق)؟",
-    "options": [
-      "الخل",
-      "السبيل",
-      "العاجل",
-      "الدميم"
-    ],
-    "correctAnswerIndex": 0,
-    "explanation": "الإجابة الصحيحة: الخل.",
-    "category": "ألغاز لغوية",
-    "difficulty": 8,
-    "emoji": "📖",
-    "design": "bubbles"
-  },
-  {
-    "id": 1843,
-    "question": "ما مرادف كلمة (العدو)؟",
-    "options": [
-      "العاجل",
-      "المقدام",
-      "المتمهل",
-      "الخصم"
-    ],
-    "correctAnswerIndex": 3,
-    "explanation": "الإجابة الصحيحة: الخصم.",
-    "category": "ألغاز لغوية",
-    "difficulty": 8,
-    "emoji": "📖",
-    "design": "stadium"
   },
   {
     "id": 1844,
@@ -16158,5 +15102,1061 @@
     "difficulty": 4,
     "emoji": "📖",
     "design": "cards"
+  },
+  {
+    "id": 1909,
+    "question": "ما هو الشيء الذي نشتريه أسود ونستعمله أحمر ونرميه رمادي؟",
+    "options": [
+      "الحديد",
+      "الورق",
+      "القطن",
+      "الفحم"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "الإجابة: الفحم.",
+    "category": "فوازير",
+    "difficulty": 3,
+    "emoji": "🧩",
+    "design": "cards"
+  },
+  {
+    "id": 1910,
+    "question": "شيء له أربع أرجل صباحاً واثنتان ظهراً وثلاث مساءً، ما هو؟",
+    "options": [
+      "الكرسي",
+      "القط",
+      "الإنسان",
+      "الطاولة"
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "الإجابة: الإنسان.",
+    "category": "فوازير شعبية",
+    "difficulty": 5,
+    "emoji": "🧩",
+    "design": "grid"
+  },
+  {
+    "id": 1911,
+    "question": "ما الشيء الذي يمتلئ نهاراً ويفرغ ليلاً وتضع فيه قدمك؟",
+    "options": [
+      "الدولاب",
+      "الحذاء",
+      "الإناء",
+      "المقعد"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "الإجابة: الحذاء.",
+    "category": "فوازير",
+    "difficulty": 3,
+    "emoji": "🧩",
+    "design": "bubbles"
+  },
+  {
+    "id": 1912,
+    "question": "شجرة فيها 12 غصناً وفي كل غصن 30 ورقة، إلى ماذا ترمز الأغصان؟",
+    "options": [
+      "شهور السنة",
+      "أيام الأسبوع",
+      "ساعات اليوم",
+      "فصول السنة"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "الإجابة: شهور السنة.",
+    "category": "فوازير شعبية",
+    "difficulty": 4,
+    "emoji": "🧩",
+    "design": "stadium"
+  },
+  {
+    "id": 1913,
+    "question": "ما هو البيت الذي ليس فيه أبواب ولا نوافذ ويؤكل؟",
+    "options": [
+      "الخيمة",
+      "العش",
+      "الكهف",
+      "البيضة"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "الإجابة: البيضة.",
+    "category": "فوازير",
+    "difficulty": 2,
+    "emoji": "🧩",
+    "design": "poster"
+  },
+  {
+    "id": 1914,
+    "question": "ما الشيء الذي لا يمشي إلا بالضرب على رأسه؟",
+    "options": [
+      "الحمار",
+      "الكرة",
+      "المسمار",
+      "الساعة"
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "الإجابة: المسمار.",
+    "category": "فوازير",
+    "difficulty": 3,
+    "emoji": "🧩",
+    "design": "polaroid"
+  },
+  {
+    "id": 1915,
+    "question": "أب لديه خمس بنات ولكل بنت أخ واحد، كم عدد أولاده جميعاً؟",
+    "options": [
+      "10",
+      "6",
+      "5",
+      "7"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "الإجابة: 6.",
+    "category": "ألغاز منطقية",
+    "difficulty": 5,
+    "emoji": "🧩",
+    "design": "neon"
+  },
+  {
+    "id": 1916,
+    "question": "إذا كان في السباق متسابق تجاوز صاحب المركز الثاني، فما مركزه الآن؟",
+    "options": [
+      "الثاني",
+      "الأول",
+      "الثالث",
+      "الأخير"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "الإجابة: الثاني.",
+    "category": "ألغاز ذكاء",
+    "difficulty": 6,
+    "emoji": "🧩",
+    "design": "comic"
+  },
+  {
+    "id": 1917,
+    "question": "كم شهراً في السنة يحتوي على 28 يوماً على الأقل؟",
+    "options": [
+      "1",
+      "6",
+      "11",
+      "12"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "الإجابة: 12.",
+    "category": "أحاجي وخدع فكرية",
+    "difficulty": 5,
+    "emoji": "🧩",
+    "design": "cards"
+  },
+  {
+    "id": 1918,
+    "question": "قطار كهربائي يسير نحو الشمال، في أي اتجاه يذهب دخانه؟",
+    "options": [
+      "الجنوب",
+      "الشمال",
+      "لا يخرج منه دخان",
+      "الشرق"
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "الإجابة: لا يخرج منه دخان.",
+    "category": "أحاجي وخدع فكرية",
+    "difficulty": 5,
+    "emoji": "🧩",
+    "design": "grid"
+  },
+  {
+    "id": 1919,
+    "question": "ساعة تدق 3 دقات في 4 ثوانٍ بفواصل متساوية، ففي كم ثانية تدق 6 دقات؟",
+    "options": [
+      "10",
+      "8",
+      "12",
+      "9"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "الإجابة: 10.",
+    "category": "ألغاز منطقية وحسابية",
+    "difficulty": 9,
+    "emoji": "🧩",
+    "design": "stadium"
+  },
+  {
+    "id": 1920,
+    "question": "مزارع عنده 17 خروفاً ماتت كلها إلا 9، كم بقي؟",
+    "options": [
+      "8",
+      "17",
+      "0",
+      "9"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "الإجابة: 9.",
+    "category": "أحاجي وخدع فكرية",
+    "difficulty": 5,
+    "emoji": "🧩",
+    "design": "poster"
+  },
+  {
+    "id": 1921,
+    "question": "مضرب وكرة ثمنهما 11 جنيهاً، والمضرب أغلى من الكرة بعشرة جنيهات، كم ثمن الكرة؟",
+    "options": [
+      "جنيه",
+      "جنيهان",
+      "نصف جنيه",
+      "ربع جنيه"
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "الإجابة: نصف جنيه.",
+    "category": "ألغاز رياضية",
+    "difficulty": 8,
+    "emoji": "🧩",
+    "design": "polaroid"
+  },
+  {
+    "id": 1922,
+    "question": "حلزون يصعد بئراً عمقها 10 أمتار، يصعد 3 أمتار نهاراً وينزلق مترين ليلاً، في أي يوم يخرج؟",
+    "options": [
+      "العاشر",
+      "الثامن",
+      "السابع",
+      "التاسع"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "الإجابة: الثامن.",
+    "category": "ألغاز رياضية",
+    "difficulty": 9,
+    "emoji": "🧩",
+    "design": "neon"
+  },
+  {
+    "id": 1923,
+    "question": "إذا قطعت حبلاً إلى 5 قطع، فكم مرة قصصته؟",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "3"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "الإجابة: 4.",
+    "category": "ألغاز منطقية",
+    "difficulty": 4,
+    "emoji": "🧩",
+    "design": "comic"
+  },
+  {
+    "id": 1924,
+    "question": "ثلاثة قطط تصطاد ثلاثة فئران في ثلاث دقائق، كم دقيقة تحتاج قطة واحدة لصيد فأر واحد؟",
+    "options": [
+      "1",
+      "9",
+      "6",
+      "3"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "الإجابة: 3.",
+    "category": "ألغاز منطقية",
+    "difficulty": 6,
+    "emoji": "🧩",
+    "design": "cards"
+  },
+  {
+    "id": 1925,
+    "question": "ما ربع الأربعمائة مضافاً إليه ربع الأربعين؟",
+    "options": [
+      "100",
+      "140",
+      "110",
+      "104"
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "الإجابة: 110.",
+    "category": "ألغاز رياضية",
+    "difficulty": 4,
+    "emoji": "🧩",
+    "design": "grid"
+  },
+  {
+    "id": 1926,
+    "question": "عدد إذا ضربته في نفسه ثم طرحت منه العدد نفسه كان الناتج 56، فما هو؟",
+    "options": [
+      "7",
+      "8",
+      "9",
+      "6"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "الإجابة: 8.",
+    "category": "ألغاز رياضية",
+    "difficulty": 7,
+    "emoji": "🧩",
+    "design": "bubbles"
+  },
+  {
+    "id": 1927,
+    "question": "مجموع ثلاثة أعداد متتالية 72، ما أكبرها؟",
+    "options": [
+      "25",
+      "24",
+      "23",
+      "26"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "الإجابة: 25.",
+    "category": "ألغاز رياضية",
+    "difficulty": 6,
+    "emoji": "🧩",
+    "design": "stadium"
+  },
+  {
+    "id": 1928,
+    "question": "عمر أب ثلاثة أضعاف عمر ابنه، ومجموع عمريهما 48، كم عمر الابن؟",
+    "options": [
+      "16",
+      "14",
+      "18",
+      "12"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "الإجابة: 12.",
+    "category": "ألغاز رياضية",
+    "difficulty": 6,
+    "emoji": "🧩",
+    "design": "poster"
+  },
+  {
+    "id": 1929,
+    "question": "في حظيرة دجاج وأرانب، عدد الرؤوس 10 وعدد الأرجل 28، كم عدد الأرانب؟",
+    "options": [
+      "6",
+      "5",
+      "4",
+      "3"
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "الإجابة: 4.",
+    "category": "ألغاز رياضية",
+    "difficulty": 7,
+    "emoji": "🧩",
+    "design": "polaroid"
+  },
+  {
+    "id": 1930,
+    "question": "ما نصف ثلث الستين؟",
+    "options": [
+      "20",
+      "10",
+      "15",
+      "30"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "الإجابة: 10.",
+    "category": "ألغاز رياضية",
+    "difficulty": 3,
+    "emoji": "🧩",
+    "design": "neon"
+  },
+  {
+    "id": 1931,
+    "question": "ثوب سعره 200 جنيه عليه خصم 15 في المئة، كم تدفع؟",
+    "options": [
+      "170 جنيهاً",
+      "185 جنيهاً",
+      "165 جنيهاً",
+      "175 جنيهاً"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "الإجابة: 170 جنيهاً.",
+    "category": "ألغاز رياضية",
+    "difficulty": 5,
+    "emoji": "🧩",
+    "design": "comic"
+  },
+  {
+    "id": 1932,
+    "question": "ما العدد التالي: 121، 144، 169، ...؟",
+    "options": [
+      "189",
+      "200",
+      "225",
+      "196"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "الإجابة: 196.",
+    "category": "ألغاز رياضية",
+    "difficulty": 7,
+    "emoji": "🧩",
+    "design": "cards"
+  },
+  {
+    "id": 1933,
+    "question": "ما العدد التالي: 100، 91، 83، 76، ...؟",
+    "options": [
+      "69",
+      "70",
+      "71",
+      "68"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "الإجابة: 70.",
+    "category": "ألغاز رياضية",
+    "difficulty": 6,
+    "emoji": "🧩",
+    "design": "bubbles"
+  },
+  {
+    "id": 1934,
+    "question": "كم زاوية قائمة في المربع؟",
+    "options": [
+      "4",
+      "2",
+      "3",
+      "8"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "الإجابة: 4.",
+    "category": "ألغاز رياضية",
+    "difficulty": 1,
+    "emoji": "🧩",
+    "design": "stadium"
+  },
+  {
+    "id": 1935,
+    "question": "ما جمع كلمة (أسطورة)؟",
+    "options": [
+      "أسطورات",
+      "سطور",
+      "أسطر",
+      "أساطير"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "الإجابة: أساطير.",
+    "category": "ألغاز لغوية",
+    "difficulty": 3,
+    "emoji": "🧩",
+    "design": "poster"
+  },
+  {
+    "id": 1936,
+    "question": "ما جمع كلمة (عندليب)؟",
+    "options": [
+      "عنادب",
+      "عندليبون",
+      "عنادل",
+      "أعندلة"
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "الإجابة: عنادل.",
+    "category": "ألغاز لغوية",
+    "difficulty": 8,
+    "emoji": "🧩",
+    "design": "polaroid"
+  },
+  {
+    "id": 1937,
+    "question": "ما مفرد كلمة (حذافير)؟",
+    "options": [
+      "حذيفة",
+      "حِذفار",
+      "حذف",
+      "حاذف"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "الإجابة: حِذفار.",
+    "category": "ألغاز لغوية",
+    "difficulty": 10,
+    "emoji": "🧩",
+    "design": "neon"
+  },
+  {
+    "id": 1938,
+    "question": "ما مثنى كلمة (عصا)؟",
+    "options": [
+      "عصوان",
+      "عصاتان",
+      "عصيان",
+      "عصاوان"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "الإجابة: عصوان.",
+    "category": "ألغاز لغوية",
+    "difficulty": 7,
+    "emoji": "🧩",
+    "design": "comic"
+  },
+  {
+    "id": 1939,
+    "question": "ما المقصود بـ(الأبوين)؟",
+    "options": [
+      "الجد والأب",
+      "الأب والعم",
+      "الأخوان",
+      "الأب والأم"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "الإجابة: الأب والأم.",
+    "category": "ألغاز لغوية",
+    "difficulty": 2,
+    "emoji": "🧩",
+    "design": "cards"
+  },
+  {
+    "id": 1940,
+    "question": "ما اسم صوت الذئب؟",
+    "options": [
+      "الزئير",
+      "النباح",
+      "العواء",
+      "المواء"
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "الإجابة: العواء.",
+    "category": "ألغاز لغوية",
+    "difficulty": 3,
+    "emoji": "🧩",
+    "design": "grid"
+  },
+  {
+    "id": 1941,
+    "question": "ما اسم صوت الحمام؟",
+    "options": [
+      "الصهيل",
+      "الهديل",
+      "النعيق",
+      "الفحيح"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "الإجابة: الهديل.",
+    "category": "ألغاز لغوية",
+    "difficulty": 4,
+    "emoji": "🧩",
+    "design": "bubbles"
+  },
+  {
+    "id": 1942,
+    "question": "ما اسم ولد الضفدع في أول عمره؟",
+    "options": [
+      "الشبل",
+      "الجرو",
+      "المهر",
+      "أبو ذنيبة"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "الإجابة: أبو ذنيبة.",
+    "category": "علوم وظواهر طبيعية",
+    "difficulty": 5,
+    "emoji": "🧩",
+    "design": "poster"
+  },
+  {
+    "id": 1943,
+    "question": "ما اسم صغير النعام؟",
+    "options": [
+      "الفرخ الأسود",
+      "الخشف",
+      "الرأل",
+      "العجل"
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "الإجابة: الرأل.",
+    "category": "ألغاز لغوية",
+    "difficulty": 9,
+    "emoji": "🧩",
+    "design": "polaroid"
+  },
+  {
+    "id": 1944,
+    "question": "ما اسم صغير الغزال؟",
+    "options": [
+      "الجحش",
+      "الخشف",
+      "الديسم",
+      "الهيثم"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "الإجابة: الخشف.",
+    "category": "ألغاز لغوية",
+    "difficulty": 8,
+    "emoji": "🧩",
+    "design": "neon"
+  },
+  {
+    "id": 1945,
+    "question": "ما ضد كلمة (شحيح)؟",
+    "options": [
+      "وفير",
+      "ضئيل",
+      "بعيد",
+      "قديم"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "الإجابة: وفير.",
+    "category": "ألغاز لغوية",
+    "difficulty": 5,
+    "emoji": "🧩",
+    "design": "comic"
+  },
+  {
+    "id": 1946,
+    "question": "ما ضد كلمة (غامض)؟",
+    "options": [
+      "عميق",
+      "مظلم",
+      "صعب",
+      "واضح"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "الإجابة: واضح.",
+    "category": "ألغاز لغوية",
+    "difficulty": 3,
+    "emoji": "🧩",
+    "design": "cards"
+  },
+  {
+    "id": 1947,
+    "question": "ما ضد كلمة (متشائم)؟",
+    "options": [
+      "حزين",
+      "غاضب",
+      "متفائل",
+      "متردد"
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "الإجابة: متفائل.",
+    "category": "ألغاز لغوية",
+    "difficulty": 2,
+    "emoji": "🧩",
+    "design": "grid"
+  },
+  {
+    "id": 1948,
+    "question": "أكمل المثل: إن غداً لناظره ...",
+    "options": [
+      "بعيد",
+      "قريب",
+      "جميل",
+      "طويل"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "الإجابة: قريب.",
+    "category": "أمثال وحكم",
+    "difficulty": 4,
+    "emoji": "🧩",
+    "design": "bubbles"
+  },
+  {
+    "id": 1949,
+    "question": "أكمل المثل: رُبّ أخ لك لم تلده ...",
+    "options": [
+      "أمك",
+      "جارتك",
+      "عمتك",
+      "قبيلتك"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "الإجابة: أمك.",
+    "category": "أمثال وحكم",
+    "difficulty": 3,
+    "emoji": "🧩",
+    "design": "stadium"
+  },
+  {
+    "id": 1950,
+    "question": "أكمل المثل: على قدر لحافك مد ...",
+    "options": [
+      "يديك",
+      "عينيك",
+      "ثوبك",
+      "رجليك"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "الإجابة: رجليك.",
+    "category": "أمثال وحكم",
+    "difficulty": 2,
+    "emoji": "🧩",
+    "design": "poster"
+  },
+  {
+    "id": 1951,
+    "question": "أكمل المثل: اللي يتلسع من الشوربة ينفخ في ...",
+    "options": [
+      "الشاي",
+      "المية",
+      "الزبادي",
+      "الرز"
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "الإجابة: الزبادي.",
+    "category": "أمثال وحكم",
+    "difficulty": 3,
+    "emoji": "🧩",
+    "design": "polaroid"
+  },
+  {
+    "id": 1952,
+    "question": "أكمل المثل: القرد في عين أمه ...",
+    "options": [
+      "أسد",
+      "غزال",
+      "قمر",
+      "أمير"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "الإجابة: غزال.",
+    "category": "أمثال وحكم",
+    "difficulty": 2,
+    "emoji": "🧩",
+    "design": "neon"
+  },
+  {
+    "id": 1953,
+    "question": "أكمل المثل: يا خبر النهارده بفلوس، بكرة يبقى ...",
+    "options": [
+      "بدهب",
+      "قديم",
+      "بالتقسيط",
+      "ببلاش"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "الإجابة: ببلاش.",
+    "category": "أمثال وحكم",
+    "difficulty": 2,
+    "emoji": "🧩",
+    "design": "cards"
+  },
+  {
+    "id": 1954,
+    "question": "ما الكلمة المختلفة: أسد، نمر، فهد، غزال؟",
+    "options": [
+      "أسد",
+      "نمر",
+      "غزال",
+      "فهد"
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "الإجابة: غزال.",
+    "category": "ألغاز منطقية",
+    "difficulty": 2,
+    "emoji": "🧩",
+    "design": "grid"
+  },
+  {
+    "id": 1955,
+    "question": "ما الكلمة المختلفة: النيل، الفرات، دجلة، الأحمر؟",
+    "options": [
+      "النيل",
+      "الأحمر",
+      "الفرات",
+      "دجلة"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "الإجابة: الأحمر.",
+    "category": "ألغاز منطقية",
+    "difficulty": 4,
+    "emoji": "🧩",
+    "design": "bubbles"
+  },
+  {
+    "id": 1956,
+    "question": "ما الكلمة المختلفة: عود، كمان، قانون، طبلة؟",
+    "options": [
+      "طبلة",
+      "عود",
+      "كمان",
+      "قانون"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "الإجابة: طبلة.",
+    "category": "ألغاز منطقية",
+    "difficulty": 4,
+    "emoji": "🧩",
+    "design": "stadium"
+  },
+  {
+    "id": 1957,
+    "question": "أحمد أطول من سامي، وسامي أطول من هاني، فمن الأقصر؟",
+    "options": [
+      "أحمد",
+      "سامي",
+      "متساوون",
+      "هاني"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "الإجابة: هاني.",
+    "category": "ألغاز منطقية",
+    "difficulty": 2,
+    "emoji": "🧩",
+    "design": "poster"
+  },
+  {
+    "id": 1958,
+    "question": "إذا كان أمس هو الأحد، فما اليوم الذي بعد غد؟",
+    "options": [
+      "الثلاثاء",
+      "الخميس",
+      "الأربعاء",
+      "الاثنين"
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "الإجابة: الأربعاء.",
+    "category": "ألغاز منطقية",
+    "difficulty": 5,
+    "emoji": "🧩",
+    "design": "polaroid"
+  },
+  {
+    "id": 1959,
+    "question": "ابن خالتك، ماذا تكون أمك بالنسبة له؟",
+    "options": [
+      "عمته",
+      "خالته",
+      "جدته",
+      "أخته"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "الإجابة: خالته.",
+    "category": "ألغاز ذكاء",
+    "difficulty": 4,
+    "emoji": "🧩",
+    "design": "neon"
+  },
+  {
+    "id": 1960,
+    "question": "أخو أبيك الوحيد له أخ واحد، فمن هذا الأخ؟",
+    "options": [
+      "أبوك",
+      "خالك",
+      "جدك",
+      "ابن عمك"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "الإجابة: أبوك.",
+    "category": "ألغاز ذكاء",
+    "difficulty": 6,
+    "emoji": "🧩",
+    "design": "comic"
+  },
+  {
+    "id": 1961,
+    "question": "ما الحرف الذي يتكرر مرتين في كلمة (دقيقة) ولا يوجد في كلمة (ساعة)؟",
+    "options": [
+      "التاء",
+      "السين",
+      "العين",
+      "القاف"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "الإجابة: القاف.",
+    "category": "ألغاز لغوية",
+    "difficulty": 3,
+    "emoji": "🧩",
+    "design": "cards"
+  },
+  {
+    "id": 1962,
+    "question": "ما ضعف ثلاثة أرباع المئة؟",
+    "options": [
+      "75",
+      "125",
+      "150",
+      "175"
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "الإجابة: 150.",
+    "category": "ألغاز رياضية",
+    "difficulty": 5,
+    "emoji": "🧩",
+    "design": "grid"
+  },
+  {
+    "id": 1963,
+    "question": "كم دقيقة في ساعتين وربع؟",
+    "options": [
+      "135",
+      "125",
+      "145",
+      "150"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "الإجابة: 135.",
+    "category": "ألغاز رياضية",
+    "difficulty": 3,
+    "emoji": "🧩",
+    "design": "stadium"
+  },
+  {
+    "id": 1964,
+    "question": "ما خمسة عشر في المئة من 400؟",
+    "options": [
+      "40",
+      "45",
+      "75",
+      "60"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "الإجابة: 60.",
+    "category": "ألغاز رياضية",
+    "difficulty": 5,
+    "emoji": "🧩",
+    "design": "poster"
+  },
+  {
+    "id": 1965,
+    "question": "ما ضد كلمة (وعر)؟",
+    "options": [
+      "مرتفع",
+      "ضيق",
+      "سهل",
+      "بعيد"
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "الإجابة: سهل.",
+    "category": "ألغاز لغوية",
+    "difficulty": 6,
+    "emoji": "🧩",
+    "design": "polaroid"
+  },
+  {
+    "id": 1966,
+    "question": "ما ضد كلمة (إسراف)؟",
+    "options": [
+      "تبذير",
+      "تقتير",
+      "إنفاق",
+      "عطاء"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "الإجابة: تقتير.",
+    "category": "ألغاز لغوية",
+    "difficulty": 7,
+    "emoji": "🧩",
+    "design": "neon"
+  },
+  {
+    "id": 1967,
+    "question": "ما جمع كلمة (فانوس)؟",
+    "options": [
+      "فوانيس",
+      "فانوسات",
+      "أفناس",
+      "فنوس"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "الإجابة: فوانيس.",
+    "category": "ألغاز لغوية",
+    "difficulty": 2,
+    "emoji": "🧩",
+    "design": "comic"
+  },
+  {
+    "id": 1968,
+    "question": "ما جمع كلمة (أخطبوط)؟",
+    "options": [
+      "أخطبوطيون",
+      "خطابيط الماء",
+      "أخبطة",
+      "أخاطيب"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "الإجابة: أخاطيب.",
+    "category": "ألغاز لغوية",
+    "difficulty": 8,
+    "emoji": "🧩",
+    "design": "cards"
+  },
+  {
+    "id": 1969,
+    "question": "ما جمع كلمة (قنديل)؟",
+    "options": [
+      "قنادل",
+      "قندلات",
+      "أقنال",
+      "قناديل"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "الإجابة: قناديل.",
+    "category": "ألغاز لغوية",
+    "difficulty": 4,
+    "emoji": "🧩",
+    "design": "cards"
+  },
+  {
+    "id": 1970,
+    "question": "ما جمع كلمة (برميل)؟",
+    "options": [
+      "برامل",
+      "برملات",
+      "براميل",
+      "أبرمة"
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "الإجابة: براميل.",
+    "category": "ألغاز لغوية",
+    "difficulty": 3,
+    "emoji": "🧩",
+    "design": "grid"
+  },
+  {
+    "id": 1971,
+    "question": "ما جمع كلمة (مسمار)؟",
+    "options": [
+      "مسامير",
+      "مسامر",
+      "مسمارون",
+      "أسامر"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "الإجابة: مسامير.",
+    "category": "ألغاز لغوية",
+    "difficulty": 2,
+    "emoji": "🧩",
+    "design": "stadium"
+  },
+  {
+    "id": 1972,
+    "question": "ما جمع كلمة (ثعبان)؟",
+    "options": [
+      "ثعبانون",
+      "ثعابن",
+      "أثعبة",
+      "ثعابين"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "الإجابة: ثعابين.",
+    "category": "ألغاز لغوية",
+    "difficulty": 3,
+    "emoji": "🧩",
+    "design": "poster"
+  },
+  {
+    "id": 1973,
+    "question": "ما جمع كلمة (بستان)؟",
+    "options": [
+      "بستانون",
+      "بساتن",
+      "بساتين",
+      "أبستة"
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "الإجابة: بساتين.",
+    "category": "ألغاز لغوية",
+    "difficulty": 3,
+    "emoji": "🧩",
+    "design": "polaroid"
+  },
+  {
+    "id": 1974,
+    "question": "ما جمع كلمة (منديل)؟",
+    "options": [
+      "منادل",
+      "مناديل",
+      "مندلات",
+      "أمندة"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "الإجابة: مناديل.",
+    "category": "ألغاز لغوية",
+    "difficulty": 2,
+    "emoji": "🧩",
+    "design": "neon"
   }
 ]

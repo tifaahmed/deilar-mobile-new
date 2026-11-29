@@ -4,9 +4,10 @@
  */
 export function pinLabelHtml(safeName: string, selected: boolean): string {
   return `<div class="absolute bottom-0 left-0 w-max -translate-x-1/2 origin-bottom flex flex-col items-center cursor-pointer transition-transform duration-200 ${selected ? 'scale-125' : 'hover:scale-110'}">
-    <div class="w-max max-w-[10rem] px-2.5 py-1 rounded-xl bg-white border-2 ${selected ? 'border-amber-400 ring-2 ring-amber-400' : 'border-[#941946]'} shadow-lg text-center">
+    <div data-pin-bubble class="w-max max-w-[10rem] px-2.5 py-1 rounded-xl bg-white border-2 ${selected ? 'border-amber-400 ring-2 ring-amber-400' : 'border-[#941946]'} shadow-lg text-center">
       <span dir="auto" class="block text-[10px] font-black text-slate-900 leading-tight break-words">${safeName}</span>
     </div>
     <div class="w-2 h-2 bg-[#941946] rotate-45 -mt-1 shadow-xs"></div>
+    <div data-pin-stem class="w-0.5 -mt-1 bg-[#941946]" style="height:0"></div>
   </div>`;
 }

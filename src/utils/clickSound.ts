@@ -1,33 +1,54 @@
-/** A short crisp «click» with a small buzz under the finger, for big 3D buttons. The sound is made with WebAudio (no file); silent if audio is blocked. */
+/**
+ * The tap «click» with a small buzz under the finger. The sound is ONE file, `src/assets/sounds/click.*` (see the README there):
+ * replace it to change the sound everywhere. Played through WebAudio so it starts at once; if the file cannot be played yet, a
+ * short synthesised click stands in. Silent if audio is blocked.
+ */
 import { vibrate } from './quizSfx';
 
 /** Long enough for a phone's motor to be felt, short enough to stay a tap (Android; iPhones have no web vibration). */
 export const CLICK_VIBRATE_MS = 35;
 
+const files = import.meta.glob('../assets/sounds/click.{mp3,wav,ogg,m4a}', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+export const CLICK_SOUND_URL: string | undefined = Object.values(files)[0];
+
 let ctx: AudioContext | null = null;
+let buffer: AudioBuffer | null = null;
+let loading = false;
+
+const context = (): AudioContext =>
+  (ctx ??= new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)());
+
+/** Reads and decodes the sound file once, so the first tap already has it. */
+export function loadClick(): void {
+  if (buffer || loading || !CLICK_SOUND_URL) return;
+  try {
+    const c = context();
+    loading = true;
+    void fetch(CLICK_SOUND_URL)
+      .then((r) => r.arrayBuffer())
+      .then((data) => c.decodeAudioData(data))
+      .then((b) => { buffer = b; })
+      .catch(() => undefined)
+      .finally(() => { loading = false; });
+  } catch {
+    loading = false;
+  }
+}
 
 export function playClick(): void {
   vibrate(CLICK_VIBRATE_MS);
   try {
-    ctx ??= new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
-    const c = ctx;
+    const c = context();
     if (c.state === 'suspended') void c.resume();
+    if (buffer) {
+      const source = c.createBufferSource();
+      source.buffer = buffer;
+      source.connect(c.destination);
+      source.start();
+      return;
+    }
+    loadClick();
     const t = c.currentTime;
-    // High and very short only: any low or long layer is heard as a knock, not a click.
-    const len = Math.floor(c.sampleRate * 0.012);
-    const buf = c.createBuffer(1, len, c.sampleRate);
-    const d = buf.getChannelData(0);
-    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 4;
-    const noise = c.createBufferSource();
-    noise.buffer = buf;
-    const bp = c.createBiquadFilter();
-    bp.type = 'bandpass';
-    bp.frequency.value = 3800;
-    bp.Q.value = 1.2;
-    const ng = c.createGain();
-    ng.gain.value = 1.4;
-    noise.connect(bp).connect(ng).connect(c.destination);
-    noise.start(t);
     const osc = c.createOscillator();
     const og = c.createGain();
     osc.type = 'sine';

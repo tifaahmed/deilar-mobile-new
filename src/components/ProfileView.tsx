@@ -68,11 +68,9 @@ import { fetchMembership, requestRelatives, type CardStatus } from '../api/membe
 import { AreaPicker } from './AreaPicker';
 import { PayPage } from './PayPage';
 import { AddressesTab } from './AddressesTab';
-import { saveHomeAddress, uploadAvatar, fetchSavedAddress } from '../api/auth';
+import { saveHomeAddress, fetchSavedAddress } from '../api/auth';
 import { navigate, routeHref } from '../router';
 import { onMembershipChanged } from '../utils/membershipEvents';
-import { AvatarCropper } from './AvatarCropper';
-import { ImageViewer } from './ImageViewer';
 import { NationalIdChange } from './NationalIdChange';
 import { reportClientError } from '../utils/reportError';
 import { useContact } from '../hooks/useCatalog';
@@ -124,7 +122,6 @@ const FIELD_LABELS: Record<string, { ar: string; en: string }> = {
   city_id: { ar: 'المدينة', en: 'city' },
   national_id: { ar: 'الرقم القومي', en: 'national ID' },
   address: { ar: 'العنوان', en: 'address' },
-  avatar: { ar: 'الصورة الشخصية', en: 'profile photo' },
 };
 
 export const ProfileView: React.FC<ProfileViewProps> = ({
@@ -172,13 +169,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
     address: '',
     building: '',
   });
-  // The profile photo: picked here, framed in a circle (AvatarCropper), uploaded at once, then shown across the app.
-  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
-  const [viewAvatar, setViewAvatar] = useState(false);
   const [legal, setLegal] = useState<LegalKind | null>(null);
   const [deleting, setDeleting] = useState(false);
-  const [cropFile, setCropFile] = useState<File | null>(null);
-  const [avatarError, setAvatarError] = useState<string | null>(null);
   const [progress, setProgress] = useState<{ percent: number; missing: string[] } | null>(null);
   const [idChange, setIdChange] = useState<import('../api/auth').Profile['idChange']>(null);
   const [personalSaveSuccess, setPersonalSaveSuccess] = useState(false);
@@ -219,19 +211,9 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
     const t = getSession().token;
     if (!t) return;
     let alive = true;
-    fetchProfile(t).then((p) => { if (alive) { setAvatarUrl(p.avatarUrl); setProgress(p.progress ? appProgress(p.progress) : null); } }, () => undefined);
+    fetchProfile(t).then((p) => { if (alive) setProgress(p.progress ? appProgress(p.progress) : null); }, () => undefined);
     return () => { alive = false; };
   }, []);
-
-  const saveAvatar = async (cropped: File) => {
-    const t = getSession().token;
-    if (!t) return;
-    const url = await uploadAvatar(t, cropped);
-    // The same address now serves the new picture: ask the browser for it afresh.
-    setAvatarUrl(url ? `${url}${url.includes('?') ? '&' : '?'}v=${Date.now()}` : null);
-    setCropFile(null);
-    setAvatarError(null);
-  };
 
   useEffect(() => {
     const token = getSession().token;
@@ -371,7 +353,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         governorate_id: personalInfo.governorateId ? Number(personalInfo.governorateId) : null,
         city_id: personalInfo.cityId ? Number(personalInfo.cityId) : null,
       });
-      // The address belongs to a governorate (the backend requires it); the photo is its own upload.
+      // The address belongs to a governorate (the backend requires it).
       if (personalInfo.address.trim()) {
         if (!personalInfo.governorateId) {
           setPersonalError(isAr ? 'اختار المحافظة الأول عشان العنوان يتحفظ' : 'Choose your governorate first so the address can be saved');
@@ -579,11 +561,9 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 </svg>
               )}
               <div
-                role={avatarUrl ? 'button' : undefined}
-                onClick={avatarUrl ? () => setViewAvatar(true) : undefined}
-                className={`absolute inset-[7px] rounded-full overflow-hidden bg-gradient-to-br from-[#941946] to-[#6d1132] text-white flex items-center justify-center font-bold text-xl shadow-md ${avatarUrl ? 'cursor-pointer' : ''}`}
+                className="absolute inset-[7px] rounded-full overflow-hidden bg-gradient-to-br from-[#941946] to-[#6d1132] text-white flex items-center justify-center font-bold text-xl shadow-md"
               >
-                {avatarUrl ? <img src={avatarUrl} alt="" className="w-full h-full object-cover" /> : <span>{personalInfo.fullName.charAt(0) || 'D'}</span>}
+                <span>{personalInfo.fullName.charAt(0) || 'D'}</span>
               </div>
             </div>
 
@@ -721,8 +701,6 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         />
       )}
 
-      {viewAvatar && avatarUrl && <ImageViewer images={[avatarUrl]} index={0} onIndexChange={() => undefined} onClose={() => setViewAvatar(false)} />}
-      {cropFile && <AvatarCropper file={cropFile} onConfirm={saveAvatar} onCancel={() => setCropFile(null)} />}
 
       {/* 3. Section 1: مكان اشوف الكارت (Official Deilar Card & Downloads) */}
       {activeSection === 'card' && (
@@ -1398,34 +1376,6 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   onChange={(e) => setPersonalInfo({ ...personalInfo, building: e.target.value })}
                   className={`w-full px-3 py-2.5 text-xs rounded-xl border focus:outline-none focus:border-[#941946] ${isDark ? 'bg-[#1E2330] border-white/[0.08] text-[#F1F5F9]' : 'bg-slate-50 border-slate-200 text-slate-900'}`}
                 />
-              </div>
-            </div>
-
-            <div>
-              <label className={`text-[11px] font-bold block mb-1 ${isDark ? 'text-[#F1F5F9]' : 'text-slate-700'}`}>{isAr ? 'الصورة الشخصية' : 'Profile photo'}</label>
-              <div className="flex items-center gap-3">
-                <div className="w-20 h-20 rounded-full overflow-hidden bg-slate-100 border-2 border-[#941946]/30 flex items-center justify-center shrink-0">
-                  {avatarUrl ? <img src={avatarUrl} alt="" className="w-full h-full object-cover" /> : <User className="w-8 h-8 text-slate-300" />}
-                </div>
-                <div className="flex-1 space-y-1">
-                  <label className="inline-block px-3.5 py-2 rounded-xl bg-[#941946] hover:bg-[#7b1439] text-white text-[11px] font-bold cursor-pointer">
-                    {avatarUrl ? (isAr ? 'تغيير الصورة' : 'Change photo') : isAr ? 'اختار صورة' : 'Choose a photo'}
-                    <input
-                      type="file"
-                      accept="image/*"
-                      className="hidden"
-                      onChange={(e) => {
-                        const file = e.target.files?.[0];
-                        e.target.value = '';
-                        if (!file) return;
-                        if (file.size > 15 * 1024 * 1024) { setAvatarError(isAr ? 'الصورة كبيرة أوي' : 'That photo is too large'); return; }
-                        setAvatarError(null);
-                        setCropFile(file);
-                      }}
-                    />
-                  </label>
-                  {avatarError && <p className="text-[10px] font-bold text-rose-600">{avatarError}</p>}
-                </div>
               </div>
             </div>
 

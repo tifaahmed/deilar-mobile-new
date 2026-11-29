@@ -12,8 +12,8 @@ const PRIVACY: Record<'ar' | 'en', { title: string; sections: Section[] }> = {
     title: 'سياسة الخصوصية',
     sections: [
       { h: 'البيانات التي نجمعها', p: [
-        'الاسم ورقم الهاتف (وهو وسيلة الدخول)، وعند الحاجة: الرقم القومي والبريد الإلكتروني وتاريخ الميلاد والنوع والوظيفة والعنوان وصورتك الشخصية.',
-        'بيانات الأقارب الذين تضيفهم على كارتك: الاسم وصلة القرابة والرقم القومي وصور البطاقة والصورة الشخصية. أنت مسؤول عن حصولك على موافقتهم.',
+        'الاسم ورقم الهاتف (وهو وسيلة الدخول)، وعند الحاجة: الرقم القومي والبريد الإلكتروني وتاريخ الميلاد والنوع والوظيفة والعنوان.',
+        'بيانات الأقارب الذين تضيفهم على كارتك: الاسم وصلة القرابة والرقم القومي. أنت مسؤول عن حصولك على موافقتهم.',
         'الطلبات والمدفوعات (المبلغ وطريقة الدفع وإيصالات التحويل). لا نخزّن أرقام بطاقات البنك؛ تتم معالجتها لدى بوابة الدفع.',
         'الموقع التقريبي لجهازك إذا سمحت به، لعرض أقرب المنشآت. وبيانات استخدام التطبيق (الشاشات المفتوحة ونوع الجهاز) وتقارير الأخطاء لتحسين الخدمة.',
         'إجابات لعبة الأسئلة والنقاط المرتبطة بحسابك.',
@@ -32,7 +32,7 @@ const PRIVACY: Record<'ar' | 'en', { title: string; sections: Section[] }> = {
       ] },
       { h: 'حقوقك', p: [
         'يمكنك الاطلاع على بياناتك وتعديلها من «حسابي»، وطلب نسخة منها أو تصحيحها أو حذفها عبر خدمة العملاء.',
-        'يمكنك سحب إذن الموقع أو الكاميرا في أي وقت من إعدادات هاتفك، وسيعمل التطبيق بدونهما بشكل محدود.',
+        'يمكنك سحب إذن الموقع في أي وقت من إعدادات هاتفك، وسيعمل التطبيق بدونه بشكل محدود.',
       ] },
       { h: 'الأطفال', p: ['الكارت للبالغين. يضيف صاحب الكارت أبناءه تحت مسؤوليته، ولا نطلب بيانات من الأطفال مباشرة.'] },
       { h: 'الأمان', p: ['نستخدم اتصالاً مشفّراً (HTTPS) وصلاحيات وصول محدودة للعاملين. لا توجد وسيلة نقل أو تخزين آمنة بنسبة 100%.'] },
@@ -43,8 +43,8 @@ const PRIVACY: Record<'ar' | 'en', { title: string; sections: Section[] }> = {
     title: 'Privacy Policy',
     sections: [
       { h: 'What we collect', p: [
-        'Your name and phone number (your sign-in) and, when needed: national ID, email, date of birth, gender, job, address and profile photo.',
-        'Details of the relatives you add to your card: name, relationship, national ID, ID photos and a portrait. You are responsible for having their consent.',
+        'Your name and phone number (your sign-in) and, when needed: national ID, email, date of birth, gender, job and address.',
+        'Details of the relatives you add to your card: name, relationship and national ID. You are responsible for having their consent.',
         'Orders and payments (amount, method, transfer receipts). We do not store bank card numbers; they are handled by the payment gateway.',
         'Your approximate location if you allow it, to show the nearest facilities. App usage data (screens opened, device type) and error reports to improve the service.',
         'Quiz answers and the loyalty points tied to your account.',
@@ -63,7 +63,7 @@ const PRIVACY: Record<'ar' | 'en', { title: string; sections: Section[] }> = {
       ] },
       { h: 'Your rights', p: [
         'You can view and edit your data under “Account”, and ask customer service for a copy, a correction or deletion.',
-        'You can withdraw location or camera permission at any time in your phone settings; the app keeps working in a limited way without them.',
+        'You can withdraw location permission at any time in your phone settings; the app keeps working in a limited way without it.',
       ] },
       { h: 'Children', p: ['The card is for adults. A card holder adds their children under their own responsibility; we do not collect data from children directly.'] },
       { h: 'Security', p: ['We use encrypted connections (HTTPS) and restricted staff access. No method of transfer or storage is 100% secure.'] },

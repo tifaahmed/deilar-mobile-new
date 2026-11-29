@@ -7,9 +7,6 @@ const LABELS: Record<string, { ar: string; en: string }> = {
   national_id: { ar: 'الرقم القومي', en: 'National ID' },
   phone: { ar: 'رقم الموبايل', en: 'Phone' },
   date_of_birth: { ar: 'تاريخ الميلاد', en: 'Date of birth' },
-  id_front: { ar: 'وش البطاقة', en: 'ID front' },
-  id_back: { ar: 'ضهر البطاقة', en: 'ID back' },
-  photo: { ar: 'صورة الفرد', en: 'Member photo' },
 };
 
 export interface FieldErrors {

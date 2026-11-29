@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Camera, ChevronDown, Crown, Loader2, Pencil, Phone, Star, Trash2, Users } from 'lucide-react';
+import { ChevronDown, Crown, Loader2, Pencil, Phone, Star, Trash2, Users } from 'lucide-react';
 import { cardImageUrl } from '../api/auth';
-import { deleteRelative, fetchFamilyOverview, updateRelative, uploadRelativeAvatar, type FamilyCirclePerson, type FamilyOverview } from '../api/family';
+import { deleteRelative, fetchFamilyOverview, updateRelative, type FamilyCirclePerson, type FamilyOverview } from '../api/family';
 import { ApiError } from '../api/http';
 import { useLanguage } from '../context/LanguageContext';
 import { reportClientError } from '../utils/reportError';
@@ -9,17 +9,13 @@ import { navigate, routeHref } from '../router';
 import { ImageViewer } from './ImageViewer';
 import { TransfersPanel } from './TransfersPanel';
 
-const Avatar: React.FC<{ name: string | null; url?: string | null; head: boolean }> = ({ name, url, head }) => {
-  const [broken, setBroken] = useState(false);
+const Initial: React.FC<{ name: string | null; head: boolean }> = ({ name, head }) => (
+  <span className={`w-11 h-11 shrink-0 rounded-full flex items-center justify-center font-black text-white bg-gradient-to-br from-[#941946] to-[#6d1132] ${head ? 'ring-2 ring-[#c89e43]' : ''}`}>
+    {(name ?? '?').trim().charAt(0) || '?'}
+  </span>
+);
 
-  return (
-    <span className={`w-11 h-11 shrink-0 rounded-full overflow-hidden flex items-center justify-center font-black text-white bg-gradient-to-br from-[#941946] to-[#6d1132] ${head ? 'ring-2 ring-[#c89e43]' : ''}`}>
-      {url && !broken ? <img src={url} alt="" loading="lazy" onError={() => setBroken(true)} className="w-full h-full object-cover" /> : <span>{(name ?? '?').trim().charAt(0) || '?'}</span>}
-    </span>
-  );
-};
-
-/** What the card owner can do to one of their relatives: change the photo, complete the data, remove them. */
+/** What the card owner can do to one of their relatives: complete the data, remove them. */
 const RelativeTools: React.FC<{ token: string; p: FamilyCirclePerson; onChanged: () => void }> = ({ token, p, onChanged }) => {
   const { isAr } = useLanguage();
   const [mode, setMode] = useState<'idle' | 'edit' | 'delete'>('idle');
@@ -61,16 +57,6 @@ const RelativeTools: React.FC<{ token: string; p: FamilyCirclePerson; onChanged:
   return (
     <div className="space-y-2 pt-1">
       <div className="flex flex-wrap gap-2">
-        <label className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-900 text-white text-[11px] font-bold cursor-pointer">
-          {busy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Camera className="w-3.5 h-3.5" />}
-          <span>{isAr ? 'رفع / تغيير الصورة' : 'Upload / change photo'}</span>
-          <input type="file" accept="image/*" className="sr-only" disabled={busy}
-            onChange={(e) => {
-              const file = e.target.files?.[0];
-              e.target.value = '';
-              if (file) void run(() => uploadRelativeAvatar(token, p.id, file), isAr ? 'الصورة ماترفعتش (لحد 2 ميجا).' : 'Could not upload the photo (an image up to 2 MB).', () => undefined);
-            }} />
-        </label>
         <button type="button" onClick={() => { setError(null); setMode(mode === 'edit' ? 'idle' : 'edit'); }} className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#941946] text-white text-[11px] font-bold cursor-pointer">
           <Pencil className="w-3.5 h-3.5" />{isAr ? 'تعديل / استكمال البيانات' : 'Edit / complete data'}
         </button>
@@ -109,7 +95,7 @@ const RelativeTools: React.FC<{ token: string; p: FamilyCirclePerson; onChanged:
   );
 };
 
-/** One person: only the photo and the name show until the row is opened; the rest (phone, points, card) is inside. */
+/** One person: only the initial and the name show until the row is opened; the rest (phone, points, card) is inside. */
 const Person: React.FC<{ p: FamilyCirclePerson; dark: boolean; token: string; onCard: (number: string) => void; onChanged: () => void }> = ({ p, dark, token, onCard, onChanged }) => {
   const { isAr } = useLanguage();
   const [open, setOpen] = useState(false);
@@ -124,7 +110,7 @@ const Person: React.FC<{ p: FamilyCirclePerson; dark: boolean; token: string; on
         : dark ? 'bg-[#1E2330] border-white/[0.08]' : 'bg-slate-50 border-slate-200'
     }`}>
       <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls={panel} className="w-full flex items-center gap-3 p-3 text-start cursor-pointer">
-        <Avatar name={p.name} url={p.avatar_url} head={head} />
+        <Initial name={p.name} head={head} />
         <span className="min-w-0 flex-1">
           <span className="block text-sm font-black truncate">
             {p.name || (isAr ? 'بدون اسم' : 'No name')}
@@ -160,7 +146,6 @@ const Person: React.FC<{ p: FamilyCirclePerson; dark: boolean; token: string; on
               </a>
             )}
             {p.phone && p.phone_verified === false && <span className="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 font-bold">{isAr ? 'رقم مش متأكد منه' : 'Phone not verified'}</span>}
-            <span dir="ltr" className="font-mono text-slate-500">#{p.membership_number}</span>
             {p.approval_status === 'pending' && <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">{isAr ? 'مستني الدفع' : 'Awaiting payment'}</span>}
             {p.approval_status === 'rejected' && <span className="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold">{isAr ? 'مرفوض' : 'Rejected'}{p.rejection_reason ? ` • ${p.rejection_reason}` : ''}</span>}
           </div>

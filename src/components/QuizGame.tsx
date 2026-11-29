@@ -19,7 +19,7 @@ import { QuizLeaderboard } from './QuizLeaderboard';
 import { resultShareText } from '../utils/shareResult';
 import { PLAY_SIZE, pickQuestions, recordProgress, unansweredOf, useProgress } from '../utils/quizProgress';
 import { useSession } from '../utils/session';
-import { formatCountdown, lockedSections, notifyPermission, registerPlay, requestQuizNotifications, useQuizLimit, useUsageRaw } from '../utils/quizLimit';
+import { formatCountdown, lockedSections, notifyPermission, playsADayText, playsLeftText, playsPerDay, registerPlay, requestQuizNotifications, useQuizLimit, useUsageRaw } from '../utils/quizLimit';
 import { ShareUnlockButton } from './ShareUnlock';
 import { QuizRefillWatcher } from './QuizRefillWatcher';
 import type { NotifyPermission } from '../utils/quizLimit';
@@ -63,7 +63,7 @@ const LockedPanel: React.FC<{ title: string; msLeft: number }> = ({ title, msLef
     <div className="rounded-3xl bg-white p-4 text-center text-slate-900 shadow-md">
       <p className="text-4xl">⏳</p>
       <p className="mt-1 text-base font-black">{isAr ? `خلصت محاولاتك النهارده في ${title}` : `You have used today's plays in ${title}`}</p>
-      <p className="text-xs font-semibold text-slate-500">{isAr ? 'محاولة واحدة في اليوم لكل قسم' : '1 play a day for each section'}</p>
+      <p className="text-xs font-semibold text-slate-500">{playsADayText(playsPerDay(), isAr)}</p>
       <p dir="ltr" className="my-2 text-4xl font-black tabular-nums">{formatCountdown(msLeft)}</p>
       <p className="text-xs font-bold text-slate-600">{isAr ? 'المحاولات بتتجدد كل يوم الساعة 12 بالليل' : 'Your plays renew every day at midnight'}</p>
       <QuizRefillWatcher />
@@ -102,7 +102,7 @@ const SectionProgressLine: React.FC<{ sec: QuizSection }> = ({ sec }) => {
     <>
       <span className="block text-xs font-semibold text-white/80">{isAr ? `المرحلة ${p.stage} · حليت ${p.solved.length} سؤال` : `Stage ${p.stage} · ${p.solved.length} solved`}</span>
       <span className="block text-xs font-black text-white" dir="rtl">
-        {limit.locked ? <>{isAr ? '🔒 هتفتح بعد' : '🔒 Opens in'} <span dir="ltr" className="tabular-nums">{formatCountdown(limit.msLeft)}</span></> : isAr ? '🎮 باقيلك محاولة النهارده' : '🎮 1 play left today'}
+        {limit.locked ? <>{isAr ? '🔒 هتفتح بعد' : '🔒 Opens in'} <span dir="ltr" className="tabular-nums">{formatCountdown(limit.msLeft)}</span></> : playsLeftText(limit.left, isAr)}
       </span>
     </>
   );
@@ -763,10 +763,10 @@ const QuizGameInner: React.FC = () => {
   return (
     <div dir={isAr ? 'rtl' : 'ltr'} className={`relative min-h-[80vh] pb-24 pt-1 ${isAr ? 'text-right' : 'text-left'}`}>
       <div className="flex items-center justify-between mb-1.5">
-        <button onClick={goBack} onPointerDown={playClick} className="flex items-center gap-1 text-sm font-bold text-[#931A47] cursor-pointer">
+        <button onClick={goBack} className="flex items-center gap-1 text-sm font-bold text-[#931A47] cursor-pointer">
           <ArrowRight className={`w-4 h-4 ${isAr ? '' : 'rotate-180'}`} /> {isAr ? 'رجوع' : 'Back'}
         </button>
-        <button onClick={() => setSound((s) => !s)} onPointerDown={playClick} className="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center cursor-pointer" aria-label={isAr ? 'الصوت' : 'Sound'}>
+        <button onClick={() => setSound((s) => !s)} className="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center cursor-pointer" aria-label={isAr ? 'الصوت' : 'Sound'}>
           {sound ? <Volume2 className="w-4 h-4 text-slate-700" /> : <VolumeX className="w-4 h-4 text-slate-400" />}
         </button>
       </div>
@@ -985,7 +985,7 @@ const QuizGameInner: React.FC = () => {
             <p className="text-sm font-semibold text-emerald-50 mb-2">{isAr ? `جاوب على ${PLAY_SIZE} أسئلة واجمع النقاط!` : `Answer ${PLAY_SIZE} questions and collect points!`}</p>
             <p className="text-xs font-bold text-white/90 mb-4">{isAr ? '⚡ كل ما تجاوب أسرع تكسب أكتر:' : '⚡ The faster you answer, the more you earn:'} {QUIZ_SPEED_TIERS.map((t) => `${t.upTo}${isAr ? 'ث' : 's'} = ${t.points}`).join(' · ')}</p>
             <p className="-mt-3 mb-1 text-xs font-bold text-emerald-100">{isAr ? `المرحلة ${progress.stage} · جاوبت ${Object.keys(progress.lifetime).length} سؤال` : `Stage ${progress.stage} · ${Object.keys(progress.lifetime).length} answered`}</p>
-            <p className="mb-4 text-xs font-black text-white">{limit.locked ? (isAr ? '🔒 خلصت محاولات النهارده' : '🔒 No plays left today') : isAr ? '🎮 باقيلك محاولة النهارده' : '🎮 1 play left today'}</p>
+            <p className="mb-4 text-xs font-black text-white">{limit.locked ? (isAr ? '🔒 خلصت محاولات النهارده' : '🔒 No plays left today') : playsLeftText(limit.left, isAr)}</p>
             {allDone ? (
               <p className="rounded-2xl bg-white/20 p-4 text-sm font-black">{isAr ? '🏆 جاوبت على كل أسئلة القسم ده! هنزوّد أسئلة جديدة قريب.' : '🏆 You answered every question in this section! New ones are coming soon.'}</p>
             ) : limit.locked ? (
@@ -1064,6 +1064,7 @@ const QuizGameInner: React.FC = () => {
                 return (
                   <motion.button
                     key={i}
+                    data-no-click
                     disabled={answered}
                     onPointerDown={() => { if (!answered) playClick(); }}
                     onClick={() => choose(i)}
