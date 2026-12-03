@@ -9,6 +9,8 @@ import { navigate, routeHref } from '../router';
 import { formatNumber } from '../utils/formatNumber';
 import { refreshLoyalty, useLoyalty } from '../utils/quizStore';
 import { reportClientError } from '../utils/reportError';
+import { PromoCodeField, promoOff, type AppliedPromo } from './PromoCodeField';
+import { promoErrorText } from '../utils/promoMessages';
 import { PaymobPixel } from './PaymobPixel';
 import { PaymobFrame } from './PaymobFrame';
 import type { PixelSession } from './PayModal';
@@ -29,6 +31,7 @@ export const RelativeFeePanel: React.FC<{ token: string }> = ({ token }) => {
   const [plan, setPlan] = useState<'month' | 'year'>('year');
   const [usePoints, setUsePoints] = useState(false);
   const [useWallet, setUseWallet] = useState(false);
+  const [promo, setPromo] = useState<AppliedPromo | null>(null);
   const loyalty = useLoyalty();
   const [picked, setPicked] = useState<number[] | null>(null);
   const [placed, setPlaced] = useState<PlacedOrder | null>(null);
@@ -70,18 +73,20 @@ export const RelativeFeePanel: React.FC<{ token: string }> = ({ token }) => {
   /** The plan button: the one price when everybody ticked pays it, else what the ticked ones pay together. */
   const planPrice = (p: (typeof plans)[number]) =>
     chosen.every((w) => priceFor(w, p.key) === p.price) ? p.price : chosen.reduce((sum, w) => sum + priceFor(w, p.key), 0);
+  const off = promoOff(promo);
+  const afterPromo = Math.max(0, Math.round((total - off.goods) * 100) / 100);
   // What the member's points and wallet could take off. Estimates mirroring the backend (whole pounds of points, then the wallet on the rest);
   // the backend decides at checkout and its figures replace these.
   const rate = loyalty.money?.points_per_egp ?? 0;
   const orderCapEgp = rate > 0 && loyalty.money?.points_max_per_order ? loyalty.money.points_max_per_order / rate : Infinity;
   const pointsHeld = Math.max(0, loyalty.total - loyalty.pending);
   const pointsBlocked = !!loyalty.money?.points_blocked;
-  const pointsEgpAvailable = rate > 0 && !pointsBlocked ? Math.floor(Math.min(pointsHeld / rate, orderCapEgp, total)) : 0;
+  const pointsEgpAvailable = rate > 0 && !pointsBlocked ? Math.floor(Math.min(pointsHeld / rate, orderCapEgp, afterPromo)) : 0;
   const pointsEgp = usePoints ? pointsEgpAvailable : 0;
   const walletBalance = loyalty.money?.wallet_balance ?? 0;
-  const walletUsable = Math.max(0, Math.floor(Math.min(walletBalance, total - pointsEgp) * 100) / 100);
+  const walletUsable = Math.max(0, Math.floor(Math.min(walletBalance, afterPromo - pointsEgp) * 100) / 100);
   const walletEgp = useWallet ? walletUsable : 0;
-  const due = Math.max(0, Math.round((total - pointsEgp - walletEgp) * 100) / 100);
+  const due = Math.max(0, Math.round((afterPromo - pointsEgp - walletEgp) * 100) / 100);
   const choices: { id: Choice; icon: React.ElementType; ar: string; en: string }[] = [
     ...(pm.online_card ? [{ id: 'paymob:card' as const, icon: CreditCard, ar: 'الدفع بالبطاقة (Paymob)', en: 'Pay by card (Paymob)' }] : []),
     ...(pm.online_wallet ? [{ id: 'paymob:wallet' as const, icon: Smartphone, ar: 'الدفع بمحفظة إلكترونية (Paymob)', en: 'Pay by mobile wallet (Paymob)' }] : []),
@@ -96,7 +101,7 @@ export const RelativeFeePanel: React.FC<{ token: string }> = ({ token }) => {
     setBusy(true);
     setError(null);
     try {
-      const order = await placeRelativeFeeOrder(token, chosen.map((w) => w.id), method === 'cod' ? 'cod' : 'paymob', { plan: chosenPlan.key, usePoints, useWallet });
+      const order = await placeRelativeFeeOrder(token, chosen.map((w) => w.id), method === 'cod' ? 'cod' : 'paymob', { plan: chosenPlan.key, usePoints, useWallet, promoCode: promo?.code });
       setPlaced(order);
 
       // Points and the wallet paid it all: the backend has already switched the relatives on, there is no payment page.
@@ -110,7 +115,7 @@ export const RelativeFeePanel: React.FC<{ token: string }> = ({ token }) => {
         else setError(isAr ? 'الطلب اتسجّل لكن صفحة الدفع مافتحتش. افتح الطلب وجرّب تاني.' : 'The order was placed but the payment page could not be opened. Open the order to try again.');
       }
     } catch (err) {
-      setError(err instanceof ApiError && err.message && err.status !== 0 && err.status < 500 ? err.message : isAr ? 'مقدرناش نبعت الطلب، جرّب تاني.' : 'Could not send the order, please try again.');
+      setError(promoErrorText(err, isAr) ?? (err instanceof ApiError && err.message && err.status !== 0 && err.status < 500 ? err.message : isAr ? 'مقدرناش نبعت الطلب، جرّب تاني.' : 'Could not send the order, please try again.'));
       if (!(err instanceof ApiError) || err.status >= 500) reportClientError('Relative fee order failed', err);
     } finally {
       setBusy(false);
@@ -171,6 +176,10 @@ export const RelativeFeePanel: React.FC<{ token: string }> = ({ token }) => {
               ))}
             </div>
           )}
+          {screen.promo_enabled && chosen.length > 0 && (
+            <PromoCodeField context="relative_fee" token={token} value={promo} onChange={setPromo}
+              purchase={{ relative_ids: chosen.map((w) => w.id), plan: chosenPlan.key, use_points: usePoints && pointsEgpAvailable > 0, use_wallet: useWallet && walletUsable > 0 }} />
+          )}
           {pointsEgpAvailable > 0 && (
             <label data-testid="relative-points-toggle" className="flex items-center justify-between gap-2 rounded-xl border border-amber-300 bg-white px-2.5 py-2.5 font-bold text-amber-900 cursor-pointer">
               <span>{isAr ? `⭐ استخدم نقاط الولاء (${formatNumber(pointsEgpAvailable * rate, true)} نقطة = ${money(pointsEgpAvailable)} خصم)` : `⭐ Use my loyalty points (${pointsEgpAvailable * rate} points = ${money(pointsEgpAvailable)} off)`}</span>
@@ -183,9 +192,10 @@ export const RelativeFeePanel: React.FC<{ token: string }> = ({ token }) => {
               <input type="checkbox" checked={useWallet} onChange={(e) => setUseWallet(e.target.checked)} className="h-5 w-5 accent-violet-600" />
             </label>
           )}
-          {(pointsEgp > 0 || walletEgp > 0) && (
+          {(off.total > 0 || pointsEgp > 0 || walletEgp > 0) && (
             <div data-testid="relative-fee-breakdown" className="rounded-xl bg-white border border-amber-200 p-2 space-y-0.5">
               <div className="flex justify-between"><span>{isAr ? 'رسوم الأقارب' : 'Relatives fee'}</span><span>{money(total)}</span></div>
+              {off.total > 0 && <div className="flex justify-between text-orange-800 font-bold"><span>{isAr ? '🏷️ كود الخصم' : '🏷️ Promo code'}</span><span>-{money(off.total)}</span></div>}
               {pointsEgp > 0 && <div className="flex justify-between text-amber-800 font-bold"><span>{isAr ? '⭐ خصم نقاط الولاء' : '⭐ Loyalty points'}</span><span>-{money(pointsEgp)}</span></div>}
               {walletEgp > 0 && <div className="flex justify-between text-violet-800 font-bold"><span>{isAr ? '👛 من المحفظة' : '👛 From the wallet'}</span><span>-{money(walletEgp)}</span></div>}
               <div className="flex justify-between font-black border-t border-amber-100 pt-0.5"><span>{isAr ? 'المتبقي تدفعه' : 'Left to pay'}</span><span>{money(due)}</span></div>

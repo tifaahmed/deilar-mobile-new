@@ -45,6 +45,8 @@ const ProfileView = lazy(() => import('./components/ProfileView').then((m) => ({
 const ProviderDetailView = lazy(() => import('./components/ProviderDetailView').then((m) => ({ default: m.ProviderDetailView })));
 const SearchModal = lazy(() => import('./components/SearchModal').then((m) => ({ default: m.SearchModal })));
 import { FloatingContactButton } from './components/FloatingContactButton';
+import { ReferProviderButton } from './components/ReferProviderButton';
+import { useFloatingIcons } from './utils/floatingIcons';
 const CartCheckoutModal = lazy(() => import('./components/CartCheckoutModal').then((m) => ({ default: m.CartCheckoutModal })));
 const AccessModal = lazy(() => import('./components/AccessModal').then((m) => ({ default: m.AccessModal })));
 const AreaModal = lazy(() => import('./components/AreaModal').then((m) => ({ default: m.AreaModal })));
@@ -71,6 +73,7 @@ import { onAccessRequested } from './utils/accessEvents';
 import { QuizReadyNotifier } from './components/QuizReadyNotifier';
 import { PullToRefresh, reloadedByPull } from './components/PullToRefresh';
 import { SaveAreaPrompt } from './components/SaveAreaPrompt';
+import { SetPasswordGate } from './components/SetPasswordGate';
 import { NoticeStack } from './components/Notice';
 import { useQuizPlaying } from './utils/quizPlaying';
 import type { AccessStep } from './components/AccessModal';
@@ -108,6 +111,7 @@ export default function App() {
   // With a saved fix the prompt waits ('locating', nothing drawn) for a fresh one: the same place or a very near one needs no prompt.
   const [stage, setStage] = useState<'gate' | 'locating' | 'nearest' | 'done'>(() => (getSavedGps() ? (reloadedByPull ? 'done' : 'locating') : 'gate'));
   const [areaAsk, setAreaAsk] = useState(false);
+  const floatingIcons = useFloatingIcons();
   const closeArea = useCallback(() => setAreaAsk(false), []);
   const [isGpsLoading, setIsGpsLoading] = useState(false);
   // The card the user tapped, shown instantly while the facility page (addressed by URL) loads.
@@ -595,7 +599,9 @@ export default function App() {
         </main>
 
         {/* Floating Side Contact Icon with Number */}
-        {route.section !== 'pay' && !quizPlaying && <FloatingContactButton />}
+        {/* Each floating icon has its own switch in the dashboard. */}
+        {floatingIcons.whatsapp && route.section !== 'pay' && !quizPlaying && <FloatingContactButton />}
+        {floatingIcons.referProvider && route.section !== 'pay' && !quizPlaying && <ReferProviderButton />}
 
         {/* 
           CRITICAL USER REQUIREMENT:
@@ -647,6 +653,8 @@ export default function App() {
       {/* Global Shopping Cart & Bank / Wallet Checkout Modal */}
       {areaAsk && !inGame && <AreaModal lat={userLocation.lat} lng={userLocation.lng} onClose={closeArea} />}
       {accessStep && !areaAsk && !inGame && <AccessModal initialStep={accessStep} newAccount={addingAccount} onClose={closeAccess} />}
+      {/* A member with a card and no password makes one before going on. Never over a game, the sign-in popup or a payment. */}
+      {stage === 'done' && !inGame && !accessStep && route.section !== 'pay' && <SetPasswordGate onLogout={doLogout} />}
       {accountsMode && (
         <AccountsModal
           mode={accountsMode}

@@ -16,6 +16,7 @@ import { playClick } from '../utils/clickSound';
 import { playRightChime, playWrongBuzz } from '../utils/quizSfx';
 import { formatEgp } from './WalletPanel';
 import { QuizLeaderboard } from './QuizLeaderboard';
+import { QuizFriends } from './QuizFriends';
 import { resultShareText } from '../utils/shareResult';
 import { PLAY_SIZE, pickQuestions, recordProgress, unansweredOf, useProgress } from '../utils/quizProgress';
 import { useSession } from '../utils/session';
@@ -153,7 +154,7 @@ const PlayableSections: React.FC<{ sections: QuizSection[]; currentId: string; o
   );
 };
 
-type QuizStep = 'types' | 'intro' | 'result' | 'history' | 'badges' | 'moods' | 'points';
+type QuizStep = 'types' | 'intro' | 'result' | 'history' | 'badges' | 'moods' | 'points' | 'leaderboard' | 'friends';
 
 /** The last finished play, kept on the phone so the result page survives a refresh (its own address: /quiz/mcq/<section>/result). */
 interface LastResult { section: string; score: number; right: number; total: number; stars: number; stageUp: boolean }
@@ -177,6 +178,8 @@ export function parseQuizPath(path: string): { step: QuizStep; sectionId: string
   if (first === 'history') return { step: 'history', ...none };
   if (first === 'badges') return { step: 'badges', ...none };
   if (first === 'points') return { step: 'points', ...none };
+  if (first === 'leaderboard') return { step: 'leaderboard', ...none };
+  if (first === 'friends') return { step: 'friends', ...none };
   if (first === 'moods') {
     const score = second === undefined || second === '' ? NaN : Number(second);
     return { step: 'moods', sectionId: null, moodScore: Number.isFinite(score) ? score : null };
@@ -744,7 +747,7 @@ const QuizGameInner: React.FC = () => {
       go('');
     } else if (step === 'intro') go('');
     else if (step === 'moods' && moodScore !== null) go('moods');
-    else if (step === 'history' || step === 'badges' || step === 'moods' || step === 'points') go('');
+    else if (step === 'history' || step === 'badges' || step === 'moods' || step === 'points' || step === 'leaderboard' || step === 'friends') go('');
     else if (history.length > 1) history.back();
     else navigate('/');
   };
@@ -790,12 +793,21 @@ const QuizGameInner: React.FC = () => {
               <SectionUnlockRow sec={sec} />
               </React.Fragment>
             ))}
-            <QuizLeaderboard />
           </motion.div>
         )}
 
         {!started && step === 'types' && (
           <motion.div key="types-more" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-3 space-y-3">
+            <Key3D face="bg-gradient-to-b from-yellow-50 to-yellow-200" textClassName="text-slate-800" faceClassName="px-4 py-3" onActivate={() => go('leaderboard')}>
+              <span className="text-4xl leading-none">🏆</span>
+              <span className="flex-1 text-right"><span className="block text-xl font-black">{isAr ? 'ترتيب اللاعبين' : 'Leaderboard'}</span><span className="block text-sm font-bold text-slate-600">{isAr ? 'شوف ترتيبك ومين الأوائل' : 'See your place and who is on top'}</span></span>
+              <span className="text-2xl">◀</span>
+            </Key3D>
+            <Key3D face="bg-gradient-to-b from-sky-50 to-sky-200" textClassName="text-slate-800" faceClassName="px-4 py-3" onActivate={() => go('friends')}>
+              <span className="text-4xl leading-none">👥</span>
+              <span className="flex-1 text-right"><span className="block text-xl font-black">{isAr ? 'ترتيبك وسط صحابك' : 'Your rank among friends'}</span><span className="block text-sm font-bold text-slate-600">{isAr ? 'شوف مين من صحابك بيلعب وانت فين منهم' : 'See which friends play and where you stand'}</span></span>
+              <span className="text-2xl">◀</span>
+            </Key3D>
             <Key3D face="bg-gradient-to-b from-white to-slate-100" textClassName="text-slate-800" faceClassName="px-4 py-3" onActivate={() => { void refreshHistory(); void refreshLoyalty(); go('history'); }}>
               <span className="text-4xl leading-none">📜</span>
               <span className="flex-1 text-right"><span className="block text-xl font-black">{isAr ? 'سجل اللعب والتقدم' : 'Play history & progress'}</span><span className="block text-sm font-bold text-slate-600">{isAr ? `${plays.length} مرة لعب · المرحلة ${progress.stage} · حليت ${progress.solved.length}` : `${plays.length} plays · stage ${progress.stage} · ${Object.keys(progress.lifetime).length} answered`}</span></span>
@@ -812,6 +824,18 @@ const QuizGameInner: React.FC = () => {
               {unseen.length > 0 && <span className="rounded-full bg-red-500 px-2 py-0.5 text-xs font-black text-white">{unseen.length} {isAr ? 'جديدة' : 'new'}</span>}
               <span className="text-2xl">◀</span>
             </Key3D>
+          </motion.div>
+        )}
+
+        {!started && step === 'leaderboard' && (
+          <motion.div key="leaderboard" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+            <QuizLeaderboard />
+          </motion.div>
+        )}
+
+        {!started && step === 'friends' && (
+          <motion.div key="friends" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+            <QuizFriends />
           </motion.div>
         )}
 

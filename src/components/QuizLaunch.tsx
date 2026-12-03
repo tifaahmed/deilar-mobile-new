@@ -111,7 +111,7 @@ export const QuizLaunch: React.FC<{ sound: boolean; onDone: () => void }> = ({ s
       role="dialog"
       aria-label={isAr ? 'بداية التحدي' : 'Challenge start'}
       dir="rtl"
-      className="fixed inset-0 z-[300] flex items-center justify-center overflow-hidden bg-[#12041f]"
+      className="fixed inset-0 z-[1000] flex items-center justify-center overflow-hidden bg-[#12041f]"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}

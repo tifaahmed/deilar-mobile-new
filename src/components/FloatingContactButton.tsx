@@ -21,7 +21,7 @@ export const FloatingContactButton: React.FC = () => {
   }, [isOpen]);
 
   return (
-    <div ref={(el) => { boxRef.current = el; fab.setRoot(el); }} style={fab.style} className="fixed bottom-[calc(10.75rem+env(safe-area-inset-bottom))] left-4 sm:left-6 z-40 flex flex-col items-start gap-2.5 select-none">
+    <div ref={(el) => { boxRef.current = el; fab.setRoot(el); }} style={fab.style} className="fixed bottom-[calc(10.75rem+env(safe-area-inset-bottom))] left-4 sm:left-6 z-[900] flex flex-col items-start gap-2.5 select-none">
       {/* WhatsApp only: the company phone number is never shown or dialled */}
       {isOpen && (
         <div className="bg-white/95 backdrop-blur-md rounded-2xl p-2.5 shadow-2xl border border-slate-200/90 text-right space-y-2 animate-in slide-in-from-bottom-2 duration-150 w-48">

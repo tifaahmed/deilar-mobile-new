@@ -37,6 +37,20 @@ export const phoneHasCard = (phone: string) =>
     return r.data.has_card || r.data.registered === true;
   });
 
+/** Whether this phone's account has a sign-in password (then it is asked for first; the code stays «another way»). */
+export const phoneHasPassword = (phone: string) =>
+  apiPost<{ data: { has_password?: boolean } }>('/mobile/auth/phone-check', { phone }).then((r) => r.data.has_password === true);
+
+/**
+ * Signs in with a phone number or a card number and the password. Throws `ApiError` (`reason`: invalid_password with
+ * `attempts_left`, too_many_attempts, no_password, invalid_phone).
+ */
+export const passwordLogin = (who: { phone: string } | { card_number: string }, password: string) =>
+  apiPost<{ data: Verified }>('/mobile/auth/password', { ...who, password }).then((r) => r.data);
+
+/** Sets the signed-in member's sign-in password: only the new one. Throws `ApiError` (422 `errors.password`, 403 staff_account). */
+export const changePassword = (token: string, password: string) => apiPut('/profile/member-password', { password }, token);
+
 /** What sending a code for a card number answers. `has_phone: false` means nothing was sent: the card has no phone yet. */
 export interface CardOtpSent {
   has_phone: boolean;
@@ -58,7 +72,7 @@ export const requestCardOtp = (cardNumber: string) =>
 
 /** The phone on a card, masked to its last 4 digits, BEFORE any code is sent (nothing is texted). `has_phone: false` = the card has none. */
 export const cardPhoneHint = (cardNumber: string) =>
-  apiPost<{ data: { has_phone: boolean; phone_masked?: string } }>('/mobile/auth/card/phone-hint', { card_number: cardNumber }).then((r) => r.data);
+  apiPost<{ data: { has_phone: boolean; phone_masked?: string; has_password?: boolean } }>('/mobile/auth/card/phone-hint', { card_number: cardNumber }).then((r) => r.data);
 
 export const verifyCardOtp = (cardNumber: string, code: string) =>
   apiPost<{ data: Verified }>('/mobile/auth/card/otp/verify', { card_number: cardNumber, code }).then((r) => r.data);

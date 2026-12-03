@@ -6,6 +6,7 @@ import { refreshLoyalty, useLoyalty } from '../utils/quizStore';
 const REASONS_EN: Record<string, string> = {
   disabled: 'Transfers between members are currently closed.',
   not_found: 'There is no member with this number.',
+  family_only: 'Points can only be shared with your family members.',
   not_enough: 'The balance is not enough.',
   too_many_open: 'You have many waiting requests; wait for a reply or cancel them.',
   bad_amount: 'Enter a valid amount.',
@@ -20,6 +21,7 @@ const REASONS_AR: Record<string, string> = {
   disabled: 'التحويل بين الأعضاء مقفول دلوقتي.',
   kind_disabled: 'النوع ده من التحويل مقفول دلوقتي.',
   not_found: 'مفيش عضو بالرقم ده.',
+  family_only: 'مشاركة النقاط بين أفراد الأسرة بس.',
   not_enough: 'الرصيد مش كفاية.',
   too_many_open: 'عندك طلبات كتير مستنية، استنى ردها أو الغيها.',
   bad_amount: 'اكتب مبلغ صح.',
@@ -61,12 +63,15 @@ export const TransfersPanel: React.FC<{
   /** The transfer fee (a share of every transfer), as the backend says it; 0 / unknown = none. */
   const [feePercent, setFeePercent] = useState(0);
   const loyalty = useLoyalty();
+  /** The admin keeps points inside the family card. */
+  const [familyOnly, setFamilyOnly] = useState(false);
 
   const load = useCallback(async () => {
     const r = await listTransfers();
     setEnabled(r.enabled);
     setKinds(r.kinds);
     setFeePercent(r.fee_percent ?? 0);
+    setFamilyOnly(r.points_family_only === true);
     setKind((k) => (kindOnly ? kindOnly : r.kinds[k] ? k : r.kinds.points ? 'points' : 'wallet'));
     setList(kindOnly ? r.transfers.filter((t) => t.kind === kindOnly) : r.transfers);
     setLoaded(true);
@@ -135,6 +140,11 @@ export const TransfersPanel: React.FC<{
   return (
     <div className="rounded-3xl bg-white border-2 border-sky-200 p-4 text-right shadow-sm" data-testid="transfers-panel">
       <p className="text-sm font-black text-sky-900">{isAr ? '🔁 تحويل لعضو تاني' : '🔁 Send to another member'}</p>
+      {familyOnly && kind === 'points' && (
+        <p data-testid="transfer-family-only" className="mt-2 rounded-xl border border-sky-300 bg-sky-50 px-3 py-2 text-xs font-bold text-sky-900">
+          {isAr ? '👨‍👩‍👧 النقاط بتتبعت لأفراد أسرتك على الكارت بس.' : '👨‍👩‍👧 Points can only be sent to family members on your card.'}
+        </p>
+      )}
       {feePercent > 0 && (
         <p data-testid="transfer-fee-notice" className="mt-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-900">
           {isAr ? `⚠️ فيه ضريبة تحويل ${num(feePercent)}٪ على كل تحويل: بيتخصم منك المبلغ كله، والعضو التاني بياخد الباقي بعد الضريبة.` : `⚠️ Every transfer carries a ${num(feePercent)}% fee: the whole amount leaves you and the other member gets what is left after the fee.`}

@@ -42,6 +42,8 @@ import { paymentDiscountInfo } from '../utils/discountInfo';
 import { PointsBadge } from './PointsBadge';
 import { pointsEligibleEgp } from '../utils/pointsCaps';
 import { useLanguage } from '../context/LanguageContext';
+import { PromoCodeField, promoOff, type AppliedPromo } from './PromoCodeField';
+import { promoErrorText } from '../utils/promoMessages';
 
 interface CartCheckoutModalProps {
   /** Rendered as a full page (`/cart`, `/checkout`) rather than a popup. */
@@ -84,6 +86,7 @@ export const CartCheckoutModal: React.FC<CartCheckoutModalProps> = ({
   // Neither points nor the wallet are spent unless the buyer presses for it: someone may want to keep them.
   const [usePoints, setUsePoints] = useState(false);
   const [useWallet, setUseWallet] = useState(false);
+  const [promo, setPromo] = useState<AppliedPromo | null>(null);
   const [paymentMethod, setPaymentMethod] = useState<'wallet' | 'cod' | 'online'>('online');
   // With `online`: Paymob's bank-card form or its mobile-wallet page.
   const [onlineChannel, setOnlineChannel] = useState<OnlineChannel>('card');
@@ -206,7 +209,11 @@ export const CartCheckoutModal: React.FC<CartCheckoutModalProps> = ({
   const pointsRate = loyalty.money?.points_per_egp ?? 0;
   // Only what the backend holds counts: points still waiting on this phone are not the server's yet.
   const pointsHeld = session.token ? Math.max(0, loyalty.total - loyalty.pending) : 0;
-  const pointsEligible = pointsEligibleEgp(cart, pointsRate, loyalty.money?.points_max_per_order);
+  // The code comes off first; points and the wallet pay what is left. After the order is placed the server's figure is shown.
+  const off = promoOff(promo);
+  const promoShown = placed ? placed.promo_discount ?? 0 : off.total;
+  const goodsAfterPromo = Math.max(0, totalCartPrice - off.goods);
+  const pointsEligible = Math.min(pointsEligibleEgp(cart, pointsRate, loyalty.money?.points_max_per_order), goodsAfterPromo);
   const orderPointsCap = loyalty.money?.points_max_per_order ?? null;
   const pointsEgpAvailable = pointsRate > 0 ? Math.floor(Math.min(pointsHeld / pointsRate, pointsEligible)) : 0;
   // An expired card (a trial that ended or a lapsed one) cannot spend points: the backend says so (`points_blocked`) and refuses too.
@@ -215,12 +222,12 @@ export const CartCheckoutModal: React.FC<CartCheckoutModalProps> = ({
   const pointsEgp = placed ? placed.points_amount ?? 0 : usePoints ? pointsEgpAvailable : 0;
   const pointsSpent = placed ? placed.points_used ?? 0 : pointsEgp * pointsRate;
   const walletBalance = session.token ? loyalty.money?.wallet_balance ?? 0 : 0;
-  const walletUsable = Math.min(walletBalance, Math.max(0, totalCartPrice - pointsEgp));
+  const walletUsable = Math.min(walletBalance, Math.max(0, goodsAfterPromo - pointsEgp));
   const walletShown = placed ? placed.wallet_amount ?? 0 : useWallet ? walletUsable : 0;
   // An estimate while shopping; once the order is placed the server's figures replace it.
   // What the buyer saved in all: the card price plus the points and the wallet pressed on (the "You saved" badge counted only the card).
-  const totalSaved = totalCartSavings + pointsEgp + walletShown;
-  const finalTotal = placed ? placed.amount_due ?? placed.total_amount : Math.max(0, totalCartPrice + shippingFee + codFee - pointsEgp - walletShown);
+  const totalSaved = totalCartSavings + promoShown + pointsEgp + walletShown;
+  const finalTotal = placed ? placed.amount_due ?? placed.total_amount : Math.max(0, totalCartPrice + shippingFee + codFee - promoShown - pointsEgp - walletShown);
 
   useEffect(() => {
     if (!shop.data) return;
@@ -235,6 +242,26 @@ export const CartCheckoutModal: React.FC<CartCheckoutModalProps> = ({
 
   const [pdfBusy, setPdfBusy] = useState(false);
 
+  // The same field in the basket and above the «place the order» button.
+  const promoField = !placed && shop.data?.promo_enabled && cart.length > 0 && (
+    <>
+      <PromoCodeField context="products" token={session.token} value={promo} onChange={setPromo}
+        purchase={{
+          items: cart.map((item) => ({ slug: item.product.slug, quantity: item.quantity })),
+          customer_governorate: customerGovernorate.trim() || undefined,
+          customer_phone: customerPhone.trim() || undefined,
+          membership_number: session.cardNumber || undefined,
+          use_points: usePoints && canUsePoints,
+          use_wallet: useWallet && walletUsable > 0,
+        }} />
+      {off.total > 0 && (
+        <p data-testid="promo-line" className="flex justify-between text-[11px] font-bold text-orange-800">
+          <span>{isAr ? `🏷️ كود الخصم (${promo?.code})` : `🏷️ Promo code (${promo?.code})`}</span><span>-{off.total} {isAr ? 'ج.م' : 'EGP'}</span>
+        </p>
+      )}
+    </>
+  );
+
   // The basket (or, once placed, the order with the server's own figures) as a PDF on the device.
   const handleDownloadPdf = async () => {
     setPdfBusy(true);
@@ -245,7 +272,7 @@ export const CartCheckoutModal: React.FC<CartCheckoutModalProps> = ({
         items: cart.map((item) => ({ name: item.product.name, quantity: item.quantity, unit: item.product.price, total: item.product.price * item.quantity })),
         saved: totalCartSavings,
         delivery: placed ? placed.delivery_price : shippingFee,
-        total: placed ? placed.total_amount : totalCartPrice + shippingFee + codFee,
+        total: placed ? placed.total_amount : Math.max(0, totalCartPrice + shippingFee + codFee - promoShown),
         wallet: walletShown,
         points: pointsEgp,
         due: finalTotal,
@@ -341,6 +368,7 @@ export const CartCheckoutModal: React.FC<CartCheckoutModalProps> = ({
           membershipNumber: session.cardNumber,
           usePoints: usePoints && canUsePoints,
           useWallet: useWallet && walletUsable > 0,
+          promoCode: promo?.code,
           items: cart.map((item) => ({ slug: item.product.slug, quantity: item.quantity })),
         },
         session.token,
@@ -369,11 +397,11 @@ export const CartCheckoutModal: React.FC<CartCheckoutModalProps> = ({
     } catch (err) {
       const errors = err instanceof ApiError ? (err.body?.errors as Record<string, string[]> | undefined) : undefined;
       setSubmitError(
-        err instanceof ApiError && err.status === 422
+        promoErrorText(err, isAr) ?? (err instanceof ApiError && err.status === 422
           ? errors ? Object.values(errors).flat()[0] ?? err.message : err.message
           : err instanceof ApiError && err.status === 429
             ? (isAr ? 'حاولت كتير، استنى شوية وجرّب تاني' : 'Too many attempts, wait a little then try again')
-            : (isAr ? 'مقدرناش نسجّل الطلب، اتأكد من النت وجرّب تاني' : 'Could not place the order, check your connection and try again'),
+            : (isAr ? 'مقدرناش نسجّل الطلب، اتأكد من النت وجرّب تاني' : 'Could not place the order, check your connection and try again')),
       );
     } finally {
       setIsPlacing(false);
@@ -573,6 +601,7 @@ export const CartCheckoutModal: React.FC<CartCheckoutModalProps> = ({
                         <span>{codFee} {isAr ? 'ج.م' : 'EGP'}</span>
                       </div>
                     )}
+                    {promoField}
                     {pointsBlocked && pointsHeld > 0 && !placed && (
                       <p data-testid="points-blocked" className="rounded-xl border border-red-200 bg-red-50 px-2.5 py-2 text-[11px] font-bold text-red-700">{isAr ? '⭐ كارتك منتهي، فمش هتقدر تستخدم نقاط الولاء في الشراء. جدّد الكارت الأول.' : '⭐ Your card has expired, so loyalty points cannot be used to buy. Renew the card first.'}</p>
                     )}
@@ -903,6 +932,8 @@ export const CartCheckoutModal: React.FC<CartCheckoutModalProps> = ({
                 })()}
               </div>
 
+              {promoField}
+
               {submitError && (
                 <p className="text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2" role="alert">
                   {submitError}
@@ -970,6 +1001,12 @@ export const CartCheckoutModal: React.FC<CartCheckoutModalProps> = ({
                   <div className="flex justify-between">
                     <span className="text-slate-500">{isAr ? 'رسوم الدفع عند الاستلام:' : 'Cash on delivery fee:'}</span>
                     <span className="font-bold text-slate-800 font-mono">{placed.cod_fee} {isAr ? 'ج.م' : 'EGP'}</span>
+                  </div>
+                )}
+                {placed && (placed.promo_discount ?? 0) > 0 && (
+                  <div data-testid="placed-promo" className="flex justify-between text-orange-800 font-bold">
+                    <span>{isAr ? `كود الخصم ${placed.promo_code}:` : `Promo code ${placed.promo_code}:`}</span>
+                    <span className="font-mono">-{placed.promo_discount} {isAr ? 'ج.م' : 'EGP'}</span>
                   </div>
                 )}
                 {placed && placed.delivery_price > 0 && (
@@ -1082,6 +1119,7 @@ export const CartCheckoutModal: React.FC<CartCheckoutModalProps> = ({
                     onClearCart();
                     setPlaced(null);
                     setStep('cart');
+                    setPromo(null);
                     setReceiptFile(null);
                     if (!asPage) onClose();
                     if (code) navigate(routeHref({ orders: { code } }));
@@ -1096,6 +1134,7 @@ export const CartCheckoutModal: React.FC<CartCheckoutModalProps> = ({
                     onClearCart();
                     setPlaced(null);
                     setStep('cart');
+                    setPromo(null);
                     setReceiptFile(null);
                     onClose();
                   }}

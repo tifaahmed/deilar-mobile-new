@@ -20,6 +20,8 @@ export interface RelativeFeeScreen {
   payment_methods: { online: boolean; online_card: boolean; online_wallet: boolean; cod: boolean; wallet: boolean; instapay: boolean };
   /** Whether this card may pay now; otherwise `reason`: `trial` (they try with the trial), `free_relative` (staff made this relative free), `parent_not_paid` (a relative on an unpaid card buys a normal plan), `not_current`, `no_card`. */
   can_pay?: boolean;
+  /** Draw the promo code field. */
+  promo_enabled?: boolean;
   reason?: string | null;
   /** Who can be paid for: waiting relatives AND those already active or lapsed (renewal). A relative who signed in sees only themself. */
   /** `plans` = this relative's own prices (they may differ from `fee.plans`); draw these. */
@@ -33,11 +35,11 @@ export const placeRelativeFeeOrder = (
   token: string,
   relativeIds: number[],
   payment: 'cod' | 'transfer-wallet' | 'paymob',
-  opts: { plan?: 'month' | 'year'; usePoints?: boolean; useWallet?: boolean } = {},
+  opts: { plan?: 'month' | 'year'; usePoints?: boolean; useWallet?: boolean; promoCode?: string } = {},
 ) =>
   apiPost<{ order: PlacedOrder }>(
     '/mobile/relative-fees/orders',
-    { relative_ids: relativeIds, payment_type: payment, plan: opts.plan, use_points: opts.usePoints ? true : undefined, use_wallet: opts.useWallet ? true : undefined },
+    { relative_ids: relativeIds, payment_type: payment, plan: opts.plan, use_points: opts.usePoints ? true : undefined, use_wallet: opts.useWallet ? true : undefined, promo_code: opts.promoCode || undefined },
     undefined,
     token,
   ).then((r) => r.order);

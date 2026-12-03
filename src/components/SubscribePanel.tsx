@@ -7,6 +7,8 @@ import { reportClientError } from '../utils/reportError';
 import { PlanPicker, plansOf } from './PlanPicker';
 import { formatNumber } from '../utils/formatNumber';
 import { navigate, routeHref } from '../router';
+import { PromoCodeField, type AppliedPromo } from './PromoCodeField';
+import { promoErrorText } from '../utils/promoMessages';
 import { refreshLoyalty, useLoyalty } from '../utils/quizStore';
 
 interface SubscribePanelProps {
@@ -46,12 +48,14 @@ export const SubscribePanel: React.FC<SubscribePanelProps> = ({ token, status, o
   // The wallet buys the YEARLY plan, and only when it holds the whole price (the backend decides; this just offers the button).
   const money = useLoyalty().money;
   const yearly = plans.find((p) => p.key === 'year');
-  const canUseWallet = !!yearly && !!money && money.wallet_membership_enabled !== false && money.wallet_balance >= (yearly.discounted_price ?? yearly.price);
+  const [promo, setPromo] = useState<AppliedPromo | null>(null);
+  const yearlyPrice = yearly ? yearly.discounted_price ?? yearly.price : 0;
+  const canUseWallet = !!yearly && !!money && money.wallet_membership_enabled !== false && money.wallet_balance >= yearlyPrice;
   const payWithWallet = async () => {
     setBusy('manual');
     setMessage(null);
     try {
-      await subscribe(token, { method: 'wallet', plan: 'year' });
+      await subscribe(token, { method: 'wallet', plan: 'year', promoCode: promo?.code });
       void refreshLoyalty();
       setMessage({ ok: true, text: isAr ? 'عضويتك اتجددت من المحفظة ✅' : 'Your membership was paid from the wallet ✅' });
       onDone();
@@ -65,7 +69,7 @@ export const SubscribePanel: React.FC<SubscribePanelProps> = ({ token, status, o
   const fail = (err: unknown) => {
     setMessage({
       ok: false,
-      text: err instanceof ApiError && err.status === 422 ? err.message : isAr ? 'مقدرناش نكمّل الطلب. جرّب تاني.' : 'The request could not be completed. Please try again.',
+      text: promoErrorText(err, isAr) ?? (err instanceof ApiError && err.status === 422 ? err.message : isAr ? 'مقدرناش نكمّل الطلب. جرّب تاني.' : 'The request could not be completed. Please try again.'),
     });
     if (!(err instanceof ApiError) || err.status >= 500) reportClientError('Subscription request failed', err, { method });
   };
@@ -75,8 +79,10 @@ export const SubscribePanel: React.FC<SubscribePanelProps> = ({ token, status, o
     setBusy('manual');
     setMessage(null);
     try {
-      await subscribe(token, { method: chosen.value, plan: plan?.key, reference, receipt });
-      setMessage({ ok: true, text: isAr ? 'شكراً — خدمة العملاء هتراجع الدفع وتفعّل كارتك.' : 'Thanks — customer service will check and activate your card.' });
+      const result = await subscribe(token, { method: chosen.value, plan: plan?.key, reference, receipt, promoCode: promo?.code });
+      setMessage({ ok: true, text: result?.paid
+        ? (isAr ? 'الخصم غطّى كل المبلغ وكارتك اتفعّل ✅' : 'The discount covered it all and your card is active ✅')
+        : (isAr ? 'شكراً — خدمة العملاء هتراجع الدفع وتفعّل كارتك.' : 'Thanks — customer service will check and activate your card.') });
       setReceipt(null);
       onDone();
     } catch (err) {
@@ -155,6 +161,9 @@ export const SubscribePanel: React.FC<SubscribePanelProps> = ({ token, status, o
       {manual.length > 0 && (
       <form ref={formRef} onSubmit={sendManual} className="space-y-2">
         <PlanPicker plans={plans} value={plan?.key} onChange={setPlanKey} />
+        {status.promo_enabled && (
+          <PromoCodeField context="membership" token={token} value={promo} onChange={setPromo} purchase={{ plan: plan?.key }} />
+        )}
         {manual.map((m) => (
           <label key={m.value} className="flex items-center gap-2 text-xs cursor-pointer">
             <input type="radio" checked={chosen?.value === m.value} onChange={() => setMethod(m.value)} className="accent-[#941946]" />
@@ -164,7 +173,7 @@ export const SubscribePanel: React.FC<SubscribePanelProps> = ({ token, status, o
 
         {chosen?.receipt && (
           <>
-            <input type="file" required accept="image/*,application/pdf" onChange={(e) => setReceipt(e.target.files?.[0] ?? null)} className={field} />
+            <input type="file" required={!(promo?.check?.ok && plan && promo.check.discount >= (plan.discounted_price ?? plan.price))} accept="image/*,application/pdf" onChange={(e) => setReceipt(e.target.files?.[0] ?? null)} className={field} />
             <input type="text" dir="ltr" placeholder={isAr ? 'مرجع التحويل (اختياري)' : 'Transfer reference (optional)'} value={reference} onChange={(e) => setReference(e.target.value)} className={field} />
           </>
         )}

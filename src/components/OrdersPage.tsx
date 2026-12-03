@@ -340,7 +340,7 @@ export const OrderDetailView: React.FC<{ code: string; onBack?: () => void; back
               </div>
             )}
             {hideAsk && (
-              <div role="dialog" aria-modal="true" data-testid="order-hide-dialog" className="fixed inset-0 z-[80] bg-black/50 flex items-center justify-center p-4" onClick={() => !hideBusy && setHideAsk(false)}>
+              <div role="dialog" aria-modal="true" data-testid="order-hide-dialog" className="fixed inset-0 z-[1000] bg-black/50 flex items-center justify-center p-4" onClick={() => !hideBusy && setHideAsk(false)}>
                 <div className="bg-white rounded-2xl p-4 max-w-sm w-full space-y-3" onClick={(e) => e.stopPropagation()}>
                   <h3 className="text-sm font-extrabold text-slate-900">{isAr ? 'مش عايز الطلب ده؟' : 'Don’t want this order?'}</h3>
                   <p className="text-xs text-slate-600 leading-relaxed">{isAr ? 'هيختفي من طلباتك. لو غيرت رأيك كلّم خدمة العملاء.' : 'It will disappear from your orders. If you change your mind, contact customer service.'}</p>
@@ -403,6 +403,12 @@ export const OrderDetailView: React.FC<{ code: string; onBack?: () => void; back
                 <span>{isAr ? 'التوصيل' : 'Delivery'}</span>
                 <span className="font-mono">{order.delivery_price > 0 ? `${order.delivery_price} ${currency}` : isAr ? 'مجاناً' : 'Free'}</span>
               </div>
+              {(order.promo_discount ?? 0) > 0 && (
+                <div data-testid="order-promo" className="flex justify-between font-bold text-orange-800">
+                  <span>{isAr ? `🏷️ كود الخصم ${order.promo_code}` : `🏷️ Promo code ${order.promo_code}`}</span>
+                  <span className="font-mono">-{order.promo_discount} {currency}</span>
+                </div>
+              )}
               <div className="flex justify-between text-sm font-black text-slate-900">
                 <span>{isAr ? 'الإجمالي' : 'Total'}</span>
                 <span className="font-mono text-[#941946]">{order.total_amount} {currency}</span>

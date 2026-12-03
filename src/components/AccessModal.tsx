@@ -5,7 +5,8 @@ import { pendingReferralCode } from '../utils/referral';
 import { ApiError } from '../api/http';
 import { previewSignIn } from '../utils/quizStore';
 import { getTrialDays, trialPhrase } from '../utils/trialDays';
-import { cardPhoneHint, fetchCard, phoneHasCard, requestCardOtp, requestCardPhone, requestOtp, verifyCardOtp, verifyCardPhone, verifyOtp } from '../api/auth';
+import { cardPhoneHint, fetchCard, passwordLogin, phoneHasCard, phoneHasPassword, requestCardOtp, requestCardPhone, requestOtp, verifyCardOtp, verifyCardPhone, verifyOtp, type Verified } from '../api/auth';
+import { PasswordInput } from './PasswordInput';
 import { navigate, routeHref } from '../router';
 import { claimOrders } from '../api/orders';
 import { storedOrders } from '../utils/orders';
@@ -18,7 +19,7 @@ import { useContact } from '../hooks/useCatalog';
 const PHONE_RE = /^01\d{9}$/;
 const PHONE_LEN = 11;
 
-export type AccessStep = 'choose' | 'phone' | 'code' | 'card' | 'addphone' | 'visitor' | 'offer' | 'confirm';
+export type AccessStep = 'choose' | 'phone' | 'code' | 'card' | 'addphone' | 'visitor' | 'offer' | 'confirm' | 'password';
 
 /** Whose phone the code on screen was sent to: the one typed, the one already on a card, or a new one being added to a card. */
 type CodeFor = 'phone' | 'card' | 'addphone';
@@ -58,6 +59,9 @@ export const AccessModal: React.FC<AccessModalProps> = ({ onClose, initialStep =
   /** The phone on the typed card (last 4 digits), shown for the holder to check BEFORE the code is sent. */
   const [cardHint, setCardHint] = useState<string | null>(null);
   const [resendIn, setResendIn] = useState(0);
+  const [password, setPassword] = useState('');
+  /** What the password on screen belongs to: the typed phone or the typed card. */
+  const [passwordFor, setPasswordFor] = useState<'phone' | 'card'>('phone');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const contact = useContact();
@@ -74,6 +78,7 @@ export const AccessModal: React.FC<AccessModalProps> = ({ onClose, initialStep =
           visitor: 'new-visitor-popup',
           offer: 'free-card-offer-popup',
           confirm: 'free-card-confirm-popup',
+          password: 'password-popup',
           card: 'card-number-popup',
           addphone: 'add-phone-popup',
         } satisfies Record<AccessStep, string>)[step],
@@ -154,6 +159,32 @@ export const AccessModal: React.FC<AccessModalProps> = ({ onClose, initialStep =
     }
   };
 
+  const askPassword = (kind: 'phone' | 'card') => {
+    setPasswordFor(kind);
+    setPassword('');
+    setError(null);
+    setStep('password');
+  };
+
+  /** A known phone: its password when it has one, else the code. A failed question falls back to the code. */
+  const startPhoneSignIn = async () => {
+    if (!PHONE_RE.test(cleanPhone)) {
+      setError(isAr ? 'اكتب رقم موبايل صح من 11 رقم بيبدأ بـ 01' : 'Enter a valid 11-digit number starting with 01');
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    let has = false;
+    try {
+      has = await phoneHasPassword(cleanPhone);
+    } catch {
+      has = false;
+    }
+    setBusy(false);
+    if (has) askPassword('phone');
+    else await sendCode();
+  };
+
   /** Sends the code for a card number: to the phone on the card, or to the new phone being added to it. */
   const sendCardCode = async (mode: 'card' | 'addphone') => {
     if (mode === 'addphone' && !PHONE_RE.test(cleanPhone)) {
@@ -202,6 +233,67 @@ export const AccessModal: React.FC<AccessModalProps> = ({ onClose, initialStep =
     }
   };
 
+  /** What every way of signing in does with the answer. */
+  const finishSignIn = (result: Verified, by: CodeFor) => {
+    const session = newAccount ? ({} as ReturnType<typeof getSession>) : getSession();
+
+    updateSession({
+      token: result.token,
+      pendingCard: undefined,
+      phone: result.user.phone ?? (by === 'card' ? undefined : cleanPhone),
+      name: result.user.name ?? undefined,
+      leadPhone: result.user.phone ?? cleanPhone,
+      // A card number the visitor already typed wins; otherwise the member's own card comes with the sign-in.
+      // A `REG-` number is a placeholder from a sign-up that holds no card yet — it is not a card to look up.
+      cardNumber: (by === 'phone' ? session.cardNumber : cardNumber.trim()) ?? (result.membership?.membership_number.startsWith('REG-') ? undefined : result.membership?.membership_number),
+    });
+    // Orders placed on this device as a guest now belong to the member (already-owned ones are left alone).
+    const guestCodes = storedOrders().map((o) => o.code);
+    if (guestCodes.length > 0) claimOrders(result.token, guestCodes).catch(() => undefined);
+    const hasRealCard = !!result.membership && !result.membership.membership_number.startsWith('REG-');
+
+    if (!hasRealCard) {
+      // A new member (signed in with the code but holding no card): the free card is made on the card page, not in
+      // this popup. The name typed so far travels with the session; an existing member is simply signed in.
+      const typed = visitorName.trim() || result.user.name || undefined;
+      if (typed) updateSession({ name: typed });
+      onClose();
+      navigate(routeHref({ tab: 'mycard' }));
+    } else {
+      setWelcome(result.user.name || cleanPhone);
+    }
+  };
+
+  const submitPassword = async () => {
+    if (!password || busy) return;
+    const who = passwordFor === 'card' ? { card_number: cardNumber.trim() } : { phone: cleanPhone };
+    if (!confirmPoints(passwordFor === 'card' ? { card: cardNumber.trim() } : { phone: cleanPhone }, () => void submitPassword())) return;
+    setBusy(true);
+    setError(null);
+    try {
+      finishSignIn(await passwordLogin(who, password), passwordFor);
+    } catch (e) {
+      const reason = e instanceof ApiError ? e.reason : undefined;
+      const left = e instanceof ApiError ? Number(e.body?.attempts_left) : NaN;
+      setError(
+        reason === 'invalid_password' ? (isAr ? `كلمة السر غلط${Number.isFinite(left) ? ` — فاضل ${left} محاولات` : ''}` : `Wrong password${Number.isFinite(left) ? ` — ${left} tries left` : ''}`)
+          : reason === 'too_many_attempts' ? (isAr ? 'جرّبت كلمة سر غلط كتير. دوس «جرّب طريقة تانية» وادخل بالكود، أو استنى ربع ساعة.' : 'Too many wrong tries. Tap “Try another way” to use a code, or wait 15 minutes.')
+            : reason === 'no_password' ? (isAr ? 'الحساب ده ملوش كلمة سر. دوس «جرّب طريقة تانية».' : 'This account has no password. Tap “Try another way”.')
+              : isAr ? 'مقدرناش ندخلك، جرّب تاني' : 'Could not sign you in, please try again',
+      );
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  /** «Try another way»: the code — texted to the typed phone, or to the phone on the card (a card with none adds one). */
+  const useCodeInstead = () => {
+    setError(null);
+    if (passwordFor === 'phone') void sendCode();
+    else if (cardHint !== null) void sendCardCode('card');
+    else setStep('addphone');
+  };
+
   const verify = async (value: string) => {
     setBusy(true);
     setError(null);
@@ -210,33 +302,7 @@ export const AccessModal: React.FC<AccessModalProps> = ({ onClose, initialStep =
       const card = cardNumber.trim();
       const result =
         codeFor === 'card' ? await verifyCardOtp(card, value) : codeFor === 'addphone' ? await verifyCardPhone(card, cleanPhone, value) : await verifyOtp(cleanPhone, value);
-      const session = newAccount ? ({} as ReturnType<typeof getSession>) : getSession();
-
-      updateSession({
-        token: result.token,
-        pendingCard: undefined,
-        phone: result.user.phone ?? (codeFor === 'card' ? undefined : cleanPhone),
-        name: result.user.name ?? undefined,
-        leadPhone: result.user.phone ?? cleanPhone,
-        // A card number the visitor already typed wins; otherwise the member's own card comes with the sign-in.
-        // A `REG-` number is a placeholder from a sign-up that holds no card yet — it is not a card to look up.
-        cardNumber: (codeFor === 'phone' ? session.cardNumber : card) ?? (result.membership?.membership_number.startsWith('REG-') ? undefined : result.membership?.membership_number),
-      });
-      // Orders placed on this device as a guest now belong to the member (already-owned ones are left alone).
-      const guestCodes = storedOrders().map((o) => o.code);
-      if (guestCodes.length > 0) claimOrders(result.token, guestCodes).catch(() => undefined);
-      const hasRealCard = !!result.membership && !result.membership.membership_number.startsWith('REG-');
-
-      if (!hasRealCard) {
-        // A new member (signed in with the code but holding no card): the free card is made on the card page, not in
-        // this popup. The name typed so far travels with the session; an existing member is simply signed in.
-        const typed = visitorName.trim() || result.user.name || undefined;
-        if (typed) updateSession({ name: typed });
-        onClose();
-        navigate(routeHref({ tab: 'mycard' }));
-      } else {
-        setWelcome(result.user.name || cleanPhone);
-      }
+      finishSignIn(result, codeFor === 'phone' ? 'phone' : codeFor);
     } catch (e) {
       setCode('');
       // Said in the app's own words (the API's text is English): a stale code asks for a new one, a wrong one counts down.
@@ -283,7 +349,7 @@ export const AccessModal: React.FC<AccessModalProps> = ({ onClose, initialStep =
         setError(isAr ? 'مقدرناش نتأكد من الرقم دلوقتي، جرّب تاني' : 'Could not check the number right now, please try again');
       } else if (hasCard) {
         setBusy(false);
-        await sendCode();
+        await startPhoneSignIn();
         return;
       } else {
         setStep('offer');
@@ -307,14 +373,18 @@ export const AccessModal: React.FC<AccessModalProps> = ({ onClose, initialStep =
       const card = await fetchCard(number);
       setCardNumber(card.number);
 
-      if (card.has_phone === false) {
+      if (card.has_phone === false && !(await cardPhoneHint(card.number).then((h) => h.has_password, () => false))) {
         // The card is real but holds no phone: nothing opens until one is added and confirmed by its code.
         updateSession({ pendingCard: card.number });
         setStep('addphone');
       } else {
         // Show the last 4 digits first; the code is sent only when the holder confirms them.
         const hint = await cardPhoneHint(card.number);
-        if (hint.has_phone === false) {
+        if (hint.has_password) {
+          // The password comes first; the code (to the number shown there) is «another way».
+          setCardHint(hint.has_phone === false ? null : hint.phone_masked ?? '');
+          askPassword('card');
+        } else if (hint.has_phone === false) {
           updateSession({ pendingCard: card.number });
           setStep('addphone');
         } else {
@@ -461,7 +531,7 @@ export const AccessModal: React.FC<AccessModalProps> = ({ onClose, initialStep =
               )}
 
               {step === 'phone' && (
-                <form onSubmit={(e) => { e.preventDefault(); sendCode(); }} className="space-y-3.5">
+                <form onSubmit={(e) => { e.preventDefault(); void startPhoneSignIn(); }} className="space-y-3.5">
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-bold text-slate-200">{isAr ? 'اكتب رقم موبايلك' : 'Enter your phone number'}</span>
                     {back('choose')}
@@ -524,6 +594,32 @@ export const AccessModal: React.FC<AccessModalProps> = ({ onClose, initialStep =
                   <button type="button" disabled={resendIn > 0 || busy} onClick={() => (codeFor === 'phone' ? sendCode() : sendCardCode(codeFor))} className="w-full text-base font-bold text-slate-400 hover:text-white disabled:opacity-50 cursor-pointer">
                     {resendIn > 0 ? (isAr ? `ابعت تاني بعد ${resendIn} ث` : `Resend in ${resendIn}s`) : isAr ? 'ابعت الكود تاني' : 'Resend code'}
                   </button>
+                </form>
+              )}
+
+              {step === 'password' && (
+                <form onSubmit={(e) => { e.preventDefault(); void submitPassword(); }} className="space-y-3.5" data-testid="password-step">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-bold text-slate-200">
+                      {isAr ? 'اكتب كلمة السر بتاعة ' : 'Enter the password for '}
+                      <bdi dir="ltr" className="font-mono">{passwordFor === 'card' ? cardNumber.trim() : cleanPhone}</bdi>
+                    </span>
+                    {back(passwordFor === 'card' ? 'card' : 'phone')}
+                  </div>
+                  <PasswordInput value={password} onChange={(v) => { setPassword(v); setError(null); }} autoComplete="current-password" autoFocus placeholder={isAr ? 'كلمة السر' : 'Password'} className={field.replace('font-mono tracking-wider', '')} />
+                  <button type="submit" disabled={busy || !password} className={primary}>
+                    {busy && <Loader2 className="w-5 h-5 animate-spin" />}
+                    <span>{isAr ? 'ادخل' : 'Sign in'}</span>
+                  </button>
+                  <button type="button" disabled={busy} onClick={useCodeInstead} data-testid="try-another-way" className={secondary}>
+                    <ShieldCheck className="w-5 h-5 text-amber-400" />
+                    <span>{isAr ? 'جرّب طريقة تانية' : 'Try another way'}</span>
+                  </button>
+                  <p className="text-xs text-slate-400 text-center">
+                    {passwordFor === 'card' && cardHint
+                      ? <>{isAr ? 'هنبعت كود على الموبايل اللي بينتهي بـ ' : 'We will text a code to the phone ending in '}<bdi dir="ltr" className="font-mono">{cardHint}</bdi></>
+                      : isAr ? 'هنبعتلك كود على موبايلك تدخل بيه. ولو نسيت كلمة السر غيّرها من «حسابي».' : 'We text you a code to sign in. Forgot the password? Change it afterwards in your account.'}
+                  </p>
                 </form>
               )}
 

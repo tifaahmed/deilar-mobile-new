@@ -33,7 +33,9 @@ export const QuizLeaderboard: React.FC = () => {
     return () => { live = false; };
   }, [session.token]);
 
-  if (failed && !board) return null;
+  if (failed && !board) {
+    return <p className="rounded-2xl bg-slate-50 border border-slate-200 p-4 text-sm font-bold text-slate-600">{isAr ? 'مقدرناش نحمّل الترتيب دلوقتي. اتأكد من النت وجرّب تاني.' : 'We could not load the ranking now. Check your connection and try again.'}</p>;
+  }
   if (!board) return <div className="h-24 animate-pulse rounded-3xl bg-slate-100" aria-hidden />;
 
   const me = board.me;

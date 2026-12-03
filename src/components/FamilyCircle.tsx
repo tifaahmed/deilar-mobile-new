@@ -120,6 +120,11 @@ const Person: React.FC<{ p: FamilyCirclePerson; dark: boolean; token: string; on
             {head && <Crown className="w-3.5 h-3.5 shrink-0" />}
             {head ? (isAr ? 'صاحب الكارت الأساسي' : 'Primary card holder') : p.relationship_label || p.relationship || ''}
           </span>
+          {!head && p.fee_type === 'free' && (
+            <span data-testid={`relative-free-${p.id}`} className="inline-block me-1 mt-0.5 text-[10px] font-black px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+              {isAr ? '🎁 ببلاش' : '🎁 Free'}
+            </span>
+          )}
           {!head && (p.is_trial || p.state === 'expired') && (
             <span data-testid={`relative-state-${p.id}`} className={`inline-block me-1 mt-0.5 text-[10px] font-black px-1.5 py-0.5 rounded-full ${p.state === 'expired' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-800'}`}>
               {p.state === 'expired' ? (isAr ? 'انتهى' : 'Expired') : isAr ? 'تجريبي' : 'Trial'}
@@ -165,7 +170,7 @@ const Person: React.FC<{ p: FamilyCirclePerson; dark: boolean; token: string; on
             ))}
           </dl>
 
-          {!head && (p.is_trial || p.state === 'expired') && (
+          {!head && p.fee_type !== 'free' && (p.is_trial || p.state === 'expired') && (
             <div data-testid={`relative-pay-${p.id}`} className={`rounded-xl border px-3 py-2 space-y-1.5 text-[11px] font-bold ${p.state === 'expired' ? 'bg-red-50 border-red-200 text-red-800' : 'bg-amber-50 border-amber-200 text-amber-900'}`}>
               <p>
                 {p.state === 'expired'
@@ -251,7 +256,7 @@ export const FamilyCircle: React.FC<{ token: string; dark: boolean }> = ({ token
         </>
       )}
 
-      {zoom && <ImageViewer images={[cardImageUrl(zoom, 'front'), cardImageUrl(zoom, 'back')]} index={0} onIndexChange={() => undefined} onClose={() => setZoom(null)} />}
+      {zoom && <ImageViewer images={[...data.current, ...data.former].some((p) => p.membership_number === zoom && p.card_has_back === false) ? [cardImageUrl(zoom, 'front')] : [cardImageUrl(zoom, 'front'), cardImageUrl(zoom, 'back')]} index={0} onIndexChange={() => undefined} onClose={() => setZoom(null)} />}
     </div>
   );
 };

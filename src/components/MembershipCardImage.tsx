@@ -11,10 +11,12 @@ interface MembershipCardImageProps {
   isFlipped: boolean;
   onToggleFlip: () => void;
   className?: string;
+  /** False = this card has no back: it never flips (`status.card_has_back`). */
+  hasBack?: boolean;
 }
 
 /** The member's real card — front and back as rendered by the backend — with the same tap-to-flip as before. */
-export const MembershipCardImage: React.FC<MembershipCardImageProps> = ({ number, beneficiary, isFlipped, onToggleFlip, className = '' }) => {
+export const MembershipCardImage: React.FC<MembershipCardImageProps> = ({ number, beneficiary, isFlipped, onToggleFlip, className = '', hasBack = true }) => {
   const [frontReady, setFrontReady] = useState(false);
   const [frontFailed, setFrontFailed] = useState(false);
   const [backFailed, setBackFailed] = useState(false);
@@ -29,18 +31,25 @@ export const MembershipCardImage: React.FC<MembershipCardImageProps> = ({ number
   }, [number]);
 
   useEffect(() => {
-    if (isFlipped || frontReady) setBackWanted(true);
-  }, [isFlipped, frontReady]);
+    if (hasBack && (isFlipped || frontReady)) setBackWanted(true);
+  }, [hasBack, isFlipped, frontReady]);
+
+  // No back (switched off, or its picture cannot be had): the card stays on its front instead of turning to an empty face.
+  const flips = hasBack && !backFailed;
+  const flipped = flips && isFlipped;
+  const toggle = flips ? onToggleFlip : () => undefined;
 
   if (frontFailed) {
-    return <OfficialDeilarCard beneficiary={beneficiary} isFlipped={isFlipped} onToggleFlip={onToggleFlip} className={className} />;
+    return <OfficialDeilarCard beneficiary={beneficiary} isFlipped={flipped} onToggleFlip={toggle} className={className} />;
   }
 
   return (
     <div className={`perspective-1000 select-none ${className}`}>
       <div
-        onClick={onToggleFlip}
-        className={`relative w-full aspect-[1.62/1] rounded-2xl transition-transform duration-700 transform-style-3d cursor-pointer shadow-2xl ${isFlipped ? 'rotate-y-180' : ''}`}
+        onClick={toggle}
+        data-testid="member-card"
+        {...(flips ? {} : { 'data-no-click': true, 'data-flat': true })}
+        className={`relative w-full aspect-[1.62/1] rounded-2xl transition-transform duration-700 transform-style-3d shadow-2xl ${flips ? 'cursor-pointer' : ''} ${flipped ? 'rotate-y-180' : ''}`}
       >
         <div className="absolute inset-0 rounded-2xl overflow-hidden backface-hidden bg-slate-100">
           {!frontReady && (
@@ -59,20 +68,20 @@ export const MembershipCardImage: React.FC<MembershipCardImageProps> = ({ number
           />
         </div>
 
-        <div className="absolute inset-0 rounded-2xl overflow-hidden backface-hidden rotate-y-180 bg-slate-100">
-          {backWanted && !backFailed ? (
-            <img
-              src={cardImageUrl(number, 'back')}
-              alt="Membership card back"
-              decoding="async"
-              fetchPriority="low"
-              onError={() => setBackFailed(true)}
-              className="w-full h-full object-contain"
-            />
-          ) : (
-            backFailed && <div className="w-full h-full flex items-center justify-center text-xs text-slate-400">—</div>
-          )}
-        </div>
+        {flips && (
+          <div className="absolute inset-0 rounded-2xl overflow-hidden backface-hidden rotate-y-180 bg-slate-100">
+            {backWanted && (
+              <img
+                src={cardImageUrl(number, 'back')}
+                alt="Membership card back"
+                decoding="async"
+                fetchPriority="low"
+                onError={() => setBackFailed(true)}
+                className="w-full h-full object-contain"
+              />
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

@@ -10,6 +10,8 @@ export interface PhysicalCardInfo {
   price: number;
   shipping_price: number;
   cod_fee: number;
+  /** Draw the promo code field. */
+  promo_enabled?: boolean;
   max_per_card: number;
   payment_methods: { online: boolean; online_card: boolean; online_wallet: boolean; cod: boolean; wallet: boolean; instapay: boolean };
   /** The card numbers that can be ordered: the holder's own and every approved relative's. */
@@ -47,6 +49,7 @@ export interface PhysicalCardOrderBody {
   /** Spent only when the member presses for it; the backend counts the pounds. */
   usePoints?: boolean;
   useWallet?: boolean;
+  promoCode?: string;
 }
 
 /** Places the order (an ordinary order whose lines are cards). Online payment is then opened with `payOrder`. Throws `ApiError`. */
@@ -67,6 +70,7 @@ export const placePhysicalCardOrder = (token: string, b: PhysicalCardOrderBody) 
       payment_type: b.payment,
       use_points: b.usePoints ? true : undefined,
       use_wallet: b.useWallet ? true : undefined,
+      promo_code: b.promoCode || undefined,
     },
     undefined,
     token,

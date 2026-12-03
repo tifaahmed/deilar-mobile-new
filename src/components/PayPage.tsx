@@ -13,6 +13,8 @@ import { PaymobPixel } from './PaymobPixel';
 import { PaymobFrame } from './PaymobFrame';
 import { PlanPicker, plansOf, planName } from './PlanPicker';
 import { formatNumber } from '../utils/formatNumber';
+import { PromoCodeField, type AppliedPromo } from './PromoCodeField';
+import { promoErrorText } from '../utils/promoMessages';
 import type { PixelSession } from './PayModal';
 
 interface PayPageProps {
@@ -56,14 +58,17 @@ export const PayPage: React.FC<PayPageProps> = ({ token, status, onDone }) => {
   const [usePoints, setUsePoints] = useState(() => new URLSearchParams(window.location.search).get('points') === '1');
   const [useWallet, setUseWallet] = useState(false);
   const [quote, setQuote] = useState<SubscriptionQuote | null>(null);
+  const [promo, setPromo] = useState<AppliedPromo | null>(null);
+  const promoCode = promo?.code;
   useEffect(() => {
     let alive = true;
-    quoteSubscription(token, { plan: plan?.key, usePoints, useWallet }).then((q) => { if (alive) setQuote(q); }, (e) => reportClientError('quoteSubscription failed', e));
+    quoteSubscription(token, { plan: plan?.key, usePoints, useWallet, promoCode }).then((q) => { if (alive) setQuote(q); }, (e) => reportClientError('quoteSubscription failed', e));
     return () => { alive = false; };
-  }, [token, plan?.key, usePoints, useWallet]);
+  }, [token, plan?.key, usePoints, useWallet, promoCode]);
   const currency = isAr ? 'ج.م' : 'EGP';
   const money = (v: number) => `${formatNumber(v, isAr)} ${currency}`;
-  const saved = quote ? quote.points_amount + quote.wallet_amount : 0;
+  const promoSaved = quote?.promo?.ok ? quote.promo.discount : 0;
+  const saved = quote ? quote.points_amount + quote.wallet_amount + promoSaved : 0;
   const due = quote ? quote.due : plan?.price ?? 0;
   const covered = !!quote && saved > 0 && quote.due <= 0;
   const rate = quote?.points_per_egp ?? 0;
@@ -77,9 +82,9 @@ export const PayPage: React.FC<PayPageProps> = ({ token, status, onDone }) => {
     setBusy(channel);
     setError(null);
     try {
-      const result = await subscribe(token, { method: 'paymob', plan: plan?.key, paymobChannel: channel, usePoints, useWallet });
+      const result = await subscribe(token, { method: 'paymob', plan: plan?.key, paymobChannel: channel, usePoints, useWallet, promoCode });
       if (covered && !result.checkout_url && !result.client_secret) {
-        // Points and the wallet paid the whole price: the card is already active.
+        // The code, points or the wallet covered the whole price: the card is already active.
         onDone();
         toCard();
       } else if (channel !== 'wallet' && result.client_secret && result.public_key) {
@@ -94,7 +99,7 @@ export const PayPage: React.FC<PayPageProps> = ({ token, status, onDone }) => {
       // The card status is re-read when the form FINISHES (onComplete below), not now: a refresh while the form is
       // opening must never tear it down.
     } catch (err) {
-      setError(err instanceof ApiError && err.message && err.status !== 0 && err.status < 500 ? err.message : isAr ? 'صفحة الدفع مافتحتش. جرّب تاني.' : 'The payment page could not be opened. Please try again.');
+      setError(promoErrorText(err, isAr) ?? (err instanceof ApiError && err.message && err.status !== 0 && err.status < 500 ? err.message : isAr ? 'صفحة الدفع مافتحتش. جرّب تاني.' : 'The payment page could not be opened. Please try again.'));
       if (!(err instanceof ApiError) || err.status >= 500) reportClientError('Paymob payment page failed', err, { channel });
     } finally {
       setBusy(null);
@@ -122,7 +127,7 @@ export const PayPage: React.FC<PayPageProps> = ({ token, status, onDone }) => {
         <h2 className="text-base font-black text-slate-900">{isAr ? 'ادفع عشان تشترك في الكارت الكامل' : 'Pay for the full card'}</h2>
         {plan && (
           <p className="text-sm font-bold text-[#941946]">
-            {saved > 0 && <span className="line-through opacity-60 me-1.5">{formatNumber(quote?.price ?? plan.price, isAr)}</span>}
+            {saved > 0 && <span className="line-through opacity-60 me-1.5">{formatNumber((quote?.price ?? plan.price) + promoSaved, isAr)}</span>}
             {formatNumber(due, isAr)} {isAr ? 'ج.م' : 'EGP'}
             <span className="text-slate-500 font-medium"> · {planName(plan, isAr)} · {isAr ? `${formatNumber(plan.months, true)} شهراً` : `${plan.months} months`}</span>
           </p>
@@ -142,6 +147,16 @@ export const PayPage: React.FC<PayPageProps> = ({ token, status, onDone }) => {
       )}
 
       {!pixel && <PlanPicker plans={plans} value={plan?.key} onChange={setPlanKey} />}
+
+      {!pixel && status.promo_enabled && (
+        <PromoCodeField context="membership" token={token} value={promo} onChange={setPromo}
+          purchase={{ plan: plan?.key, use_points: usePoints, use_wallet: useWallet }} />
+      )}
+      {!pixel && promoSaved > 0 && quote && (
+        <p data-testid="promo-line" className="flex justify-between text-[11px] font-bold text-orange-800">
+          <span>{isAr ? `🏷️ كود الخصم (${promoCode}) — المطلوب ${money(quote.due)}` : `🏷️ Promo code (${promoCode}) — to pay ${money(quote.due)}`}</span><span>-{money(promoSaved)}</span>
+        </p>
+      )}
 
       {!pixel && quote && (quote.points_available > 0 || quote.wallet_balance >= 1) && (
         <div data-testid="pay-discounts" className="space-y-2">

@@ -58,6 +58,8 @@
 	<true/>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>نستخدم موقعك لعرض أقرب المنشآت الطبية والمتاجر إليك. We use your location to show the nearest facilities and stores.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>عشان تشوف ترتيبك وسط صحابك اللي بيلعبوا. بنبعت الأرقام بس. To rank you among your friends who play; only phone numbers are sent.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>لتصوير إيصال التحويل لو حبيت تبعته. The camera is used only if you choose to photograph a payment receipt.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

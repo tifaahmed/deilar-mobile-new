@@ -43,12 +43,12 @@ export async function lookupRecipient(who: { phone?: string; card?: string }): P
 }
 
 /** The member's requests, both ways, newest first, and whether the admin has transfers open. */
-export async function listTransfers(): Promise<{ enabled: boolean; kinds: Record<TransferKind, boolean>; transfers: Transfer[]; fee_percent?: number }> {
+export async function listTransfers(): Promise<{ enabled: boolean; kinds: Record<TransferKind, boolean>; transfers: Transfer[]; fee_percent?: number; points_family_only?: boolean }> {
   const t = token();
   const off = { enabled: false, kinds: { points: false, wallet: false }, transfers: [] as Transfer[] };
   if (!t) return off;
   try {
-    const { data } = await apiGetAuth<{ data: { enabled: boolean; kinds?: Record<TransferKind, boolean>; transfers: Transfer[]; fee_percent?: number } }>('/transfers', t);
+    const { data } = await apiGetAuth<{ data: { enabled: boolean; kinds?: Record<TransferKind, boolean>; transfers: Transfer[]; fee_percent?: number; points_family_only?: boolean } }>('/transfers', t);
     // An older backend sends no `kinds`: both are open whenever transfers are.
     return { ...data, kinds: data.kinds ?? { points: data.enabled, wallet: data.enabled } };
   } catch {

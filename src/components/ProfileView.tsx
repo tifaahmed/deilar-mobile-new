@@ -71,7 +71,6 @@ import { AddressesTab } from './AddressesTab';
 import { saveHomeAddress, fetchSavedAddress } from '../api/auth';
 import { navigate, routeHref } from '../router';
 import { onMembershipChanged } from '../utils/membershipEvents';
-import { NationalIdChange } from './NationalIdChange';
 import { reportClientError } from '../utils/reportError';
 import { useContact } from '../hooks/useCatalog';
 import { DobPicker } from './DobPicker';
@@ -79,6 +78,7 @@ import { downloadDeilarCardImage } from '../utils/downloadCard';
 import { useLanguage } from '../context/LanguageContext';
 import { LegalSheet, type LegalKind } from './LegalPages';
 import { DeleteAccountModal } from './DeleteAccountModal';
+import { ChangePassword } from './ChangePassword';
 import { SHARE_URL } from '../utils/shareResult';
 
 export type ProfileSubSection = 'card' | 'list' | 'members' | 'support' | 'personal' | 'addresses' | 'theme' | 'pay' | 'physical' | 'wallet' | 'invite' | 'share';
@@ -172,7 +172,6 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   const [legal, setLegal] = useState<LegalKind | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [progress, setProgress] = useState<{ percent: number; missing: string[] } | null>(null);
-  const [idChange, setIdChange] = useState<import('../api/auth').Profile['idChange']>(null);
   const [personalSaveSuccess, setPersonalSaveSuccess] = useState(false);
   const [personalBusy, setPersonalBusy] = useState(false);
   const [personalError, setPersonalError] = useState<string | null>(null);
@@ -236,7 +235,6 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           building: cur.building,
         }));
         setProgress(p.progress ? appProgress(p.progress) : null);
-        setIdChange(p.idChange);
         setSavedNationalId(p.nationalId ?? '');
         fetchSavedAddress(token).then(
           (a) => { if (!cancelled && a) setPersonalInfo((cur) => ({ ...cur, address: a.street ?? '', building: a.building_number ?? '' })); },
@@ -259,12 +257,14 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   const addFormRef = useRef<HTMLDivElement>(null);
   // What the member is adding: a son / daughter (first name only) or another relative (wife / husband / mother / father).
   const [addKind, setAddKind] = useState<'child' | 'member' | null>(null);
-  // Bring the add form into view whenever it opens or changes step (it may open below the fold).
+  // Counts the presses on «add»: with the form already open nothing else changes, and the page must still go down to it.
+  const [addPresses, setAddPresses] = useState(0);
+  // Bring the add form into view whenever it opens, changes step or «add» is pressed again (it may be below the fold).
   useEffect(() => {
     if (!showAddMemberModal) return;
     const id = window.setTimeout(() => addFormRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'center' }), 60);
     return () => window.clearTimeout(id);
-  }, [showAddMemberModal, addKind]);
+  }, [showAddMemberModal, addKind, addPresses]);
 
   // Support ticket form state
   const [ticketTopic, setTopic] = useState('ticketTopicGeneral');
@@ -305,11 +305,11 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
     else onSignIn?.();
   };
 
-  /** The family card is its two sides: front, then back. */
+  /** The family card is its two sides: front, then back (only the front when the card has no back). */
   const handleDownloadBoth = async () => {
     if (cardEnded) { goRenew('card'); return; }
     await handleDownload('front');
-    await handleDownload('back');
+    if (cardHasBack) await handleDownload('back');
   };
 
   const handleShareWhatsApp = () => {
@@ -321,9 +321,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
     window.open(`https://wa.me/?text=${text}`, '_blank');
   };
 
-  // Once the card carries a national ID it is read-only here.
+  /** The number on the card: it can be replaced, not cleared. */
   const [savedNationalId, setSavedNationalId] = useState('');
-  const idLocked = savedNationalId !== '';
 
   const handleSavePersonalInfo = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -338,6 +337,13 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       return;
     }
 
+    const nationalId = personalInfo.nationalId.trim();
+    if (nationalId !== savedNationalId && !/^[23]\d{13}$/.test(nationalId)) {
+      setPersonalSaveSuccess(false);
+      setPersonalError(isAr ? 'اكتب الرقم القومي صح: 14 رقم بيبدأ بـ 2 أو 3.' : 'Enter a valid national ID: 14 digits starting with 2 or 3.');
+      return;
+    }
+
     setPersonalBusy(true);
     setPersonalError(null);
     setPersonalSaveSuccess(false);
@@ -348,11 +354,11 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         ...(personalInfo.gender ? { gender: personalInfo.gender } : {}),
         company_name: personalInfo.companyName.trim() || null,
         date_of_birth: personalInfo.dob || null,
-        // An ID that is already on the card is changed only through a request (see <NationalIdChange>).
-        ...(idLocked ? {} : { national_id: personalInfo.nationalId.trim() || null }),
+        national_id: nationalId || null,
         governorate_id: personalInfo.governorateId ? Number(personalInfo.governorateId) : null,
         city_id: personalInfo.cityId ? Number(personalInfo.cityId) : null,
       });
+      setSavedNationalId(nationalId);
       // The address belongs to a governorate (the backend requires it).
       if (personalInfo.address.trim()) {
         if (!personalInfo.governorateId) {
@@ -375,7 +381,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         setSessionExpired(true);
       } else {
         const first = err instanceof ApiError && err.status === 422 ? Object.values((err.body?.errors ?? {}) as Record<string, string[]>)[0]?.[0] : undefined;
-        setPersonalError(first ?? (isAr ? 'مقدرناش نحفظ بياناتك، جرّب تاني' : 'Could not save your details, please try again'));
+        const taken = err instanceof ApiError && err.reason === 'national_id_taken';
+        setPersonalError(taken ? (isAr ? 'الرقم القومي ده متسجل على كارت تاني. كلّم خدمة العملاء.' : 'This national ID belongs to another card. Please contact customer service.') : first ?? (isAr ? 'مقدرناش نحفظ بياناتك، جرّب تاني' : 'Could not save your details, please try again'));
       }
     } finally {
       setPersonalBusy(false);
@@ -417,6 +424,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   const isDark = theme === 'dark';
   // Whether the card is over / still a trial, from the backend's answer (never worked out here).
   const cardEnded = (membership.data?.expired ?? status?.expired) === true;
+  const cardHasBack = (membership.data?.card_has_back ?? status?.card_has_back) !== false;
   const cardTrial = !cardEnded && (membership.data?.is_trial ?? status?.is_trial) === true;
   // Red once the name is empty or too short, and from the first failed save.
   const nameBad = personalInfo.fullName.trim().length < 3 && (nameTried || !personalInfo.fullName.trim());
@@ -540,7 +548,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               </span>
             </div>
           )}
-          <div className="flex items-center gap-3">
+          <div className="flex flex-1 min-w-0 items-center gap-3">
             <div
               className="relative w-[68px] h-[68px] shrink-0"
               role={progress ? 'progressbar' : undefined}
@@ -567,9 +575,10 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               </div>
             </div>
 
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 className={`text-base font-bold ${isDark ? 'text-[#F1F5F9]' : 'text-slate-900'}`}>{personalInfo.fullName}</h2>
+            <div className="flex-1 min-w-0">
+              {/* The name has the whole line beside the picture; the tags sit under it. */}
+              <h2 className={`text-base font-bold leading-snug break-words ${isDark ? 'text-[#F1F5F9]' : 'text-slate-900'}`}>{personalInfo.fullName}</h2>
+              <div className="flex flex-wrap items-center gap-1.5 mt-1">
                 {/* The word follows the card's real state (the backend's): an ended card is never «active». The big stamp is extra. */}
                 <span data-testid="member-state" className={`text-[10px] font-bold px-2 py-0.5 rounded-full border flex items-center gap-1 ${cardEnded ? 'text-red-700 bg-red-500/10 border-red-500/30' : cardTrial ? 'text-amber-800 bg-amber-500/10 border-amber-500/30' : 'text-emerald-700 bg-emerald-500/10 border-emerald-500/30'}`}>
                   <span className={`w-1.5 h-1.5 rounded-full ${cardEnded ? 'bg-red-500' : cardTrial ? 'bg-amber-500' : 'bg-emerald-500'}`}></span>
@@ -581,7 +590,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   <span className="text-[10px] font-black text-[#7a5a14] bg-gradient-to-r from-[#f3d98b] to-[#c89e43] px-2 py-0.5 rounded-full shadow-sm">{isAr ? '★ عضو أساسي' : '★ Primary member'}</span>
                 )}
               </div>
-              <p className="text-xs text-[#c89e43] font-bold mt-0.5">{t('membershipId')}: {account.number}</p>
+              <p className="text-xs text-[#c89e43] font-bold mt-1">{t('membershipId')}: {account.number}</p>
               <p className={`text-[11px] font-mono ${isDark ? 'text-[#94A3B8]' : 'text-slate-400'}`}>{personalInfo.phone}</p>
             </div>
           </div>
@@ -598,6 +607,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             </button>
           </div>
         )}
+
+        {!isCardMode && account.signedIn && <ChangePassword />}
 
         {!isCardMode && (account.signedIn ? (
           <button
@@ -738,15 +749,18 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 beneficiary={currentBeneficiary}
                 isFlipped={isFlipped}
                 onToggleFlip={() => setIsFlipped(!isFlipped)}
+                hasBack={cardHasBack}
                 className="w-full max-w-sm mx-auto"
               />
 
-              <p className={`text-center text-[10px] mt-2 flex items-center justify-center gap-1 ${
-                isDark ? 'text-[#94A3B8]' : 'text-slate-400'
-              }`}>
-                <RotateCw className="w-3 h-3 text-[#c89e43]" />
-                <span>{t('tapToFlip')}</span>
-              </p>
+              {cardHasBack && (
+                <p className={`text-center text-[10px] mt-2 flex items-center justify-center gap-1 ${
+                  isDark ? 'text-[#94A3B8]' : 'text-slate-400'
+                }`}>
+                  <RotateCw className="w-3 h-3 text-[#c89e43]" />
+                  <span>{t('tapToFlip')}</span>
+                </p>
+              )}
               </>
             )}
 
@@ -848,7 +862,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             )}
             {!membership.data?.is_relative && (!relatives || relatives.can_add) && (
               <button
-                onClick={() => { setAddKind(null); setShowAddMemberModal(true); }}
+                onClick={() => { setAddKind(null); setShowAddMemberModal(true); setAddPresses((n) => n + 1); }}
                 className="px-2.5 py-1 bg-[#941946] hover:bg-[#7b1439] text-white rounded-xl text-[11px] font-bold flex items-center gap-1 shadow-2xs transition-colors cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
@@ -1208,7 +1222,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             <span className={`text-[10px] ${isDark ? 'text-[#94A3B8]' : 'text-slate-400'}`}>{t('instantUpdate')}</span>
           </div>
 
-          {account.signedIn && !sessionExpired && <ReferralCodeEntry />}
+          {account.signedIn && !sessionExpired && <ReferralCodeEntry hideEarnings />}
 
           {!account.signedIn || sessionExpired ? (
             <div className="py-6 text-center space-y-3">
@@ -1312,31 +1326,22 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               onChange={(gov, city) => setPersonalInfo({ ...personalInfo, governorateId: gov ? String(gov) : '', cityId: city ? String(city) : '' })}
             />
 
-            {idLocked ? (
-              <NationalIdChange
-                dark={isDark}
-                current={savedNationalId}
-                request={idChange}
-                token={getSession().token ?? ''}
-                onSent={() => setIdChange({ status: 'pending', new_national_id: '', review_note: null })}
+            <div>
+              <label className={`text-[11px] font-bold block mb-1 ${isDark ? 'text-[#F1F5F9]' : 'text-slate-700'}`}>
+                {t('nationalIdPrompt')}
+              </label>
+              <input
+                type="text"
+                data-testid="national-id"
+                value={personalInfo.nationalId}
+                maxLength={14}
+                inputMode="numeric"
+                onChange={(e) => setPersonalInfo({ ...personalInfo, nationalId: e.target.value.replace(/\D/g, '') })}
+                className={`w-full px-3 py-2.5 text-xs rounded-xl border focus:outline-none focus:border-[#941946] font-mono ${
+                  isDark ? 'bg-[#1E2330] border-white/[0.08] text-[#F1F5F9]' : 'bg-slate-50 border-slate-200 text-slate-900'
+                }`}
               />
-            ) : (
-              <div>
-                <label className={`text-[11px] font-bold block mb-1 ${isDark ? 'text-[#F1F5F9]' : 'text-slate-700'}`}>
-                  {t('nationalIdPrompt')}
-                </label>
-                <input
-                  type="text"
-                  value={personalInfo.nationalId}
-                  maxLength={14}
-                  inputMode="numeric"
-                  onChange={(e) => setPersonalInfo({ ...personalInfo, nationalId: e.target.value.replace(/\D/g, '') })}
-                  className={`w-full px-3 py-2.5 text-xs rounded-xl border focus:outline-none focus:border-[#941946] font-mono ${
-                    isDark ? 'bg-[#1E2330] border-white/[0.08] text-[#F1F5F9]' : 'bg-slate-50 border-slate-200 text-slate-900'
-                  }`}
-                />
-              </div>
-            )}
+            </div>
 
             <div>
               <label className={`text-[11px] font-bold block mb-1 ${isDark ? 'text-[#F1F5F9]' : 'text-slate-700'}`}>{isAr ? 'تاريخ الميلاد' : 'Date of birth'}</label>

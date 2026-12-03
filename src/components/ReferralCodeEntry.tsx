@@ -36,7 +36,8 @@ const FINAL = new Set(['already_paid', 'company', 'already_referred', 'disabled'
  * «عندي كود دعوة»: a member who was not brought by anyone enters the referrer's CARD NUMBER once, for ever. Preview (writes nothing) → confirm → claim.
  * Every rule and amount comes from the backend; this only relays the number and draws the answer.
  */
-export const ReferralCodeEntry: React.FC = () => {
+/** `hideEarnings`: the personal-data page shows only the entry form, not the earnings box of a member who was brought (owner, 2026-12-01). */
+export const ReferralCodeEntry: React.FC<{ hideEarnings?: boolean }> = ({ hideEarnings = false }) => {
   const isAr = useIsAr();
   const { token } = useSession();
   const n = (v: number) => formatNumber(v, isAr);
@@ -76,6 +77,7 @@ export const ReferralCodeEntry: React.FC = () => {
   };
 
   if (info.brought_by) {
+    if (hideEarnings) return null;
     const b = info.brought_by;
     const rules = info.amounts.plans ?? {};
     const keys = (['month', 'half', 'year'] as const).filter((k) => rules[k] || b.discounts?.[k]);
@@ -164,7 +166,7 @@ export const ReferralCodeEntry: React.FC = () => {
       {error && <p className="text-xs font-bold text-red-700" role="alert" data-testid="referral-entry-error">{error}</p>}
 
       {preview && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true" data-testid="referral-entry-dialog">
+        <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true" data-testid="referral-entry-dialog">
           <div className="w-full max-w-sm rounded-3xl bg-white p-4 space-y-3 text-slate-900">
             <p className="text-sm font-black leading-6">
               {isAr ? 'العضوية ' : 'Card '}<span dir="ltr">{preview.number}</span>{preview.name ? ` — ${preview.name}` : ''}

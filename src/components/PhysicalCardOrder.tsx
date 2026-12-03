@@ -13,6 +13,8 @@ import { fetchShopSettings } from '../api/endpoints';
 import { navigate, routeHref } from '../router';
 import { reportClientError } from '../utils/reportError';
 import { formatNumber } from '../utils/formatNumber';
+import { PromoCodeField, promoOff, type AppliedPromo } from './PromoCodeField';
+import { promoErrorText } from '../utils/promoMessages';
 import { PaymobPixel } from './PaymobPixel';
 import { PaymobFrame } from './PaymobFrame';
 import type { PixelSession } from './PayModal';
@@ -44,6 +46,7 @@ export const PhysicalCardOrder: React.FC<{ token: string }> = ({ token }) => {
   // Neither points nor the wallet are spent unless the member presses for it (the backend counts the pounds; this is only the preview).
   const [usePoints, setUsePoints] = useState(false);
   const [useWallet, setUseWallet] = useState(false);
+  const [promo, setPromo] = useState<AppliedPromo | null>(null);
   const loyalty = useLoyalty();
   // The points rate, the cap and the balance come from the backend; a member who opens this page directly has not loaded them yet.
   useEffect(() => { void refreshLoyalty(); }, []);
@@ -126,7 +129,9 @@ export const PhysicalCardOrder: React.FC<{ token: string }> = ({ token }) => {
   const count = Object.values(copies).reduce((n, q) => n + q, 0);
   // A preview from the backend's own unit prices; the order answers with the real total.
   const fee = choice === 'cod' ? info.cod_fee : 0;
-  const cardsTotal = count * info.price;
+  const off = promoOff(promo);
+  // What the cards cost after the code: points and the wallet pay this.
+  const cardsTotal = Math.max(0, count * info.price - off.goods);
   const rate = loyalty.money?.points_per_egp ?? 0;
   const held = Math.max(0, loyalty.total - loyalty.pending);
   const orderCap = loyalty.money?.points_max_per_order ?? null;
@@ -137,7 +142,7 @@ export const PhysicalCardOrder: React.FC<{ token: string }> = ({ token }) => {
   const walletBalance = loyalty.money?.wallet_balance ?? 0;
   const walletUsable = Math.floor(Math.min(walletBalance, Math.max(0, cardsTotal - pointsEgp)));
   const walletEgp = useWallet ? walletUsable : 0;
-  const preview = Math.max(0, cardsTotal + info.shipping_price + fee - pointsEgp - walletEgp);
+  const preview = Math.max(0, cardsTotal + info.shipping_price - off.shipping + fee - pointsEgp - walletEgp);
   const money = (v: number) => `${formatNumber(v, isAr)} ${isAr ? 'ج.م' : 'EGP'}`;
 
   const choices: { id: Choice; icon: React.ElementType; ar: string; en: string }[] = [
@@ -173,11 +178,13 @@ export const PhysicalCardOrder: React.FC<{ token: string }> = ({ token }) => {
         payment: choice.startsWith('paymob') ? 'paymob' : (choice as 'cod' | 'transfer-wallet'),
         usePoints: usePoints && pointsAvailable > 0,
         useWallet: useWallet && walletUsable > 0,
+        promoCode: promo?.code,
       });
       loadOrders();
       setPlaced(order);
 
-      if (choice.startsWith('paymob')) {
+      // A code, points or the wallet may cover it all: then there is no payment page to open.
+      if (choice.startsWith('paymob') && (order.amount_due ?? order.total_amount) > 0) {
         const channel = choice.split(':')[1] as OnlineChannel;
         const link = await payOrder(order.order_code, channel);
         if (channel !== 'wallet' && link.client_secret && link.public_key) setPixel({ clientSecret: link.client_secret, publicKey: link.public_key, checkoutUrl: link.checkout_url });
@@ -185,7 +192,7 @@ export const PhysicalCardOrder: React.FC<{ token: string }> = ({ token }) => {
         else setError(isAr ? 'الطلب اتسجّل لكن صفحة الدفع مافتحتش. افتح الطلب وجرّب تاني.' : 'The order was placed but the payment page could not be opened. Open the order to try again.');
       }
     } catch (err) {
-      setError(err instanceof ApiError && err.message && err.status !== 0 && err.status < 500 ? err.message : isAr ? 'مقدرناش نبعت الطلب، جرّب تاني.' : 'Could not send the order, please try again.');
+      setError(promoErrorText(err, isAr) ?? (err instanceof ApiError && err.message && err.status !== 0 && err.status < 500 ? err.message : isAr ? 'مقدرناش نبعت الطلب، جرّب تاني.' : 'Could not send the order, please try again.'));
       if (!(err instanceof ApiError) || err.status >= 500) reportClientError('Physical card order failed', err);
     } finally {
       setBusy(false);
@@ -204,6 +211,7 @@ export const PhysicalCardOrder: React.FC<{ token: string }> = ({ token }) => {
           <h2 className="text-base font-black">{isAr ? 'طلب الكروت اتسجّل' : 'Your card order is placed'}</h2>
           <p dir="ltr" className="font-mono text-sm font-bold text-[#941946]">{placed.order_code}</p>
           <p className="text-sm font-bold">{isAr ? 'الإجمالي:' : 'Total:'} {money(placed.total_amount)}</p>
+          {(placed.promo_discount ?? 0) > 0 && <p data-testid="placed-promo" className="text-[11px] font-bold text-orange-800">{isAr ? `🏷️ كود الخصم ${placed.promo_code}: -${money(placed.promo_discount ?? 0)}` : `🏷️ Promo code ${placed.promo_code}: -${money(placed.promo_discount ?? 0)}`}</p>}
           {((placed.points_amount ?? 0) > 0 || (placed.wallet_amount ?? 0) > 0) && (
             <div data-testid="placed-breakdown" className="text-[11px] text-start rounded-xl bg-slate-50 border border-slate-200 p-2.5 space-y-0.5">
               {(placed.points_amount ?? 0) > 0 && <p className="flex justify-between text-amber-800 font-bold"><span>{isAr ? `⭐ خصم نقاط الولاء (${placed.points_used ?? 0} نقطة)` : `⭐ Loyalty points (${placed.points_used ?? 0} points)`}</span><span>-{money(placed.points_amount ?? 0)}</span></p>}
@@ -328,6 +336,11 @@ export const PhysicalCardOrder: React.FC<{ token: string }> = ({ token }) => {
         ))}
       </div>
 
+      {info.promo_enabled && count > 0 && (
+        <PromoCodeField context="physical_cards" token={token} value={promo} onChange={setPromo}
+          purchase={{ cards: count, use_points: usePoints && pointsAvailable > 0, use_wallet: useWallet && walletUsable > 0 }} />
+      )}
+
       {pointsBlocked && held > 0 && <p data-testid="points-blocked" className="rounded-xl border border-red-200 bg-red-50 px-2.5 py-2 text-[11px] font-bold text-red-700">{isAr ? '⭐ كارتك منتهي، فمش هتقدر تستخدم نقاط الولاء. جدّد الكارت الأول.' : '⭐ Your card has expired, so loyalty points cannot be used. Renew the card first.'}</p>}
       {pointsAvailable > 0 && (
         <label data-testid="points-toggle" className="flex items-center justify-between gap-2 rounded-xl border border-amber-300 bg-amber-50 px-2.5 py-2 text-[11px] font-bold text-amber-900">
@@ -356,6 +369,7 @@ export const PhysicalCardOrder: React.FC<{ token: string }> = ({ token }) => {
         <p className="flex justify-between"><span>{isAr ? `${count} كارت × ${money(info.price)}` : `${count} card(s) × ${money(info.price)}`}</span><span className="font-bold">{money(count * info.price)}</span></p>
         <p className="flex justify-between"><span>{isAr ? 'الشحن' : 'Shipping'}</span><span className="font-bold">{money(info.shipping_price)}</span></p>
         {fee > 0 && <p className="flex justify-between"><span>{isAr ? 'رسوم الدفع عند الاستلام' : 'Cash on delivery fee'}</span><span className="font-bold">{money(fee)}</span></p>}
+        {off.total > 0 && <p data-testid="promo-line" className="flex justify-between text-orange-800 font-bold"><span>{isAr ? `🏷️ كود الخصم (${promo?.code})` : `🏷️ Promo code (${promo?.code})`}</span><span>-{money(off.total)}</span></p>}
         {pointsEgp > 0 && (
           <p data-testid="points-line" className="flex justify-between text-amber-800 font-bold">
             <DiscountTag className="underline decoration-dotted" info={() => paymentDiscountInfo('points', [

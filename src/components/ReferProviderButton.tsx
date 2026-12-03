@@ -83,7 +83,7 @@ export const ReferProviderButton: React.FC = () => {
         {...fab.props()}
         aria-label={isAr ? 'رشّح مقدم خدمة' : 'Recommend a provider'}
         onClick={() => setOpen(true)}
-        className={`fixed bottom-[calc(7.5rem+env(safe-area-inset-bottom))] left-4 sm:left-6 z-40 w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-lg ring-2 ring-white flex items-center justify-center active:scale-95 transition-transform ${nudge ? 'animate-bounce' : ''}`}
+        className={`fixed bottom-[calc(7.5rem+env(safe-area-inset-bottom))] left-4 sm:left-6 z-[900] w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-lg ring-2 ring-white flex items-center justify-center active:scale-95 transition-transform ${nudge ? 'animate-bounce' : ''}`}
       >
         <BadgePercent className="w-5 h-5" />
       </button>
@@ -94,7 +94,7 @@ export const ReferProviderButton: React.FC = () => {
           style={fab.pos ? { left: fab.pos.left + 52, bottom: fab.pos.bottom + 4, top: 'auto', right: 'auto' } : undefined}
           onClick={() => setOpen(true)}
           dir={isAr ? 'rtl' : 'ltr'}
-          className="fixed bottom-[calc(7.8rem+env(safe-area-inset-bottom))] left-[4.25rem] sm:left-[5.25rem] z-40 max-w-[11rem] rounded-2xl rounded-bl-sm bg-orange-500 px-3 py-2 text-[11px] font-black leading-snug text-white shadow-lg animate-in fade-in slide-in-from-left-2 duration-300 cursor-pointer"
+          className="fixed bottom-[calc(7.8rem+env(safe-area-inset-bottom))] left-[4.25rem] sm:left-[5.25rem] z-[900] max-w-[11rem] rounded-2xl rounded-bl-sm bg-orange-500 px-3 py-2 text-[11px] font-black leading-snug text-white shadow-lg animate-in fade-in slide-in-from-left-2 duration-300 cursor-pointer"
         >
           {isAr ? 'رشّح مقدم خدمة عايز عليه خصم' : 'Recommend a provider you want a discount on'}
         </button>

@@ -14,6 +14,9 @@ export interface PlacedOrder {
   points_amount?: number;
   /** What is left to pay in REAL money. */
   amount_due?: number;
+  /** The discount code used and what it took off (already out of `total_amount`). */
+  promo_code?: string | null;
+  promo_discount?: number;
 }
 
 /** The two ways to pay online with Paymob: its bank-card form, or a mobile wallet (Vodafone Cash…). */
@@ -53,6 +56,8 @@ export interface NewOrder {
   usePoints?: boolean;
   /** Pay part of the bill from the wallet — only when the buyer pressed for it. */
   useWallet?: boolean;
+  /** The discount code the buyer applied; the server prices it and refuses the order if it does not fit. */
+  promoCode?: string;
   items: { slug: string; quantity: number }[];
 }
 
@@ -88,6 +93,7 @@ export async function placeOrder(order: NewOrder, token?: string): Promise<Place
       membership_number: order.membershipNumber || null,
       use_points: order.usePoints ?? false,
       use_wallet: order.useWallet ?? false,
+      promo_code: order.promoCode || undefined,
       items: order.items,
     },
     undefined,
@@ -207,6 +213,8 @@ export interface OrderDetail {
   points_used?: number;
   points_amount?: number;
   amount_due?: number;
+  promo_code?: string | null;
+  promo_discount?: number;
   /** The money went back to the wallet (the order was refused or cancelled after the sale). */
   wallet_refunded?: boolean;
   refunded_amount?: number;

@@ -35,6 +35,8 @@ describe('quiz addresses', () => {
     expect(parseQuizPath('mcq/history')).toMatchObject({ step: 'intro', sectionId: 'history' });
     expect(parseQuizPath('history')).toMatchObject({ step: 'history' });
     expect(parseQuizPath('badges')).toMatchObject({ step: 'badges' });
+    expect(parseQuizPath('leaderboard')).toMatchObject({ step: 'leaderboard' });
+    expect(parseQuizPath('friends')).toMatchObject({ step: 'friends' });
     expect(parseQuizPath('moods')).toMatchObject({ step: 'moods', moodScore: null });
     expect(parseQuizPath('moods/-40')).toMatchObject({ step: 'moods', moodScore: -40 });
     expect(parseQuizPath('moods/70')).toMatchObject({ step: 'moods', moodScore: 70 });

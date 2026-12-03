@@ -22,6 +22,8 @@ export interface CardStatus {
   /** `trial`, `trial_expired`, `active`, `expired`, `inactive`, `pending` or `none`. */
   state: string;
   is_trial: boolean;
+  /** False = the admin switched this card's back off: show the front only, never flip. Absent on an older backend. */
+  card_has_back?: boolean;
   /** True for a trial that ran out AND a paid card that lapsed: both get the red sign. */
   expired: boolean;
   valid: boolean;
@@ -36,6 +38,8 @@ export interface CardStatus {
   /** Pounds a referral takes off the FIRST subscription (0 = none). Draw `plans[].discounted_price`; never subtract here. */
   referral_discount?: number;
   can_pay_online: boolean;
+  /** Draw the promo code field on the pay screens. */
+  promo_enabled?: boolean;
   /** The ways of paying the admin shows (/admin/setting), in order. Draw exactly these. */
   payment_methods: PayMethod[];
   /** Which online buttons to draw: `card`, `wallet` or both. */
@@ -45,6 +49,9 @@ export interface CardStatus {
 
 export interface MemberStatus extends CardStatus {
   has_card: boolean;
+  /** The sign-in password: set already, and whether this account may have one (staff accounts may not). */
+  has_password?: boolean;
+  can_set_password?: boolean;
   /** `relative` rides on somebody else's card: cannot add relatives, may pay to become `primary`. Absent on an older backend. */
   member_type?: 'primary' | 'relative';
   is_relative?: boolean;
@@ -71,11 +78,11 @@ export const fetchMembership = (token: string) =>
  * Asks for the free trial card (a name; the phone is the one signed in with).
  * Throws `ApiError` (422) whose `reason` is `phone_taken` or `already_has_card`.
  */
-export const startTrial = (token: string, body: { name: string; gender?: 'male' | 'female' }) =>
+export const startTrial = (token: string, body: { name: string; gender?: 'male' | 'female'; password?: string }) =>
   apiPost<{ data: MemberStatus }>('/membership/trial', body, undefined, token).then((r) => r.data);
 
 /** Pays for the card. Paymob answers with a `checkout_url`; the other methods reach customer services (receipts are files). */
-export function subscribe(token: string, body: { method: PayMethod; plan?: string; paymobChannel?: OnlineChannel; email?: string; reference?: string; receipt?: File | null; usePoints?: boolean; useWallet?: boolean }) {
+export function subscribe(token: string, body: { method: PayMethod; plan?: string; paymobChannel?: OnlineChannel; email?: string; reference?: string; receipt?: File | null; usePoints?: boolean; useWallet?: boolean; promoCode?: string }) {
   const form = new FormData();
   form.append('method', body.method);
   if (body.plan) form.append('plan', body.plan);
@@ -84,9 +91,10 @@ export function subscribe(token: string, body: { method: PayMethod; plan?: strin
   if (body.reference) form.append('reference', body.reference);
   if (body.usePoints) form.append('use_points', '1');
   if (body.useWallet) form.append('use_wallet', '1');
+  if (body.promoCode) form.append('promo_code', body.promoCode);
   if (body.receipt) form.append('receipts[]', body.receipt);
 
-  return apiPost<{ data: { checkout_url: string | null; client_secret: string | null; public_key: string | null; status: MemberStatus } }>('/membership/subscribe', form, undefined, token).then((r) => r.data);
+  return apiPost<{ data: { checkout_url: string | null; client_secret: string | null; public_key: string | null; status: MemberStatus; paid?: boolean } }>('/membership/subscribe', form, undefined, token).then((r) => r.data);
 }
 
 /** What pressing «use my points» / «pay from my wallet» takes off a plan (the backend counts; nothing is written). */
@@ -102,10 +110,12 @@ export interface SubscriptionQuote {
   /** Pounds the member's points could take off this plan, even when the points toggle is off. */
   points_available: number;
   wallet_balance: number;
+  /** What the typed promo code does to this plan; `price` above is already after it. */
+  promo?: { ok: boolean; discount: number } | null;
 }
 
-export const quoteSubscription = (token: string, body: { plan?: string; usePoints?: boolean; useWallet?: boolean }) =>
-  apiPost<{ data: SubscriptionQuote }>('/membership/quote', { plan: body.plan, use_points: !!body.usePoints, use_wallet: !!body.useWallet }, undefined, token).then((r) => r.data);
+export const quoteSubscription = (token: string, body: { plan?: string; usePoints?: boolean; useWallet?: boolean; promoCode?: string }) =>
+  apiPost<{ data: SubscriptionQuote }>('/membership/quote', { plan: body.plan, use_points: !!body.usePoints, use_wallet: !!body.useWallet, promo_code: body.promoCode || undefined }, undefined, token).then((r) => r.data);
 
 /** "Please call me to add my relatives" — the trial member's only way to add any. */
 export const requestRelatives = (token: string) => apiPost<{ data: { requested: boolean; already_open: boolean } }>('/membership/relatives-request', {}, undefined, token).then((r) => r.data);

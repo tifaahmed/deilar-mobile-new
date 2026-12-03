@@ -10,6 +10,7 @@ import { requestOtp, verifyOtp } from '../api/auth';
 import { getSession, updateSession } from '../utils/session';
 import { reportClientError } from '../utils/reportError';
 import { usePopupHash } from '../utils/popupHash';
+import { PASSWORD_MAX, PASSWORD_MIN, PasswordInput, passwordRuleText } from './PasswordInput';
 
 interface TrialCardFormProps {
   token: string;
@@ -31,11 +32,20 @@ export const TrialCardForm: React.FC<TrialCardFormProps> = ({ token: signedInTok
   const { isAr } = useLanguage();
   // The length of the trial is the backend's number (admin setting); ask for it, never assume it.
   const [trialDays, setTrialDays] = useState<number | null>(getTrialDays());
+  // The registration asks for a sign-in password unless the account already has one (or may not have one).
+  const [needsPassword, setNeedsPassword] = useState(true);
+  const [password, setPassword] = useState('');
+  // The number the sign-in code proved, shown in the form. Changing it means proving the new one with its own code.
+  const [token, setToken] = useState(signedInToken);
   useEffect(() => {
     let live = true;
-    fetchMembership(signedInToken).then((m) => live && m.trial_days && setTrialDays(m.trial_days), () => undefined);
+    fetchMembership(token).then((m) => {
+      if (!live) return;
+      if (m.trial_days) setTrialDays(m.trial_days);
+      setNeedsPassword(!m.has_password && m.can_set_password !== false);
+    }, () => undefined);
     return () => { live = false; };
-  }, [signedInToken]);
+  }, [token]);
   const period = trialPhrase(trialDays, isAr);
   // One name on the card, typed as two boxes: the first name, then the rest (family name).
   const [firstName, setFirstName] = useState(() => defaultName.trim().split(/\s+/)[0] ?? '');
@@ -44,8 +54,6 @@ export const TrialCardForm: React.FC<TrialCardFormProps> = ({ token: signedInTok
   const [gender, setGender] = useState<'male' | 'female' | null>(null);
   /** The card number of the member who brought this one (optional): from an invitation link, or typed. */
   const [referrer, setReferrer] = useState(() => pendingReferralCode() ?? '');
-  // The number the sign-in code proved, shown in the form. Changing it means proving the new one with its own code.
-  const [token, setToken] = useState(signedInToken);
   const [confirmedPhone, setConfirmedPhone] = useState(getSession().phone ?? '');
   const [phone, setPhone] = useState(getSession().phone ?? '');
   const [codeSentTo, setCodeSentTo] = useState<{ length: number; masked: string } | null>(null);
@@ -64,8 +72,9 @@ export const TrialCardForm: React.FC<TrialCardFormProps> = ({ token: signedInTok
     lastName: lastName.trim().length < 2,
     phone: !PHONE_RE.test(phone),
     gender: !gender,
+    password: needsPassword && password.length < PASSWORD_MIN,
   };
-  const labels = { firstName: isAr ? 'الاسم الأول' : 'first name', lastName: isAr ? 'الاسم الثاني' : 'second name', phone: isAr ? 'رقم الهاتف' : 'phone number', gender: isAr ? 'النوع' : 'gender' };
+  const labels = { firstName: isAr ? 'الاسم الأول' : 'first name', lastName: isAr ? 'الاسم الثاني' : 'second name', phone: isAr ? 'رقم الهاتف' : 'phone number', gender: isAr ? 'النوع' : 'gender', password: isAr ? `كلمة السر (من ${PASSWORD_MIN} لـ ${PASSWORD_MAX})` : `password (${PASSWORD_MIN} to ${PASSWORD_MAX} characters)` };
   const missing = (Object.keys(bad) as (keyof typeof bad)[]).filter((k) => bad[k]);
   const show = (k: keyof typeof bad) => tried && bad[k];
 
@@ -147,12 +156,15 @@ export const TrialCardForm: React.FC<TrialCardFormProps> = ({ token: signedInTok
           clearReferralCode();
         }
       }
-      const status = await startTrial(token, { name, gender: gender ?? undefined });
+      const status = await startTrial(token, { name, gender: gender ?? undefined, password: needsPassword ? password : undefined });
       onCreated(status.membership_number ?? '', name);
     } catch (err) {
       const reason = err instanceof ApiError ? err.reason : undefined;
+      const passwordRefused = err instanceof ApiError && !!(err.body?.errors as Record<string, unknown> | undefined)?.password;
       setError(
-        reason === 'phone_taken'
+        passwordRefused
+          ? passwordRuleText(isAr)
+          : reason === 'phone_taken'
             ? isAr ? 'الرقم ده معاه كارت بالفعل. كلّم خدمة العملاء.' : 'This phone number already has a card. Please contact customer service.'
             : reason === 'already_has_card'
               ? isAr ? 'معاك كارت بالفعل.' : 'You already have a card.'
@@ -224,6 +236,15 @@ export const TrialCardForm: React.FC<TrialCardFormProps> = ({ token: signedInTok
           </button>
         ))}
       </div>
+
+      {needsPassword && (
+        <div className="space-y-1">
+          <span className="text-[11px] font-bold text-slate-700">{isAr ? 'كلمة السر' : 'Password'} {star}</span>
+          <PasswordInput value={password} onChange={(v) => { setPassword(v); setError(null); }} autoComplete="new-password" invalid={show('password')} testId="trial-password"
+            placeholder={isAr ? `من ${PASSWORD_MIN} لـ ${PASSWORD_MAX} حرف أو رقم` : `${PASSWORD_MIN} to ${PASSWORD_MAX} characters`} className={`${field} ${show('password') ? red : ''}`} />
+          <span className="block text-[10px] text-slate-500">{isAr ? 'هتدخل بيها بعد كده برقم موبايلك أو رقم العضوية.' : 'You will sign in with it using your phone or card number.'}</span>
+        </div>
+      )}
 
       <label className="block space-y-1">
         <span className="text-[11px] font-bold text-slate-600">{isAr ? 'رقم عضوية اللي دعاك (لو فيه)' : 'Card number of the person who invited you (optional)'}</span>

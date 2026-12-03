@@ -59,6 +59,10 @@ export interface FamilyCirclePerson {
   /** The card's state as the backend decides it (`trial`, `active`, `expired`, …); a relative on a trial card is `trial` until the trial ends. */
   state?: string;
   is_trial?: boolean;
+  /** `free` = staff made this relative free: tagged so, and never asked to pay. */
+  fee_type?: 'free' | 'paid' | null;
+  /** False = this person's card has no back. */
+  card_has_back?: boolean;
   /** The day this card ends (a trial relative carries the primary's date). */
   expires_on?: string | null;
   /** The card owner may complete / remove this person (never themselves). */

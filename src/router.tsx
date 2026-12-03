@@ -25,7 +25,7 @@ import type { NavTab } from './components/BottomNav';
  *   /facilities/:slug      one facility
  *   /stores/:slug          one store
  *   /quiz                  the quiz game: /quiz (game types and the sections), /quiz/mcq/<section> (a section: start screen and play),
- *                          /quiz/history, /quiz/badges, /quiz/moods and /quiz/moods/<score> (the points screens)
+ *                          /quiz/history, /quiz/badges, /quiz/leaderboard, /quiz/friends, /quiz/moods and /quiz/moods/<score> (the points screens)
  */
 /** List orders the backend knows: biggest discount, most visited, newest (nearest is the default, null). */
 export type SortKey = 'discount' | 'visits' | 'newest';
