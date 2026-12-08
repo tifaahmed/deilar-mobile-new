@@ -398,9 +398,9 @@ html.dark, .dark {
   to { scale: 1; opacity: 1; }
 }
 
-/* Every pressable thing is a 3D key, like the games (`utils/tapFeedback.ts`). At rest a button with a face stands on a dark slab;
+/* In the GAMES only (`html[data-game]`, set by App), every pressable thing is a 3D key (`utils/tapFeedback.ts`). At rest a button with a face stands on a dark slab;
    pressed (`data-pressed`) it goes down into it. `--tw-ring-shadow` keeps a «selected» ring. `data-flat` opts out of the slab. */
-:where(button, a[href], [role="button"], .cursor-pointer):where([class*="rounded"]):where([class^="bg-"], [class*=" bg-"]):not(:disabled, [data-no-click], [data-flat], .bg-transparent, .inset-0) {
+html[data-game] :where(button, a[href], [role="button"], .cursor-pointer):where([class*="rounded"]):where([class^="bg-"], [class*=" bg-"]):not(:disabled, [data-no-click], [data-flat], .bg-transparent, .inset-0) {
   box-shadow: var(--tw-ring-shadow, 0 0 #0000), 0 5px 0 rgb(0 0 0 / 0.28);
   transition: transform 190ms ease-out, box-shadow 190ms ease-out, background-color 150ms;
 }
@@ -443,6 +443,6 @@ html.dark, .dark {
 }
 
 /* The stores page packs its filter rows tightly: its keys stand on a lower slab. */
-.compact-rows :where(button):where([class*="rounded"]):where([class^="bg-"], [class*=" bg-"]):not(:disabled, [data-flat], [data-pressed]) {
+html[data-game] .compact-rows :where(button):where([class*="rounded"]):where([class^="bg-"], [class*=" bg-"]):not(:disabled, [data-flat], [data-pressed]) {
   box-shadow: var(--tw-ring-shadow, 0 0 #0000), 0 3px 0 rgb(0 0 0 / 0.22);
 }

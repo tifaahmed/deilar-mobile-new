@@ -1,5 +1,5 @@
 /**
- * One rule for the whole app, «like the games»: everything pressable is a 3D key. It sinks the moment the finger lands (with the
+ * One rule for the GAMES only (since 2026-12-06, owner; everywhere else a tap is a plain tap with no sound): everything pressable is a 3D key. It sinks the moment the finger lands (with the
  * click), comes back up, and only THEN does what it does, so the press is watched. Same timing as `ui/Key3D`.
  * Installed once in `main.tsx`; a new button needs nothing. The look (raised slab, sunk state) is in `index.css`.
  *  - `data-no-click`: the element gives its own feedback (Key3D, quiz answers). `data-no-delay`: sink and click, act at once.
@@ -25,8 +25,11 @@ const DRAG_PX = 6;
 /** A label passes its tap on to its input: that is one tap, one click. */
 const SAME_TAP_MS = 60;
 
+/** The 3D press and the click sound belong to the games only (owner 2026-12-06): `App` sets `data-game` on <html> while a game page is open. */
+export const inGames = (): boolean => document.documentElement.hasAttribute('data-game');
+
 export function pressTarget(from: EventTarget | null): HTMLElement | null {
-  if (!(from instanceof Element) || from.closest('[data-no-click]')) return null;
+  if (!inGames() || !(from instanceof Element) || from.closest('[data-no-click]')) return null;
   const el = from.closest<HTMLElement>(PRESSABLE);
   if (!el || el.matches(':disabled, [aria-disabled="true"]')) return null;
   return el;

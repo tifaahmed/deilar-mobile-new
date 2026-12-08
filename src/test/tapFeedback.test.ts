@@ -8,8 +8,8 @@ import { KEY_DOWN_MS, KEY_UP_MS } from '../components/ui/Key3D';
 
 describe('every tap is a 3D key', () => {
   let remove: () => void;
-  beforeEach(() => { vi.useFakeTimers(); vi.clearAllMocks(); remove = installTapFeedback({ trustedOnly: false }); });
-  afterEach(() => { remove(); vi.useRealTimers(); document.body.innerHTML = ''; });
+  beforeEach(() => { vi.useFakeTimers(); vi.clearAllMocks(); document.documentElement.setAttribute('data-game', ''); remove = installTapFeedback({ trustedOnly: false }); });
+  afterEach(() => { document.documentElement.removeAttribute('data-game'); remove(); vi.useRealTimers(); document.body.innerHTML = ''; });
 
   const make = (html: string, selector: string) => {
     document.body.innerHTML = html;
@@ -33,6 +33,15 @@ describe('every tap is a 3D key', () => {
     vi.advanceTimersByTime(KEY_UP_MS);
     expect(acted).toHaveBeenCalledTimes(1);
     expect(click.playClick).toHaveBeenCalledTimes(1);
+  });
+
+  it('does nothing outside the games: no press, no click sound, acts at once', () => {
+    document.documentElement.removeAttribute('data-game');
+    const { el, acted } = make('<button>x</button>', 'button');
+    finger(el);
+    expect(click.playClick).not.toHaveBeenCalled();
+    expect(el.hasAttribute('data-pressed')).toBe(false);
+    expect(acted).toHaveBeenCalledTimes(1);
   });
 
   it('still submits a form after the delay', () => {

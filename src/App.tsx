@@ -101,6 +101,11 @@ export default function App() {
   // Every screen the member opens is filed with the backend's visitors (see utils/trackVisit.ts).
   const routeKey = `${route.tab}|${route.product}|${route.facility}|${route.store}|${route.orders?.code}|${route.checkout}|${route.section}|${route.quiz}${route.quizPath ?? ''}`;
   const selectedTypeId = route.typeId;
+  // The 3D press and the click sound exist only inside the games (`utils/tapFeedback.ts`, `index.css`).
+  useEffect(() => {
+    document.documentElement.toggleAttribute('data-game', !!route.quiz);
+    return () => document.documentElement.removeAttribute('data-game');
+  }, [route.quiz]);
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number; name: string }>(() => {
     // A saved location (from an earlier GPS fix) beats the Cairo default.
     const saved = getSavedGps() ?? getArea()?.point;

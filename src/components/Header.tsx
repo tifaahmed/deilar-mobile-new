@@ -1,7 +1,6 @@
 import React, { lazy, Suspense } from 'react';
 import { MapPin, PackageSearch, ShoppingCart } from 'lucide-react';
 import { placeName } from '../utils/geo';
-import { isAwaitingDelivery, useStoredOrders } from '../utils/orders';
 import { Link } from '../router';
 import { useArea } from '../utils/area';
 import { useSession } from '../utils/session';
@@ -29,7 +28,6 @@ export const Header: React.FC<HeaderProps> = ({
   // The header names the person (first name only); the marker beside it opens the location popup.
   const session = useSession();
   const firstName = (session.name ?? '').trim().split(/\s+/)[0];
-  const ordersCount = useStoredOrders().filter(isAwaitingDelivery).length;
 
   const [showCityPopup, setShowCityPopup] = React.useState(false);
   // One thing only, with or without a saved area: the popup that changes the governorate and the city. Never a dropdown.
@@ -131,9 +129,6 @@ export const Header: React.FC<HeaderProps> = ({
             aria-label={isAr ? 'طلباتي' : 'My orders'}
           >
             <PackageSearch className="w-4 h-4 text-slate-700" />
-            {ordersCount > 0 && (
-              <span className="absolute -top-1 -right-1 min-w-4 h-4 px-1 bg-amber-400 text-slate-900 text-[10px] font-bold rounded-full flex items-center justify-center">{ordersCount}</span>
-            )}
           </Link>
 
           {onOpenCart && (
