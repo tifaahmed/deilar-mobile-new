@@ -17,6 +17,7 @@ const PRIVACY: Record<'ar' | 'en', { title: string; sections: Section[] }> = {
         'الطلبات والمدفوعات (المبلغ وطريقة الدفع وإيصالات التحويل). لا نخزّن أرقام بطاقات البنك؛ تتم معالجتها لدى بوابة الدفع.',
         'الموقع التقريبي لجهازك إذا سمحت به، لعرض أقرب المنشآت. وبيانات استخدام التطبيق (الشاشات المفتوحة ونوع الجهاز) وتقارير الأخطاء لتحسين الخدمة.',
         'إجابات لعبة الأسئلة والنقاط المرتبطة بحسابك.',
+        'جهات الاتصال: فقط إذا ضغطت «هات صحابي من الموبايل» ووافقت، نقرأ أرقام الهواتف دون الأسماء ولا غيرها، ونحوّلها على جهازك إلى بصمة مشفّرة (SHA-256) قبل إرسالها لنعرف مَن يلعب من أصدقائك. لا نخزّن الأرقام ولا قائمة جهات الاتصال، وتستمر الخدمة إن رفضت.',
       ] },
       { h: 'كيف نستخدمها', p: [
         'لإصدار كارت ديلار وتفعيله، وإثبات الخصم لدى المنشآت الشريكة، وتوصيل الطلبات، وتأكيد المدفوعات، والتواصل معك بخصوص حسابك، ومنع الاحتيال (مثل تجربة مجانية واحدة لكل رقم هاتف).',
@@ -48,6 +49,7 @@ const PRIVACY: Record<'ar' | 'en', { title: string; sections: Section[] }> = {
         'Orders and payments (amount, method, transfer receipts). We do not store bank card numbers; they are handled by the payment gateway.',
         'Your approximate location if you allow it, to show the nearest facilities. App usage data (screens opened, device type) and error reports to improve the service.',
         'Quiz answers and the loyalty points tied to your account.',
+        'Contacts: only if you tap “Find friends in my contacts” and allow it, we read phone numbers only (no names or other fields) and turn each into an encrypted SHA-256 hash on your device before sending, to find which friends play. We do not store the numbers or your contact list, and the app keeps working if you say no.',
       ] },
       { h: 'How we use it', p: [
         'To issue and activate your Deilar card, prove your discount at partner facilities, deliver orders, confirm payments, contact you about your account and prevent fraud (for example one free trial per phone number).',

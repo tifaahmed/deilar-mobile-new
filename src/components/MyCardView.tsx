@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { WheelDatePicker } from './WheelDatePicker';
 import { 
   RotateCw, 
   QrCode, 
@@ -41,7 +42,6 @@ export const MyCardView: React.FC<MyCardViewProps> = ({
   // New member form state
   const [newMemberName, setNewMemberName] = useState('');
   const [newMemberRelation, setNewMemberRelation] = useState('ابن');
-  const [newMemberNationalId, setNewMemberNationalId] = useState('');
   const [newMemberDob, setNewMemberDob] = useState('2022-01-01');
 
   const currentBeneficiary = beneficiaries.find((b) => b.id === selectedBeneficiaryId) || beneficiaries[0];
@@ -63,7 +63,7 @@ export const MyCardView: React.FC<MyCardViewProps> = ({
     onAddBeneficiary({
       name: newMemberName,
       relation: newMemberRelation,
-      nationalId: newMemberNationalId || '32201010109988',
+      nationalId: '',
       dob: newMemberDob,
       cardNumber: `MEM-${1000 + beneficiaries.length}`,
     });
@@ -275,23 +275,14 @@ export const MyCardView: React.FC<MyCardViewProps> = ({
                 </select>
               </div>
 
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">الرقم القومي:</label>
-                <input
-                  type="text"
-                  placeholder="14 رقم"
-                  value={newMemberNationalId}
-                  onChange={(e) => setNewMemberNationalId(e.target.value)}
-                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:outline-none focus:border-rose-600 font-mono"
-                />
-              </div>
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">تاريخ الميلاد:</label>
-                <input
-                  type="date"
+                <WheelDatePicker
+                  testId="card-dob"
+                  defaultYear={2015}
                   value={newMemberDob}
-                  onChange={(e) => setNewMemberDob(e.target.value)}
+                  onChange={setNewMemberDob}
                   className="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:outline-none focus:border-rose-600"
                 />
               </div>

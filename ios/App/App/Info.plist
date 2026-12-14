@@ -59,7 +59,7 @@
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>نستخدم موقعك لعرض أقرب المنشآت الطبية والمتاجر إليك. We use your location to show the nearest facilities and stores.</string>
 	<key>NSContactsUsageDescription</key>
-	<string>عشان تشوف ترتيبك وسط صحابك اللي بيلعبوا. بنبعت الأرقام بس. To rank you among your friends who play; only phone numbers are sent.</string>
+	<string>بنقرا أرقام التليفونات بس من جهات الاتصال (من غير الأسامي) لما تدوس «هات صحابي»، عشان نعرف مين من صحابك بيلعب ونرتّبك وسطهم. الأرقام بتتحوّل لبصمة مشفّرة على موبايلك قبل ما تتبعت، ومش بنحفظ قايمة جهات الاتصال. We read only phone numbers (no names) from your contacts when you tap “Find friends”, to see which friends play and rank you among them. Numbers are hashed on your device before sending and we do not store your contacts.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>لتصوير إيصال التحويل لو حبيت تبعته. The camera is used only if you choose to photograph a payment receipt.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

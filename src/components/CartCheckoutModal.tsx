@@ -20,7 +20,8 @@ import {
   ShoppingBag,
   Download,
   CreditCard,
-  RefreshCw
+  RefreshCw,
+  ChevronDown
 } from 'lucide-react';
 import { Product, CartItem } from '../types';
 import { ApiError } from '../api/http';
@@ -87,6 +88,7 @@ export const CartCheckoutModal: React.FC<CartCheckoutModalProps> = ({
   const [usePoints, setUsePoints] = useState(false);
   const [useWallet, setUseWallet] = useState(false);
   const [promo, setPromo] = useState<AppliedPromo | null>(null);
+  const [promoDetailsOpen, setPromoDetailsOpen] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState<'wallet' | 'cod' | 'online'>('online');
   // With `online`: Paymob's bank-card form or its mobile-wallet page.
   const [onlineChannel, setOnlineChannel] = useState<OnlineChannel>('card');
@@ -111,6 +113,12 @@ export const CartCheckoutModal: React.FC<CartCheckoutModalProps> = ({
   // else the first, opens the form filled in; picking another type fills it from that address. All of it stays editable.
   const saved = useApi(isOpen && session.token ? `saved-addresses:${session.token}` : null, () => fetchAddresses(session.token!));
   const [prefilled, setPrefilled] = useState(false);
+  const [selectedAddressId, setSelectedAddressId] = useState<number | 'new' | null>(null);
+  const [addressDetailsOpen, setAddressDetailsOpen] = useState(false);
+
+  const addressComplete = (a: MemberAddress) => !!a.governorate_name?.trim() && !!a.city_name?.trim() && !!a.street?.trim() && !!a.type;
+  const completeSaved = (saved.data ?? []).filter(addressComplete);
+  const hasSavedChoices = completeSaved.length > 0;
 
   const fillFrom = (address: MemberAddress) => {
     setAddressType(address.type);
@@ -125,15 +133,23 @@ export const CartCheckoutModal: React.FC<CartCheckoutModalProps> = ({
 
   useEffect(() => {
     const list = saved.data;
-    if (!list || list.length === 0 || prefilled) return;
+    if (!list || prefilled) return;
+    const complete = list.filter(addressComplete);
     setPrefilled(true);
-    fillFrom(list.find((a) => a.type === 'home') ?? list[0]);
+    if (complete.length === 0) return;
+    const pick = complete.find((a) => a.type === 'home') ?? complete[0];
+    setSelectedAddressId(pick.id);
+    fillFrom(pick);
+    setAddressDetailsOpen(false);
   }, [saved.data, prefilled]);
 
   const chooseAddressType = (value: 'home' | 'work' | 'other') => {
     setAddressType(value);
-    const match = saved.data?.find((a) => a.type === value);
-    if (match) fillFrom(match);
+    const match = (saved.data ?? []).find((a) => a.type === value);
+    if (match) {
+      if (addressComplete(match)) setSelectedAddressId(match.id);
+      fillFrom(match);
+    }
   };
 
   const governorates = useApi(isOpen ? 'all-governorates-checkout' : null, (signal) => fetchLocations(signal));
@@ -243,9 +259,16 @@ export const CartCheckoutModal: React.FC<CartCheckoutModalProps> = ({
   const [pdfBusy, setPdfBusy] = useState(false);
 
   // The same field in the basket and above the «place the order» button.
+  const promoCheck = promo?.check?.ok ? promo.check : null;
+  const promoTypeText = (t: string | null | undefined) => {
+    if (t === 'percent') return isAr ? 'نسبة مئوية' : 'Percentage';
+    if (t === 'fixed') return isAr ? 'مبلغ ثابت' : 'Fixed amount';
+    if (t === 'free_shipping') return isAr ? 'شحن مجاني' : 'Free shipping';
+    return t ?? (isAr ? 'خصم' : 'Discount');
+  };
   const promoField = !placed && shop.data?.promo_enabled && cart.length > 0 && (
     <>
-      <PromoCodeField context="products" token={session.token} value={promo} onChange={setPromo}
+      <PromoCodeField context="products" token={session.token} value={promo} onChange={(v) => { setPromo(v); setPromoDetailsOpen(false); }}
         purchase={{
           items: cart.map((item) => ({ slug: item.product.slug, quantity: item.quantity })),
           customer_governorate: customerGovernorate.trim() || undefined,
@@ -255,9 +278,28 @@ export const CartCheckoutModal: React.FC<CartCheckoutModalProps> = ({
           use_wallet: useWallet && walletUsable > 0,
         }} />
       {off.total > 0 && (
-        <p data-testid="promo-line" className="flex justify-between text-[11px] font-bold text-orange-800">
-          <span>{isAr ? `🏷️ كود الخصم (${promo?.code})` : `🏷️ Promo code (${promo?.code})`}</span><span>-{off.total} {isAr ? 'ج.م' : 'EGP'}</span>
-        </p>
+        <div data-testid="promo-line" className="rounded-xl border border-orange-200 bg-orange-50/60 text-[11px] font-bold text-orange-800 overflow-hidden">
+          <button type="button" onClick={() => setPromoDetailsOpen((v) => !v)} className="w-full flex items-center justify-between gap-2 px-2.5 py-2 cursor-pointer" aria-expanded={promoDetailsOpen}>
+            <span>{isAr ? `🏷️ كود الخصم (${promo?.code})` : `🏷️ Promo code (${promo?.code})`}</span>
+            <span className="flex items-center gap-1.5 shrink-0">
+              <span>-{off.total} {isAr ? 'ج.م' : 'EGP'}</span>
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform ${promoDetailsOpen ? 'rotate-180' : ''}`} />
+            </span>
+          </button>
+          {promoDetailsOpen && (
+            <div data-testid="promo-details" className="px-2.5 pb-2.5 pt-1 border-t border-orange-200 space-y-1 bg-white/60">
+              <p className="text-[10px] font-black text-orange-900 mb-1">{isAr ? 'تفاصيل الخصم' : 'Discount details'}</p>
+              <div className="flex justify-between gap-2"><span className="text-slate-500">{isAr ? 'الكود' : 'Code'}</span><span dir="ltr" className="font-mono text-slate-800">{promo?.code ?? ''}</span></div>
+              {promoCheck?.title && <div className="flex justify-between gap-2"><span className="text-slate-500">{isAr ? 'اسم العرض' : 'Offer'}</span><span className="text-slate-800">{promoCheck.title}</span></div>}
+              <div className="flex justify-between gap-2"><span className="text-slate-500">{isAr ? 'نوع الخصم' : 'Discount type'}</span><span className="text-slate-800">{promoTypeText(promoCheck?.discount_type)}</span></div>
+              {promoCheck?.min_amount != null && Number(promoCheck.min_amount) > 0 && <div className="flex justify-between gap-2"><span className="text-slate-500">{isAr ? 'أقل قيمة للطلب' : 'Minimum order'}</span><span className="text-slate-800">{promoCheck.min_amount} {isAr ? 'ج.م' : 'EGP'}</span></div>}
+              {promoCheck?.max_discount != null && Number(promoCheck.max_discount) > 0 && <div className="flex justify-between gap-2"><span className="text-slate-500">{isAr ? 'أقصى حد للخصم' : 'Max discount limit'}</span><span className="text-slate-800">{promoCheck.max_discount} {isAr ? 'ج.م' : 'EGP'}</span></div>}
+              <div className="flex justify-between gap-2"><span className="text-slate-500">{isAr ? 'خصم المنتجات' : 'Products discount'}</span><span className="text-emerald-700">-{off.goods} {isAr ? 'ج.م' : 'EGP'}</span></div>
+              <div className="flex justify-between gap-2"><span className="text-slate-500">{isAr ? 'خصم الشحن' : 'Shipping discount'}</span><span className="text-emerald-700">-{off.shipping} {isAr ? 'ج.م' : 'EGP'}</span></div>
+              <div className="flex justify-between gap-2"><span className="text-slate-500">{isAr ? 'إجمالي الخصم' : 'Total discount'}</span><span className="text-emerald-700">-{off.total} {isAr ? 'ج.م' : 'EGP'}</span></div>
+            </div>
+          )}
+        </div>
       )}
     </>
   );
@@ -271,6 +313,8 @@ export const CartCheckoutModal: React.FC<CartCheckoutModalProps> = ({
         customer: { name: customerName, phone: customerPhone, address: customerAddress },
         items: cart.map((item) => ({ name: item.product.name, quantity: item.quantity, unit: item.product.price, total: item.product.price * item.quantity })),
         saved: totalCartSavings,
+        promoCode: placed?.promo_code ?? promo?.code ?? null,
+        promoDiscount: promoShown,
         delivery: placed ? placed.delivery_price : shippingFee,
         total: placed ? placed.total_amount : Math.max(0, totalCartPrice + shippingFee + codFee - promoShown),
         wallet: walletShown,
@@ -671,6 +715,8 @@ export const CartCheckoutModal: React.FC<CartCheckoutModalProps> = ({
                 <span>{isAr ? '← رجوع لتعديل المنتجات' : '← Back to edit products'}</span>
               </button>
 
+              {promoField}
+
               {/* Amount to transfer banner */}
               <div className="p-3 bg-rose-50 border border-rose-200/90 rounded-2xl flex items-center justify-between">
                 <div>
@@ -857,6 +903,8 @@ export const CartCheckoutModal: React.FC<CartCheckoutModalProps> = ({
                   const label = 'text-[11px] font-bold text-slate-700 block mb-1';
                   const star = <span className="text-rose-500">*</span>;
                   const kinds: ['home' | 'work' | 'other', string][] = [['home', (isAr ? 'المنزل' : 'Home')], ['work', (isAr ? 'العمل' : 'Work')], ['other', (isAr ? 'آخر' : 'Other')]];
+                  const selectedSaved = completeSaved.find((a) => a.id === selectedAddressId) ?? null;
+                  const showAddressFields = !hasSavedChoices || selectedAddressId === 'new' || addressDetailsOpen || !selectedSaved;
                   return (
                     <div className="space-y-2.5">
                       <div>
@@ -869,70 +917,107 @@ export const CartCheckoutModal: React.FC<CartCheckoutModalProps> = ({
                         <input type="tel" required inputMode="tel" dir="ltr" autoComplete="tel" value={customerPhone} onChange={(e) => setCustomerPhone(e.target.value)} placeholder="01X XXXX XXXX" className={`${input} font-mono text-right`} />
                       </div>
 
-
-                      <div>
-                        <span className={label}>{isAr ? 'نوع العنوان' : 'Address type'}</span>
-                        <div className="flex flex-wrap gap-2">
-                          {kinds.map(([value, text]) => (
-                            <label key={value} className={`flex cursor-pointer items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-bold transition-colors ${addressType === value ? 'border-[#941946] bg-rose-50 text-[#941946]' : 'border-slate-200 text-slate-500 hover:border-[#941946]/40'}`}>
-                              <input type="radio" name="address_type" value={value} checked={addressType === value} onChange={() => chooseAddressType(value)} className="accent-[#941946]" />
-                              {text}
-                            </label>
-                          ))}
+                      {hasSavedChoices && (
+                        <div className="space-y-2">
+                          <span className={label}>{isAr ? 'اختار عنوان محفوظ' : 'Choose a saved address'}</span>
+                          {completeSaved.map((a) => {
+                            const selected = selectedAddressId === a.id;
+                            const kind = kinds.find(([v]) => v === a.type)?.[1] ?? a.type;
+                            const summary = [a.street, a.city_name, a.governorate_name].filter(Boolean).join('، ');
+                            return (
+                              <div key={a.id} className={`rounded-xl border overflow-hidden ${selected ? 'border-[#941946] bg-rose-50/40' : 'border-slate-200 bg-white'}`}>
+                                <button type="button" onClick={() => { setSelectedAddressId(a.id); fillFrom(a); setAddressDetailsOpen(false); }} className="w-full text-start p-2.5 flex items-start justify-between gap-2 cursor-pointer">
+                                  <div className="min-w-0">
+                                    <div className="flex items-center gap-2 flex-wrap">
+                                      <span className={`text-[10px] font-black px-2 py-0.5 rounded-full ${selected ? 'bg-[#941946] text-white' : 'bg-slate-100 text-slate-600'}`}>{kind}</span>
+                                      {selected && <span className="text-[10px] font-bold text-emerald-700">{isAr ? 'مختار' : 'Selected'}</span>}
+                                    </div>
+                                    <p className="text-[11px] text-slate-700 mt-1 truncate">{summary}</p>
+                                  </div>
+                                  <ChevronDown className={`w-4 h-4 text-slate-400 shrink-0 transition-transform ${selected && addressDetailsOpen ? 'rotate-180' : ''}`} />
+                                </button>
+                                {selected && (
+                                  <div className="px-2.5 pb-2.5 border-t border-rose-100 pt-2">
+                                    <button type="button" onClick={() => setAddressDetailsOpen((v) => !v)} className="text-[10px] font-bold text-[#941946] underline cursor-pointer">
+                                      {addressDetailsOpen ? (isAr ? 'إخفاء التفاصيل' : 'Hide details') : (isAr ? 'عرض / تعديل التفاصيل' : 'View / edit details')}
+                                    </button>
+                                    {!addressDetailsOpen && <p className="text-[10px] text-slate-500 mt-1">{isAr ? 'العنوان ده جاهز للتوصيل. دوس "عرض / تعديل التفاصيل" لو حابب تغيره.' : 'This address is ready for delivery. Click "View / edit details" to change it.'}</p>}
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          })}
+                          <button type="button" onClick={() => { setSelectedAddressId('new'); setAddressDetailsOpen(true); setAddressType('home'); setCustomerGovernorate(getArea()?.governorate.name ?? ''); setCustomerCity(getArea()?.city?.name ?? ''); setCustomerStreet(''); setBuildingNumber(''); setFloorNumber(''); setApartmentNumber(''); setSpecialMark(''); }} className={`w-full text-start p-2.5 rounded-xl border text-xs font-bold cursor-pointer ${selectedAddressId === 'new' ? 'border-[#941946] bg-rose-50/40 text-[#941946]' : 'border-dashed border-slate-300 text-slate-600 bg-white hover:border-[#941946]/40'}`}>
+                            + {isAr ? 'عنوان جديد' : 'New address'}
+                          </button>
                         </div>
-                      </div>
+                      )}
 
-                      <div className="grid grid-cols-2 gap-2">
-                        <div>
-                          <label className={label}>{isAr ? 'المحافظة' : 'Governorate'} {star}</label>
-                          <select required value={customerGovernorate} onChange={(e) => setCustomerGovernorate(e.target.value)} className={input}>
-                            <option value="">{isAr ? 'مثال: القاهرة' : 'e.g. Cairo'}</option>
-                            {(governorates.data ?? []).map((g) => (
-                              <option key={g.id} value={g.name}>{g.name}</option>
-                            ))}
-                          </select>
-                        </div>
-                        <div>
-                          <label className={label}>{isAr ? 'المدينة' : 'City'} {star}</label>
-                          <input type="text" required autoComplete="address-level2" value={customerCity} onChange={(e) => setCustomerCity(e.target.value)} placeholder={isAr ? 'مثال: مدينة نصر' : 'e.g. Nasr City'} className={input} />
-                        </div>
-                      </div>
+                      {showAddressFields && (
+                        <>
+                          <div>
+                            <span className={label}>{isAr ? 'نوع العنوان' : 'Address type'}</span>
+                            <div className="flex flex-wrap gap-2">
+                              {kinds.map(([value, text]) => (
+                                <label key={value} className={`flex cursor-pointer items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-bold transition-colors ${addressType === value ? 'border-[#941946] bg-rose-50 text-[#941946]' : 'border-slate-200 text-slate-500 hover:border-[#941946]/40'}`}>
+                                  <input type="radio" name="address_type" value={value} checked={addressType === value} onChange={() => chooseAddressType(value)} className="accent-[#941946]" />
+                                  {text}
+                                </label>
+                              ))}
+                            </div>
+                          </div>
 
-                      <div>
-                        <label className={label}>{isAr ? 'الشارع' : 'Street'} {star}</label>
-                        <input type="text" required autoComplete="street-address" value={customerStreet} onChange={(e) => setCustomerStreet(e.target.value)} placeholder={isAr ? 'اسم الشارع' : 'Street name'} className={input} />
-                      </div>
+                          <div className="grid grid-cols-2 gap-2">
+                            <div>
+                              <label className={label}>{isAr ? 'المحافظة' : 'Governorate'} {star}</label>
+                              <select required value={customerGovernorate} onChange={(e) => setCustomerGovernorate(e.target.value)} className={input}>
+                                <option value="">{isAr ? 'مثال: القاهرة' : 'e.g. Cairo'}</option>
+                                {(governorates.data ?? []).map((g) => (
+                                  <option key={g.id} value={g.name}>{g.name}</option>
+                                ))}
+                              </select>
+                            </div>
+                            <div>
+                              <label className={label}>{isAr ? 'المدينة' : 'City'} {star}</label>
+                              <input type="text" required autoComplete="address-level2" value={customerCity} onChange={(e) => setCustomerCity(e.target.value)} placeholder={isAr ? 'مثال: مدينة نصر' : 'e.g. Nasr City'} className={input} />
+                            </div>
+                          </div>
 
-                      <div className="grid grid-cols-3 gap-2">
-                        <div>
-                          <label className={label}>{isAr ? 'رقم العمارة' : 'Building number'}</label>
-                          <input type="text" inputMode="numeric" value={buildingNumber} onChange={(e) => setBuildingNumber(e.target.value)} placeholder={isAr ? 'اختياري' : 'Optional'} className={input} />
-                        </div>
-                        <div>
-                          <label className={label}>{isAr ? 'الدور' : 'Floor'}</label>
-                          <input type="text" value={floorNumber} onChange={(e) => setFloorNumber(e.target.value)} placeholder={isAr ? 'اختياري' : 'Optional'} className={input} />
-                        </div>
-                        <div>
-                          <label className={label}>{isAr ? 'رقم الشقة' : 'Apartment number'}</label>
-                          <input type="text" value={apartmentNumber} onChange={(e) => setApartmentNumber(e.target.value)} placeholder={isAr ? 'اختياري' : 'Optional'} className={input} />
-                        </div>
-                      </div>
+                          <div>
+                            <label className={label}>{isAr ? 'الشارع' : 'Street'} {star}</label>
+                            <input type="text" required autoComplete="street-address" value={customerStreet} onChange={(e) => setCustomerStreet(e.target.value)} placeholder={isAr ? 'اسم الشارع' : 'Street name'} className={input} />
+                          </div>
 
-                      <div>
-                        <label className={label}>{isAr ? 'علامة مميزة' : 'Landmark'}</label>
-                        <input type="text" value={specialMark} onChange={(e) => setSpecialMark(e.target.value)} placeholder={isAr ? 'اختياري — جوار الصيدلية مثلًا' : 'Optional — e.g. next to the pharmacy'} className={input} />
-                      </div>
+                          <div className="grid grid-cols-3 gap-2">
+                            <div>
+                              <label className={label}>{isAr ? 'رقم العمارة' : 'Building number'}</label>
+                              <input type="text" inputMode="numeric" value={buildingNumber} onChange={(e) => setBuildingNumber(e.target.value)} placeholder={isAr ? 'اختياري' : 'Optional'} className={input} />
+                            </div>
+                            <div>
+                              <label className={label}>{isAr ? 'الدور' : 'Floor'}</label>
+                              <input type="text" value={floorNumber} onChange={(e) => setFloorNumber(e.target.value)} placeholder={isAr ? 'اختياري' : 'Optional'} className={input} />
+                            </div>
+                            <div>
+                              <label className={label}>{isAr ? 'رقم الشقة' : 'Apartment number'}</label>
+                              <input type="text" value={apartmentNumber} onChange={(e) => setApartmentNumber(e.target.value)} placeholder={isAr ? 'اختياري' : 'Optional'} className={input} />
+                            </div>
+                          </div>
 
-                      <div>
-                        <label className={label}>{isAr ? 'ملاحظات' : 'Notes'}</label>
-                        <textarea rows={2} value={customerNotes} onChange={(e) => setCustomerNotes(e.target.value)} placeholder={isAr ? 'اختياري — موعد توصيل مناسب لك مثلًا' : 'Optional — e.g. a delivery time that suits you'} className={input} />
-                      </div>
+                          <div>
+                            <label className={label}>{isAr ? 'علامة مميزة' : 'Landmark'}</label>
+                            <input type="text" value={specialMark} onChange={(e) => setSpecialMark(e.target.value)} placeholder={isAr ? 'اختياري — جوار الصيدلية مثلًا' : 'Optional — e.g. next to the pharmacy'} className={input} />
+                          </div>
+
+                          <div>
+                            <label className={label}>{isAr ? 'ملاحظات' : 'Notes'}</label>
+                            <textarea rows={2} value={customerNotes} onChange={(e) => setCustomerNotes(e.target.value)} placeholder={isAr ? 'اختياري — موعد توصيل مناسب لك مثلًا' : 'Optional — e.g. a delivery time that suits you'} className={input} />
+                          </div>
+                        </>
+                      )}
                     </div>
                   );
                 })()}
               </div>
-
-              {promoField}
 
               {submitError && (
                 <p className="text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2" role="alert">

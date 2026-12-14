@@ -23,11 +23,19 @@ export interface PromoCheck {
   reason: string | null;
   message: string | null;
   title?: string | null;
+  /** percent | fixed | free_shipping */
+  discount_type?: 'percent' | 'fixed' | 'free_shipping' | string | null;
   discount: number;
   goods_discount: number;
   shipping_discount: number;
-  min_amount?: number;
+  min_amount?: number | null;
+  /** Maximum discount cap (EGP), when the code has one. */
+  max_discount?: number | null;
   order_code?: string;
+  /** Returned by the check when a basket was priced. */
+  subtotal?: number;
+  shipping?: number;
+  total?: number;
 }
 
 export const checkPromo = (context: PromoContext, code: string, purchase: PromoPurchase, token?: string | null) =>

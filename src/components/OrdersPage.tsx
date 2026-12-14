@@ -11,6 +11,7 @@ import { ErrorState, ListSkeleton, Skeleton } from './ui/Feedback';
 import { Thumb } from './ui/Thumb';
 import { PayModal, type PixelSession } from './PayModal';
 import { OrderStatusSheet, statusTone, type StatusKind } from './OrderStatusSheet';
+import { PartsSection } from './OrderParts';
 
 const toRow = (o: OrderDetail): StoredOrder => ({ ...snapshotOf(o), savedAt: o.placed_at ?? '' });
 
@@ -391,6 +392,8 @@ export const OrderDetailView: React.FC<{ code: string; onBack?: () => void; back
                 )}
               </div>
             )}
+
+            {(order.parts?.length ?? 0) > 0 && <PartsSection parts={order.parts!} currency={currency} />}
 
             <div className="pt-2.5 border-t border-slate-100 space-y-1 text-xs">
               {savedAmount > 0 && (

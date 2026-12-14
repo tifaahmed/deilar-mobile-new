@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { WheelDatePicker } from './WheelDatePicker';
 import { ChevronDown, Crown, Loader2, Pencil, Phone, Star, Trash2, Users } from 'lucide-react';
 import { cardImageUrl } from '../api/auth';
 import { deleteRelative, fetchFamilyOverview, updateRelative, type FamilyCirclePerson, type FamilyOverview } from '../api/family';
@@ -72,7 +73,7 @@ const RelativeTools: React.FC<{ token: string; p: FamilyCirclePerson; onChanged:
           <label className="block space-y-1"><span className="text-[11px] font-bold">{isAr ? 'رقم الهاتف' : 'Phone'}</span>
             <input className={input} dir="ltr" inputMode="numeric" maxLength={11} value={form.phone} disabled={filled(p.phone)} onChange={(e) => setForm({ ...form, phone: e.target.value.replace(/\D/g, '') })} /></label>
           <label className="block space-y-1"><span className="text-[11px] font-bold">{isAr ? 'تاريخ الميلاد' : 'Date of birth'}</span>
-            <input className={input} type="date" max={new Date().toISOString().slice(0, 10)} value={form.date_of_birth} disabled={filled(p.date_of_birth)} onChange={(e) => setForm({ ...form, date_of_birth: e.target.value })} /></label>
+            <WheelDatePicker testId="fc-dob" className={input} defaultYear={2010} value={form.date_of_birth} disabled={filled(p.date_of_birth)} onChange={(v) => setForm({ ...form, date_of_birth: v })} /></label>
           <label className="block space-y-1"><span className="text-[11px] font-bold">{isAr ? 'الرقم القومي' : 'National ID'}</span>
             <input className={input} dir="ltr" inputMode="numeric" maxLength={14} value={form.national_id} disabled={filled(p.national_id)} onChange={(e) => setForm({ ...form, national_id: e.target.value.replace(/\D/g, '') })} /></label>
           {approved && <p className="text-[10px] text-slate-500">{isAr ? 'البيانات المعتمدة مبتتغيرش من هنا؛ كلّم خدمة العملاء لو عايز تعدّلها. تقدر بس تضيف الناقص.' : 'Approved data cannot be changed here; contact customer service. You can only add what is missing.'}</p>}

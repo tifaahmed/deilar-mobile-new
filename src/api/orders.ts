@@ -192,6 +192,23 @@ export interface StatusMove {
   at: string | null;
 }
 
+/** One store's part of an order: its own approval (the store's own decision), delivery and payment status, and small details. */
+export interface OrderPart {
+  store_id: number;
+  store_name: string;
+  items_count: number;
+  subtotal: number;
+  /** What this store's delivery was charged at; null when the order has no parcel for it. */
+  delivery_price: number | null;
+  order_status: Labelled;
+  delivery_status: Labelled;
+  payment_status: Labelled;
+  courier: string | null;
+  tracking_number: string | null;
+  shipped_at: string | null;
+  items: { id: number; slug: string | null; name: string; image: string | null; quantity: number; new_price: number | null; line_total: number }[];
+}
+
 /** One order as the tracking screen shows it (the API's own snapshot, never the live catalogue). */
 export interface OrderDetail {
   order_code: string;
@@ -240,6 +257,8 @@ export interface OrderDetail {
   /** The order split by parcel; empty on orders placed before the split (draw the order as before). */
   shipments?: OrderShipment[];
   invoice_all_url?: string;
+  /** The order split by store, each part with its own statuses; empty when the order has no store lines. */
+  parts?: OrderPart[];
 }
 
 /** An order by its code — the code is the key, like on the website. Resolves to null when there is no such order. */

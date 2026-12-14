@@ -9,11 +9,13 @@ vi.mock('../context/LanguageContext', () => ({ useIsAr: () => true }));
 vi.mock('../utils/reportError', () => ({ reportClientError: vi.fn() }));
 
 import { QuizFriends } from '../components/QuizFriends';
-import { normalizePhone, uniqueContacts } from '../utils/contacts';
+const contactsApi = vi.hoisted(() => ({ readContacts: vi.fn(), canRead: true }));
+vi.mock('../utils/contacts', async (orig) => ({ ...(await orig<typeof import('../utils/contacts')>()), readContacts: contactsApi.readContacts, canReadContacts: () => contactsApi.canRead }));
+import { normalizePhone, sha256Hex, sha256Plain, toE164, uniqueContacts } from '../utils/contacts';
 
 const me = { rank: 1, phone: null, name: 'منى ع.', points: 50, me: true };
 
-beforeEach(() => { localStorage.clear(); fetchFriends.mockReset(); });
+beforeEach(() => { localStorage.clear(); fetchFriends.mockReset(); contactsApi.readContacts.mockReset(); });
 
 describe('rank among friends', () => {
   it('writes every contact number one way and once', () => {
@@ -45,5 +47,38 @@ describe('rank among friends', () => {
     await user.type(screen.getByTestId('friend-phone'), '01033333333');
     await user.click(screen.getByTestId('friend-add'));
     expect(await screen.findByRole('status')).toHaveTextContent('لسه مبيلعبش');
+  });
+
+  it('writes numbers as E.164 and hashes them with SHA-256 on the phone', async () => {
+    expect(toE164('01012345678')).toBe('+201012345678');
+    expect(toE164('+20 101 234 5678')).toBe('+201012345678');
+    expect(toE164('00201012345678')).toBe('+201012345678');
+    expect(toE164('+44 7911 123456')).toBe('+447911123456');
+    expect(toE164('123')).toBe('');
+    const abc = 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad';
+    expect(await sha256Hex('abc')).toBe(abc);
+    expect(sha256Plain(new TextEncoder().encode('abc'))).toBe(abc);
+  });
+
+  it('does not touch the contacts until the member allows on the explanation screen', async () => {
+    const user = userEvent.setup();
+    fetchFriends.mockResolvedValue([me]);
+    contactsApi.readContacts.mockResolvedValue(null);
+    render(<QuizFriends />);
+    await waitFor(() => expect(fetchFriends).toHaveBeenCalled());
+    expect(contactsApi.readContacts).not.toHaveBeenCalled();
+
+    await user.click(screen.getByTestId('friends-sync'));
+    expect(screen.getByTestId('friends-consent')).toBeTruthy();
+    await user.click(screen.getByTestId('friends-consent-deny'));
+    expect(contactsApi.readContacts).not.toHaveBeenCalled();
+    expect(screen.queryByTestId('friends-consent')).toBeNull();
+
+    await user.click(screen.getByTestId('friends-sync'));
+    await user.click(screen.getByTestId('friends-consent-allow'));
+    expect(contactsApi.readContacts).toHaveBeenCalledTimes(1);
+    // Refused in the phone prompt: a calm note, typed numbers still work, no second prompt.
+    expect(await screen.findByRole('status')).toHaveTextContent('مش هنقرا');
+    expect(screen.getByTestId('friend-add')).toBeTruthy();
   });
 });

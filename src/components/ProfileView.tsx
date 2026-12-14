@@ -1041,6 +1041,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   isDark={isDark}
                   fatherName={personalInfo.gender === 'female' ? (family.data?.members.find((m) => m.relationship === 'husband' && m.approval_status !== 'rejected')?.name ?? '') : account.name}
                   onCancel={() => setShowAddMemberModal(false)}
+                  onBack={() => setAddKind(null)}
                   onSent={() => { setShowAddMemberModal(false); family.reload(); setFamilyTick((n) => n + 1); }}
                 />
               ) : (
@@ -1050,6 +1051,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   isDark={isDark}
                   gender={personalInfo.gender}
                   onCancel={() => setShowAddMemberModal(false)}
+                  onBack={() => setAddKind(null)}
                   onSent={() => { setShowAddMemberModal(false); family.reload(); setFamilyTick((n) => n + 1); }}
                 />
               )

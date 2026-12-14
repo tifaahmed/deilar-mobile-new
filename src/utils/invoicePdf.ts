@@ -16,6 +16,9 @@ export interface InvoiceData {
   items: { name: string; quantity: number; unit: number | null; total: number }[];
   /** What the member price saved, when it did. */
   saved?: number;
+  /** Promo code discount (server's figure / applied code). */
+  promoCode?: string | null;
+  promoDiscount?: number;
   /** null = not known yet (shown as nothing); 0 = free. */
   delivery: number | null;
   /** The full bill, before the wallet. */
@@ -97,6 +100,7 @@ export function build(inv: InvoiceData, isAr: boolean): HTMLElement {
   const totals = el('div', 'width:55%;margin-inline-start:auto;');
   if (inv.saved && inv.saved > 0) totals.append(row(t('وفّرت بكارت ديلر', 'Saved with your card'), money(inv.saved)));
   if (inv.delivery != null) totals.append(row(t('التوصيل', 'Delivery'), inv.delivery > 0 ? money(inv.delivery) : t('مجاناً', 'Free')));
+  if (inv.promoDiscount && inv.promoDiscount > 0) totals.append(row(t(`خصم كود الخصم${inv.promoCode ? ` (${inv.promoCode})` : ''}`, `Promo code discount${inv.promoCode ? ` (${inv.promoCode})` : ''}`), `- ${money(inv.promoDiscount)}`));
   totals.append(row(t('الإجمالي', 'Total'), money(inv.total), true));
   if (inv.points && inv.points > 0) totals.append(row(t('خصم نقاط الولاء', 'Loyalty points discount'), `- ${money(inv.points)}`));
   if ((inv.wallet && inv.wallet > 0) || (inv.points && inv.points > 0)) {

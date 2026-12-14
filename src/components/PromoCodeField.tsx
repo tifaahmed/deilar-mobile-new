@@ -77,12 +77,12 @@ export const PromoCodeField: React.FC<Props> = ({ context, purchase, token, valu
       ) : (
         <div className="flex gap-1.5">
           <input
-            dir="ltr" autoCapitalize="characters" autoComplete="off" maxLength={40} value={typed}
+            dir="ltr" autoCapitalize="off" autoComplete="off" maxLength={40} value={typed}
             onChange={(e) => setTyped(e.target.value)}
             // Enter applies the code; it must not send the form around the field.
             onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); apply(); } }}
             placeholder={isAr ? 'اكتب الكود' : 'Type the code'} data-testid="promo-input"
-            className="flex-1 min-w-0 rounded-lg border border-orange-300 bg-white px-2.5 py-2 text-xs font-mono uppercase text-slate-900 focus:outline-none focus:border-[#941946]"
+            className="flex-1 min-w-0 rounded-lg border border-orange-300 bg-white px-2.5 py-2 text-xs font-mono text-slate-900 focus:outline-none focus:border-[#941946]"
           />
           <button type="button" onClick={apply} disabled={!typed.trim()} data-testid="promo-apply" className="rounded-lg bg-[#941946] px-3.5 text-white disabled:opacity-50 cursor-pointer">{isAr ? 'طبّق' : 'Apply'}</button>
         </div>

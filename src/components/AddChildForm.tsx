@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Loader2 } from 'lucide-react';
+import { WheelDatePicker } from './WheelDatePicker';
+import { ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
 import { addFamilyChild } from '../api/family';
 import { ApiError } from '../api/http';
 import { fieldErrorsOf } from '../utils/fieldErrors';
@@ -15,12 +16,14 @@ interface AddChildFormProps {
   remaining?: number;
   max?: number;
   onCancel: () => void;
+  /** Back to «who do you want to add?» (so a father can be swapped for a son without closing the form). */
+  onBack?: () => void;
   /** Called after the server accepted the child (it now waits for its payment). */
   onSent: () => void;
 }
 
 /** A father adds a son or daughter by FIRST name only; his own name completes it. */
-export const AddChildForm: React.FC<AddChildFormProps> = ({ token, isAr, isDark, fatherName, remaining, max, onCancel, onSent }) => {
+export const AddChildForm: React.FC<AddChildFormProps> = ({ token, isAr, isDark, fatherName, remaining, max, onCancel, onBack, onSent }) => {
   const [firstName, setFirstName] = useState('');
   const [relationship, setRelationship] = useState<'son' | 'daughter'>('son');
   const [dob, setDob] = useState('');
@@ -98,8 +101,14 @@ export const AddChildForm: React.FC<AddChildFormProps> = ({ token, isAr, isDark,
 
   return (
     <form noValidate onSubmit={submit} className={`p-4 rounded-2xl border space-y-3 mt-3 animate-in fade-in ${isDark ? 'bg-[#1E2330] border-white/[0.08]' : 'bg-rose-50/40 border-rose-200'}`}>
-      <div className="flex items-center justify-between">
-        <h4 className="text-xs font-bold">{isAr ? 'إضافة ابن / ابنة' : 'Add a son / daughter'}</h4>
+      <div className="flex items-center gap-2">
+        {onBack && (
+          <button type="button" data-testid="add-back" onClick={onBack} className={`flex items-center gap-1 text-[11px] font-bold cursor-pointer ${isDark ? 'text-[#94A3B8]' : 'text-slate-600'}`}>
+            <ArrowRight className={`w-3.5 h-3.5 ${isAr ? '' : 'rotate-180'}`} />
+            {isAr ? 'رجوع' : 'Back'}
+          </button>
+        )}
+        <h4 className="text-xs font-bold flex-1">{isAr ? 'إضافة ابن / ابنة' : 'Add a son / daughter'}</h4>
         <button type="button" onClick={onCancel} className={`w-6 h-6 rounded-full flex items-center justify-center text-xs cursor-pointer ${isDark ? 'bg-[#252c3d] text-[#94A3B8]' : 'bg-slate-200 text-slate-600'}`}>✕</button>
       </div>
 
@@ -126,8 +135,8 @@ export const AddChildForm: React.FC<AddChildFormProps> = ({ token, isAr, isDark,
 
       <label className="block space-y-1">
         <span className={`text-[11px] font-bold ${isDark ? 'text-[#F1F5F9]' : 'text-slate-700'}`}>{isAr ? 'تاريخ الميلاد' : 'Date of birth'}</span>
-        <input type="date" value={dob} max={new Date().toISOString().slice(0, 10)} onChange={(e) => { setDob(e.target.value); setError(null); setSrv((x) => ({ ...x, date_of_birth: '' })); }} aria-invalid={tried && dobBad}
-          className={`w-full px-3 py-2.5 text-sm rounded-xl border focus:outline-none focus:border-[#941946] ${(tried && dobBad) || srv.date_of_birth ? 'border-red-500 bg-red-50 ring-1 ring-red-400 text-red-900' : isDark ? 'bg-[#181B26] border-white/[0.08] text-[#F1F5F9]' : 'bg-white border-slate-200 text-slate-900'}`} />
+        <WheelDatePicker testId="child-dob" defaultYear={2015} value={dob} onChange={(v) => { setDob(v); setError(null); setSrv((x) => ({ ...x, date_of_birth: '' })); }} invalid={(tried && dobBad) || !!srv.date_of_birth}
+          className={`w-full px-3 py-2.5 text-sm rounded-xl border focus:outline-none focus:border-[#941946] ${isDark ? 'bg-[#181B26] border-white/[0.08] text-[#F1F5F9]' : 'bg-white border-slate-200 text-slate-900'}`} />
       {srv.date_of_birth && <span role="alert" className="block text-[10.5px] font-bold text-red-600">{srv.date_of_birth}</span>}
       </label>
 

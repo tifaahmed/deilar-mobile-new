@@ -1,7 +1,8 @@
-import React, { useMemo, useState } from 'react';
-import { CheckCircle2, Loader2 } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
 import { addFamilyMember } from '../api/family';
 import { ApiError } from '../api/http';
+import { SelectPopup } from './SelectPopup';
 import { fieldErrorsOf, RED_FIELD } from '../utils/fieldErrors';
 
 interface AddMemberFormProps {
@@ -11,6 +12,8 @@ interface AddMemberFormProps {
   /** The member's own gender: a man adds a wife / mother / father, a woman a husband / mother / father (children go through AddChildForm). */
   gender?: 'male' | 'female' | '';
   onCancel: () => void;
+  /** Back to «who do you want to add?» (so a father can be swapped for a son without closing the form). */
+  onBack?: () => void;
   /** Called after the server accepted the request (the member now waits for its payment). */
   onSent: () => void;
 }
@@ -25,16 +28,22 @@ const RELATIONS: { value: string; ar: string; en: string }[] = [
   // First degree only (parents, spouse, children). Siblings are second degree: customer service adds those.
 ];
 
-export const AddMemberForm: React.FC<AddMemberFormProps> = ({ token, isAr, isDark, gender = '', onCancel, onSent }) => {
+export const AddMemberForm: React.FC<AddMemberFormProps> = ({ token, isAr, isDark, gender = '', onCancel, onBack, onSent }) => {
   const relations = useMemo(() => {
     if (gender === 'male') return RELATIONS.filter((r) => ['wife', 'mother', 'father'].includes(r.value));
     if (gender === 'female') return RELATIONS.filter((r) => ['husband', 'mother', 'father'].includes(r.value));
     return RELATIONS;
   }, [gender]);
   const [name, setName] = useState('');
-  const [relationship, setRelationship] = useState(relations[0].value);
-  const [nationalId, setNationalId] = useState('');
-  // Optional. The backend saves a phone typed by the card owner UNVERIFIED (no SMS) until the relative proves it.
+  // The chosen relation is shown in the URL (`/card/members#relative-mother`), and a link with it opens on that choice.
+  const fromHash = relations.find((r) => `#relative-${r.value}` === window.location.hash)?.value;
+  const [relationship, setRelationship] = useState(fromHash ?? relations[0].value);
+  const showInUrl = (value: string | null) => {
+    const { pathname, search } = window.location;
+    window.history.replaceState(window.history.state, '', pathname + search + (value ? `#relative-${value}` : ''));
+  };
+  useEffect(() => () => { if (window.location.hash.startsWith('#relative-')) showInUrl(null); }, []);
+  // The backend saves a phone typed by the card owner UNVERIFIED (no SMS) until the relative proves it.
   const [phone, setPhone] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -44,7 +53,7 @@ export const AddMemberForm: React.FC<AddMemberFormProps> = ({ token, isAr, isDar
   // Every relation but a son/daughter (added by first name in AddChildForm) needs the FULL name.
   // A father is typed with the grandfather's name only (the backend adds the member's second name).
   const isFather = relationship === 'father';
-  const complete = (isFather ? name.trim().length > 1 : name.trim().split(/\s+/).length > 1) && /^\d{14}$/.test(nationalId) && (phone === '' || /^\+?\d{8,15}$/.test(phone));
+  const complete = (isFather ? name.trim().length > 1 : name.trim().split(/\s+/).length > 1) && /^\+?\d{8,15}$/.test(phone);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -56,8 +65,7 @@ export const AddMemberForm: React.FC<AddMemberFormProps> = ({ token, isAr, isDar
     const body = new FormData();
     body.append('name', name.trim());
     body.append('relationship', relationship);
-    body.append('national_id', nationalId);
-    if (phone) body.append('phone', phone);
+    body.append('phone', phone);
 
     try {
       await addFamilyMember(token, body);
@@ -99,8 +107,14 @@ export const AddMemberForm: React.FC<AddMemberFormProps> = ({ token, isAr, isDar
 
   return (
     <div className={`p-4 rounded-2xl border space-y-3 mt-3 animate-in fade-in ${isDark ? 'bg-[#1E2330] border-white/[0.08]' : 'bg-rose-50/40 border-rose-200'}`}>
-      <div className="flex items-center justify-between">
-        <h4 className="text-xs font-bold">{isAr ? 'إضافة فرد جديد' : 'Add a family member'}</h4>
+      <div className="flex items-center gap-2">
+        {onBack && (
+          <button type="button" data-testid="add-back" onClick={onBack} className={`flex items-center gap-1 text-[11px] font-bold cursor-pointer ${isDark ? 'text-[#94A3B8]' : 'text-slate-600'}`}>
+            <ArrowRight className={`w-3.5 h-3.5 ${isAr ? '' : 'rotate-180'}`} />
+            {isAr ? 'رجوع' : 'Back'}
+          </button>
+        )}
+        <h4 className="text-xs font-bold flex-1">{isAr ? 'إضافة فرد جديد' : 'Add a family member'}</h4>
         <button
           type="button"
           onClick={onCancel}
@@ -112,8 +126,8 @@ export const AddMemberForm: React.FC<AddMemberFormProps> = ({ token, isAr, isDar
 
       <p className={`text-[10.5px] leading-relaxed ${isDark ? 'text-[#94A3B8]' : 'text-slate-500'}`}>
         {isAr
-          ? 'كل البيانات مطلوبة ما عدا الموبايل، والفرد بيتفعّل بعد ما الإدارة تراجع.'
-          : 'Every field except the phone is required. The member is activated after the admin reviews the request.'}
+          ? 'اكتب الاسم وصلة القرابة ورقم الموبايل. الفرد بيتفعل بعد ما الإدارة تراجع.'
+          : 'Enter the name, relationship, and phone number. The member is activated after the admin reviews the request.'}
       </p>
 
       <form onSubmit={submit} className="space-y-2.5">
@@ -124,38 +138,17 @@ export const AddMemberForm: React.FC<AddMemberFormProps> = ({ token, isAr, isDar
           {isFather && <p className={`text-[10px] mt-1 ${isDark ? 'text-[#94A3B8]' : 'text-slate-500'}`}>{isAr ? 'اكتب اسم الجد بس: اسم الأب الأول هو اسمك التاني، وبنكمّله لوحدنا.' : "Type only the grandfather's name: your father's first name is your second name, we add it."}</p>}
         </div>
 
-        <div className="grid grid-cols-2 gap-2">
-          <div>
-            <label className={label}>{isAr ? 'صلة القرابة' : 'Relationship'}</label>
-            <select value={relationship} onChange={(e) => { setRelationship(e.target.value); clear('relationship'); }} className={cls('relationship')}>
-              {relations.map((r) => (
-                <option key={r.value} value={r.value}>
-                  {isAr ? r.ar : r.en}
-                </option>
-              ))}
-            </select>
-            {why('relationship')}
-          </div>
-          <div>
-            <label className={label}>{isAr ? 'الرقم القومي' : 'National ID'}</label>
-            <input
-              type="text"
-              required
-              inputMode="numeric"
-              maxLength={14}
-              placeholder="14"
-              value={nationalId}
-              onChange={(e) => { setNationalId(e.target.value.replace(/\D/g, '')); clear('national_id'); }}
-              className={`${cls('national_id')} font-mono`}
-              aria-invalid={!!bad.national_id}
-            />
-            {why('national_id')}
-          </div>
+        <div>
+          <label className={label}>{isAr ? 'صلة القرابة' : 'Relationship'}</label>
+          <SelectPopup testId="relationship" value={relationship} title={isAr ? 'اختار صلة القرابة' : 'Choose the relationship'} closeLabel={isAr ? 'اقفل' : 'Close'}
+            options={relations.map((r) => ({ value: r.value, label: isAr ? r.ar : r.en }))}
+            onChange={(v) => { setRelationship(v); showInUrl(v); clear('relationship'); }} className={cls('relationship')} />
+          {why('relationship')}
         </div>
 
         <div>
-          <label className={label}>{isAr ? 'رقم الموبايل (لو حابب)' : 'Phone (optional)'}</label>
-          <input type="tel" inputMode="tel" dir="ltr" maxLength={16} value={phone} onChange={(e) => { setPhone(e.target.value.replace(/[^\d+]/g, '')); clear('phone'); }} className={`${cls('phone')} font-mono`} aria-invalid={!!bad.phone} aria-label={isAr ? 'رقم الهاتف' : 'Phone'} />
+          <label className={label}>{isAr ? 'رقم الموبايل' : 'Phone number'}</label>
+          <input type="tel" required inputMode="tel" dir="ltr" maxLength={16} value={phone} onChange={(e) => { setPhone(e.target.value.replace(/[^\d+]/g, '')); clear('phone'); }} className={`${cls('phone')} font-mono`} aria-invalid={!!bad.phone} aria-label={isAr ? 'رقم الهاتف' : 'Phone'} />
           {why('phone')}
           <p className={`text-[10px] mt-0.5 ${isDark ? 'text-[#94A3B8]' : 'text-slate-500'}`}>{isAr ? 'هيفضل «مش متأكد منه» لحد ما صاحبه يأكده.' : 'Shown as "not verified" until its owner confirms it.'}</p>
         </div>
