@@ -101,13 +101,16 @@ const webPicker = (): WebPicker | undefined => (typeof navigator === 'undefined'
 /** Whether this phone / browser can hand us contacts at all; otherwise only typed numbers. */
 export const canReadContacts = (): boolean => (Capacitor.isNativePlatform() ? Capacitor.isPluginAvailable('Contacts') : !!webPicker());
 
-/** `null` = the member refused. Names stay on the phone: only the numbers are ever sent. */
+/**
+ * `null` = the member refused. Phone numbers ONLY are read — never names, e-mails or any other field — exactly as the consent
+ * screen and NSContactsUsageDescription say (Apple 2.5.19). A row's name comes from the backend (the player's own short name).
+ */
 export async function readContacts(): Promise<Contact[] | null> {
   if (Capacitor.isNativePlatform()) {
     if ((await Native.requestPermissions()).contacts !== 'granted') return null;
-    const { contacts } = await Native.getContacts({ projection: { name: true, phones: true } });
-    return uniqueContacts(contacts.flatMap((c) => (c.phones ?? []).map((p) => ({ phone: p.number ?? '', name: c.name?.display ?? '' }))));
+    const { contacts } = await Native.getContacts({ projection: { name: false, phones: true } });
+    return uniqueContacts(contacts.flatMap((c) => (c.phones ?? []).map((p) => ({ phone: p.number ?? '', name: '' }))));
   }
-  const picked = await webPicker()!.select(['name', 'tel'], { multiple: true });
-  return uniqueContacts(picked.flatMap((c) => (c.tel ?? []).map((phone) => ({ phone, name: c.name?.[0] ?? '' }))));
+  const picked = await webPicker()!.select(['tel'], { multiple: true });
+  return uniqueContacts(picked.flatMap((c) => (c.tel ?? []).map((phone) => ({ phone, name: '' }))));
 }

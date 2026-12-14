@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Capacitor } from '@capacitor/core';
 import { useIsAr } from '../context/LanguageContext';
 import { cancelWithdrawal, fetchWithdrawals, requestWithdrawal, type Withdrawal, type WithdrawalRules, type WithdrawalStatus } from '../api/withdrawals';
 import { refreshLoyalty } from '../utils/quizStore';
@@ -65,7 +66,16 @@ export const WithdrawPanel: React.FC = () => {
 
   useEffect(() => { void load(); }, []);
 
-  if (!rules?.enabled) return null;
+  if (!rules) return null;
+  // iOS: the feature is never invisible — when the admin has it closed the member (and App Review) still sees it, marked closed (Apple 2.5.19).
+  if (!rules.enabled) {
+    if (Capacitor.getPlatform() !== 'ios') return null;
+    return (
+      <p className="mt-3 rounded-2xl border-2 border-slate-200 bg-slate-50 p-3 text-[11px] font-bold text-slate-600" data-testid="withdraw-closed">
+        {isAr ? '💸 السحب على فودافون كاش مقفول دلوقتي.' : '💸 Cash-out to Vodafone Cash is closed right now.'}
+      </p>
+    );
+  }
 
   const n = (v: number) => formatNumber(v, isAr);
   const cur = isAr ? 'جنيه' : 'EGP';

@@ -1,4 +1,6 @@
 import { Capacitor, registerPlugin } from '@capacitor/core';
+import { Directory, Filesystem } from '@capacitor/filesystem';
+import { Share } from '@capacitor/share';
 
 const GallerySaver = registerPlugin<{ save(options: { data: string; filename: string }): Promise<{ path: string }> }>('GallerySaver');
 
@@ -15,6 +17,17 @@ const toBase64 = (blob: Blob) =>
  * blob through `<a download>`, it only shows a notification. In a browser it is an ordinary download.
  */
 export async function saveImage(blob: Blob, filename: string): Promise<void> {
+  // iOS has no GallerySaver plugin (it is Android-only): the picture goes to the share sheet, where «Save Image» puts it in
+  // Photos (NSPhotoLibraryAddUsageDescription) — the member chooses where it goes. Closing the sheet is not an error.
+  if (Capacitor.getPlatform() === 'ios') {
+    const saved = await Filesystem.writeFile({ path: filename, data: await toBase64(blob), directory: Directory.Cache });
+    try {
+      await Share.share({ files: [saved.uri] });
+    } catch (e) {
+      if (!/cancel/i.test(String((e as Error)?.message ?? e))) throw e;
+    }
+    return;
+  }
   if (Capacitor.isNativePlatform()) {
     await GallerySaver.save({ data: await toBase64(blob), filename });
     return;

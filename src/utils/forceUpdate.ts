@@ -1,10 +1,15 @@
 import { useEffect, useState } from 'react';
+import { App } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { apiGet } from '../api/http';
 
 export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.deilar.card';
-/** iOS has no Play Store: the server's `store_url` must be the App Store page; without one the update screen never shows there. */
+/**
+ * iOS: «Update now» always opens THIS app's App Store page, fixed in the build — never a URL from the server (a TestFlight or
+ * other link would send store users outside the App Store; Apple 2.2 / 2.5.19, 2026-12-14). The server only says which build is the oldest allowed.
+ */
 const IS_IOS = Capacitor.getPlatform() === 'ios';
+export const APP_STORE_URL = 'https://apps.apple.com/app/id6825271113';
 
 interface AppConfig {
   /** Lowest Android versionCode still allowed to run; anything older must update. */
@@ -27,17 +32,20 @@ export interface ForceUpdate {
  * locking everyone out.
  */
 export function useForceUpdate(): ForceUpdate {
-  const [state, setState] = useState<ForceUpdate>({ required: false, storeUrl: PLAY_STORE_URL });
+  const [state, setState] = useState<ForceUpdate>({ required: false, storeUrl: IS_IOS ? APP_STORE_URL : PLAY_STORE_URL });
 
   useEffect(() => {
     if (!__APP_VERSION_CODE__) return;
 
+    // iOS compares its OWN build number (CFBundleVersion); __APP_VERSION_CODE__ is Android's versionCode.
+    const iosBuild = IS_IOS ? App.getInfo().then((i) => Number(i.build) || 0, () => 0) : Promise.resolve(0);
+
     const check = () =>
-      apiGet<AppConfig>('/mobile/app-config', {}, { ttl: 0 }).then(
-        (cfg) =>
+      Promise.all([apiGet<AppConfig>('/mobile/app-config', {}, { ttl: 0 }), iosBuild]).then(
+        ([cfg, build]) =>
           setState({
-            required: IS_IOS ? !!cfg.ios_store_url && (cfg.ios_min_build ?? 0) > __APP_VERSION_CODE__ : (cfg.min_version_code ?? 0) > __APP_VERSION_CODE__,
-            storeUrl: (IS_IOS ? cfg.ios_store_url : cfg.store_url) || PLAY_STORE_URL,
+            required: IS_IOS ? build > 0 && (cfg.ios_min_build ?? 0) > build : (cfg.min_version_code ?? 0) > __APP_VERSION_CODE__,
+            storeUrl: IS_IOS ? APP_STORE_URL : cfg.store_url || PLAY_STORE_URL,
           }),
         () => {},
       );

@@ -329,44 +329,6 @@ export async function flushQuizAnswers(): Promise<void> {
   }
 }
 
-/**
- * Turns `egp` whole pounds of the member's points into money in their wallet. The backend does the sums and refuses when the switch
- * is off, the amount is under its minimum or the points are not enough (`reason`); one `id` per tap, so a repeat cannot pay twice.
- */
-export async function convertPointsToWallet(egp: number): Promise<{ ok: true } | { ok: false; reason: string }> {
-  const token = getSession().token;
-  if (!token) return { ok: false, reason: 'signed_out' };
-
-  try {
-    const { data } = await apiPost<{ data: LoyaltyData }>('/loyalty/convert', { egp, id: newId() }, undefined, token);
-    write(SERVER_KEY, JSON.stringify({ points: data.points, badges: data.badges, money: moneyOf(data), expiring: data.expiring ?? null, token } satisfies Server));
-    saveRules(data);
-    void refreshHistory();
-    return { ok: true };
-  } catch (e) {
-    const reason = (e instanceof ApiError ? e.reason : undefined) ?? (typeof navigator !== 'undefined' && navigator.onLine === false ? 'offline' : 'failed');
-    void refreshLoyalty();
-    return { ok: false, reason };
-  }
-}
-
-/**
- * Starts adding `amount` pounds to the wallet: the backend opens a Paymob checkout and answers with its URL. The wallet is credited only when
- * Paymob's signed notice reaches the backend (never from here), so the caller sends the member to `checkoutUrl`, then calls `refreshLoyalty()`.
- */
-export async function startWalletTopup(amount: number): Promise<{ ok: true; checkoutUrl: string } | { ok: false; reason: string }> {
-  const token = getSession().token;
-  if (!token) return { ok: false, reason: 'signed_out' };
-
-  try {
-    const { data } = await apiPost<{ data: { checkout_url: string } }>('/wallet/topup', { amount }, undefined, token);
-    return data.checkout_url ? { ok: true, checkoutUrl: data.checkout_url } : { ok: false, reason: 'failed' };
-  } catch (e) {
-    if (e instanceof ApiError && e.status === 422) return { ok: false, reason: 'amount' };
-    return { ok: false, reason: typeof navigator !== 'undefined' && navigator.onLine === false ? 'offline' : 'failed' };
-  }
-}
-
 let loyaltyInFlight: Promise<void> | null = null;
 
 /** Re-reads the member's balance and badge catalog (when online and signed in). Quiet on failure: the saved copy stays. One request at a time. */
