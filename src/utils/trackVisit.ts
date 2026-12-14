@@ -39,7 +39,7 @@ function describe(route: Route): { page: string; subject_type?: 'product' | 'fac
  */
 export function trackVisit(route: Route, token?: string | null): void {
   const platform = Capacitor.getPlatform();
-  if (platform !== 'android' && platform !== 'ios') return; // a plain browser is the website's job
+  if (platform !== 'android') return; // a plain browser is the website's job; iOS records NO screen visits (Apple 2.5.19, 2026-12-14: silent collection with no consent screen)
 
   const gps = getSavedGps();
 

@@ -105,6 +105,8 @@ const MATCHED_KEY = 'deilar_referral_matched';
  * ends the asking; a network failure is retried on the next launch. Never overrides a code the phone already holds.
  */
 export async function matchInstallReferral(): Promise<void> {
+  // iOS: no silent connection (IP) matching at install (Apple 2.5.19, 2026-12-14). A code still arrives by the link, a typed code or deep link.
+  if (Capacitor.getPlatform() === 'ios') return;
   try {
     if (localStorage.getItem(MATCHED_KEY)) return;
   } catch {
