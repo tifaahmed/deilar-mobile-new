@@ -606,7 +606,7 @@ export default function App() {
       {/* Every minute while a signed-in member's profile is unfinished: how far along it is, and what is missing. */}
       {/* Nothing floats over the payment form. */}
       <DiscountInfoPopup />
-      <TransferReceivedPopup />
+      {__TRANSFERS__ && <TransferReceivedPopup />}
       <NoticeStack>
         {!inGame && <QuizReadyNotifier />}
         <PullToRefresh />

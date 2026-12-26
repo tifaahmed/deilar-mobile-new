@@ -29,4 +29,12 @@ describe('the App Store bundle', () => {
     expect(code.includes('/wallet/withdrawals')).toBe(features.withdrawals);
     expect(code.includes('/transfers')).toBe(features.transfers);
   });
+
+  it('ships with cash-out and member transfers OFF, so no server setting can show them', () => {
+    const features = JSON.parse(readFileSync(path.join(root, 'ios.features.json'), 'utf8')) as { withdrawals: boolean; transfers: boolean };
+    expect(features).toMatchObject({ withdrawals: false, transfers: false });
+    for (const trace of ['/wallet/withdrawals', '/transfers', 'withdraw-panel', 'transfers-panel', 'transfer-received', 'share-points-', 'شارك نقاطك']) {
+      expect(code, trace).not.toContain(trace);
+    }
+  });
 });

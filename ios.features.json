@@ -1,4 +1,4 @@
 {
-  "withdrawals": true,
-  "transfers": true
+  "withdrawals": false,
+  "transfers": false
 }
