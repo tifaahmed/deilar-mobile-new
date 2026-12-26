@@ -78,11 +78,12 @@ import { NoticeStack } from './components/Notice';
 import { useQuizPlaying } from './utils/quizPlaying';
 import type { AccessStep } from './components/AccessModal';
 import type { FacilityCard } from './api/types';
+import { clearAllFriends } from './utils/friendsStore';
 import { requestNearMe, useSharedPoint } from './utils/gps';
 import { trackVisit } from './utils/trackVisit';
 import { useLanguage } from './context/LanguageContext';
 import { navigate, routeHref, useRoute } from './router';
-import { startPush, PUSH_OPEN_EVENT } from './utils/push';
+import { startPush, stopPush, PUSH_OPEN_EVENT } from './utils/push';
 import { ListSkeleton } from './components/ui/Feedback';
 import { useForceUpdate } from './utils/forceUpdate';
 import { ForceUpdateScreen } from './components/ForceUpdateScreen';
@@ -234,11 +235,17 @@ export default function App() {
   /** Signs the active account out of this phone for good; if another account is held, that one becomes the active one. */
   const doLogout = () => {
     const token = session.token;
+    if (token) void stopPush();
     clearSession();
     setAddedBeneficiaries([]);
     if (token) signOut(token).catch(() => undefined); // the device is signed out either way
     const next = getAccounts()[0];
     if (next) switchAccount(next.token);
+  };
+  /** The account was deleted: sign out and drop what this phone kept about its friends. */
+  const afterDelete = () => {
+    clearAllFriends();
+    doLogout();
   };
   const handleLogout = () => (session.token ? setAccountsMode('logout') : doLogout());
   const afterSwitch = () => {
@@ -501,7 +508,7 @@ export default function App() {
                     signedIn: !!session.token,
                   }}
                   onLogout={handleLogout}
-                  onDeleted={doLogout}
+                  onDeleted={afterDelete}
                   onAddAccount={() => (canAddAccount() ? (setAddingAccount(true), setAccessStep('phone')) : setAccountsMode('switch'))}
                   onSwitchAccount={() => setAccountsMode('switch')}
                   beneficiaries={beneficiaries}
@@ -520,7 +527,7 @@ export default function App() {
                     onSignIn={() => setAccessStep('phone')}
                     onEnterCard={() => setAccessStep('card')}
                     onLogout={handleLogout}
-                    onDeleted={doLogout}
+                    onDeleted={afterDelete}
                     onRetry={card.reload}
                     theme={theme}
                     onThemeChange={handleThemeChange}
