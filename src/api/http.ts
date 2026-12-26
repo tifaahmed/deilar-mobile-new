@@ -187,7 +187,7 @@ export function absoluteUrl(path: string | null | undefined): string | null {
 /** Public site root (the API base without its `/v1`), for the few endpoints that live outside `/v1`. */
 const SITE_API_URL = API_URL.replace(/\/v1\/?$/, '');
 
-async function send<T>(url: string, init: { method: string; body?: unknown; token?: string }): Promise<T> {
+async function send<T>(url: string, init: { method: string; body?: unknown; token?: string; headers?: Record<string, string> }): Promise<T> {
   const isForm = typeof FormData !== 'undefined' && init.body instanceof FormData;
   const res = await fetch(url, {
     method: init.method,
@@ -196,6 +196,7 @@ async function send<T>(url: string, init: { method: string; body?: unknown; toke
       ...(isForm ? {} : { 'Content-Type': 'application/json' }),
       Accept: 'application/json',
       ...(init.token ? { Authorization: `Bearer ${init.token}` } : {}),
+      ...init.headers,
     },
     body: init.body === undefined ? undefined : isForm ? (init.body as FormData) : JSON.stringify(init.body),
   });
@@ -210,11 +211,11 @@ async function send<T>(url: string, init: { method: string; body?: unknown; toke
 }
 
 /** POST to a `/v1` endpoint (query carries the language, like GETs). */
-export const apiPost = <T>(path: string, body: unknown, params?: Params, token?: string) =>
-  send<T>(buildUrl(path, params), { method: 'POST', body, token });
+export const apiPost = <T>(path: string, body: unknown, params?: Params, token?: string, headers?: Record<string, string>) =>
+  send<T>(buildUrl(path, params), { method: 'POST', body, token, headers });
 
 /** Authenticated GET (never cached — it is the member's own data). */
-export const apiGetAuth = <T>(path: string, token: string, params?: Params) => send<T>(buildUrl(path, params), { method: 'GET', token });
+export const apiGetAuth = <T>(path: string, token: string, params?: Params, headers?: Record<string, string>) => send<T>(buildUrl(path, params), { method: 'GET', token, headers });
 
 export const apiPut = <T>(path: string, body: unknown, token: string, params?: Params) => send<T>(buildUrl(path, params), { method: 'PUT', body, token });
 export const apiPatch = <T>(path: string, body: unknown, token: string, params?: Params) => send<T>(buildUrl(path, params), { method: 'PATCH', body, token });
