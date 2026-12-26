@@ -143,10 +143,12 @@ const Person: React.FC<{ p: FamilyCirclePerson; dark: boolean; token: string; on
       {open && (
         <div id={panel} className="px-3 pb-3 space-y-2 animate-in fade-in duration-150">
           <div className="flex flex-wrap items-center gap-2 text-[11px]">
-            <span className={`font-black px-2 py-1 rounded-full flex items-center gap-1 ${p.points < 0 ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}`}>
+            {/* The server hides other people's points from a relative (it sends 0). */}
+            {(p.is_me || p.points !== 0) && <span className={`font-black px-2 py-1 rounded-full flex items-center gap-1 ${p.points < 0 ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}`}>
               <Star className="w-3 h-3" />{isAr ? `${p.points} نقطة` : `${p.points} pts`}
-            </span>
-            {p.phone && (
+            </span>}
+            {p.phone?.includes('•') && <span dir="ltr" className="px-2 py-1 rounded-lg bg-slate-200 text-slate-700 font-bold">{p.phone}</span>}
+            {p.phone && !p.phone.includes('•') && (
               <a href={`tel:${p.phone}`} dir="ltr" className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-900 text-white font-bold">
                 <Phone className="w-3 h-3" />{p.phone}
               </a>
@@ -202,7 +204,7 @@ const Person: React.FC<{ p: FamilyCirclePerson; dark: boolean; token: string; on
           {p.editable && <RelativeTools token={token} p={p} onChanged={onChanged} />}
 
           {/* An ended card is not drawn. */}
-          {p.state !== 'expired' && p.state !== 'trial_expired' && (
+          {p.membership_number && p.state !== 'expired' && p.state !== 'trial_expired' && (
             <button type="button" onClick={() => onCard(p.membership_number)} className="block w-full cursor-pointer" aria-label={isAr ? 'عرض الكارت' : 'View card'}>
               <CardThumb number={p.membership_number} />
             </button>
