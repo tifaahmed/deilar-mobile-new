@@ -455,7 +455,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   }
 
   // /account/share: send loyalty points to a player or a relative, and the log of what was shared.
-  if (activeSection === 'share') {
+  if (__TRANSFERS__ && activeSection === 'share') {
     return (
       <div className={`pb-24 pt-2 animate-in fade-in duration-200 ${isAr ? 'text-right' : 'text-left'}`}>
         {toAccount}
@@ -676,7 +676,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             { key: 'addresses', icon: MapPin, label: isAr ? 'عناويني' : 'Addresses', go: () => setActiveSection('addresses') },
             { key: 'orders', icon: PackageSearch, label: isAr ? 'طلباتي' : 'My orders', go: () => navigate(routeHref({ orders: { code: null } })) },
             ...(account.signedIn ? [{ key: 'wallet', icon: Wallet, label: isAr ? 'محفظتي' : 'My wallet', go: () => setActiveSection('wallet') }] : []),
-            ...(account.signedIn ? [{ key: 'share', icon: Gift, label: isAr ? 'مشاركة نقاط الولاء' : 'Share loyalty points', go: () => setActiveSection('share') }] : []),
+            ...(__TRANSFERS__ && account.signedIn ? [{ key: 'share', icon: Gift, label: isAr ? 'مشاركة نقاط الولاء' : 'Share loyalty points', go: () => setActiveSection('share') }] : []),
             ...(account.signedIn ? [{ key: 'invite', icon: Gift, label: isAr ? 'ادعي صحابك واكسب' : 'Invite friends & earn', go: () => setActiveSection('invite') }] : []),
             ...(account.signedIn ? [{ key: 'physical', icon: CreditCard, label: isAr ? 'طلب كارت فيزيكال' : 'Order a physical card', go: () => (cardEnded ? goRenew('physical') : navigate(routeHref({ tab: 'mycard', section: 'physical' }))) }] : []),
             { key: 'support', icon: Headphones, label: t('tabSupport'), go: () => setActiveSection('support') },

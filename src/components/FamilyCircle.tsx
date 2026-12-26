@@ -190,7 +190,7 @@ const Person: React.FC<{ p: FamilyCirclePerson; dark: boolean; token: string; on
             </div>
           )}
 
-          {!p.is_me && p.membership_number && p.approval_status !== 'rejected' && (
+          {__TRANSFERS__ && !p.is_me && p.membership_number && p.approval_status !== 'rejected' && (
             <div>
               <button type="button" data-testid={`share-points-${p.id}`} onClick={() => setSharing((v) => !v)} className="w-full rounded-xl bg-sky-600 py-2 text-xs font-black text-white cursor-pointer">
                 {sharing ? (isAr ? 'إخفاء' : 'Hide') : isAr ? `🤝 شارك نقاط مع ${p.name || 'ده'}` : `🤝 Share points with ${p.name || 'them'}`}

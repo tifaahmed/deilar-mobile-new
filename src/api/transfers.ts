@@ -23,7 +23,8 @@ export interface Transfer {
 
 export type TransferResult = { ok: true } | { ok: false; reason: string };
 
-const token = () => getSession().token;
+/* Left out of this build: there is no session to speak with, so nothing is ever asked or sent. */
+const token = () => (__TRANSFERS__ ? getSession().token : null);
 
 const fail = (e: unknown): TransferResult => ({
   ok: false,
@@ -46,7 +47,7 @@ export async function lookupRecipient(who: { phone?: string; card?: string }): P
 export async function listTransfers(): Promise<{ enabled: boolean; kinds: Record<TransferKind, boolean>; transfers: Transfer[]; fee_percent?: number; points_family_only?: boolean }> {
   const t = token();
   const off = { enabled: false, kinds: { points: false, wallet: false }, transfers: [] as Transfer[] };
-  if (!t) return off;
+  if (!__TRANSFERS__ || !t) return off;
   try {
     const { data } = await apiGetAuth<{ data: { enabled: boolean; kinds?: Record<TransferKind, boolean>; transfers: Transfer[]; fee_percent?: number; points_family_only?: boolean } }>('/transfers', t);
     // An older backend sends no `kinds`: both are open whenever transfers are.
@@ -59,7 +60,7 @@ export async function listTransfers(): Promise<{ enabled: boolean; kinds: Record
 /** Sends at once (the recipient is told by a push and a pop-up); one `id` per tap so a repeat books once. */
 export async function requestTransfer(input: { phone?: string; card?: string; kind: TransferKind; amount: number; note?: string }): Promise<TransferResult> {
   const t = token();
-  if (!t) return { ok: false, reason: 'signed_out' };
+  if (!__TRANSFERS__ || !t) return { ok: false, reason: 'signed_out' };
   try {
     await apiPost('/transfers', { ...input, id: newId() }, undefined, t);
     return { ok: true };
@@ -70,7 +71,7 @@ export async function requestTransfer(input: { phone?: string; card?: string; ki
 
 const act = (verb: 'accept' | 'decline' | 'cancel') => async (id: number): Promise<TransferResult> => {
   const t = token();
-  if (!t) return { ok: false, reason: 'signed_out' };
+  if (!__TRANSFERS__ || !t) return { ok: false, reason: 'signed_out' };
   try {
     await apiPost(`/transfers/${id}/${verb}`, {}, undefined, t);
     return { ok: true };
