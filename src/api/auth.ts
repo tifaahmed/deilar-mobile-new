@@ -117,12 +117,35 @@ export const fetchCard = (number: string, signal?: AbortSignal) => {
 export const cardImageUrl = (number: string, side: 'front' | 'back') =>
   apiUrl(`/memberships/${encodeURIComponent(number)}/card${side === 'back' ? '/back' : ''}?mode=full`);
 
+/** The card artwork is answered only to the signed-in family, so it is asked for with the token. */
+async function fetchCardBlob(number: string, side: 'front' | 'back'): Promise<Blob> {
+  const { token } = getSession();
+  const url = cardImageUrl(number, side);
+  const res = token ? await fetch(url, { headers: { Authorization: `Bearer ${token}` } }) : await fetch(url);
+  if (!res.ok) throw new Error(`Card image unavailable (${res.status})`);
+  return res.blob();
+}
+
 /** Saves the real card image as a file. Rejects if it cannot be fetched, so the caller can fall back. */
 export async function downloadCardImageFile(number: string, side: 'front' | 'back'): Promise<void> {
-  const res = await fetch(cardImageUrl(number, side));
-  if (!res.ok) throw new Error(`Card image unavailable (${res.status})`);
+  await saveImage(await fetchCardBlob(number, side), `deilar-card-${number}-${side}.png`);
+}
 
-  await saveImage(await res.blob(), `deilar-card-${number}-${side}.png`);
+const cardSources = new Map<string, Promise<string>>();
+
+/** An `<img src>` for a card side. Signed in: the image fetched with the token, kept for this run. Signed out: the plain address. */
+export function cardImageSrc(number: string, side: 'front' | 'back'): Promise<string> {
+  const { token } = getSession();
+  if (!token) return Promise.resolve(cardImageUrl(number, side));
+
+  const key = `${token}|${number}|${side}`;
+  let src = cardSources.get(key);
+  if (!src) {
+    src = fetchCardBlob(number, side).then((blob) => URL.createObjectURL(blob));
+    src.catch(() => cardSources.delete(key));
+    cardSources.set(key, src);
+  }
+  return src;
 }
 
 

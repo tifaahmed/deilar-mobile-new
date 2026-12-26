@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Loader2 } from 'lucide-react';
-import { cardImageUrl } from '../api/auth';
+import { useCardSrc } from './useCardSrc';
 import type { Beneficiary } from '../types';
 import { OfficialDeilarCard } from './OfficialDeilarCard';
 
@@ -34,6 +34,11 @@ export const MembershipCardImage: React.FC<MembershipCardImageProps> = ({ number
     if (hasBack && (isFlipped || frontReady)) setBackWanted(true);
   }, [hasBack, isFlipped, frontReady]);
 
+  const front = useCardSrc(number, 'front');
+  const back = useCardSrc(number, 'back', backWanted);
+  useEffect(() => { if (front.failed) setFrontFailed(true); }, [front.failed]);
+  useEffect(() => { if (back.failed) setBackFailed(true); }, [back.failed]);
+
   // No back (switched off, or its picture cannot be had): the card stays on its front instead of turning to an empty face.
   const flips = hasBack && !backFailed;
   const flipped = flips && isFlipped;
@@ -58,7 +63,7 @@ export const MembershipCardImage: React.FC<MembershipCardImageProps> = ({ number
             </div>
           )}
           <img
-            src={cardImageUrl(number, 'front')}
+            src={front.src}
             alt="Membership card front"
             decoding="async"
             fetchPriority="high"
@@ -72,7 +77,7 @@ export const MembershipCardImage: React.FC<MembershipCardImageProps> = ({ number
           <div className="absolute inset-0 rounded-2xl overflow-hidden backface-hidden rotate-y-180 bg-slate-100">
             {backWanted && (
               <img
-                src={cardImageUrl(number, 'back')}
+                src={back.src}
                 alt="Membership card back"
                 decoding="async"
                 fetchPriority="low"

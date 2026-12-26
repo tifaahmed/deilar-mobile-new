@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { WheelDatePicker } from './WheelDatePicker';
 import { ChevronDown, Crown, Loader2, Pencil, Phone, Star, Trash2, Users } from 'lucide-react';
-import { cardImageUrl } from '../api/auth';
+import { useCardSrc } from './useCardSrc';
 import { deleteRelative, fetchFamilyOverview, updateRelative, type FamilyCirclePerson, type FamilyOverview } from '../api/family';
 import { ApiError } from '../api/http';
 import { useLanguage } from '../context/LanguageContext';
@@ -204,13 +204,25 @@ const Person: React.FC<{ p: FamilyCirclePerson; dark: boolean; token: string; on
           {/* An ended card is not drawn. */}
           {p.state !== 'expired' && p.state !== 'trial_expired' && (
             <button type="button" onClick={() => onCard(p.membership_number)} className="block w-full cursor-pointer" aria-label={isAr ? 'عرض الكارت' : 'View card'}>
-              <img src={cardImageUrl(p.membership_number, 'front')} loading="lazy" alt="" className="w-full max-w-xs mx-auto rounded-xl shadow-sm" />
+              <CardThumb number={p.membership_number} />
             </button>
           )}
         </div>
       )}
     </div>
   );
+};
+
+const CardThumb: React.FC<{ number: string }> = ({ number }) => {
+  const { src } = useCardSrc(number, 'front');
+  return src ? <img src={src} loading="lazy" alt="" className="w-full max-w-xs mx-auto rounded-xl shadow-sm" /> : null;
+};
+
+const CardZoom: React.FC<{ number: string; hasBack: boolean; onClose: () => void }> = ({ number, hasBack, onClose }) => {
+  const front = useCardSrc(number, 'front');
+  const back = useCardSrc(number, 'back', hasBack);
+  const images = [front.src, back.src].filter((src): src is string => !!src);
+  return images.length > 0 ? <ImageViewer images={images} index={0} onIndexChange={() => undefined} onClose={onClose} /> : null;
 };
 
 /**
@@ -257,7 +269,7 @@ export const FamilyCircle: React.FC<{ token: string; dark: boolean }> = ({ token
         </>
       )}
 
-      {zoom && <ImageViewer images={[...data.current, ...data.former].some((p) => p.membership_number === zoom && p.card_has_back === false) ? [cardImageUrl(zoom, 'front')] : [cardImageUrl(zoom, 'front'), cardImageUrl(zoom, 'back')]} index={0} onIndexChange={() => undefined} onClose={() => setZoom(null)} />}
+      {zoom && <CardZoom number={zoom} hasBack={![...data.current, ...data.former].some((p) => p.membership_number === zoom && p.card_has_back === false)} onClose={() => setZoom(null)} />}
     </div>
   );
 };
