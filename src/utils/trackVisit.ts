@@ -38,6 +38,7 @@ function describe(route: Route): { page: string; subject_type?: 'product' | 'fac
  * forget: tracking must never slow or break a screen.
  */
 export function trackVisit(route: Route, token?: string | null): void {
+  if (__IOS_BUILD__) return; // the App Store bundle does not even contain the call
   const platform = Capacitor.getPlatform();
   if (platform !== 'android') return; // a plain browser is the website's job; iOS records NO screen visits (Apple 2.5.19, 2026-12-14: silent collection with no consent screen)
 
