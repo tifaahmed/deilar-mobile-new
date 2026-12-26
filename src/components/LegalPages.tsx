@@ -33,7 +33,7 @@ const TERMS: Record<'ar' | 'en', { title: string; sections: Section[] }> = {
       ] },
       { h: 'الطلبات', p: ['أسعار المنتجات وتوفرها كما تظهر وقت الطلب. نبلغك بأي تعذّر في التنفيذ ونرد المبلغ في هذه الحالة.'] },
       { h: 'لعبة الأسئلة والنقاط', p: ['النقاط للتسلية ولا قيمة نقدية لها، وتُحتسب من الخادم، وللشركة تعديل قواعدها أو تعديل رصيد ثبت فيه خطأ أو غش.'] },
-      { h: 'حذف الحساب', p: ['يمكنك حذف حسابك من «حسابي ← حذف الحساب». حذف صاحب الكارت الأساسي يحذف الأقارب التابعين له، وتعود البيانات إن سجّلت مجدداً بنفس الرقم. لا يُسترد ما تبقى من مدة اشتراك بعد الحذف.'] },
+      { h: 'حذف الحساب', p: ['يمكنك حذف حسابك من «حسابي ← حذف الحساب». حذف صاحب الكارت الأساسي يحذف الأقارب التابعين له، والحذف نهائي: التسجيل مجدداً بنفس الرقم ينشئ حساباً جديداً دون تجربة مجانية أخرى، وتبقى سجلات الطلبات والمدفوعات. لا يُسترد ما تبقى من مدة اشتراك بعد الحذف.'] },
       { h: 'المسؤولية والتغييرات', p: [
         'الخدمات الطبية يقدمها مقدموها المستقلون، ولا تتحمل ديلار مسؤولية جودتها. قد نعدّل هذه الشروط وسنعرض النسخة الأحدث داخل التطبيق.',
         'تخضع هذه الشروط لقوانين جمهورية مصر العربية.',
@@ -55,7 +55,7 @@ const TERMS: Record<'ar' | 'en', { title: string; sections: Section[] }> = {
       ] },
       { h: 'Orders', p: ['Product prices and availability are as shown when you order. If we cannot fulfil an order we tell you and refund it.'] },
       { h: 'Quiz and points', p: ['Points are for fun and have no cash value; they are computed by the server, and the company may adjust rules or correct a balance affected by error or cheating.'] },
-      { h: 'Deleting your account', p: ['You can delete your account under Account → Delete account. Deleting a primary card holder also deletes their relatives; signing up again with the same number restores them. Remaining subscription time is not refunded after deletion.'] },
+      { h: 'Deleting your account', p: ['You can delete your account under Account → Delete account. Deleting a primary card holder also deletes their relatives; deletion is permanent: signing up again with the same number creates a new account without another free trial, and order and payment records are kept. Remaining subscription time is not refunded after deletion.'] },
       { h: 'Liability and changes', p: [
         'Medical services are provided by independent providers and Deilar is not responsible for their quality. We may change these terms and will show the latest version in the app.',
         'These terms are governed by the laws of the Arab Republic of Egypt.',

@@ -59,13 +59,13 @@
 	<key>FirebaseMessagingAutoInitEnabled</key>
 	<false/>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>نستخدم موقعك لعرض أقرب المنشآت الطبية والمتاجر إليك. We use your location to show the nearest facilities and stores.</string>
+	<string>لما تدوس «قريب مني» بنقرا موقعك ونبعته لسيرفر ديلار عشان نرتّب أقرب المنشآت الطبية والمتاجر ليك. When you tap “Near me”, your location is sent to Deilar’s server to sort the nearest medical facilities and stores.</string>
 	<key>NSContactsUsageDescription</key>
 	<string>بنقرا أرقام التليفونات بس من جهات الاتصال (من غير الأسامي) لما تدوس «هات صحابي»، عشان نعرف مين من صحابك بيلعب ونرتّبك وسطهم. الأرقام بتتحوّل لبصمة (SHA-256) على موبايلك قبل ما تتبعت بحسابك، ومش بنحفظها. We read only phone numbers (no names) from your contacts when you tap “Find friends”, to see which friends play and rank you among them. Numbers are hashed (SHA-256) on your device, sent with your account, and not stored.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>لتصوير إيصال التحويل لو حبيت تبعته. The camera is used only if you choose to photograph a payment receipt.</string>
+	<string>لتصوير إيصال تحويل الفلوس لما تختار ترفعه مع طلب أو اشتراك. To photograph a money-transfer receipt when you choose to attach it to an order or subscription.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>لاختيار صورة إيصال التحويل من معرض الصور. To pick a payment receipt photo from your library.</string>
+	<string>لاختيار صورة إيصال التحويل من معرض الصور لما ترفعها مع طلب أو اشتراك. To pick a money-transfer receipt from your photos when you attach it to an order or subscription.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>لحفظ صورة كارت ديلار في معرض الصور. To save your Deilar card image to your photos.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
