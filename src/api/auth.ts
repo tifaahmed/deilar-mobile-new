@@ -33,8 +33,10 @@ export const verifyOtp = (phone: string, code: string) => apiPost<{ data: Verifi
  * A known phone is signed in with its code; only a stranger is offered the free card first.
  */
 export const phoneHasCard = (phone: string) =>
-  apiPost<{ data: { has_card: boolean; registered?: boolean; trial_days?: number } }>('/mobile/auth/phone-check', { phone }).then((r) => {
+  apiPost<{ data: { has_card: boolean; registered?: boolean; neutral?: boolean; trial_days?: number } }>('/mobile/auth/phone-check', { phone }).then((r) => {
     rememberTrialDays(r.data.trial_days);
+    // The server no longer says whether a number holds a card: every visitor gets the offer, worded for both.
+    if (r.data.neutral) return false;
     return r.data.has_card || r.data.registered === true;
   });
 

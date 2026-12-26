@@ -594,6 +594,11 @@ export const AccessModal: React.FC<AccessModalProps> = ({ onClose, initialStep =
                   <button type="button" disabled={resendIn > 0 || busy} onClick={() => (codeFor === 'phone' ? sendCode() : sendCardCode(codeFor))} className="w-full text-base font-bold text-slate-400 hover:text-white disabled:opacity-50 cursor-pointer">
                     {resendIn > 0 ? (isAr ? `ابعت تاني بعد ${resendIn} ث` : `Resend in ${resendIn}s`) : isAr ? 'ابعت الكود تاني' : 'Resend code'}
                   </button>
+                  {codeFor === 'phone' && !trialFlow && (
+                    <button type="button" data-testid="use-password-instead" onClick={() => askPassword('phone')} className="w-full text-base font-bold text-slate-400 hover:text-white cursor-pointer">
+                      {isAr ? 'ادخل بكلمة السر' : 'Sign in with my password'}
+                    </button>
+                  )}
                 </form>
               )}
 
@@ -657,7 +662,7 @@ export const AccessModal: React.FC<AccessModalProps> = ({ onClose, initialStep =
                   </div>
                   <h4 className="text-base font-black">{isAr ? 'عايز تكمّل الخطوات؟' : 'Do you want to complete the process?'}</h4>
                   <p className="text-sm text-slate-300 leading-relaxed">
-                    {(() => { const d = getTrialDays(); return isAr ? `رقمك مش مسجّل عندنا. كمّل دلوقتي وخد كارت ديلر ببلاش${d ? ` لمدة ${trialPhrase(d, true)}` : ''}.` : `Your number is not registered with us. Complete now and get your Deilar card free${d ? ` for ${trialPhrase(d, false)}` : ''}.`; })()}
+                    {(() => { const d = getTrialDays(); return isAr ? `لو لسه معندكش كارت، كمّل دلوقتي وخد كارت ديلر ببلاش${d ? ` لمدة ${trialPhrase(d, true)}` : ''}.` : `If you do not have a card yet, complete now and get your Deilar card free${d ? ` for ${trialPhrase(d, false)}` : ''}.`; })()}
                   </p>
                   <button onClick={() => { setTrialFlow(true); setStep('confirm'); }} className={primary}>
                     <Sparkles className="w-5 h-5" />
