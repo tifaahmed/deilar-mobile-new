@@ -56,13 +56,26 @@ export async function stopPush(): Promise<void> {
 /** Fired when a tapped notification opens an app page, so the start-up screens (location gate, area pop-up) get out of its way. */
 export const PUSH_OPEN_EVENT = 'deilar:push-open';
 
+/** A tapped notification may open a page of the app or https://deilar.com (that exact host), nothing else. */
+export function pushTarget(url: string): 'app' | 'site' | null {
+  // `//host` and `/\host` are addresses of another site, not app paths.
+  if (url.startsWith('/')) return /^\/[\/\\]/.test(url) ? null : 'app';
+  try {
+    const u = new URL(url);
+    return u.protocol === 'https:' && u.hostname === 'deilar.com' && !u.port && !u.username && !u.password ? 'site' : null;
+  } catch {
+    return null;
+  }
+}
+
 function open(url: string | undefined): void {
   if (!url) return;
-  if (url.startsWith('/')) {
+  const target = pushTarget(url);
+  if (target === 'app') {
     window.dispatchEvent(new Event(PUSH_OPEN_EVENT));
     navigate(url);
   }
-  else if (/^https:\/\//i.test(url)) void Browser.open({ url });
+  else if (target === 'site') void Browser.open({ url });
 }
 
 /** Call once at start-up; call again with the member's token after sign-in so the phone is linked to the member. */

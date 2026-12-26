@@ -55,3 +55,15 @@ describe('push token', () => {
     expect(api.apiDelete).toHaveBeenCalledWith('/mobile/push-token', '', { token: 'device-token-0123456789-abcdef' });
   });
 });
+
+describe('where a notification may lead', () => {
+  it('allows app paths and https://deilar.com only', async () => {
+    const { pushTarget } = await import('../utils/push');
+    expect(pushTarget('/store/map')).toBe('app');
+    expect(pushTarget('https://deilar.com/ar/privacy')).toBe('site');
+    for (const url of ['http://deilar.com/x', 'https://www.deilar.com/x', 'https://deilar.com.evil.example/x', 'https://evil.example/?u=https://deilar.com',
+      'https://deilar.com@evil.example/', 'https://deilar.com:8443/', '//evil.example/x', '/\\evil.example', 'javascript:alert(1)', 'deilar.com']) {
+      expect(pushTarget(url), url).toBeNull();
+    }
+  });
+});
