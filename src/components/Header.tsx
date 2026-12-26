@@ -149,7 +149,7 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
       {showCityPopup && (
         <Suspense fallback={null}>
-          <AreaModal lat={(area?.point ?? currentPoint).lat} lng={(area?.point ?? currentPoint).lng} allGovernorates onClose={() => setShowCityPopup(false)} />
+          <AreaModal lat={currentPoint.lat} lng={currentPoint.lng} allGovernorates onClose={() => setShowCityPopup(false)} />
         </Suspense>
       )}
     </header>

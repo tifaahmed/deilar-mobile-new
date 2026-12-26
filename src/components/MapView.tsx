@@ -25,6 +25,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { ErrorState, ListSkeleton, LoadMore } from './ui/Feedback';
 import { Thumb } from './ui/Thumb';
 import { VisitsTag } from './ui/VisitsTag';
+import { NearMeButton } from './NearMeButton';
 import { openReferProvider } from './ReferProviderButton';
 import { pinLabelHtml } from '../utils/pinLabel';
 import { declutterPinLabels } from '../utils/pinDeclutter';
@@ -107,7 +108,7 @@ export const MapView: React.FC<MapViewProps> = ({ userLocation, view, onViewChan
   // List-only area filter: browse other governorates/cities, with the member's own one marked.
   const myArea = useArea();
   // A real position (GPS fix) ranks by distance; the member's governorate/city is only a fallback without one.
-  const hasGps = !!(getSavedGps() ?? myArea?.point);
+  const hasGps = !!getSavedGps();
   const [govId, setGovId] = useState<number | null>(null);
   const [cityId, setCityId] = useState<number | null>(null);
   const [locations, setLocations] = useState<Locations['governorates']>([]);
@@ -304,7 +305,7 @@ export const MapView: React.FC<MapViewProps> = ({ userLocation, view, onViewChan
       // Above the branch pins, whose labels sit over their point: a branch at the same spot shows its label and the user's dot together.
       const userMarker = L.marker([userLocation.lat, userLocation.lng], { icon: userIcon, zIndexOffset: 1000 });
       userMarker.bindTooltip(`<b>${isAr ? 'موقعك' : 'You'}:</b> ${escapeHtml(placeName(userLocation.name, isAr))}`, { direction: 'top', offset: [0, -10] });
-      layer.addLayer(userMarker);
+      if (getSavedGps()) layer.addLayer(userMarker);
 
       // Merge pins that would overlap on screen into one numbered cluster.
       const CLUSTER_DISTANCE_PX = 52;
@@ -606,6 +607,8 @@ export const MapView: React.FC<MapViewProps> = ({ userLocation, view, onViewChan
           </p>
         )}
       </div>
+
+      <NearMeButton />
 
       {/* 2. Map or list */}
       {viewMode === 'map' ? (
