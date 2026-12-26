@@ -174,7 +174,7 @@ export default function App() {
     if (session.token) void flushQuizAnswers();
   }, [session.token]);
   const card = useApi(
-    session.cardNumber ? `card:${session.cardNumber}` : null,
+    session.cardNumber ? `card:${session.cardNumber}:${session.token ? 'member' : 'guest'}` : null,
     (signal) =>
       fetchCard(session.cardNumber!, signal).catch((err) => {
         // A card number the server no longer knows (deleted, or the server was restored) is forgotten, so the visitor

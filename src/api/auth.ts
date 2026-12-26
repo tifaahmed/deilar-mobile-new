@@ -1,4 +1,5 @@
 import { saveImage } from '../utils/saveImage';
+import { getSession } from '../utils/session';
 import { apiDelete, apiGet, apiGetAuth, apiPost, apiPut, apiUrl } from './http';
 import type { CardStatus } from './membership';
 
@@ -101,8 +102,12 @@ export interface CardData {
   has_phone?: boolean;
 }
 
-export const fetchCard = (number: string, signal?: AbortSignal) =>
-  apiGet<CardData>(`/mobile/card/${encodeURIComponent(number)}`, {}, { signal, ttl: 30_000 });
+/** Names are answered only to a signed-in member of that family card, so the sign-in goes with the request. */
+export const fetchCard = (number: string, signal?: AbortSignal) => {
+  const path = `/mobile/card/${encodeURIComponent(number)}`;
+  const token = getSession().token;
+  return token ? apiGetAuth<CardData>(path, token) : apiGet<CardData>(path, {}, { signal, ttl: 30_000 });
+};
 
 /**
  * The real card artwork the admin's template renders for this member (PNG).
