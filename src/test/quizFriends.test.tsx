@@ -65,8 +65,8 @@ describe('rank among friends', () => {
     fetchFriends.mockResolvedValue([me]);
     contactsApi.readContacts.mockResolvedValue(null);
     render(<QuizFriends />);
-    await waitFor(() => expect(fetchFriends).toHaveBeenCalled());
     expect(contactsApi.readContacts).not.toHaveBeenCalled();
+    expect(fetchFriends).not.toHaveBeenCalled();
 
     await user.click(screen.getByTestId('friends-sync'));
     expect(screen.getByTestId('friends-consent')).toBeTruthy();
@@ -80,5 +80,31 @@ describe('rank among friends', () => {
     // Refused in the phone prompt: a calm note, typed numbers still work, no second prompt.
     expect(await screen.findByRole('status')).toHaveTextContent('مش هنقرا');
     expect(screen.getByTestId('friend-add')).toBeTruthy();
+  });
+
+  it('sends nothing on open, even with numbers saved by an older build', async () => {
+    localStorage.setItem('deilar_quiz_friends_01011111111', JSON.stringify({ contacts: [{ phone: '01022222222', name: 'عمر' }], manual: [{ phone: '01033333333', name: '' }] }));
+    render(<QuizFriends />);
+    await screen.findByTestId('friends-show');
+    expect(fetchFriends).not.toHaveBeenCalled();
+    expect(contactsApi.readContacts).not.toHaveBeenCalled();
+  });
+
+  it('sends contacts only on the button, never saves them, and removing a row sends nothing', async () => {
+    const user = userEvent.setup();
+    contactsApi.readContacts.mockResolvedValue([{ phone: '01022222222', name: 'عمر' }]);
+    fetchFriends.mockResolvedValue([{ rank: 1, phone: '01022222222', name: 'عمر ح.', points: 200, me: false }, { ...me, rank: 2 }]);
+    render(<QuizFriends />);
+    await user.click(screen.getByTestId('friends-sync'));
+    await user.click(screen.getByTestId('friends-consent-allow'));
+    expect(await screen.findByText('عمر')).toBeTruthy();
+    expect(fetchFriends).toHaveBeenCalledTimes(1);
+    expect(localStorage.getItem('deilar_quiz_friends_01011111111')).not.toContain('01022222222');
+
+    await user.click(screen.getByRole('button', { name: 'شيل عمر' }));
+    expect(fetchFriends).toHaveBeenCalledTimes(1);
+
+    await user.click(screen.getByTestId('friends-clear'));
+    expect(localStorage.getItem('deilar_quiz_friends_01011111111')).toBeNull();
   });
 });
