@@ -6,3 +6,7 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Private keys: kept on this machine only, never committed
+private_keys/
+*.p8
