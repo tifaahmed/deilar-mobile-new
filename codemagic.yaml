@@ -1,0 +1,126 @@
+# iOS -> TestFlight. Manual start only: there is no `triggering` section on purpose.
+# Never submits to App Review or to TestFlight beta review.
+#
+# To set up in the Codemagic UI before the first run:
+#   - App Store Connect integration named: deilar-asc
+#   - Variable group named: deilar_prod (VITE_API_URL)
+#   - Code signing identities: an Apple Distribution certificate and an App Store
+#     provisioning profile for com.card.dealer (with Push Notifications)
+workflows:
+  ios-testflight:
+    name: iOS TestFlight (manual)
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+
+    integrations:
+      app_store_connect: deilar-asc
+
+    environment:
+      groups:
+        - deilar_prod
+      vars:
+        APP_APPLE_ID: "6825271113"
+        BUNDLE_ID: "com.card.dealer"
+        EXPECTED_VERSION: "1.0.5"
+        XCODE_PROJECT: "ios/App/App.xcodeproj"
+        XCODE_WORKSPACE: "ios/App/App.xcworkspace"
+        XCODE_SCHEME: "App"
+      xcode: "26.6"
+      node: "22"
+      cocoapods: "1.17.0"
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.card.dealer
+
+    cache:
+      cache_paths:
+        - $HOME/.npm
+        - $HOME/Library/Caches/CocoaPods
+
+    scripts:
+      - name: Check version, bundle ID, build number and variables
+        script: |
+          #!/bin/bash
+          set -euo pipefail
+          fail() { echo "STOP: $1"; exit 1; }
+
+          case "${VITE_API_URL:-}" in
+            https://*) ;;
+            *) fail "VITE_API_URL is missing from group deilar_prod or is not https" ;;
+          esac
+
+          setting() { grep -E "^[[:space:]]*$1 = " "$XCODE_PROJECT/project.pbxproj" | sed -E 's/.*= "?([^";]*)"?;.*/\1/' | sort -u; }
+          VERSION=$(setting MARKETING_VERSION)
+          BUNDLE=$(setting PRODUCT_BUNDLE_IDENTIFIER)
+          BUILD=$(setting CURRENT_PROJECT_VERSION)
+
+          [ "$VERSION" = "$EXPECTED_VERSION" ] || fail "version is '$VERSION', expected $EXPECTED_VERSION"
+          [ "$BUNDLE" = "$BUNDLE_ID" ] || fail "bundle ID is '$BUNDLE', expected $BUNDLE_ID"
+          [[ "$BUILD" =~ ^[0-9]+$ ]] || fail "Debug and Release must share one numeric build number, got '$BUILD'"
+
+          # If App Store Connect cannot be asked, this command fails and so does the build.
+          USED=$(app-store-connect builds list --app-id "$APP_APPLE_ID" --build-version-number "$BUILD" --json)
+          COUNT=$(printf '%s' "$USED" | python3 -c 'import json,sys; print(len(json.load(sys.stdin)))')
+          [ "$COUNT" = "0" ] || fail "build $BUILD is already on App Store Connect: raise CURRENT_PROJECT_VERSION and commit"
+          echo "OK: $BUNDLE $VERSION ($BUILD)"
+
+      - name: npm ci
+        script: npm ci
+
+      - name: iOS production web build
+        script: npx vite build --mode ios
+
+      - name: Capacitor sync
+        script: npx cap sync ios
+
+      - name: pod install
+        script: cd ios/App && pod install
+
+      - name: Signing
+        script: |
+          #!/bin/bash
+          set -euo pipefail
+          # The file in git says "development" for device builds; a store build needs "production".
+          /usr/libexec/PlistBuddy -c "Set :aps-environment production" ios/App/App/App.entitlements
+          xcode-project use-profiles --project "$XCODE_PROJECT"
+
+      - name: Build IPA
+        script: |
+          #!/bin/bash
+          set -euo pipefail
+          rm -rf build/ios/ipa
+          xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME"
+
+      - name: Check the signed IPA before upload
+        script: |
+          #!/bin/bash
+          set -euo pipefail
+          # Any failure removes the IPA, so there is nothing left to upload.
+          trap '[ $? -eq 0 ] || rm -f build/ios/ipa/*.ipa' EXIT
+          fail() { echo "STOP: $1"; exit 1; }
+
+          TMP=$(mktemp -d)
+          unzip -q build/ios/ipa/*.ipa -d "$TMP"
+          APP=$(find "$TMP/Payload" -maxdepth 1 -name '*.app')
+          plist() { /usr/libexec/PlistBuddy -c "Print :$1" "$2"; }
+
+          VERSION=$(plist CFBundleShortVersionString "$APP/Info.plist")
+          BUNDLE=$(plist CFBundleIdentifier "$APP/Info.plist")
+          BUILD=$(plist CFBundleVersion "$APP/Info.plist")
+          codesign -d --entitlements - --xml "$APP" > "$TMP/entitlements.plist"
+          APS=$(plist aps-environment "$TMP/entitlements.plist") || fail "the app is signed without aps-environment (enable Push on the App ID and remake the profile)"
+
+          [ "$VERSION" = "$EXPECTED_VERSION" ] || fail "IPA version is '$VERSION'"
+          [ "$BUNDLE" = "$BUNDLE_ID" ] || fail "IPA bundle ID is '$BUNDLE'"
+          [ "$APS" = "production" ] || fail "IPA aps-environment is '$APS'"
+          echo "OK to upload: $BUNDLE $VERSION ($BUILD), aps-environment $APS"
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
+        submit_to_app_store: false
