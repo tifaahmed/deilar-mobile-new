@@ -53,6 +53,7 @@ import { getSession } from '../utils/session';
 import { useApi } from '../hooks/useApi';
 import { fetchFamily } from '../api/family';
 import { AddChildForm } from './AddChildForm';
+import { GenderGate } from './GenderGate';
 import { AddMemberForm } from './AddMemberForm';
 import { WalletScreen } from './WalletScreen';
 import { ReferralScreen } from './ReferralScreen';
@@ -1022,6 +1023,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               className="rounded-2xl ring-2 ring-[#941946] shadow-lg shadow-[#941946]/25 animate-in fade-in zoom-in-95 slide-in-from-top-2 duration-300 scroll-mt-20"
             >
             {token ? (
+              <GenderGate token={token} isAr={isAr} onSetGender={() => { setShowAddMemberModal(false); setActiveSection('personal'); }}>{(myGender) => (
               addKind === null ? (
                 <div data-testid="add-kind" className={`p-3 rounded-2xl border space-y-2 ${isDark ? 'bg-[#1E2330] border-white/[0.08]' : 'bg-rose-50/40 border-rose-200'}`}>
                   <p className="text-xs font-bold">{isAr ? 'تضيف مين؟' : 'Who do you want to add?'}</p>
@@ -1039,7 +1041,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   token={token}
                   isAr={isAr}
                   isDark={isDark}
-                  fatherName={personalInfo.gender === 'female' ? (family.data?.members.find((m) => m.relationship === 'husband' && m.approval_status !== 'rejected')?.name ?? '') : account.name}
+                  fatherName={myGender === 'female' ? (family.data?.members.find((m) => m.relationship === 'husband' && m.approval_status !== 'rejected')?.name ?? '') : account.name}
                   onCancel={() => setShowAddMemberModal(false)}
                   onBack={() => setAddKind(null)}
                   onSent={() => { setShowAddMemberModal(false); family.reload(); setFamilyTick((n) => n + 1); }}
@@ -1049,12 +1051,13 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   token={token}
                   isAr={isAr}
                   isDark={isDark}
-                  gender={personalInfo.gender}
+                  gender={myGender}
                   onCancel={() => setShowAddMemberModal(false)}
                   onBack={() => setAddKind(null)}
                   onSent={() => { setShowAddMemberModal(false); family.reload(); setFamilyTick((n) => n + 1); }}
                 />
               )
+              )}</GenderGate>
             ) : (
               <p className={`p-3 rounded-xl text-[11px] font-bold ${isDark ? 'bg-[#1E2330] text-amber-300' : 'bg-amber-50 text-amber-800 border border-amber-200'}`}>
                 {isAr ? 'سجّل دخول برقم موبايلك الأول عشان تضيف فرد جديد.' : 'Sign in with your phone number first to add a family member.'}
