@@ -1,3 +1,4 @@
+import { cardDigits } from '../utils/cardNumber';
 import React, { useCallback, useEffect, useState } from 'react';
 import { acceptTransfer, cancelTransfer, declineTransfer, listTransfers, lookupRecipient, requestTransfer, transferSplit, type Transfer, type TransferKind } from '../api/transfers';
 import { useIsAr } from '../context/LanguageContext';
@@ -178,7 +179,7 @@ export const TransfersPanel: React.FC<{
             </button>
           ))}
         </div>
-        <input aria-label={isAr ? 'رقم التليفون أو رقم الكارت' : 'Phone or card number'} dir="ltr" inputMode="numeric" value={who} onChange={(e) => { setWho(e.target.value.replace(/[^0-9]/g, '')); setChecked(null); }} placeholder={isAr ? 'تليفون أو رقم الكارت' : 'Phone or card number'} className="w-full rounded-xl border-2 border-slate-200 px-3 py-2 text-base font-bold" />
+        <input aria-label={isAr ? 'رقم التليفون أو رقم الكارت' : 'Phone or card number'} dir="ltr" inputMode="numeric" value={who} onChange={(e) => { setWho(cardDigits(e.target.value)); setChecked(null); }} placeholder={isAr ? 'تليفون أو رقم الكارت' : 'Phone or card number'} className="w-full rounded-xl border-2 border-slate-200 px-3 py-2 text-base font-bold" />
         {checked ? (
           <>
             <p className="text-sm font-black text-emerald-700">{isAr ? `✅ هتبعت إلى: ${checked}` : `✅ You will send to: ${checked}`}</p>

@@ -1,3 +1,4 @@
+import { cardDigits } from '../utils/cardNumber';
 import React, { useEffect, useState } from 'react';
 import { Gift } from 'lucide-react';
 import { claimReferral, fetchReferral, previewReferral, type ReferralInfo, type ReferralPreview } from '../api/referral';
@@ -150,7 +151,7 @@ export const ReferralCodeEntry: React.FC<{ hideEarnings?: boolean }> = ({ hideEa
       <div className="flex gap-2">
         <input
           value={code}
-          onChange={(e) => { setCode(e.target.value); setError(null); }}
+          onChange={(e) => { setCode(cardDigits(e.target.value)); setError(null); }}
           inputMode="numeric"
           dir="ltr"
           maxLength={20}

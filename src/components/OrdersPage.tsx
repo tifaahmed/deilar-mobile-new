@@ -12,6 +12,7 @@ import { Thumb } from './ui/Thumb';
 import { PayModal, type PixelSession } from './PayModal';
 import { OrderStatusSheet, statusTone, type StatusKind } from './OrderStatusSheet';
 import { PartsSection } from './OrderParts';
+import { promoLabel } from '../utils/promoLabel';
 
 const toRow = (o: OrderDetail): StoredOrder => ({ ...snapshotOf(o), savedAt: o.placed_at ?? '' });
 
@@ -257,7 +258,8 @@ export const OrderDetailView: React.FC<{ code: string; onBack?: () => void; back
           code: order.order_code,
           date: order.placed_at,
           customer: { name: order.customer_full_name, phone: order.customer_phone, address: order.customer_address },
-          items: order.items.map((line) => ({ name: line.name, quantity: line.quantity, unit: line.quantity > 0 ? Math.round((line.line_total / line.quantity) * 100) / 100 : null, total: line.line_total })),
+          items: order.items.map((line) => ({ name: line.name, quantity: line.quantity, unit: line.quantity > 0 ? Math.round((line.line_total / line.quantity) * 100) / 100 : null, total: line.line_total, store: line.store_name })),
+          promoStore: order.promo_store?.name ?? null,
           saved: order.total_amount_before_discount != null ? order.total_amount_before_discount - order.total_amount : 0,
           delivery: order.delivery_price,
           total: order.total_amount,
@@ -369,6 +371,7 @@ export const OrderDetailView: React.FC<{ code: string; onBack?: () => void; back
                 <Thumb src={line.image ?? undefined} alt={line.name} kind="product" className="w-12 h-12 rounded-lg shrink-0 border border-slate-100" />
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-bold text-slate-900 line-clamp-2">{line.name}</p>
+                  {line.store_name && <p data-testid="line-store" className="text-[11px] font-bold text-[#941946] truncate">{line.store_name}</p>}
                   <p className="text-[11px] text-slate-500">{isAr ? `الكمية ${line.quantity}` : `Qty ${line.quantity}`}</p>
                 </div>
                 <span className="text-xs font-black font-mono text-slate-800 shrink-0">{line.line_total} {currency}</span>
@@ -383,6 +386,7 @@ export const OrderDetailView: React.FC<{ code: string; onBack?: () => void; back
                     <div className="min-w-0">
                       <p className="font-bold text-slate-800 truncate">{p.store_name || (isAr ? 'شحنة' : 'Parcel')}</p>
                       <p className="text-[11px] text-slate-500">{isAr ? 'المنتجات' : 'Goods'} {p.subtotal} {currency} · {isAr ? 'الشحن' : 'Shipping'} {p.delivery_price > 0 ? `${p.delivery_price} ${currency}` : isAr ? 'مجاناً' : 'Free'}</p>
+                      {(p.promo_discount ?? 0) > 0 && <p data-testid="parcel-promo" className="text-[11px] font-bold text-orange-800">{promoLabel(order.promo_store?.name, order.promo_code, isAr)} -{p.promo_discount} {currency}</p>}
                     </div>
                     <a href={invoiceLink(p.invoice_url, isAr)} target="_blank" rel="noopener noreferrer" className="shrink-0 px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-[11px] font-bold text-slate-800">{isAr ? 'فاتورة' : 'Invoice'}</a>
                   </div>
@@ -408,7 +412,7 @@ export const OrderDetailView: React.FC<{ code: string; onBack?: () => void; back
               </div>
               {(order.promo_discount ?? 0) > 0 && (
                 <div data-testid="order-promo" className="flex justify-between font-bold text-orange-800">
-                  <span>{isAr ? `🏷️ كود الخصم ${order.promo_code}` : `🏷️ Promo code ${order.promo_code}`}</span>
+                  <span>🏷️ {promoLabel(order.promo_store?.name, order.promo_code, isAr)}</span>
                   <span className="font-mono">-{order.promo_discount} {currency}</span>
                 </div>
               )}

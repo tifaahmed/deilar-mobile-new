@@ -1,6 +1,7 @@
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import type { OrderPart } from '../api/orders';
+import { promoLabel } from '../utils/promoLabel';
 
 /** What each status says, in both languages. The API's own labels are English only, so the app names them by value. */
 const WORDS = {
@@ -58,6 +59,9 @@ export const PartsSection: React.FC<{ parts: OrderPart[]; currency: string }> = 
               {p.delivery_price !== null && <> · {isAr ? 'الشحن' : 'Shipping'} {p.delivery_price > 0 ? `${p.delivery_price} ${currency}` : isAr ? 'مجاناً' : 'Free'}</>}
             </p>
           </div>
+          {(p.promo_discount ?? 0) > 0 && (
+            <p data-testid="part-promo" className="text-[11px] font-bold text-orange-800">{promoLabel(p.promo_store?.name, p.promo_code, isAr)} -{p.promo_discount} {currency}</p>
+          )}
           <div className="flex flex-wrap gap-1">
             {(['approval', 'delivery', 'payment'] as const).map((kind) => {
               const s = kind === 'approval' ? p.order_status : kind === 'delivery' ? p.delivery_status : p.payment_status;

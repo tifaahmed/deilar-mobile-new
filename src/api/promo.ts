@@ -23,6 +23,8 @@ export interface PromoCheck {
   reason: string | null;
   message: string | null;
   title?: string | null;
+  /** Whose coupon it is when the code is one store's own. */
+  coupon_store?: { id: number; name: string } | null;
   /** percent | fixed | free_shipping */
   discount_type?: 'percent' | 'fixed' | 'free_shipping' | string | null;
   discount: number;

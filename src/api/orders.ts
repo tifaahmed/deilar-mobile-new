@@ -17,6 +17,8 @@ export interface PlacedOrder {
   /** The discount code used and what it took off (already out of `total_amount`). */
   promo_code?: string | null;
   promo_discount?: number;
+  /** The store whose own coupon it is; null for the administration's codes. */
+  promo_store?: { id: number; name: string } | null;
 }
 
 /** The two ways to pay online with Paymob: its bank-card form, or a mobile wallet (Vodafone Cash…). */
@@ -141,6 +143,8 @@ export interface OrderShipment {
   delivery_price: number;
   free_delivery_threshold: number | null;
   delivery_free_reason: string | null;
+  /** The store coupon that came off this parcel (0 = none). */
+  promo_discount?: number;
   /** Printable invoice for this parcel (the backend's page; open it in the browser). */
   invoice_url: string;
 }
@@ -173,6 +177,7 @@ export interface OrderItem {
   name: string;
   image: string | null;
   store_id?: number | null;
+  store_name?: string | null;
   quantity: number;
   old_price: number | null;
   new_price: number | null;
@@ -198,6 +203,10 @@ export interface OrderPart {
   store_name: string;
   items_count: number;
   subtotal: number;
+  /** The store coupon that came off this part (0 = none). */
+  promo_discount?: number;
+  promo_code?: string | null;
+  promo_store?: { id: number; name: string } | null;
   /** What this store's delivery was charged at; null when the order has no parcel for it. */
   delivery_price: number | null;
   order_status: Labelled;
@@ -232,6 +241,8 @@ export interface OrderDetail {
   amount_due?: number;
   promo_code?: string | null;
   promo_discount?: number;
+  /** The store whose own coupon it is; null for the administration's codes. */
+  promo_store?: { id: number; name: string } | null;
   /** The money went back to the wallet (the order was refused or cancelled after the sale). */
   wallet_refunded?: boolean;
   refunded_amount?: number;

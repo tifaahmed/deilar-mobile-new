@@ -45,6 +45,7 @@ import { pointsEligibleEgp } from '../utils/pointsCaps';
 import { useLanguage } from '../context/LanguageContext';
 import { PromoCodeField, promoOff, type AppliedPromo } from './PromoCodeField';
 import { promoErrorText } from '../utils/promoMessages';
+import { promoLabel } from '../utils/promoLabel';
 
 interface CartCheckoutModalProps {
   /** Rendered as a full page (`/cart`, `/checkout`) rather than a popup. */
@@ -260,6 +261,7 @@ export const CartCheckoutModal: React.FC<CartCheckoutModalProps> = ({
 
   // The same field in the basket and above the «place the order» button.
   const promoCheck = promo?.check?.ok ? promo.check : null;
+  const promoStore = (placed ? placed.promo_store?.name : promo?.check?.coupon_store?.name) ?? null;
   const promoTypeText = (t: string | null | undefined) => {
     if (t === 'percent') return isAr ? 'نسبة مئوية' : 'Percentage';
     if (t === 'fixed') return isAr ? 'مبلغ ثابت' : 'Fixed amount';
@@ -280,7 +282,7 @@ export const CartCheckoutModal: React.FC<CartCheckoutModalProps> = ({
       {off.total > 0 && (
         <div data-testid="promo-line" className="rounded-xl border border-orange-200 bg-orange-50/60 text-[11px] font-bold text-orange-800 overflow-hidden">
           <button type="button" onClick={() => setPromoDetailsOpen((v) => !v)} className="w-full flex items-center justify-between gap-2 px-2.5 py-2 cursor-pointer" aria-expanded={promoDetailsOpen}>
-            <span>{isAr ? `🏷️ كود الخصم (${promo?.code})` : `🏷️ Promo code (${promo?.code})`}</span>
+            <span>🏷️ {promoLabel(promoStore, promo?.code, isAr)}</span>
             <span className="flex items-center gap-1.5 shrink-0">
               <span>-{off.total} {isAr ? 'ج.م' : 'EGP'}</span>
               <ChevronDown className={`w-3.5 h-3.5 transition-transform ${promoDetailsOpen ? 'rotate-180' : ''}`} />
@@ -290,6 +292,7 @@ export const CartCheckoutModal: React.FC<CartCheckoutModalProps> = ({
             <div data-testid="promo-details" className="px-2.5 pb-2.5 pt-1 border-t border-orange-200 space-y-1 bg-white/60">
               <p className="text-[10px] font-black text-orange-900 mb-1">{isAr ? 'تفاصيل الخصم' : 'Discount details'}</p>
               <div className="flex justify-between gap-2"><span className="text-slate-500">{isAr ? 'الكود' : 'Code'}</span><span dir="ltr" className="font-mono text-slate-800">{promo?.code ?? ''}</span></div>
+              {promoStore && <div className="flex justify-between gap-2"><span className="text-slate-500">{isAr ? 'كوبون المتجر' : 'Store coupon'}</span><span className="text-slate-800">{promoStore}</span></div>}
               {promoCheck?.title && <div className="flex justify-between gap-2"><span className="text-slate-500">{isAr ? 'اسم العرض' : 'Offer'}</span><span className="text-slate-800">{promoCheck.title}</span></div>}
               <div className="flex justify-between gap-2"><span className="text-slate-500">{isAr ? 'نوع الخصم' : 'Discount type'}</span><span className="text-slate-800">{promoTypeText(promoCheck?.discount_type)}</span></div>
               {promoCheck?.min_amount != null && Number(promoCheck.min_amount) > 0 && <div className="flex justify-between gap-2"><span className="text-slate-500">{isAr ? 'أقل قيمة للطلب' : 'Minimum order'}</span><span className="text-slate-800">{promoCheck.min_amount} {isAr ? 'ج.م' : 'EGP'}</span></div>}
@@ -311,10 +314,11 @@ export const CartCheckoutModal: React.FC<CartCheckoutModalProps> = ({
       await downloadInvoicePdf({
         code: placed?.order_code ?? null,
         customer: { name: customerName, phone: customerPhone, address: customerAddress },
-        items: cart.map((item) => ({ name: item.product.name, quantity: item.quantity, unit: item.product.price, total: item.product.price * item.quantity })),
+        items: cart.map((item) => ({ name: item.product.name, quantity: item.quantity, unit: item.product.price, total: item.product.price * item.quantity, store: item.product.storeName ?? null })),
         saved: totalCartSavings,
         promoCode: placed?.promo_code ?? promo?.code ?? null,
         promoDiscount: promoShown,
+        promoStore,
         delivery: placed ? placed.delivery_price : shippingFee,
         total: placed ? placed.total_amount : Math.max(0, totalCartPrice + shippingFee + codFee - promoShown),
         wallet: walletShown,
@@ -1090,7 +1094,7 @@ export const CartCheckoutModal: React.FC<CartCheckoutModalProps> = ({
                 )}
                 {placed && (placed.promo_discount ?? 0) > 0 && (
                   <div data-testid="placed-promo" className="flex justify-between text-orange-800 font-bold">
-                    <span>{isAr ? `كود الخصم ${placed.promo_code}:` : `Promo code ${placed.promo_code}:`}</span>
+                    <span>{promoLabel(placed.promo_store?.name, placed.promo_code, isAr)}:</span>
                     <span className="font-mono">-{placed.promo_discount} {isAr ? 'ج.م' : 'EGP'}</span>
                   </div>
                 )}

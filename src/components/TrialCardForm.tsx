@@ -1,3 +1,4 @@
+import { cardDigits } from '../utils/cardNumber';
 import React, { useEffect, useState } from 'react';
 import { Phone, Sparkles, UserRound } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
@@ -248,7 +249,7 @@ export const TrialCardForm: React.FC<TrialCardFormProps> = ({ token: signedInTok
 
       <label className="block space-y-1">
         <span className="text-[11px] font-bold text-slate-600">{isAr ? 'رقم عضوية اللي دعاك (لو فيه)' : 'Card number of the person who invited you (optional)'}</span>
-        <input type="text" inputMode="numeric" dir="ltr" maxLength={32} placeholder="123456" value={referrer} onChange={(e) => { setReferrer(e.target.value.replace(/[^A-Za-z0-9-]/g, '')); setError(null); }} className={`${field} font-mono`} data-testid="referrer-input" />
+        <input type="text" inputMode="numeric" dir="ltr" maxLength={32} placeholder="123456" value={referrer} onChange={(e) => { setReferrer(cardDigits(e.target.value)); setError(null); }} className={`${field} font-mono`} data-testid="referrer-input" />
         <span className="block text-[10px] text-slate-500">{isAr ? 'لو زميلك جابك لديلر، اكتب رقم عضويته وهتاخد خصم على الاشتراك.' : 'If a friend brought you to Deilar, enter their card number to get a subscription discount.'}</span>
       </label>
 

@@ -7,3 +7,4 @@
 ## متابعة (2026-11-23): "http://localhost:3000/#nearest-popup ليه البوب اب مش ظاهر فيه زرار تخطى وليه لما بدوس برا مش بيقفل"
 - السبب: الإصلاح السابق كان على LocationGate بس؛ NearestPrompt (nearest-popup) ما اتلمسش.
 - [x] NearestPrompt: زرار تخطّي + الضغط بره يقفل (onSkip من App: stage=done + سؤال المنطقة لو مش محددة، من غير ما يفتح الخريطة)
+- [x] 2026-12-14: skip on location-popup no longer navigates to the map (App.tsx handleSkipLocation)

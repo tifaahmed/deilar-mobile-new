@@ -424,6 +424,13 @@ export default function App() {
     setStage('nearest');
   };
 
+  // "Skip" on the start-up screens: carry on where the visitor is (no jump to the map); ask the area once if none is set.
+  const handleSkipLocation = () => {
+    setStage('done');
+    if (deepLinked.current) return;
+    if (!getArea()) setAreaAsk(true);
+  };
+
   const handleFindNearest = () => {
     setStage('done');
     if (deepLinked.current) return;
@@ -641,8 +648,8 @@ export default function App() {
           </div>
         </div>
       )}
-      {stage === 'gate' && <LocationGate onGranted={handleGateGranted} onSkip={handleFindNearest} />}
-      {stage === 'nearest' && <NearestPrompt onGo={handleFindNearest} onSkip={() => { setStage('done'); if (!getArea()) setAreaAsk(true); }} />}
+      {stage === 'gate' && <LocationGate onGranted={handleGateGranted} onSkip={handleSkipLocation} />}
+      {stage === 'nearest' && <NearestPrompt onGo={handleFindNearest} onSkip={handleSkipLocation} />}
       <Suspense fallback={null}>
       {isSearchOpen && <SearchModal
         isOpen={isSearchOpen}

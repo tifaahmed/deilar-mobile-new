@@ -1,3 +1,4 @@
+import { cardDigits } from '../utils/cardNumber';
 import React, { useEffect, useRef, useState } from 'react';
 import { LegalConsent } from './LegalPages';
 import { ArrowLeft, Phone, CheckCircle2, CreditCard, Loader2, MessageCircle, ShieldCheck, Sparkles, UserPlus, UserRound, X } from 'lucide-react';
@@ -706,7 +707,7 @@ export const AccessModal: React.FC<AccessModalProps> = ({ onClose, initialStep =
                   )}
                   <div className="relative">
                     <CreditCard className={`w-7 h-7 text-amber-400 absolute ${isAr ? 'right-3' : 'left-3'} top-1/2 -translate-y-1/2`} />
-                    <input type="text" required autoFocus dir="ltr" placeholder="1234" value={cardNumber} onChange={(e) => { setCardNumber(e.target.value); setCardHint(null); setCardMissing(false); setError(null); }} className={field} />
+                    <input type="text" required autoFocus dir="ltr" placeholder="1234" inputMode="numeric" value={cardNumber} onChange={(e) => { setCardNumber(cardDigits(e.target.value)); setCardHint(null); setCardMissing(false); setError(null); }} className={field} />
                   </div>
                   <button type="submit" disabled={busy || !cardNumber.trim()} className={primary}>
                     {busy && <Loader2 className="w-5 h-5 animate-spin" />}

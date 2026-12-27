@@ -87,6 +87,9 @@ export const PromoCodeField: React.FC<Props> = ({ context, purchase, token, valu
           <button type="button" onClick={apply} disabled={!typed.trim()} data-testid="promo-apply" className="rounded-lg bg-[#941946] px-3.5 text-white disabled:opacity-50 cursor-pointer">{isAr ? 'طبّق' : 'Apply'}</button>
         </div>
       )}
+      {value && !busy && check?.coupon_store && (
+        <p data-testid="promo-store">{isAr ? `الكوبون ده بتاع «${check.coupon_store.name}»، وبيخصم من منتجاته بس.` : `This is ${check.coupon_store.name}'s coupon. It only takes money off their products.`}</p>
+      )}
       {value && !busy && check && !check.ok && <p role="alert" data-testid="promo-error" className="text-rose-600">{promoMessage(check.reason, isAr, check)}</p>}
       {value && failed && <p role="alert" className="text-rose-600">{isAr ? 'مقدرناش نتأكد من الكود. اتأكد من النت.' : 'Could not check the code. Check your connection.'}</p>}
     </div>
