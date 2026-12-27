@@ -29,6 +29,7 @@ export interface Withdrawal {
 }
 
 export async function fetchWithdrawals(token: string): Promise<{ rules: WithdrawalRules; withdrawals: Withdrawal[] } | null> {
+  if (!__WITHDRAWALS__) return null;
   try {
     const res = await apiGetAuth<{ data: { rules: WithdrawalRules; withdrawals: Withdrawal[] } }>('/wallet/withdrawals', token);
     return res?.data ? { rules: res.data.rules, withdrawals: res.data.withdrawals ?? [] } : null;
@@ -39,6 +40,7 @@ export async function fetchWithdrawals(token: string): Promise<{ rules: Withdraw
 
 /** Throws nothing: `reason` is the backend's (disabled, bad_amount, bad_number, bad_national_id, not_enough, daily_limit, open_request). */
 export async function requestWithdrawal(token: string, amount: number, msisdn: string, nationalId: string): Promise<{ ok: true; withdrawal: Withdrawal } | { ok: false; reason: string }> {
+  if (!__WITHDRAWALS__) return { ok: false, reason: 'disabled' };
   try {
     const res = await apiPost<{ data: Withdrawal }>('/wallet/withdrawals', { amount, msisdn, national_id: nationalId }, undefined, token);
     return { ok: true, withdrawal: res.data };
@@ -49,6 +51,7 @@ export async function requestWithdrawal(token: string, amount: number, msisdn: s
 }
 
 export async function cancelWithdrawal(token: string, id: number): Promise<boolean> {
+  if (!__WITHDRAWALS__) return false;
   try {
     await apiPost(`/wallet/withdrawals/${id}/cancel`, {}, undefined, token);
     return true;

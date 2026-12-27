@@ -1,18 +1,18 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Loader2, RefreshCw, ShieldCheck, UserPlus, X } from 'lucide-react';
 import { fetchFriends, type FriendRow } from '../api/friends';
 import { useIsAr } from '../context/LanguageContext';
 import { canReadContacts, normalizePhone, readContacts, uniqueContacts } from '../utils/contacts';
-import { readFriends, saveFriends, type Friends } from '../utils/friendsStore';
+import { clearAllFriends, readFriends, saveFriends, type Friends } from '../utils/friendsStore';
 import { reportClientError } from '../utils/reportError';
 import { useSession } from '../utils/session';
 import { requestAccess } from '../utils/accessEvents';
 
 /**
  * «ترتيبك وسط صحابك»: players among the member's contacts and among numbers typed by hand, ranked by the backend.
- * Apple 2.5.19: the address book is read ONLY after the member presses the button AND allows on our explanation screen
- * (`consent`); never on open, never in the background. Only SHA-256 hashes of E.164 numbers are sent (`api/friends.ts`);
- * names stay on the phone. Opening the page sends only the friends already on the saved list, never the address book.
+ * Apple 2.5.19: opening the page reads and sends NOTHING. The address book is read only after the member presses
+ * the button AND «متابعة» on the explanation screen, every time. Only SHA-256 hashes of E.164 numbers are sent
+ * (`api/friends.ts`); contact numbers and names are kept in memory for this view only.
  */
 export const QuizFriends: React.FC = () => {
   const isAr = useIsAr();
@@ -33,20 +33,16 @@ export const QuizFriends: React.FC = () => {
     setError(isAr ? 'مقدرناش نجيب الترتيب دلوقتي، جرّب تاني.' : 'The ranking could not be loaded, please try again.');
   };
 
-  const load = useCallback(async (f: Friends) => {
-    if (!token) return null;
-    const list = await fetchFriends(token, numbers(f));
-    setRows(list);
-    return list;
-  }, [token]);
+  /** The only call that leaves the phone; every caller is a tap. */
+  const load = async (f: Friends) => (token ? fetchFriends(token, numbers(f)) : null);
 
   useEffect(() => {
-    const saved = readFriends(account);
-    setFriends(saved);
+    setFriends(readFriends(account));
+    setRows(null);
     setError(null);
-    load(saved).catch(failed);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [load, account]);
+  }, [account]);
+
+  const ranked = (list: FriendRow[]) => [...list].sort((a, b) => b.points - a.points).map((r, i) => ({ ...r, rank: i + 1 }));
 
   const keep = (f: Friends) => { setFriends(f); saveFriends(account, f); };
 
@@ -66,6 +62,7 @@ export const QuizFriends: React.FC = () => {
       // Only the contacts who play are kept on the phone's list.
       const playing = new Set((list ?? []).map((r) => r.phone));
       const found = all.filter((c) => playing.has(c.phone));
+      if (list) setRows(list);
       keep({ contacts: found, manual: friends.manual });
       setNote(isAr ? `لقينا ${found.length} من صحابك بيلعبوا.` : `${found.length} of your contacts are playing.`);
     } catch (e) {
@@ -83,8 +80,16 @@ export const QuizFriends: React.FC = () => {
     setBusy(true); setError(null); setNote(null);
     const next = { ...friends, manual: uniqueContacts([{ phone, name: typedName }, ...friends.manual]) };
     try {
-      const list = await load(next);
-      keep(next);
+      // Typed numbers only: the contacts are sent by their own button, never along with this one.
+      const list = await load({ contacts: [], manual: next.manual });
+      if (list) {
+        setRows((old) => {
+          const byPhone = new Map((old ?? []).map((r) => [r.phone, r]));
+          list.forEach((r) => byPhone.set(r.phone, r));
+          return ranked([...byPhone.values()]);
+        });
+      }
+      keep({ contacts: friends.contacts, manual: next.manual });
       setTyped(''); setTypedName('');
       if (!list?.some((r) => r.phone === phone)) setNote(isAr ? 'الرقم ده لسه مبيلعبش. هيظهر في الترتيب أول ما يلعب.' : 'This number is not playing yet. It will appear once they play.');
     } catch (err) {
@@ -96,8 +101,26 @@ export const QuizFriends: React.FC = () => {
 
   const remove = (phone: string) => {
     keep({ contacts: friends.contacts.filter((c) => c.phone !== phone), manual: friends.manual.filter((c) => c.phone !== phone) });
-    setRows((r) => r?.filter((x) => x.phone !== phone) ?? null);
-    void load({ contacts: friends.contacts.filter((c) => c.phone !== phone), manual: friends.manual.filter((c) => c.phone !== phone) }).catch(failed);
+    setRows((r) => (r ? ranked(r.filter((x) => x.phone !== phone)) : null));
+  };
+
+  const showTyped = async () => {
+    setBusy(true); setError(null); setNote(null);
+    try {
+      const list = await load({ contacts: [], manual: friends.manual });
+      if (list) setRows(list);
+    } catch (e) {
+      failed(e);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const clearSaved = () => {
+    clearAllFriends();
+    setFriends({ contacts: [], manual: [] });
+    setRows(null);
+    setNote(isAr ? 'اتمسحت الأرقام المحفوظة على الموبايل.' : 'The numbers saved on this phone were removed.');
   };
 
   if (!token) {
@@ -118,10 +141,10 @@ export const QuizFriends: React.FC = () => {
 
       {canReadContacts() && (
         <div className="rounded-3xl border-2 border-sky-200 bg-white p-3 space-y-2">
-          <p className="text-xs font-bold text-slate-600">{isAr ? 'لو دوست على الزرار هنسألك الأول، وبعدين بنبعت بصمة مشفّرة لأرقام جهات الاتصال بس عشان نعرف مين بيلعب. الأسامي بتفضل على موبايلك ومش بنحفظ حاجة.' : 'When you press the button we ask you first, then send only an encrypted fingerprint of your contacts\' numbers to find who plays. Names stay on your phone and we store nothing.'}</p>
+          <p className="text-xs font-bold text-slate-600">{isAr ? 'لما تدوس على الزرار هنشرحلك الأول. مفيش حاجة بتتقرا أو تتبعت قبل ما توافق.' : 'When you press the button we explain first. Nothing is read or sent before you agree.'}</p>
           <button type="button" data-testid="friends-sync" onClick={() => setConsent(true)} disabled={busy} className="w-full rounded-2xl bg-sky-600 py-3 text-sm font-black text-white flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50">
             {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <RefreshCw className="w-4 h-4" />}
-            {friends.contacts.length > 0 ? (isAr ? 'اسحب الأرقام تاني' : 'Read my contacts again') : isAr ? 'هات صحابي من الموبايل' : 'Find friends in my contacts'}
+            {isAr ? 'هات صحابي من الموبايل' : 'Find friends in my contacts'}
           </button>
         </div>
       )}
@@ -132,13 +155,13 @@ export const QuizFriends: React.FC = () => {
             <div className="flex items-center gap-2"><ShieldCheck className="h-6 w-6 text-sky-600" /><h2 id="friends-consent-title" className="text-base font-black text-slate-900">{isAr ? 'هنوصل لجهات الاتصال؟' : 'Use your contacts?'}</h2></div>
             <p className="text-sm font-bold text-slate-700">{isAr ? 'عشان نعرف مين من صحابك بيلعب ونرتّبك وسطهم.' : 'To find which of your friends play and rank you among them.'}</p>
             <ul className="list-disc space-y-1 ps-5 text-xs font-bold text-slate-600">
-              <li>{isAr ? 'هنقرا أرقام التليفونات بس، من غير الأسامي ولا الإيميلات.' : 'We read phone numbers only, not names or e-mails.'}</li>
-              <li>{isAr ? 'كل رقم بيتحوّل على موبايلك لبصمة مشفّرة (SHA-256) قبل ما يتبعت، فمحدش بيشوف الرقم نفسه.' : 'Each number is turned into an encrypted fingerprint (SHA-256) on your phone before sending, so the number itself is never sent.'}</li>
-              <li>{isAr ? 'السيرفر بيقارن البصمات ويرجّع اللي بيلعبوا بس، ومش بيحفظ قايمة جهات الاتصال.' : 'The server compares the fingerprints, returns the players only, and does not keep your contact list.'}</li>
-              <li>{isAr ? 'بتحصل لما تدوس بس، ومش في الخلفية. وتقدر ترفض والتطبيق يكمّل عادي.' : 'It happens only when you press, never in the background. You can say no and the app works as usual.'}</li>
+              <li>{isAr ? 'هنقرا أرقام التليفونات من جهات الاتصال، من غير الأسامي ولا الإيميلات.' : 'We read the phone numbers in your contacts, not names or e-mails.'}</li>
+              <li>{isAr ? 'كل رقم بيتحوّل على موبايلك لبصمة (SHA-256) وبتتبعت البصمة بس، ومعاها بصمات الأرقام اللي ضفتها بإيدك. البصمة مش تشفير، وممكن حد يخمّن الرقم منها.' : 'Each number is turned into a SHA-256 fingerprint on your phone and only the fingerprints are sent, with those of the numbers you typed. A fingerprint is not encryption: a number can be guessed from it.'}</li>
+              <li>{isAr ? 'الطلب بيتبعت بحسابك. السيرفر بيقارن ويرجّع اللي بيلعبوا بس، ومش بيحفظ البصمات.' : 'The request is sent with your account. The server compares, returns the players only and does not keep the fingerprints.'}</li>
+              <li>{isAr ? 'بتتبعت مرة كل ما تدوس «متابعة»، مش لما تفتح الصفحة ولا في الخلفية. أرقام جهات الاتصال مش بتتحفظ. وتقدر ترفض والتطبيق يكمّل عادي.' : 'Sent once each time you press "Continue", not when the page opens and not in the background. Contact numbers are not saved. You can say no and the app works as usual.'}</li>
             </ul>
             <div className="flex gap-2">
-              <button type="button" data-testid="friends-consent-allow" onClick={sync} className="flex-1 rounded-2xl bg-sky-600 py-3 text-sm font-black text-white cursor-pointer">{isAr ? 'سماح' : 'Allow'}</button>
+              <button type="button" data-testid="friends-consent-allow" onClick={sync} className="flex-1 rounded-2xl bg-sky-600 py-3 text-sm font-black text-white cursor-pointer">{isAr ? 'متابعة' : 'Continue'}</button>
               <button type="button" data-testid="friends-consent-deny" onClick={() => setConsent(false)} className="flex-1 rounded-2xl border-2 border-slate-200 py-3 text-sm font-black text-slate-700 cursor-pointer">{isAr ? 'مش دلوقتي' : 'Not now'}</button>
             </div>
           </div>
@@ -157,7 +180,10 @@ export const QuizFriends: React.FC = () => {
       {error && <p role="alert" className="rounded-2xl border border-rose-200 bg-rose-50 p-3 text-xs font-bold text-rose-700">{error}</p>}
       {note && <p role="status" className="rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs font-bold text-amber-900">{note}</p>}
 
-      {rows === null && !error && <div className="h-24 animate-pulse rounded-3xl bg-slate-100" aria-hidden />}
+      {rows === null && friends.manual.length > 0 && (
+        <button type="button" data-testid="friends-show" onClick={showTyped} disabled={busy} className="w-full rounded-2xl border-2 border-sky-300 bg-white py-2.5 text-sm font-black text-sky-700 cursor-pointer disabled:opacity-50">{isAr ? 'اعرض ترتيب الأرقام اللي ضفتها' : 'Show the ranking of the numbers I added'}</button>
+      )}
+      <button type="button" data-testid="friends-clear" onClick={clearSaved} className="w-full text-xs font-bold text-slate-500 underline cursor-pointer">{isAr ? 'امسح الأرقام المحفوظة على الموبايل' : 'Remove the numbers saved on this phone'}</button>
       {rows && (
         <ol className="space-y-1.5">
           {rows.map((r) => (

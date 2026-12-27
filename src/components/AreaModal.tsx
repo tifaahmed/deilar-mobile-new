@@ -87,7 +87,7 @@ export const AreaModal: React.FC<AreaModalProps> = ({ lat, lng, allGovernorates 
   const chooseGovernorate = (o: Option) => {
     const g = locations?.find((x) => x.id === o.id);
     if (g && g.cities.length === 0) {
-      saveArea({ governorate: { id: g.id, name: g.name }, point: { lat, lng } });
+      saveArea({ governorate: { id: g.id, name: g.name } });
       onClose();
       return;
     }
@@ -96,7 +96,7 @@ export const AreaModal: React.FC<AreaModalProps> = ({ lat, lng, allGovernorates 
 
   const chooseCity = (o?: Option) => {
     if (!gov) return;
-    saveArea({ governorate: { id: gov.id, name: gov.name }, point: { lat, lng }, ...(o ? { city: { id: o.id, name: o.name } } : {}) });
+    saveArea({ governorate: { id: gov.id, name: gov.name }, ...(o ? { city: { id: o.id, name: o.name } } : {}) });
     onClose();
   };
 

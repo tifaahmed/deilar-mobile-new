@@ -11,10 +11,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Override point for customization after application launch.
-        #if canImport(FirebaseCore)
-        FirebaseApp.configure()
-        #endif
+        // Firebase is NOT started here: nothing reaches Google before the member allows notifications.
         return true
     }
 
@@ -56,6 +53,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     // Push notifications: hand the APNs token (or the failure) to the Capacitor push plugin, which swaps it for the Firebase token.
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
         #if canImport(FirebaseMessaging)
+        // Reached only after the permission was granted and the app asked to register.
+        if FirebaseApp.app() == nil {
+            FirebaseApp.configure()
+        }
         // With Firebase in the app, the plugin must hand the JS side the FCM token (what the backend sends to), not the raw APNs one.
         Messaging.messaging().apnsToken = deviceToken
         Messaging.messaging().token { token, error in

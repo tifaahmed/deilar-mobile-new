@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { MapPin } from 'lucide-react';
 import { fetchLocations, fetchNearestAreas, type Locations } from '../api/endpoints';
 import { getSavedGps } from '../utils/gps';
-import { getArea } from '../utils/area';
 import { useLanguage } from '../context/LanguageContext';
 
 interface AreaPickerProps {
@@ -53,7 +52,7 @@ export const AreaPicker: React.FC<AreaPickerProps> = ({ governorateId, cityId, o
   const [locations, setLocations] = useState<Locations['governorates']>([]);
   const [govDist, setGovDist] = useState<Map<number, number>>(new Map());
   const [cityDist, setCityDist] = useState<Map<number, number>>(new Map());
-  const point = getSavedGps() ?? getArea()?.point ?? null;
+  const point = getSavedGps();
 
   useEffect(() => {
     const c = new AbortController();

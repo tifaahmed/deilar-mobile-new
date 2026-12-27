@@ -4,7 +4,7 @@ import { useSyncExternalStore } from 'react';
 export interface Area {
   governorate: { id: number; name: string };
   city?: { id: number; name: string };
-  /** The GPS fix it was chosen from, so the next visit starts from here instead of a default. */
+  /** Written by older builds (a device fix); never read and never sent. */
   point?: { lat: number; lng: number };
 }
 

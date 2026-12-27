@@ -30,7 +30,7 @@
 
 import { useSwipeBack } from './hooks/useSwipeBack';
 import { useSwipeDismiss } from './hooks/useSwipeDismiss';
-import React, { lazy, Suspense, useCallback, useRef, useState, useEffect } from 'react';
+import React, { lazy, Suspense, useCallback, useRef, useState, useEffect, useMemo } from 'react';
 import { Header } from './components/Header';
 import { BottomNav, NavTab } from './components/BottomNav';
 import { HomeView } from './components/HomeView';
@@ -78,12 +78,12 @@ import { NoticeStack } from './components/Notice';
 import { useQuizPlaying } from './utils/quizPlaying';
 import type { AccessStep } from './components/AccessModal';
 import type { FacilityCard } from './api/types';
-import { getSavedGps, GpsPoint, isSameSpot, saveGps } from './utils/gps';
+import { clearAllFriends } from './utils/friendsStore';
+import { requestNearMe, useSharedPoint } from './utils/gps';
 import { trackVisit } from './utils/trackVisit';
-import { LocationGate, NearestPrompt } from './components/LocationGate';
 import { useLanguage } from './context/LanguageContext';
 import { navigate, routeHref, useRoute } from './router';
-import { startPush, PUSH_OPEN_EVENT } from './utils/push';
+import { startPush, stopPush, PUSH_OPEN_EVENT } from './utils/push';
 import { ListSkeleton } from './components/ui/Feedback';
 import { useForceUpdate } from './utils/forceUpdate';
 import { ForceUpdateScreen } from './components/ForceUpdateScreen';
@@ -106,16 +106,15 @@ export default function App() {
     document.documentElement.toggleAttribute('data-game', !!route.quiz);
     return () => document.documentElement.removeAttribute('data-game');
   }, [route.quiz]);
-  const [userLocation, setUserLocation] = useState<{ lat: number; lng: number; name: string }>(() => {
-    // A saved location (from an earlier GPS fix) beats the Cairo default.
-    const saved = getSavedGps() ?? getArea()?.point;
-    return saved ? { ...saved, name: 'موقعي المحفوظ' } : { lat: 30.0444, lng: 31.2357, name: 'موقعي (القاهرة)' };
-  });
+  // Cairo until the member taps «قريب مني»; nothing about the device location is read at launch.
+  const sharedPoint = useSharedPoint();
+  const userLocation = useMemo(
+    () => (sharedPoint ? { ...sharedPoint, name: 'موقعي الحالي (GPS مباشر)' } : { lat: 30.0444, lng: 31.2357, name: 'موقعي (القاهرة)' }),
+    [sharedPoint],
+  );
   const area = useArea();
-  // Start-up flow: GPS gate (until a fix was ever saved) -> "find nearest" prompt -> map -> access popup.
-  // With a saved fix the prompt waits ('locating', nothing drawn) for a fresh one: the same place or a very near one needs no prompt.
-  const [stage, setStage] = useState<'gate' | 'locating' | 'nearest' | 'done'>(() => (getSavedGps() ? (reloadedByPull ? 'done' : 'locating') : 'gate'));
-  const [areaAsk, setAreaAsk] = useState(false);
+  // The governorate/city question is asked once, at first launch.
+  const [areaAsk, setAreaAsk] = useState(() => !reloadedByPull && !getArea());
   const floatingIcons = useFloatingIcons();
   const closeArea = useCallback(() => setAreaAsk(false), []);
   const [isGpsLoading, setIsGpsLoading] = useState(false);
@@ -148,7 +147,6 @@ export default function App() {
   useEffect(() => {
     const onPushOpen = () => {
       deepLinked.current = true;
-      setStage('done');
       setAreaAsk(false);
       setAccessStep(null);
     };
@@ -176,7 +174,7 @@ export default function App() {
     if (session.token) void flushQuizAnswers();
   }, [session.token]);
   const card = useApi(
-    session.cardNumber ? `card:${session.cardNumber}` : null,
+    session.cardNumber ? `card:${session.cardNumber}:${session.token ? 'member' : 'guest'}` : null,
     (signal) =>
       fetchCard(session.cardNumber!, signal).catch((err) => {
         // A card number the server no longer knows (deleted, or the server was restored) is forgotten, so the visitor
@@ -237,11 +235,17 @@ export default function App() {
   /** Signs the active account out of this phone for good; if another account is held, that one becomes the active one. */
   const doLogout = () => {
     const token = session.token;
+    if (token) void stopPush();
     clearSession();
     setAddedBeneficiaries([]);
     if (token) signOut(token).catch(() => undefined); // the device is signed out either way
     const next = getAccounts()[0];
     if (next) switchAccount(next.token);
+  };
+  /** The account was deleted: sign out and drop what this phone kept about its friends. */
+  const afterDelete = () => {
+    clearAllFriends();
+    doLogout();
   };
   const handleLogout = () => (session.token ? setAccountsMode('logout') : doLogout());
   const afterSwitch = () => {
@@ -280,12 +284,12 @@ export default function App() {
   useEffect(() => {
     if (silenced) return;
     // «حسابي» and «كارتي» are never interrupted by the new-visitor popup or its banner (owner, 2026-11-26): they have their own sign-in buttons.
-    if (accessStep || areaAsk || stage !== 'done' || route.quiz || activeTab === 'profile' || activeTab === 'mycard') return;
+    if (accessStep || areaAsk || route.quiz || activeTab === 'profile' || activeTab === 'mycard') return;
     if (reminder) return;
     // Randomly either the registration popup itself or a notification banner that opens it.
     const id = setTimeout(() => (Math.random() < 0.5 ? setAccessStep('visitor') : setReminder(true)), Math.max(popupDueIn(), 4000));
     return () => clearTimeout(id);
-  }, [silenced, accessStep, areaAsk, stage, reminder, route.quiz, activeTab]);
+  }, [silenced, accessStep, areaAsk, reminder, route.quiz, activeTab]);
 
   // Reminders elsewhere (add the phone to your card) open the popup at a given step.
   useEffect(() => onAccessRequested(setAccessStep), []);
@@ -361,85 +365,10 @@ export default function App() {
 
   const handleClearCart = () => setCart([]);
 
-  // Request browser GPS position
   const handleRequestGps = () => {
-    if (!navigator.geolocation) {
-      setUserLocation({ lat: 30.0444, lng: 31.2357, name: 'القاهرة - وسط البلد' });
-      return;
-    }
-
     setIsGpsLoading(true);
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        setIsGpsLoading(false);
-        setUserLocation({
-          lat: pos.coords.latitude,
-          lng: pos.coords.longitude,
-          name: 'موقعي الحالي (GPS مباشر)',
-        });
-      },
-      (err) => {
-        setIsGpsLoading(false);
-        setUserLocation({
-          lat: 30.0444,
-          lng: 31.2357,
-          name: 'القاهرة - وسط البلد (افتراضي)',
-        });
-      },
-      { timeout: 7000 }
-    );
+    void requestNearMe().finally(() => setIsGpsLoading(false));
   };
-
-  // The first fix is forced by <LocationGate>. On later launches the saved point is used at once
-  // and refreshed quietly in the background.
-  useEffect(() => {
-    const saved = getSavedGps();
-    if (!saved) return;
-    const waiting = stage === 'locating';
-    // The same place (or no new fix at all): the visitor already has a location, so skip "Your location is set".
-    const skipPrompt = () => {
-      if (!waiting || deepLinked.current) return;
-      setStage('done');
-      if (!getArea()) setAreaAsk(true);
-    };
-
-    if (!navigator.geolocation) { skipPrompt(); return; }
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const p = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-        saveGps(p);
-        setUserLocation({ ...p, name: 'موقعي الحالي (GPS مباشر)' });
-        if (!waiting || deepLinked.current) return;
-        if (isSameSpot(saved, p)) skipPrompt();
-        else setStage('nearest');
-      },
-      skipPrompt,
-      { timeout: 10000, maximumAge: 5 * 60_000 },
-    );
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const handleGateGranted = (p: GpsPoint) => {
-    setUserLocation({ ...p, name: 'موقعي الحالي (GPS مباشر)' });
-    setStage('nearest');
-  };
-
-  // "Skip" on the start-up screens: carry on where the visitor is (no jump to the map); ask the area once if none is set.
-  const handleSkipLocation = () => {
-    setStage('done');
-    if (deepLinked.current) return;
-    if (!getArea()) setAreaAsk(true);
-  };
-
-  const handleFindNearest = () => {
-    setStage('done');
-    if (deepLinked.current) return;
-    navigate(routeHref({ tab: 'map' }));
-    // Governorate/city are asked once; otherwise go straight to the three-button access popup.
-    if (!getArea()) setAreaAsk(true);
-    else if (!silenced && popupDueIn() === 0) setAccessStep('choose');
-  };
-
 
   const handleAddBeneficiary = (newBenData: Beneficiary | Omit<Beneficiary, 'id' | 'status'>) => {
     const newBen: Beneficiary = 'id' in newBenData
@@ -579,7 +508,7 @@ export default function App() {
                     signedIn: !!session.token,
                   }}
                   onLogout={handleLogout}
-                  onDeleted={doLogout}
+                  onDeleted={afterDelete}
                   onAddAccount={() => (canAddAccount() ? (setAddingAccount(true), setAccessStep('phone')) : setAccountsMode('switch'))}
                   onSwitchAccount={() => setAccountsMode('switch')}
                   beneficiaries={beneficiaries}
@@ -598,7 +527,7 @@ export default function App() {
                     onSignIn={() => setAccessStep('phone')}
                     onEnterCard={() => setAccessStep('card')}
                     onLogout={handleLogout}
-                    onDeleted={doLogout}
+                    onDeleted={afterDelete}
                     onRetry={card.reload}
                     theme={theme}
                     onThemeChange={handleThemeChange}
@@ -648,8 +577,6 @@ export default function App() {
           </div>
         </div>
       )}
-      {stage === 'gate' && <LocationGate onGranted={handleGateGranted} onSkip={handleSkipLocation} />}
-      {stage === 'nearest' && <NearestPrompt onGo={handleFindNearest} onSkip={handleSkipLocation} />}
       <Suspense fallback={null}>
       {isSearchOpen && <SearchModal
         isOpen={isSearchOpen}
@@ -666,7 +593,7 @@ export default function App() {
       {areaAsk && !inGame && <AreaModal lat={userLocation.lat} lng={userLocation.lng} onClose={closeArea} />}
       {accessStep && !areaAsk && !inGame && <AccessModal initialStep={accessStep} newAccount={addingAccount} onClose={closeAccess} />}
       {/* A member with a card and no password makes one before going on. Never over a game, the sign-in popup or a payment. */}
-      {stage === 'done' && !inGame && !accessStep && route.section !== 'pay' && <SetPasswordGate onLogout={doLogout} />}
+      {!inGame && !accessStep && route.section !== 'pay' && <SetPasswordGate onLogout={doLogout} />}
       {accountsMode && (
         <AccountsModal
           mode={accountsMode}
@@ -679,14 +606,14 @@ export default function App() {
       {/* Every minute while a signed-in member's profile is unfinished: how far along it is, and what is missing. */}
       {/* Nothing floats over the payment form. */}
       <DiscountInfoPopup />
-      {stage === 'done' && <TransferReceivedPopup />}
+      {__TRANSFERS__ && <TransferReceivedPopup />}
       <NoticeStack>
         {!inGame && <QuizReadyNotifier />}
         <PullToRefresh />
-        {!inGame && stage === 'done' && route.section !== 'pay' && <MembershipReminder />}
-        {!inGame && stage === 'done' && !accessStep && route.section !== 'pay' && <AddPhoneReminder />}
-        {!inGame && stage === 'done' && route.section !== 'pay' && <ProfileReminder />}
-        {!inGame && stage === 'done' && !areaAsk && route.section !== 'pay' && <SaveAreaPrompt />}
+        {!inGame && route.section !== 'pay' && <MembershipReminder />}
+        {!inGame && !accessStep && route.section !== 'pay' && <AddPhoneReminder />}
+        {!inGame && route.section !== 'pay' && <ProfileReminder />}
+        {!inGame && !areaAsk && route.section !== 'pay' && <SaveAreaPrompt />}
       </NoticeStack>
       </Suspense>
     </div>

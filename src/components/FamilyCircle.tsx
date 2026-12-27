@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { WheelDatePicker } from './WheelDatePicker';
 import { ChevronDown, Crown, Loader2, Pencil, Phone, Star, Trash2, Users } from 'lucide-react';
-import { cardImageUrl } from '../api/auth';
+import { useCardSrc } from './useCardSrc';
 import { deleteRelative, fetchFamilyOverview, updateRelative, type FamilyCirclePerson, type FamilyOverview } from '../api/family';
 import { ApiError } from '../api/http';
 import { useLanguage } from '../context/LanguageContext';
@@ -143,10 +143,12 @@ const Person: React.FC<{ p: FamilyCirclePerson; dark: boolean; token: string; on
       {open && (
         <div id={panel} className="px-3 pb-3 space-y-2 animate-in fade-in duration-150">
           <div className="flex flex-wrap items-center gap-2 text-[11px]">
-            <span className={`font-black px-2 py-1 rounded-full flex items-center gap-1 ${p.points < 0 ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}`}>
+            {/* The server hides other people's points from a relative (it sends 0). */}
+            {(p.is_me || p.points !== 0) && <span className={`font-black px-2 py-1 rounded-full flex items-center gap-1 ${p.points < 0 ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}`}>
               <Star className="w-3 h-3" />{isAr ? `${p.points} نقطة` : `${p.points} pts`}
-            </span>
-            {p.phone && (
+            </span>}
+            {p.phone?.includes('•') && <span dir="ltr" className="px-2 py-1 rounded-lg bg-slate-200 text-slate-700 font-bold">{p.phone}</span>}
+            {p.phone && !p.phone.includes('•') && (
               <a href={`tel:${p.phone}`} dir="ltr" className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-900 text-white font-bold">
                 <Phone className="w-3 h-3" />{p.phone}
               </a>
@@ -190,7 +192,7 @@ const Person: React.FC<{ p: FamilyCirclePerson; dark: boolean; token: string; on
             </div>
           )}
 
-          {!p.is_me && p.membership_number && p.approval_status !== 'rejected' && (
+          {__TRANSFERS__ && !p.is_me && p.membership_number && p.approval_status !== 'rejected' && (
             <div>
               <button type="button" data-testid={`share-points-${p.id}`} onClick={() => setSharing((v) => !v)} className="w-full rounded-xl bg-sky-600 py-2 text-xs font-black text-white cursor-pointer">
                 {sharing ? (isAr ? 'إخفاء' : 'Hide') : isAr ? `🤝 شارك نقاط مع ${p.name || 'ده'}` : `🤝 Share points with ${p.name || 'them'}`}
@@ -202,15 +204,27 @@ const Person: React.FC<{ p: FamilyCirclePerson; dark: boolean; token: string; on
           {p.editable && <RelativeTools token={token} p={p} onChanged={onChanged} />}
 
           {/* An ended card is not drawn. */}
-          {p.state !== 'expired' && p.state !== 'trial_expired' && (
+          {p.membership_number && p.state !== 'expired' && p.state !== 'trial_expired' && (
             <button type="button" onClick={() => onCard(p.membership_number)} className="block w-full cursor-pointer" aria-label={isAr ? 'عرض الكارت' : 'View card'}>
-              <img src={cardImageUrl(p.membership_number, 'front')} loading="lazy" alt="" className="w-full max-w-xs mx-auto rounded-xl shadow-sm" />
+              <CardThumb number={p.membership_number} />
             </button>
           )}
         </div>
       )}
     </div>
   );
+};
+
+const CardThumb: React.FC<{ number: string }> = ({ number }) => {
+  const { src } = useCardSrc(number, 'front');
+  return src ? <img src={src} loading="lazy" alt="" className="w-full max-w-xs mx-auto rounded-xl shadow-sm" /> : null;
+};
+
+const CardZoom: React.FC<{ number: string; hasBack: boolean; onClose: () => void }> = ({ number, hasBack, onClose }) => {
+  const front = useCardSrc(number, 'front');
+  const back = useCardSrc(number, 'back', hasBack);
+  const images = [front.src, back.src].filter((src): src is string => !!src);
+  return images.length > 0 ? <ImageViewer images={images} index={0} onIndexChange={() => undefined} onClose={onClose} /> : null;
 };
 
 /**
@@ -257,7 +271,7 @@ export const FamilyCircle: React.FC<{ token: string; dark: boolean }> = ({ token
         </>
       )}
 
-      {zoom && <ImageViewer images={[...data.current, ...data.former].some((p) => p.membership_number === zoom && p.card_has_back === false) ? [cardImageUrl(zoom, 'front')] : [cardImageUrl(zoom, 'front'), cardImageUrl(zoom, 'back')]} index={0} onIndexChange={() => undefined} onClose={() => setZoom(null)} />}
+      {zoom && <CardZoom number={zoom} hasBack={![...data.current, ...data.former].some((p) => p.membership_number === zoom && p.card_has_back === false)} onClose={() => setZoom(null)} />}
     </div>
   );
 };

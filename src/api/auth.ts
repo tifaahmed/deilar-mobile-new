@@ -1,4 +1,5 @@
 import { saveImage } from '../utils/saveImage';
+import { getSession } from '../utils/session';
 import { apiDelete, apiGet, apiGetAuth, apiPost, apiPut, apiUrl } from './http';
 import type { CardStatus } from './membership';
 
@@ -32,8 +33,10 @@ export const verifyOtp = (phone: string, code: string) => apiPost<{ data: Verifi
  * A known phone is signed in with its code; only a stranger is offered the free card first.
  */
 export const phoneHasCard = (phone: string) =>
-  apiPost<{ data: { has_card: boolean; registered?: boolean; trial_days?: number } }>('/mobile/auth/phone-check', { phone }).then((r) => {
+  apiPost<{ data: { has_card: boolean; registered?: boolean; neutral?: boolean; trial_days?: number } }>('/mobile/auth/phone-check', { phone }).then((r) => {
     rememberTrialDays(r.data.trial_days);
+    // The server no longer says whether a number holds a card: every visitor gets the offer, worded for both.
+    if (r.data.neutral) return false;
     return r.data.has_card || r.data.registered === true;
   });
 
@@ -101,8 +104,12 @@ export interface CardData {
   has_phone?: boolean;
 }
 
-export const fetchCard = (number: string, signal?: AbortSignal) =>
-  apiGet<CardData>(`/mobile/card/${encodeURIComponent(number)}`, {}, { signal, ttl: 30_000 });
+/** Names are answered only to a signed-in member of that family card, so the sign-in goes with the request. */
+export const fetchCard = (number: string, signal?: AbortSignal) => {
+  const path = `/mobile/card/${encodeURIComponent(number)}`;
+  const token = getSession().token;
+  return token ? apiGetAuth<CardData>(path, token) : apiGet<CardData>(path, {}, { signal, ttl: 30_000 });
+};
 
 /**
  * The real card artwork the admin's template renders for this member (PNG).
@@ -112,12 +119,35 @@ export const fetchCard = (number: string, signal?: AbortSignal) =>
 export const cardImageUrl = (number: string, side: 'front' | 'back') =>
   apiUrl(`/memberships/${encodeURIComponent(number)}/card${side === 'back' ? '/back' : ''}?mode=full`);
 
+/** The card artwork is answered only to the signed-in family, so it is asked for with the token. */
+async function fetchCardBlob(number: string, side: 'front' | 'back'): Promise<Blob> {
+  const { token } = getSession();
+  const url = cardImageUrl(number, side);
+  const res = token ? await fetch(url, { headers: { Authorization: `Bearer ${token}` } }) : await fetch(url);
+  if (!res.ok) throw new Error(`Card image unavailable (${res.status})`);
+  return res.blob();
+}
+
 /** Saves the real card image as a file. Rejects if it cannot be fetched, so the caller can fall back. */
 export async function downloadCardImageFile(number: string, side: 'front' | 'back'): Promise<void> {
-  const res = await fetch(cardImageUrl(number, side));
-  if (!res.ok) throw new Error(`Card image unavailable (${res.status})`);
+  await saveImage(await fetchCardBlob(number, side), `deilar-card-${number}-${side}.png`);
+}
 
-  await saveImage(await res.blob(), `deilar-card-${number}-${side}.png`);
+const cardSources = new Map<string, Promise<string>>();
+
+/** An `<img src>` for a card side. Signed in: the image fetched with the token, kept for this run. Signed out: the plain address. */
+export function cardImageSrc(number: string, side: 'front' | 'back'): Promise<string> {
+  const { token } = getSession();
+  if (!token) return Promise.resolve(cardImageUrl(number, side));
+
+  const key = `${token}|${number}|${side}`;
+  let src = cardSources.get(key);
+  if (!src) {
+    src = fetchCardBlob(number, side).then((blob) => URL.createObjectURL(blob));
+    src.catch(() => cardSources.delete(key));
+    cardSources.set(key, src);
+  }
+  return src;
 }
 
 

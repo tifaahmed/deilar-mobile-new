@@ -71,6 +71,27 @@ export function rememberOrder(snapshot: Omit<StoredOrder, 'savedAt'>) {
   write([{ ...snapshot, savedAt: new Date().toISOString() }, ...storedOrders().filter((o) => o.code !== snapshot.code)]);
 }
 
+/* A guest's order opens with its code and the phone it was placed with, so the phone is kept beside the code. */
+const PHONES_KEY = 'deilar_order_phones_v1';
+
+const phones = (): Record<string, string> => {
+  try {
+    return JSON.parse(localStorage.getItem(PHONES_KEY) ?? '{}') as Record<string, string>;
+  } catch {
+    return {};
+  }
+};
+
+export function rememberOrderPhone(code: string, phone: string) {
+  try {
+    localStorage.setItem(PHONES_KEY, JSON.stringify(Object.fromEntries(Object.entries({ ...phones(), [code]: phone }).slice(-MAX))));
+  } catch {
+    /* storage unavailable: the phone typed at sign-in is tried instead */
+  }
+}
+
+export const orderPhone = (code: string): string | undefined => phones()[code];
+
 /** Drops one snapshot from this device's list (an order the buyer hid). Only the local copy: the order itself is never deleted. */
 export function forgetOrder(code: string) {
   write(storedOrders().filter((o) => o.code !== code));

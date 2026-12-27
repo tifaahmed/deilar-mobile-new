@@ -1,3 +1,5 @@
+import { orderPhone, rememberOrderPhone } from '../utils/orders';
+import { getSession } from '../utils/session';
 import { ApiError, apiGet, apiGetAuth, apiPost, buildUrl } from './http';
 
 export interface PlacedOrder {
@@ -102,18 +104,34 @@ export async function placeOrder(order: NewOrder, token?: string): Promise<Place
     token,
   );
 
+  rememberOrderPhone(res.order.order_code, order.phone);
+
   return { ...res.order, payment: res.payment ?? null };
 }
 
 /** Opens the online payment again for an order not paid yet (declined card, closed page). */
+/* An account's order is acted on only with that account's token; a guest order needs none. */
+const myToken = () => getSession().token || undefined;
+const myAuth = (code: string, token = myToken()): [params?: undefined, token?: string, headers?: Record<string, string>] => {
+  const headers = phoneHeader(code);
+  if (headers) return [undefined, token, headers];
+  return token ? [undefined, token] : [];
+};
+
+/* The phone a guest order was placed with; for orders placed before it was kept, the one this device knows. */
+const phoneHeader = (code: string): Record<string, string> | undefined => {
+  const phone = orderPhone(code) || getSession().phone || getSession().leadPhone;
+  return phone ? { 'X-Order-Phone': phone } : undefined;
+};
+
 export async function payOrder(orderCode: string, channel?: OnlineChannel): Promise<PaymentLink> {
-  const res = await apiPost<{ payment: PaymentLink }>(`/mobile/orders/${encodeURIComponent(orderCode)}/pay`, channel ? { paymob_channel: channel } : {});
+  const res = await apiPost<{ payment: PaymentLink }>(`/mobile/orders/${encodeURIComponent(orderCode)}/pay`, channel ? { paymob_channel: channel } : {}, ...myAuth(orderCode));
   return res.payment;
 }
 
 /** The buyer drops an order that was never paid. It is cancelled (kept in the list as cancelled), never deleted; the server refuses a paid one. */
 export async function cancelOrder(orderCode: string, token?: string): Promise<void> {
-  await apiPost(`/mobile/orders/${encodeURIComponent(orderCode)}/cancel`, {}, undefined, token);
+  await apiPost(`/mobile/orders/${encodeURIComponent(orderCode)}/cancel`, {}, ...myAuth(orderCode, token ?? myToken()));
 }
 
 /**
@@ -121,7 +139,7 @@ export async function cancelOrder(orderCode: string, token?: string): Promise<vo
  * admin still sees it, flagged. The server refuses (422) once the order has moved on.
  */
 export async function hideOrder(orderCode: string): Promise<OrderDetail> {
-  return (await apiPost<{ order: OrderDetail }>(`/mobile/orders/${encodeURIComponent(orderCode)}/hide`, { confirm: true })).order;
+  return (await apiPost<{ order: OrderDetail }>(`/mobile/orders/${encodeURIComponent(orderCode)}/hide`, { confirm: true }, ...myAuth(orderCode))).order;
 }
 
 /** Attaches a transfer receipt (photo) to an order already placed. */
@@ -129,7 +147,8 @@ export async function uploadReceipt(orderCode: string, file: File): Promise<void
   const form = new FormData();
   form.append('receipts[]', file);
 
-  const res = await fetch(buildUrl(`/mobile/orders/${encodeURIComponent(orderCode)}/receipt`), { method: 'POST', headers: { Accept: 'application/json' }, body: form });
+  const token = myToken();
+  const res = await fetch(buildUrl(`/mobile/orders/${encodeURIComponent(orderCode)}/receipt`), { method: 'POST', headers: { Accept: 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}), ...phoneHeader(orderCode) }, body: form });
   if (!res.ok) throw new ApiError(`Receipt upload failed (${res.status})`, res.status);
 }
 
@@ -275,7 +294,11 @@ export interface OrderDetail {
 /** An order by its code — the code is the key, like on the website. Resolves to null when there is no such order. */
 export async function fetchOrder(code: string): Promise<OrderDetail | null> {
   try {
-    return (await apiGet<{ order: OrderDetail }>(`/mobile/orders/${encodeURIComponent(code)}`, {}, { ttl: 0 })).order;
+    const path = `/mobile/orders/${encodeURIComponent(code)}`;
+    const token = myToken();
+    const headers = phoneHeader(code);
+    if (!token && !headers) return (await apiGet<{ order: OrderDetail }>(path, {}, { ttl: 0 })).order;
+    return (await apiGetAuth<{ order: OrderDetail }>(path, token ?? '', undefined, headers)).order;
   } catch (e) {
     if (e instanceof ApiError && e.status === 404) return null;
     throw e;

@@ -26,7 +26,7 @@ export const WalletPanel: React.FC<{ signedIn: boolean }> = ({ signedIn }) => {
         </p>
       )}
 
-      {signedIn && <WithdrawPanel />}
+      {__WITHDRAWALS__ && signedIn && <WithdrawPanel />}
 
     </div>
   );

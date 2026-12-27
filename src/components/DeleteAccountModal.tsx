@@ -55,8 +55,8 @@ export const DeleteAccountModal: React.FC<DeleteAccountModalProps> = ({ token, h
         <ul className="text-[13px] leading-6 text-slate-700 list-disc ps-5 space-y-1">
           <li>{isAr ? 'كارتك وبياناتك الشخصية وعناوينك ونقاطك هتتمسح.' : 'Your card, personal data, addresses and points are deleted.'}</li>
           {hasRelatives && <li className="font-bold text-rose-700">{isAr ? 'بما إنك صاحب الكارت الأساسي، كل الأقارب على كارتك هيتمسحوا معاك.' : 'As the primary card holder, every relative on your card is deleted with you.'}</li>}
-          <li>{isAr ? 'بنحتفظ بنسخة مخفية؛ لو سجّلت تاني بنفس الرقم بياناتك بترجع. للمسح النهائي كلّم خدمة العملاء. ومدة الاشتراك الباقية مبترجعش.' : 'A hidden copy is kept: if you sign up again with the same number your data comes back. For permanent erasure contact customer service. Remaining subscription time is not refunded.'}</li>
-          <li>{isAr ? 'بنحتفظ بسجلات الطلبات والمدفوعات بس بالقدر اللي القانون بيفرضه.' : 'Order and payment records are kept only as far as the law requires.'}</li>
+          <li>{isAr ? 'المسح نهائي ومفيش رجوع. لو سجّلت تاني بنفس الرقم هيبقى حساب جديد، ومن غير فترة مجانية تانية. ومدة الاشتراك الباقية والرصيد مبيرجعوش.' : 'This is permanent. Signing up again with the same number makes a new account, without another free trial. Remaining subscription time and balance are not refunded.'}</li>
+          <li>{isAr ? 'سجلات الطلبات والمدفوعات (الفواتير) بتفضل محفوظة.' : 'Order and payment records (invoices) are kept.'}</li>
         </ul>
 
         <button type="button" onClick={() => setLegal('privacy')} className="text-xs font-bold underline text-[#941946] cursor-pointer">

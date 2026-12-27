@@ -66,7 +66,7 @@ export const WalletScreen: React.FC = () => {
         ))}
       </section>
 
-      {transfers.length > 0 && (
+      {__TRANSFERS__ && transfers.length > 0 && (
         <section className="rounded-3xl bg-white border-2 border-slate-200 p-3 space-y-2" data-testid="transfer-history">
           <h2 className="text-sm font-black text-slate-900">{isAr ? 'سجل التحويلات بين الأعضاء' : 'Transfers between members'}</h2>
           {transfers.map((t) => (

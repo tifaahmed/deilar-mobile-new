@@ -67,11 +67,13 @@ export const PointsGuide: React.FC = () => {
       <Row icon="🛍️" title={isAr ? 'تستخدمها فين؟' : 'Where can you use them?'} text={isAr ? 'تقدر تستخدم نقاط الولاء في كل حاجة: المنتجات، وطلب كارت فيزيكال، وشراء العضوية.' : 'You can use loyalty points on everything: products, a physical card and the membership.'} />
       <Row icon="👆" title={isAr ? 'إزاي؟' : 'How?'} text={isAr ? 'وإنت بتدفع، دوس على «استخدم نقاط الولاء». النقاط ما بتتخصمش لوحدها، إنت اللي بتختار.' : 'When you pay, tap “Use my loyalty points”. They are never spent on their own; you choose.'} />
 
-      <div data-testid="points-share-card" className="rounded-2xl border-2 border-sky-200 bg-sky-50 p-3 space-y-2">
-        <p className="text-sm font-black text-sky-900">{isAr ? '🤝 شارك نقاطك' : '🤝 Share your points'}</p>
-        <p className="text-xs font-semibold leading-relaxed text-sky-800">{isAr ? 'تقدر تبعت نقاط للاعبين التانيين أو لأفراد أسرتك، وتشوف سجل المشاركات.' : 'Send points to other players or your family and see the log of what you shared.'}</p>
-        <Go testId="points-go-share" label={isAr ? 'مشاركة نقاط الولاء' : 'Share loyalty points'} href={routeHref({ tab: 'profile', section: 'share' })} />
-      </div>
+      {__TRANSFERS__ && (
+        <div data-testid="points-share-card" className="rounded-2xl border-2 border-sky-200 bg-sky-50 p-3 space-y-2">
+          <p className="text-sm font-black text-sky-900">{isAr ? '🤝 شارك نقاطك' : '🤝 Share your points'}</p>
+          <p className="text-xs font-semibold leading-relaxed text-sky-800">{isAr ? 'تقدر تبعت نقاط للاعبين التانيين أو لأفراد أسرتك، وتشوف سجل المشاركات.' : 'Send points to other players or your family and see the log of what you shared.'}</p>
+          <Go testId="points-go-share" label={isAr ? 'مشاركة نقاط الولاء' : 'Share loyalty points'} href={routeHref({ tab: 'profile', section: 'share' })} />
+        </div>
+      )}
 
       <Go testId="points-go-products" label={isAr ? '🛍️ المنتجات اللي بتقبل نقاط الولاء' : '🛍️ Products that accept points'} href={POINTS_PRODUCTS_HREF} />
       <Go testId="points-go-physical" label={isAr ? '💳 اطلب كارت فيزيكال' : '💳 Order a physical card'} href={routeHref({ tab: 'mycard', section: 'physical' })} />

@@ -100,7 +100,7 @@ export const StoreMapView: React.FC<StoreMapViewProps> = ({ userLocation, onOpen
 
   // ---- Area filter (list): governorate / city, with the member's own area marked -----------------
   const myArea = useArea();
-  const hasGps = !!(getSavedGps() ?? myArea?.point);
+  const hasGps = !!getSavedGps();
   const [govId, setGovId] = useState<number | null>(null);
   const [cityId, setCityId] = useState<number | null>(null);
   const [locations, setLocations] = useState<Locations['governorates']>([]);

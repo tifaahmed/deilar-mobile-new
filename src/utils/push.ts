@@ -1,7 +1,7 @@
 import { Browser } from '@capacitor/browser';
 import { Capacitor } from '@capacitor/core';
 import { PushNotifications } from '@capacitor/push-notifications';
-import { apiPost } from '../api/http';
+import { apiDelete, apiPost } from '../api/http';
 import { navigate } from '../router';
 
 /**
@@ -15,10 +15,23 @@ import { navigate } from '../router';
  */
 let started = false;
 let lastToken: string | null = null;
+let member: string | null = null;
+/** A delete on its way: a new registration waits for it, so it cannot be wiped by the old one. */
+let unlinking: Promise<unknown> = Promise.resolve();
+
+/** The token the server knows, kept so sign-out can delete it even before this launch registered again. */
+const TOKEN_KEY = 'deilar_push_token';
+/** Set when the delete could not reach the server; retried at the next start. */
+const PENDING_KEY = 'deilar_push_unlink';
+
+const read = (k: string): string | null => { try { return localStorage.getItem(k); } catch { return null; } };
+const write = (k: string, v: string | null) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* storage unavailable */ } };
 
 const platform = (): 'android' | 'ios' => (Capacitor.getPlatform() === 'ios' ? 'ios' : 'android');
 
 async function sendToken(token: string, memberToken?: string | null): Promise<void> {
+  await unlinking;
+  write(TOKEN_KEY, token);
   try {
     await apiPost('/mobile/push-token', { token, platform: platform(), locale: document.documentElement.lang || 'ar' }, undefined, memberToken ?? undefined);
   } catch {
@@ -26,28 +39,60 @@ async function sendToken(token: string, memberToken?: string | null): Promise<vo
   }
 }
 
+/** Deletes this phone's token on the server (sign-out, account deletion). */
+export async function stopPush(): Promise<void> {
+  const token = lastToken ?? read(TOKEN_KEY);
+  member = null;
+  if (!token) return;
+  write(PENDING_KEY, token);
+  write(TOKEN_KEY, null);
+  unlinking = apiDelete('/mobile/push-token', '', { token }).then(
+    () => write(PENDING_KEY, null),
+    () => undefined, // offline: `startPush` retries
+  );
+  await unlinking;
+}
+
 /** Fired when a tapped notification opens an app page, so the start-up screens (location gate, area pop-up) get out of its way. */
 export const PUSH_OPEN_EVENT = 'deilar:push-open';
 
+/** A tapped notification may open a page of the app or https://deilar.com (that exact host), nothing else. */
+export function pushTarget(url: string): 'app' | 'site' | null {
+  // `//host` and `/\host` are addresses of another site, not app paths.
+  if (url.startsWith('/')) return /^\/[\/\\]/.test(url) ? null : 'app';
+  try {
+    const u = new URL(url);
+    return u.protocol === 'https:' && u.hostname === 'deilar.com' && !u.port && !u.username && !u.password ? 'site' : null;
+  } catch {
+    return null;
+  }
+}
+
 function open(url: string | undefined): void {
   if (!url) return;
-  if (url.startsWith('/')) {
+  const target = pushTarget(url);
+  if (target === 'app') {
     window.dispatchEvent(new Event(PUSH_OPEN_EVENT));
     navigate(url);
   }
-  else if (/^https:\/\//i.test(url)) void Browser.open({ url });
+  else if (target === 'site') void Browser.open({ url });
 }
 
 /** Call once at start-up; call again with the member's token after sign-in so the phone is linked to the member. */
 export async function startPush(memberToken?: string | null): Promise<void> {
   if (!Capacitor.isNativePlatform()) return;
+  member = memberToken ?? null;
 
   try {
+    const pending = read(PENDING_KEY);
+    if (pending) {
+      await apiDelete('/mobile/push-token', '', { token: pending }).then(() => write(PENDING_KEY, null), () => undefined);
+    }
     if (!started) {
       started = true;
       await PushNotifications.addListener('registration', (t) => {
         lastToken = t.value;
-        void sendToken(t.value, memberToken);
+        void sendToken(t.value, member);
       });
       await PushNotifications.addListener('registrationError', () => {
         /* no Google services / permission refused: nothing to do */
@@ -60,8 +105,9 @@ export async function startPush(memberToken?: string | null): Promise<void> {
       if (permission.receive === 'prompt') permission = await PushNotifications.requestPermissions();
       if (permission.receive !== 'granted') return;
       await PushNotifications.register();
-    } else if (lastToken) {
-      await sendToken(lastToken, memberToken);
+    } else if (lastToken && member) {
+      // Only a sign-in sends again: signing out must not put the deleted token straight back.
+      await sendToken(lastToken, member);
     }
   } catch {
     /* never block the app on notifications */

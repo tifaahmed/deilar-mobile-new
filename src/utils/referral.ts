@@ -106,7 +106,7 @@ const MATCHED_KEY = 'deilar_referral_matched';
  */
 export async function matchInstallReferral(): Promise<void> {
   // iOS: no silent connection (IP) matching at install (Apple 2.5.19, 2026-12-14). A code still arrives by the link, a typed code or deep link.
-  if (Capacitor.getPlatform() === 'ios') return;
+  if (__IOS_BUILD__ || Capacitor.getPlatform() === 'ios') return;
   try {
     if (localStorage.getItem(MATCHED_KEY)) return;
   } catch {

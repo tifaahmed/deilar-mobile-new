@@ -23,6 +23,7 @@
  * ==============================================================================
  */
 
+import { NearMeButton } from './NearMeButton';
 import React, { useState } from 'react';
 import { Store as StoreIcon, Package, ChevronRight, Search, MapPin, Map as MapIcon, Navigation, Percent, Eye, Clock } from 'lucide-react';
 import type { StoreCard } from '../api/types';
@@ -187,6 +188,8 @@ export const StoreView: React.FC<StoreViewProps> = ({
           </div>
         )}
       </div>
+
+      <NearMeButton />
 
       {/* Render the full "منتجاتنا" page when that sub-tab is chosen */}
       {activeSubTab === 'map' ? (
